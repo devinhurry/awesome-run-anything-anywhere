@@ -9,7 +9,7 @@
 
 这份列表覆盖不同 CPU 架构、不同操作系统家族，以及 PC 与游戏主机之间的实用路线：API 兼容层、二进制翻译、全系统模拟、图形 API 翻译、虚拟机、浏览器沙箱、静态重编译与原生移植。
 
-列表带有明确取舍：优先收录今天真正可用的项目，记录决定路线能否走通的限制，并把实验性项目清楚标注出来，而不是把它们包装成成品。目前收录 **87 个项目**：原有 78 个项目于 **2026-10-24** 对照一手资料核验，DroidDeck 于 **2026-10-31**、Hydroid 于 **2026-11-04**、PlayCover、vphone-aio 与 Hookshot 于 **2026-11-07**、steamac、Henge 与 wxa-runner 于 **2026-11-08**、S2Arm 于 **2026-11-09** 核验。
+列表带有明确取舍：优先收录今天真正可用的项目，记录决定路线能否走通的限制，并把实验性项目清楚标注出来，而不是把它们包装成成品。目前收录 **88 个项目**：原有 78 个项目于 **2026-10-24** 对照一手资料核验，DroidDeck 于 **2026-10-31**、Hydroid 于 **2026-11-04**、PlayCover、vphone-aio 与 Hookshot 于 **2026-11-07**、steamac、Henge 与 wxa-runner 于 **2026-11-08**、S2Arm 于 **2026-11-09**、wasmdroid 于 **2026-12-17** 核验。
 
 如果你关心的是最受关注的路线——Apple silicon 上的 Windows 游戏、macOS 与 iOS 上的 Android 应用、iPhone/iPad 上的 macOS、浏览器中的微信小程序、PC/Android/PS5 上的 Switch 1 游戏与 Mac/iPhone/iPad 原生移植、Switch 2《时之笛》的 PC 与 iPhone 原生移植、iOS 上的复古主机游戏、PS5 Linux 与 PS5 RetroArch，或让 GBA 到处运行——请先看 [矩阵](#guest--host-矩阵)，再按 [Guest](#按-guest-分类) 或 [Host](#按-host-分类) 浏览。
 
@@ -80,7 +80,7 @@
 | iOS 应用（早期） | touchHLE | touchHLE | — | touchHLE | 原生（仅旧应用） | touchHLE | — |
 | iOS 应用（现代） | — | — | — | PlayCover（Apple silicon） | 原生 | — | — |
 | iOS 系统（虚拟 iPhone） | — | — | — | *vphone-aio（Apple silicon）* | — | — | — |
-| Android 应用 | — | Waydroid、redroid | *Waydroid（Distrobox）* | Mac.apk、UTM（Android 虚拟机） | Husk | 原生 | — |
+| Android 应用 | — | Waydroid、redroid | *Waydroid（Distrobox）* | Mac.apk、UTM（Android 虚拟机） | Husk | 原生 | *wasmdroid* |
 | 微信小程序 | — | — | — | — | — | — | *wxa-runner* |
 | DOS、Windows 3.x–9x | DOSBox-X | DOSBox-X | DOSBox-X | DOSBox-X | — | — | v86、JSLinux |
 | GB / GBC / GBA | mGBA、RetroArch | mGBA、RetroArch | mGBA、RetroArch | mGBA、RetroArch | RetroArch、Delta | mGBA、RetroArch | — |
@@ -132,7 +132,7 @@
 | iOS 应用（早期） | **Windows / macOS / Android / Linux：** [touchHLE](#touchhle)<br>**iOS：** 原生（仅旧应用）<br>**SteamOS：** — |
 | iOS 应用（现代） | **macOS（Apple silicon）：** [PlayCover](#playcover)<br>**iOS / iPadOS：** 原生 |
 | iOS 系统（虚拟 iPhone） | **macOS（Apple silicon）：** *[vphone-aio](#vphone-aio)* |
-| Android | **Linux：** [Waydroid](#waydroid)、[redroid](#redroid)、[libhybris](#libhybris)<br>**macOS：** [Mac.apk](#macapk)、[UTM](#utm)<br>**iOS / iPadOS：** [Husk](#husk)<br>**Switch：** Switchroot Android（无独立条目）<br>**PS5：** *[Hydroid](#hydroid)（arm64 游戏）*<br>**SteamOS：** *[Waydroid](#waydroid)（通过 Distrobox）* |
+| Android | **Linux：** [Waydroid](#waydroid)、[redroid](#redroid)、[libhybris](#libhybris)<br>**macOS：** [Mac.apk](#macapk)、[UTM](#utm)<br>**iOS / iPadOS：** [Husk](#husk)<br>**Switch：** Switchroot Android（无独立条目）<br>**PS5：** *[Hydroid](#hydroid)（arm64 游戏）*<br>**SteamOS：** *[Waydroid](#waydroid)（通过 Distrobox）*<br>**浏览器：** *[wasmdroid](#wasmdroid)* |
 | 微信小程序 | **浏览器（Chrome）：** *[wxa-runner](#wxa-runner)*（项目或编译产物） |
 | DOS / Windows 3.x–9x | **Windows / Linux / macOS：** [DOSBox-X](#dosbox-x)<br>**浏览器：** [v86](#v86)、[JSLinux](#jslinux)<br>**SteamOS：** [DOSBox-X](#dosbox-x) |
 | GB / GBC / GBA | **Windows / Linux / macOS：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**Android：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**iOS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Switch：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**PS5：** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS：** [mGBA](#mgba)、[RetroArch](#retroarch) |
@@ -166,7 +166,7 @@
 | iOS / iPadOS | **macOS：** *[Henge](#henge)（完整系统）*<br>**Linux：** [iSH](#ish)、[UTM](#utm)、[LinPad OS](#linpad-os)<br>**经典主机 / GBA / N64 / DS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Android 游戏：** [Husk](#husk)<br>**PS4（实验性）：** *[Husk](#husk)*<br>**Switch：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**Switch 2：** *[S2Arm](#s2arm)（时之笛，iPhone）* |
 | Android | **Windows：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)<br>**Linux：** [DroidDeck](#droiddeck)<br>**Android：** 原生<br>**经典主机：** [mGBA](#mgba)、[melonDS](#melonds)、[Dolphin](#dolphin)、[PPSSPP](#ppsspp)、[Azahar](#azahar)、[Vita3K](#vita3k)、[Flycast](#flycast)<br>**PS1 / PS2：** [RetroArch](#retroarch)、[NetherSX2-classic](#nethersx2-classic)<br>**Switch：** [Eden](#eden) |
 | Redmi K40 / POCO F3（alioth） | **SteamOS：** *[SteamOSforAlioth](#steamosforalioth)*（替换 Android）<br>**Windows：** [Proton](#proton)、[FEX](#fex)<br>**Linux：** 原生 |
-| 浏览器 | **DOS：** [v86](#v86)、[JSLinux](#jslinux)<br>**旧版 Windows：** [v86](#v86)、[JSLinux](#jslinux)<br>**Linux：** [v86](#v86)、[JSLinux](#jslinux)、[CheerpX](#cheerpx)<br>**微信小程序：** *[wxa-runner](#wxa-runner)*<br>**WebAssembly：** 原生 |
+| 浏览器 | **DOS：** [v86](#v86)、[JSLinux](#jslinux)<br>**旧版 Windows：** [v86](#v86)、[JSLinux](#jslinux)<br>**Linux：** [v86](#v86)、[JSLinux](#jslinux)、[CheerpX](#cheerpx)<br>**Android：** *[wasmdroid](#wasmdroid)*<br>**微信小程序：** *[wxa-runner](#wxa-runner)*<br>**WebAssembly：** 原生 |
 | Switch 1（自制系统） | **GBA / GBC / GB：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**DS / N64 / PS1 / PSP：** [RetroArch](#retroarch)（取决于核心）<br>**Dreamcast：** [Flycast](#flycast)<br>**Linux：** [Lakka](#lakka)<br>**通过 Linux 运行 Windows：** [Box64](#box64)、[Wine](#wine) |
 | PS5（已破解） | **GBA / GBC / GB / PS2：** [PS5 RetroArch](#ps5-retroarch)<br>**Switch：** [ProsperoEden](#prosperoeden)<br>**Android（arm64 游戏）：** *[Hydroid](#hydroid)*<br>**Linux：** [ps5-linux](#ps5-linux)<br>**通过 Linux 运行 Windows：** [ps5-linux](#ps5-linux)、[Proton](#proton) |
 
@@ -559,6 +559,14 @@ CheerpX 在 WebAssembly 沙箱中运行未修改的 x86 Linux 二进制，实现
 JSLinux 是 Fabrice Bellard 的浏览器内模拟系统合集。它包括支持 AVX-512 与 APX 的 x86_64 Alpine Linux、带图形环境的 32 位 Alpine、Windows 2000、FreeDOS 与 RISC-V Linux 镜像。它是技术演示与轻量沙箱，不是通用桌面替代品。
 
 [官网](https://bellard.org/jslinux/)
+
+#### wasmdroid
+
+**路线：** Android 15、16、17 与 arm64 APK → Web 浏览器 · **状态：** 实验性 · **类型：** WebAssembly Linux 内核与 arm64 即时翻译
+
+wasmdroid 在本地浏览器标签页启动 LineageOS，可直接导入 APK。unkernel 将 Linux 内核编译为 WebAssembly，并将 arm64 用户态代码即时翻译为 WebAssembly；OpenGL ES 通过 virgl 转到 WebGL 2。首次启动前需下载约 400 MB，来宾系统使用约 2 GB 内存（不含浏览器开销）。仅支持 arm64 应用，项目目前不支持 iPhone 或 iPad。
+
+[源码](https://github.com/Aditya1404Sal/wasmdroid) · [官网](https://wasmdroid.dev/)
 
 #### wxa-runner
 
