@@ -11,7 +11,7 @@ This list covers the practical routes between CPU architectures, operating-syste
 
 The list is deliberately opinionated. It favours projects that are usable today, records the limits that decide whether a route works, and labels experiments instead of presenting them as finished products. This list covers **88 projects**: the original 78 were checked against primary sources on **2026-10-24**, DroidDeck on **2026-10-31**, Hydroid on **2026-11-04**, PlayCover, vphone-aio, and Hookshot on **2026-11-07**, steamac, Henge, and wxa-runner on **2026-11-08**, S2Arm on **2026-11-09**, and wasmdroid on **2026-12-17**.
 
-If you are here for the headline routes — Windows games on Apple silicon, Android apps on macOS and iOS, macOS on iPhone/iPad, WeChat Mini Programs in the browser, Switch 1 games on PC/Android/PS5 and native Mac/iPhone/iPad ports, native PC and iPhone ports of Switch 2 Ocarina of Time, retro consoles on iOS, PS5 Linux and PS5 RetroArch, or GBA on everything — start with the [matrix](#guest--host-matrix), then browse [by guest](#by-guest) or [by host](#by-host).
+If you are here for the headline routes — Windows games on Apple silicon, Android apps on macOS and iOS, macOS on iPhone/iPad, Switch 1 games on PC/Android/PS5 and native Mac/iPhone/iPad ports, native PC and iPhone ports of Switch 2 Ocarina of Time, retro consoles on iOS, PS5 Linux and PS5 RetroArch, or GBA on everything — start with the [matrix](#guest--host-matrix), then browse [by guest](#by-guest) or [by host](#by-host).
 
 ## Contents
 
@@ -81,7 +81,7 @@ A name means a practical route exists. *Italic* means the route is experimental 
 | iOS apps (modern) | — | — | — | PlayCover (Apple silicon) | Native | — | — |
 | iOS system (virtual iPhone) | — | — | — | *vphone-aio (Apple silicon)* | — | — | — |
 | Android apps | — | Waydroid, redroid | *Waydroid (Distrobox)* | Mac.apk, UTM (Android VM) | Husk | Native | *wasmdroid* |
-| WeChat Mini Programs | — | — | — | — | — | — | *wxa-runner* |
+| WeChat Mini Programs | — | — | — | — | — | — | [Withdrawn](#wxa-runner) |
 | DOS, Windows 3.x–9x | DOSBox-X | DOSBox-X | DOSBox-X | DOSBox-X | — | — | v86, JSLinux |
 | GB / GBC / GBA | mGBA, RetroArch | mGBA, RetroArch | mGBA, RetroArch | mGBA, RetroArch | RetroArch, Delta | mGBA, RetroArch | — |
 | Nintendo DS | melonDS, RetroArch | melonDS, RetroArch | melonDS, RetroArch | melonDS, RetroArch | RetroArch, Delta | melonDS, RetroArch | — |
@@ -133,7 +133,7 @@ Start from the software you want to run. Each host is followed by the projects t
 | iOS apps (modern) | **macOS (Apple silicon):** [PlayCover](#playcover)<br>**iOS / iPadOS:** native |
 | iOS system (virtual iPhone) | **macOS (Apple silicon):** *[vphone-aio](#vphone-aio)* |
 | Android | **Linux:** [Waydroid](#waydroid), [redroid](#redroid), [libhybris](#libhybris)<br>**macOS:** [Mac.apk](#macapk), [UTM](#utm)<br>**iOS / iPadOS:** [Husk](#husk)<br>**Switch:** Switchroot Android (no separate entry)<br>**PS5:** *[Hydroid](#hydroid) (arm64 games)*<br>**SteamOS:** *[Waydroid](#waydroid) via Distrobox*<br>**Browser:** *[wasmdroid](#wasmdroid)* |
-| WeChat Mini Programs | **Browser (Chrome):** *[wxa-runner](#wxa-runner)* (project / compiled output) |
+| WeChat Mini Programs | No current route listed; [wxa-runner](#wxa-runner) was withdrawn. |
 | DOS / Windows 3.x–9x | **Windows / Linux / macOS:** [DOSBox-X](#dosbox-x)<br>**Browser:** [v86](#v86), [JSLinux](#jslinux)<br>**SteamOS:** [DOSBox-X](#dosbox-x) |
 | GB / GBC / GBA | **Windows / Linux / macOS:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**Android:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**iOS:** [RetroArch](#retroarch), [Delta](#delta)<br>**Switch:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**PS5:** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS:** [mGBA](#mgba), [RetroArch](#retroarch) |
 | Nintendo DS | **Windows / Linux / macOS:** [melonDS](#melonds), [RetroArch](#retroarch)<br>**Android:** [melonDS](#melonds), [RetroArch](#retroarch)<br>**iOS:** [RetroArch](#retroarch), [Delta](#delta)<br>**Switch:** [RetroArch](#retroarch)<br>**SteamOS:** [melonDS](#melonds), [RetroArch](#retroarch) |
@@ -166,7 +166,7 @@ Start from the machine you have. Each guest is followed by the projects that pro
 | iOS / iPadOS | **macOS:** *[Henge](#henge) (full system)*<br>**Linux:** [iSH](#ish), [UTM](#utm), [LinPad OS](#linpad-os)<br>**Retro consoles / GBA / N64 / DS:** [RetroArch](#retroarch), [Delta](#delta)<br>**Android games:** [Husk](#husk)<br>**PS4 (experimental):** *[Husk](#husk)*<br>**Switch:** [nxnative](#nxnative), [NX2Apple](#nx2apple), [Touchable](#touchable), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*<br>**Switch 2:** *[S2Arm](#s2arm) (Ocarina of Time, iPhone)* |
 | Android | **Windows:** [Winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck)<br>**Linux:** [DroidDeck](#droiddeck)<br>**Android:** native<br>**Classic consoles:** [mGBA](#mgba), [melonDS](#melonds), [Dolphin](#dolphin), [PPSSPP](#ppsspp), [Azahar](#azahar), [Vita3K](#vita3k), [Flycast](#flycast)<br>**PS1 / PS2:** [RetroArch](#retroarch), [NetherSX2-classic](#nethersx2-classic)<br>**Switch:** [Eden](#eden) |
 | Redmi K40 / POCO F3 (alioth) | **SteamOS:** *[SteamOSforAlioth](#steamosforalioth)* (replaces Android)<br>**Windows:** [Proton](#proton), [FEX](#fex)<br>**Linux:** native |
-| Browser | **DOS:** [v86](#v86), [JSLinux](#jslinux)<br>**Older Windows:** [v86](#v86), [JSLinux](#jslinux)<br>**Linux:** [v86](#v86), [JSLinux](#jslinux), [CheerpX](#cheerpx)<br>**Android:** *[wasmdroid](#wasmdroid)*<br>**WeChat Mini Programs:** *[wxa-runner](#wxa-runner)*<br>**WebAssembly:** native |
+| Browser | **DOS:** [v86](#v86), [JSLinux](#jslinux)<br>**Older Windows:** [v86](#v86), [JSLinux](#jslinux)<br>**Linux:** [v86](#v86), [JSLinux](#jslinux), [CheerpX](#cheerpx)<br>**Android:** *[wasmdroid](#wasmdroid)*<br>**WebAssembly:** native |
 | Switch 1 (homebrew) | **GBA / GBC / GB:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**DS / N64 / PS1 / PSP:** [RetroArch](#retroarch) (core-dependent)<br>**Dreamcast:** [Flycast](#flycast)<br>**Linux:** [Lakka](#lakka)<br>**Windows via Linux:** [Box64](#box64), [Wine](#wine) |
 | PS5 (jailbroken) | **GBA / GBC / GB / PS2:** [PS5 RetroArch](#ps5-retroarch)<br>**Switch:** [ProsperoEden](#prosperoeden)<br>**Android (arm64 games):** *[Hydroid](#hydroid)*<br>**Linux:** [ps5-linux](#ps5-linux)<br>**Windows via Linux:** [ps5-linux](#ps5-linux), [Proton](#proton) |
 
@@ -570,11 +570,11 @@ wasmdroid boots LineageOS inside a local browser tab and can install APKs. It us
 
 #### wxa-runner
 
-**Route:** WeChat Mini Program projects and compiled output → Chrome · **Status:** Active · **Type:** Browser runtime using WeChat's official base library
+**Historical route:** WeChat Mini Program projects and compiled output → Chrome · **Status:** Legacy (withdrawn) · **Type:** Browser runtime using WeChat's official base library
 
-wxa-runner runs native Mini Program projects and uni-app/Taro build output in Chrome using WeChat's official base library, with Chrome DevTools, hot reload, and headless Playwright tests. Only uni-app has been verified on real framework projects. A viewer, currently available only from source, can export compiled `.wxapack` apps as static sites. Login and user information use mock data by default; payment and scanning fail by default, and cloud development and Bluetooth are unsupported. Local development requires Node.js 18+; without WeChat DevTools, the bundled compiler supports only x86-64. Publishing and real-device debugging still require DevTools. The base library is Tencent's copyrighted code, not covered by this project's MIT license.
+wxa-runner previously ran WeChat Mini Programs in Chrome. The maintainer withdrew the code, documentation, and npm package in November 2026. This entry is retained for historical reference.
 
-[Source](https://github.com/open-wxa/wxa-runner) · [Documentation](https://open-wxa.github.io/wxa-runner/) · [Features and limitations](https://open-wxa.github.io/wxa-runner/features) · [Demo](https://wxa-viewer.picfinder.workers.dev)
+[Maintainer's withdrawal notice](https://github.com/open-wxa/wxa-runner/blob/main/README.md)
 
 #### Wasmtime
 
