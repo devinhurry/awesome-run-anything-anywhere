@@ -9,7 +9,7 @@
 
 This list covers the practical routes between CPU architectures, operating-system families, and the PC/console boundary: API compatibility layers, binary translation, full-system emulation, graphics translation, virtual machines, browser sandboxes, static recompilation, and native ports.
 
-The list is deliberately opinionated. It favours projects that are usable today, records the limits that decide whether a route works, and labels experiments instead of presenting them as finished products. This list covers **88 projects**: the original 78 were checked against primary sources on **2026-10-24**, DroidDeck on **2026-10-31**, Hydroid on **2026-11-04**, PlayCover, vphone-aio, and Hookshot on **2026-11-07**, steamac, Henge, and wxa-runner on **2026-11-08**, S2Arm on **2026-11-09**, and wasmdroid on **2026-12-17**.
+The list is deliberately opinionated. It favours projects that are usable today, records the limits that decide whether a route works, and labels experiments instead of presenting them as finished products. This list covers **90 projects**: the original 78 were checked against primary sources on **2026-10-24**, DroidDeck on **2026-10-31**, Hydroid on **2026-11-04**, PlayCover, vphone-aio, and Hookshot on **2026-11-07**, steamac, Henge, and wxa-runner on **2026-11-08**, S2Arm on **2026-11-09**, and wasmdroid on **2026-12-17**. mina-recomp and Bakugan: Battle Brawlers iOS Recomp were checked against project sources on **2026-12-18**.
 
 If you are here for the headline routes — Windows games on Apple silicon, Android apps on macOS and iOS, macOS on iPhone/iPad, Switch 1 games on PC/Android/PS5 and native Mac/iPhone/iPad ports, native PC and iPhone ports of Switch 2 Ocarina of Time, retro consoles on iOS, PS5 Linux and PS5 RetroArch, or GBA on everything — start with the [matrix](#guest--host-matrix), then browse [by guest](#by-guest) or [by host](#by-host).
 
@@ -92,7 +92,7 @@ A name means a practical route exists. *Italic* means the route is experimental 
 | Switch 1 | Ryujinx, Eden, *SavageWindRecomp (BOTW)* | Ryujinx, Eden, *SavageWindRecomp (BOTW)* | Ryujinx, Eden | Ryujinx, Eden, MacNativeGames, *S2Arm* | *nxnative, NX2Apple, S2Arm, Touchable, MacNativeGames* | Eden | — |
 | Switch 2 | *Hookshot (Ocarina of Time)* | *Hookshot (Ocarina of Time)* | *Hookshot (Ocarina of Time)* | — | *S2Arm (Ocarina of Time, iPhone)* | — | — |
 | PS1 / PS2 | DuckStation, PCSX2, RetroArch | DuckStation, PCSX2, RetroArch | DuckStation, PCSX2, RetroArch | DuckStation, PCSX2, RetroArch | RetroArch (PS1) | NetherSX2, RetroArch (PS1) | — |
-| PS3 / PS4 | RPCS3, shadPS4 | RPCS3, shadPS4 | RPCS3, shadPS4 | RPCS3, shadPS4 | *Husk (PS4)* | — | — |
+| PS3 / PS4 | RPCS3, shadPS4 | RPCS3, shadPS4 | RPCS3, shadPS4 | RPCS3, shadPS4 | *Husk (PS4)*, *Bakugan Recomp (PS3, one title)* | — | — |
 | PS5 | *KytyPS5, SharpEmu* | *KytyPS5, SharpEmu* | *KytyPS5, SharpEmu* | *KytyPS5, SharpEmu* | — | — | — |
 | PlayStation Vita | Vita3K | Vita3K | Vita3K | Vita3K | — | Vita3K | — |
 | Sega Dreamcast | Flycast | Flycast | Flycast | Flycast | — | Flycast | — |
@@ -103,20 +103,21 @@ A name means a practical route exists. *Italic* means the route is experimental 
 
 These routes require homebrew, a jailbreak, or both. They are not supported by the platform vendors.
 
-| Guest | Switch 1 (homebrew) | PS5 (jailbroken) |
-| --- | --- | --- |
-| GBA / GBC / GB | mGBA, RetroArch | PS5 RetroArch (mGBA core) |
-| Nintendo DS | RetroArch (core-dependent) | — |
-| Nintendo 3DS | — | — |
-| Nintendo 64 | RetroArch (core-dependent) | — |
-| Sega Dreamcast | Flycast | — |
-| Switch 1 | Native | *ProsperoEden* |
-| PS1 / PS2 | RetroArch (PS1) | PS5 RetroArch (LRPS2) |
-| PlayStation Vita | — | — |
-| PSP | RetroArch (core-dependent) | RetroArch (core-dependent) |
-| Linux | Switchroot L4T Linux, Lakka | ps5-linux |
-| Windows | *Box64 + Wine via Switchroot Linux* | *Steam/Proton via ps5-linux* |
-| Android | Switchroot Android | *Hydroid (arm64 games)* |
+| Guest | Switch 1 (homebrew) | PS5 (jailbroken)  PS Vita (homebrew) |
+| --- | --- | ---  --- |
+| macOS ARM64 games | — | — | *mina-recomp (Mina the Hollower only)* |
+| GBA / GBC / GB | mGBA, RetroArch | PS5 RetroArch (mGBA core)  — |
+| Nintendo DS | RetroArch (core-dependent) | —  — |
+| Nintendo 3DS | — | —  — |
+| Nintendo 64 | RetroArch (core-dependent) | —  — |
+| Sega Dreamcast | Flycast | —  — |
+| Switch 1 | Native | *ProsperoEden*  — |
+| PS1 / PS2 | RetroArch (PS1) | PS5 RetroArch (LRPS2)  — |
+| PlayStation Vita | — | —  — |
+| PSP | RetroArch (core-dependent) | RetroArch (core-dependent)  — |
+| Linux | Switchroot L4T Linux, Lakka | ps5-linux  — |
+| Windows | *Box64 + Wine via Switchroot Linux* | *Steam/Proton via ps5-linux*  — |
+| Android | Switchroot Android | *Hydroid (arm64 games)*  — |
 
 ## By guest
 
@@ -128,7 +129,7 @@ Start from the software you want to run. Each host is followed by the projects t
 | Linux x86/x64 | **Windows:** [WSL](#wsl), [VirtualBox](#virtualbox)<br>**macOS:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [QEMU](#qemu), [steamac](#steamac) (games via FEX)<br>**iOS:** [iSH](#ish), [UTM](#utm)<br>**Android:** [DroidDeck](#droiddeck)<br>**Browser:** [v86](#v86), [JSLinux](#jslinux), [CheerpX](#cheerpx)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux](#ps5-linux)<br>**SteamOS:** native |
 | Linux arm64 | **Windows:** [WSL](#wsl)<br>**macOS:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [steamac](#steamac) (SteamOS)<br>**iOS:** [UTM](#utm), [LinPad OS](#linpad-os)<br>**Android:** [DroidDeck](#droiddeck)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux](#ps5-linux)<br>**SteamOS:** — |
 | SteamOS | **Windows:** *[VirtualBox](#virtualbox), [QEMU](#qemu)*<br>**Linux:** *[QEMU](#qemu)*<br>**SteamOS:** native<br>**macOS:** [steamac](#steamac) (ARM64), *[UTM](#utm), [QEMU](#qemu)*<br>**Android (alioth):** *[SteamOSforAlioth](#steamosforalioth)* |
-| macOS | **macOS:** native; Intel apps via [Rosetta 2](#rosetta-2)<br>**Linux:** [Darling](#darling)<br>**iOS / iPadOS:** *[Henge](#henge) (full macOS guest)*<br>**SteamOS:** — |
+| macOS | **macOS:** native; Intel apps via [Rosetta 2](#rosetta-2)<br>**Linux:** [Darling](#darling)<br>**iOS / iPadOS:** *[Henge](#henge) (full macOS guest)*<br>**SteamOS:** —<br>**PS Vita (homebrew, one title):** *[mina-recomp](#mina-recomp)* |
 | iOS apps (early) | **Windows / macOS / Android / Linux:** [touchHLE](#touchhle)<br>**iOS:** native (old apps only)<br>**SteamOS:** — |
 | iOS apps (modern) | **macOS (Apple silicon):** [PlayCover](#playcover)<br>**iOS / iPadOS:** native |
 | iOS system (virtual iPhone) | **macOS (Apple silicon):** *[vphone-aio](#vphone-aio)* |
@@ -144,7 +145,7 @@ Start from the software you want to run. Each host is followed by the projects t
 | Switch 1 | **Windows / Linux:** [Ryujinx](#ryujinx), [Eden](#eden), *[SavageWindRecomp](#savagewindrecomp) (BOTW)*<br>**macOS:** [Ryujinx](#ryujinx), [Eden](#eden), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*<br>**Android:** [Eden](#eden)<br>**iPhone / iPad:** [nxnative](#nxnative), [NX2Apple](#nx2apple), [Touchable](#touchable), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*<br>**PS5:** [ProsperoEden](#prosperoeden)<br>**SteamOS:** [Ryujinx](#ryujinx), [Eden](#eden) |
 | Switch 2 | **Windows / Linux / SteamOS:** *[Hookshot](#hookshot) (Ocarina of Time native port)*<br>**iPhone:** *[S2Arm](#s2arm) (Ocarina of Time native port)* |
 | PS1 / PS2 | **Windows / Linux / macOS:** [DuckStation](#duckstation), [PCSX2](#pcsx2), [RetroArch](#retroarch)<br>**iOS / Switch (PS1):** [RetroArch](#retroarch)<br>**Android:** [NetherSX2-classic](#nethersx2-classic), [RetroArch](#retroarch) (PS1)<br>**PS5:** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS:** [DuckStation](#duckstation), [PCSX2](#pcsx2), [RetroArch](#retroarch) |
-| PS3 / PS4 | **Windows / Linux / macOS:** [RPCS3](#rpcs3), [shadPS4](#shadps4)<br>**iOS / iPadOS (PS4):** *[Husk](#husk)*<br>**SteamOS:** [RPCS3](#rpcs3), [shadPS4](#shadps4) |
+| PS3 / PS4 | **Windows / Linux / macOS:** [RPCS3](#rpcs3), [shadPS4](#shadps4)<br>**iOS / iPadOS (PS4):** *[Husk](#husk)*<br>**iOS / iPadOS (PS3, one title):** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS:** [RPCS3](#rpcs3), [shadPS4](#shadps4) |
 | PS5 | **Windows / Linux / macOS:** [KytyPS5](#kytyps5), [SharpEmu](#sharpemu) (experimental)<br>**SteamOS:** *[KytyPS5](#kytyps5), [SharpEmu](#sharpemu)* |
 | PlayStation Vita | **Windows / Linux / macOS / Android:** [Vita3K](#vita3k)<br>**SteamOS:** [Vita3K](#vita3k) |
 | Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox:** [Flycast](#flycast)<br>**SteamOS:** [Flycast](#flycast) |
@@ -163,12 +164,13 @@ Start from the machine you have. Each guest is followed by the projects that pro
 | Linux on Arm64 | **Windows:** [FEX](#fex), [Box64](#box64), [Box86](#box86), [Hangover](#hangover)<br>**Linux:** native<br>**Android:** [Waydroid](#waydroid), [redroid](#redroid)<br>**DOS:** [DOSBox-X](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [Dolphin](#dolphin), [DuckStation](#duckstation), [PCSX2](#pcsx2), [RPCS3](#rpcs3), [shadPS4](#shadps4), [mGBA](#mgba), [melonDS](#melonds), [PPSSPP](#ppsspp)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden) |
 | SteamOS | **Linux:** native<br>**Windows:** [Proton](#proton), [Wine](#wine)<br>**Android:** *[Waydroid](#waydroid) via Distrobox*<br>**DOS:** [DOSBox-X](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [Dolphin](#dolphin), [DuckStation](#duckstation), [PCSX2](#pcsx2), [RPCS3](#rpcs3), [shadPS4](#shadps4), [mGBA](#mgba), [melonDS](#melonds), [Azahar](#azahar), [PPSSPP](#ppsspp), [Vita3K](#vita3k), [Flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden)<br>**Switch 2:** *[Hookshot](#hookshot) (Ocarina of Time)*<br>**PS5:** [KytyPS5](#kytyps5), [SharpEmu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [Xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [Wasmtime](#wasmtime) |
 | macOS | **Windows:** [CrossOver](#crossover), [Game Porting Toolkit](#game-porting-toolkit), [Wine](#wine), [Parallels Desktop](#parallels-desktop), [VMware Fusion](#vmware-fusion), [UTM](#utm), [steamac](#steamac) (Proton + FEX)<br>**macOS:** native; Intel apps via [Rosetta 2](#rosetta-2)<br>**Linux:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [QEMU](#qemu), [steamac](#steamac) (x86 games via FEX)<br>**SteamOS:** [steamac](#steamac) (ARM64)<br>**iOS apps:** [touchHLE](#touchhle) (early apps), [PlayCover](#playcover) (Apple silicon)<br>**iOS system:** *[vphone-aio](#vphone-aio)* (Apple silicon)<br>**Android:** [Mac.apk](#macapk), [UTM](#utm)<br>**DOS:** [DOSBox-X](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [Dolphin](#dolphin), [DuckStation](#duckstation), [PCSX2](#pcsx2), [RPCS3](#rpcs3), [shadPS4](#shadps4), [mGBA](#mgba), [melonDS](#melonds), [Azahar](#azahar), [PPSSPP](#ppsspp), [Vita3K](#vita3k), [Flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*<br>**PS5:** [KytyPS5](#kytyps5), [SharpEmu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [Xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [Wasmtime](#wasmtime) |
-| iOS / iPadOS | **macOS:** *[Henge](#henge) (full system)*<br>**Linux:** [iSH](#ish), [UTM](#utm), [LinPad OS](#linpad-os)<br>**Retro consoles / GBA / N64 / DS:** [RetroArch](#retroarch), [Delta](#delta)<br>**Android games:** [Husk](#husk)<br>**PS4 (experimental):** *[Husk](#husk)*<br>**Switch:** [nxnative](#nxnative), [NX2Apple](#nx2apple), [Touchable](#touchable), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*<br>**Switch 2:** *[S2Arm](#s2arm) (Ocarina of Time, iPhone)* |
+| iOS / iPadOS | **macOS:** *[Henge](#henge) (full system)*<br>**Linux:** [iSH](#ish), [UTM](#utm), [LinPad OS](#linpad-os)<br>**Retro consoles / GBA / N64 / DS:** [RetroArch](#retroarch), [Delta](#delta)<br>**Android games:** [Husk](#husk)<br>**PS4 (experimental):** *[Husk](#husk)*<br>**Switch:** [nxnative](#nxnative), [NX2Apple](#nx2apple), [Touchable](#touchable), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*<br>**Switch 2:** *[S2Arm](#s2arm) (Ocarina of Time, iPhone)*<br>**PS3 (one title):** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)* |
 | Android | **Windows:** [Winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck)<br>**Linux:** [DroidDeck](#droiddeck)<br>**Android:** native<br>**Classic consoles:** [mGBA](#mgba), [melonDS](#melonds), [Dolphin](#dolphin), [PPSSPP](#ppsspp), [Azahar](#azahar), [Vita3K](#vita3k), [Flycast](#flycast)<br>**PS1 / PS2:** [RetroArch](#retroarch), [NetherSX2-classic](#nethersx2-classic)<br>**Switch:** [Eden](#eden) |
 | Redmi K40 / POCO F3 (alioth) | **SteamOS:** *[SteamOSforAlioth](#steamosforalioth)* (replaces Android)<br>**Windows:** [Proton](#proton), [FEX](#fex)<br>**Linux:** native |
 | Browser | **DOS:** [v86](#v86), [JSLinux](#jslinux)<br>**Older Windows:** [v86](#v86), [JSLinux](#jslinux)<br>**Linux:** [v86](#v86), [JSLinux](#jslinux), [CheerpX](#cheerpx)<br>**Android:** *[wasmdroid](#wasmdroid)*<br>**WebAssembly:** native |
 | Switch 1 (homebrew) | **GBA / GBC / GB:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**DS / N64 / PS1 / PSP:** [RetroArch](#retroarch) (core-dependent)<br>**Dreamcast:** [Flycast](#flycast)<br>**Linux:** [Lakka](#lakka)<br>**Windows via Linux:** [Box64](#box64), [Wine](#wine) |
 | PS5 (jailbroken) | **GBA / GBC / GB / PS2:** [PS5 RetroArch](#ps5-retroarch)<br>**Switch:** [ProsperoEden](#prosperoeden)<br>**Android (arm64 games):** *[Hydroid](#hydroid)*<br>**Linux:** [ps5-linux](#ps5-linux)<br>**Windows via Linux:** [ps5-linux](#ps5-linux), [Proton](#proton) |
+| PS Vita (homebrew) | **macOS (ARM64, one title):** *[mina-recomp](#mina-recomp)* |
 
 ## Technology routes
 
@@ -805,6 +807,22 @@ OpenMW is an open-source reimplementation of Morrowind's engine. It loads the or
 [Source](https://github.com/OpenMW/openmw) · [Website](https://openmw.org/)
 
 ### Static recompilation and native ports
+
+#### mina-recomp
+
+**Route:** Mina the Hollower (macOS ARM64) → PS Vita · **Status:** Experimental · **Type:** static recompilation and graphics translation
+
+Recompiles the ARM64 game executable to C and maps Metal calls to OpenGL ES via vitaGL. The author shows it running on a real PS Vita. It only targets the October 2026 Steam macOS build specified by the project. Bring your own game copy and build the port yourself.
+
+[Source](https://github.com/HenryKun55/mina-recomp)
+
+#### Bakugan: Battle Brawlers iOS Recomp
+
+**Route:** Bakugan: Battle Brawlers (PS3) → iPhone and iPad · **Status:** Experimental · **Type:** static PPU/SPU recompilation and Metal renderer
+
+Recompiles the game's PS3 PPU and SPU code for native ARM64 execution with a Metal renderer. The experimental release requires iOS or iPadOS 17+, a dump of your own European PS3 copy (BLES00758), and app signing that provides the required entitlements. It supports this game, not PS3 titles generally.
+
+[Source](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp) · [Release v1.0.18](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp/releases/tag/v1.0.18)
 
 #### N64Recomp
 
