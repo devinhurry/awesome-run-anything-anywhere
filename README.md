@@ -103,21 +103,21 @@ A name means a practical route exists. *Italic* means the route is experimental 
 
 These routes require homebrew, a jailbreak, or both. They are not supported by the platform vendors.
 
-| Guest | Switch 1 (homebrew) | PS5 (jailbroken)  PS Vita (homebrew) |
-| --- | --- | ---  --- |
+| Guest | Switch 1 (homebrew) | PS5 (jailbroken)  | PS Vita (homebrew) |
+| --- | --- | ---  | --- |
 | macOS ARM64 games | — | — | *mina-recomp (Mina the Hollower only)* |
-| GBA / GBC / GB | mGBA, RetroArch | PS5 RetroArch (mGBA core)  — |
-| Nintendo DS | RetroArch (core-dependent) | —  — |
-| Nintendo 3DS | — | —  — |
-| Nintendo 64 | RetroArch (core-dependent) | —  — |
-| Sega Dreamcast | Flycast | —  — |
-| Switch 1 | Native | *ProsperoEden*  — |
-| PS1 / PS2 | RetroArch (PS1) | PS5 RetroArch (LRPS2)  — |
-| PlayStation Vita | — | —  — |
-| PSP | RetroArch (core-dependent) | RetroArch (core-dependent)  — |
-| Linux | Switchroot L4T Linux, Lakka | ps5-linux  — |
-| Windows | *Box64 + Wine via Switchroot Linux* | *Steam/Proton via ps5-linux*  — |
-| Android | Switchroot Android | *Hydroid (arm64 games)*  — |
+| GBA / GBC / GB | mGBA, RetroArch | PS5 RetroArch (mGBA core)  | — |
+| Nintendo DS | RetroArch (core-dependent) | —  | — |
+| Nintendo 3DS | — | —  | — |
+| Nintendo 64 | RetroArch (core-dependent) | —  | — |
+| Sega Dreamcast | Flycast | —  | — |
+| Switch 1 | Native | *ProsperoEden*  | — |
+| PS1 / PS2 | RetroArch (PS1) | PS5 RetroArch (LRPS2)  | — |
+| PlayStation Vita | — | —  | — |
+| PSP | RetroArch (core-dependent) | RetroArch (core-dependent)  | — |
+| Linux | Switchroot L4T Linux, Lakka | ps5-linux  | — |
+| Windows | *Box64 + Wine via Switchroot Linux* | *Steam/Proton via ps5-linux*  | — |
+| Android | Switchroot Android | *Hydroid (arm64 games)*  | — |
 
 ## By guest
 

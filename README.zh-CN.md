@@ -103,21 +103,21 @@
 
 这些路线需要自制系统、破解，或两者兼有；平台厂商不支持它们。
 
-| Guest | Switch 1（自制系统） | PS5（已破解）  PS Vita（自制软件） |
-| --- | --- | ---  --- |
+| Guest | Switch 1（自制系统） | PS5（已破解）  | PS Vita（自制软件） |
+| --- | --- | ---  | --- |
 | macOS ARM64 游戏 | — | — | *mina-recomp（仅《Mina the Hollower》）* |
-| GBA / GBC / GB | mGBA、RetroArch | PS5 RetroArch（mGBA 核心）  — |
-| Nintendo DS | RetroArch（取决于核心） | —  — |
-| Nintendo 3DS | — | —  — |
-| Nintendo 64 | RetroArch（取决于核心） | —  — |
-| Sega Dreamcast | Flycast | —  — |
-| Switch 1 | 原生 | *ProsperoEden*  — |
-| PS1 / PS2 | RetroArch（PS1） | PS5 RetroArch（LRPS2）  — |
-| PlayStation Vita | — | —  — |
-| PSP | RetroArch（取决于核心） | RetroArch（取决于核心）  — |
-| Linux | Switchroot L4T Linux、Lakka | ps5-linux  — |
-| Windows | *通过 Switchroot Linux 使用 Box64 + Wine* | *通过 ps5-linux 使用 Steam/Proton*  — |
-| Android | Switchroot Android | *Hydroid（arm64 游戏）*  — |
+| GBA / GBC / GB | mGBA、RetroArch | PS5 RetroArch（mGBA 核心）  | — |
+| Nintendo DS | RetroArch（取决于核心） | —  | — |
+| Nintendo 3DS | — | —  | — |
+| Nintendo 64 | RetroArch（取决于核心） | —  | — |
+| Sega Dreamcast | Flycast | —  | — |
+| Switch 1 | 原生 | *ProsperoEden*  | — |
+| PS1 / PS2 | RetroArch（PS1） | PS5 RetroArch（LRPS2）  | — |
+| PlayStation Vita | — | —  | — |
+| PSP | RetroArch（取决于核心） | RetroArch（取决于核心）  | — |
+| Linux | Switchroot L4T Linux、Lakka | ps5-linux  | — |
+| Windows | *通过 Switchroot Linux 使用 Box64 + Wine* | *通过 ps5-linux 使用 Steam/Proton*  | — |
+| Android | Switchroot Android | *Hydroid（arm64 游戏）*  | — |
 
 ## 按 Guest 分类
 
