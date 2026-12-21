@@ -62,3 +62,39 @@ export function localizeRoute(c,from,to,lang){
  const host=to&&row.groups.find(g=>g.projects.length&&labels(g.label).includes(to));
  return [row.label[lang],host?host.label[lang]:''];
 }
+// Repository activity is sampled during refresh. Browsing never contacts GitHub.
+export function hiddenByActivity(project,activity){
+ const r=activity?.records?.[project.id], asOf=activity?.asOf;
+ if(!r||!Number.isInteger(r.stars)||r.stars<0||r.stars>=50||!/^\d{4}-\d{2}-\d{2}$/.test(asOf)||typeof r.lastCommit!=='string')return false;
+ const day=new Date(asOf+'T00:00:00Z'), commit=new Date(r.lastCommit);
+ if(!Number.isFinite(+day)||!Number.isFinite(+commit)||day.toISOString().slice(0,10)!==asOf)return false;
+ const y=day.getUTCFullYear()-1,m=day.getUTCMonth(),d=Math.min(day.getUTCDate(),new Date(Date.UTC(y,m+1,0)).getUTCDate());
+ return commit.toISOString().slice(0,10)<new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
+}
+
+export function visibleCatalog(c){
+ const hidden=c.projects.filter(p=>hiddenByActivity(p,c.activity));
+ if(!hidden.length)return c;
+ const ids=new Set(hidden.map(p=>p.id));
+ const byLang=Object.fromEntries(['en','zh'].map(l=>[l,new Set(hidden.map(p=>slug(p[l].name)))]));
+ const trimRows=rows=>rows.flatMap(row=>{
+  const groups=row.groups.flatMap(g=>{
+   if(!g.projects.some(id=>ids.has(id)))return [g];
+   const kept=g.projects.filter(id=>!ids.has(id));
+   if(!kept.length)return [];
+   const description=Object.fromEntries(['en','zh'].map(l=>[l,(g.description?.[l]||'').replace(/\{(\d+)(?:\|([^}]+))?\}/g,(_,n,short)=>{
+    const i=kept.indexOf(g.projects[+n-1]);return i<0?(l==='zh'?'其他未列出项目':'another unlisted project'):'{'+(i+1)+(short?'|'+short:'')+'}';
+   })]));
+   return [{...g,projects:kept,description}];
+  });return groups.length?[{...row,groups}]:[];
+ });
+ const overview=c.overview.map(section=>Object.fromEntries(['en','zh'].map(lang=>{
+  const s=section[lang],names=hidden.map(p=>p[lang].name);
+  const patterns=names.map(n=>new RegExp('(?<![\\p{L}\\p{N}])'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}\\p{N}])','iu'));
+  // Overview cells are short, hand-written summaries. Drop affected phrases and their qualifiers together.
+  const clean=cell=>cell.split(/, |、/).filter(part=>!patterns.some(re=>re.test(part))&&
+    ![...part.matchAll(/\]\(#([^)]+)\)/g)].some(m=>byLang[lang].has(m[1]))).join(lang==='zh'?'、':', ')||'—';
+  return [lang,{...s,rows:s.rows.map(([label,...cells])=>[label,...cells.map(clean)])}];
+ })));
+ return {...c,projects:c.projects.filter(p=>!ids.has(p.id)),guests:trimRows(c.guests),hostIndex:trimRows(c.hostIndex),overview};
+}

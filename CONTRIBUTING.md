@@ -31,6 +31,10 @@ Projects may be experimental, archived, or commercial. Label them accurately.
 5. Run `node scripts/catalog.mjs`, then `node scripts/catalog.mjs --check` and `node --test tests/catalog.test.mjs`. Commit the catalog and generated READMEs together. Pages reads the same JSON directly; do not edit a generated README by hand.
 6. Run a link check (see below).
 
+## Catalog visibility
+
+Run `node scripts/activity.mjs && node scripts/catalog.mjs` to refresh using GitHub CLI authentication. The retained source lists all projects. The site, both READMEs and route matrices omit a project only if its official public source has **under 50 stars** and its latest default-branch commit is **older than one calendar year** (UTC day, as of the recorded refresh). An exact anniversary or 50 stars stays visible. Non-GitHub sources, ambiguous links and unavailable repositories stay visible. An API outage aborts without replacing the snapshot. Review the data and generated changes before committing.
+
 ## Status labels
 
 | Label | Use when |

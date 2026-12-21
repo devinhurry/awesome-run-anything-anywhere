@@ -14,5 +14,5 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/catalog.mjs --check
-      - run: node --test tests/catalog.test.mjs
+      - run: node --test tests/*.test.mjs
       - run: node --test scripts/compat/*.test.mjs

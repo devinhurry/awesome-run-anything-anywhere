@@ -1,8 +1,8 @@
 import {readFileSync as read, writeFileSync as write} from 'node:fs';
 import assert from 'node:assert/strict';
-import {render,library,routeMatrix} from '../arcade/catalog.mjs';
+import {render,library,routeMatrix,visibleCatalog} from '../arcade/catalog.mjs';
 const root=new URL('../',import.meta.url), path=name=>new URL(name,root);
-const catalog=JSON.parse(read(path('catalog.json'),'utf8'));
+const catalog=visibleCatalog(JSON.parse(read(path('catalog.json'),'utf8')));
 const ids=new Set(catalog.projects.map(p=>p.id));
 assert.equal(ids.size,catalog.projects.length,'duplicate project ID');
 const check=process.argv.includes('--check');
