@@ -88,6 +88,9 @@ test('configuration status and version are separate for real unknown and known h
    ['01004890117B2000',['macOS','仅测试开场'],'配置版本：1.9.21.1','Mac opening verified']
  ]){
    const root=element('section');await mount(root,'nxnative',true,JSON.stringify([id,null,'Nintendo Switch']),{reportOnly:true});
+   assert.equal(root.children[0].children[0].textContent,'已知运行情况');
+   assert(!root.children.some(n=>n.className==='compat-game-hero'));
+   assert(!root.children[0].children.some(n=>/帧率设置|60 fps target/.test(n.textContent)));
    const row=root.children[0].children.find(n=>n.className==='compat-platform-row'),texts=row.children.map(n=>n.textContent);
    for(const s of required)assert(texts.includes(s));
    assert.equal(row.children.find(n=>n.className==='compat-profile-version').textContent,version);

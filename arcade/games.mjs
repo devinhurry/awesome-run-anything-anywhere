@@ -77,7 +77,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
      back.type='button';back.onclick=()=>{if(backButton){root.replaceChildren(find,count,list);backButton.focus()}else{showList();find.focus()}};
      hero.className='compat-game-hero';hero.append(heading,node('p',[...gameLabels(g),g.titleIds.join(', ')].filter(Boolean).join(' · ')));
      withGameIcon(hero,g,icons);
-     const compat=node('section');compat.className='compat-reports';compat.append(node('h4',t('Compatibility and builds','各平台兼容状态')));
+     const compat=node('section');compat.className='compat-reports';compat.append(node('h4',t('Known runtime status','已知运行情况')));
      for(const item of games){
         const line=node('p');line.className='compat-platform-row';
         const profileOnly=!item.hostPlatform&&item.compatibility==='Profile listed; see source for test scope';
@@ -88,7 +88,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
         }
         if(item.build){const displayBuild=item.build.replace(/,?\s*(?:Mac opening verified|Mac boot only|provisional Mac profile)\s*(?=\))/gi,'').replace(/\s*\(\s*\)/g,'').trim();const version=node('small',t('Profile version: ','配置版本：')+displayBuild);version.className='compat-profile-version';line.append(version)}
         line.append(link(item.source));compat.append(line);
-        if(item.frameRatePatch)compat.append(node('p',t('Frame-rate setting, not a measurement: ','帧率设置，非实测：')+item.frameRatePatch));
+
      }
      const feed=node('section');feed.className='compat-reports';feed.append(node('h4',t('Device test reports','设备实测记录')));
      let runs=0;
