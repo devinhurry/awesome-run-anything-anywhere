@@ -39,3 +39,12 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 .mast-title h1{min-width:0;overflow-wrap:anywhere}
 .mast-title .emblem{display:grid;place-items:center;flex:none;width:clamp(38px,5vw,62px);aspect-ratio:1;padding:0;border-radius:8px;transform:rotate(-5deg)}
 .mast-title .emblem svg{width:70%;height:auto;display:block}
+
+/* Desktop: the divider belongs to the grid; only the platform list scrolls. */
+@media(min-width:701px){
+ .market::before{content:"";grid-area:1/1;justify-self:end;align-self:stretch;width:1px;background:#bdb9ab;pointer-events:none}
+ .market #journey{grid-area:1/1;align-self:start;position:sticky;top:1rem;max-height:calc(100dvh - 2rem);display:flex;flex-direction:column;border-right:0;padding:0 14px 0 0;min-height:0}
+ .market .results{grid-area:1/2}
+ .market #journey h2{flex:none}
+ .market #platforms{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;align-content:start;padding:4px 7px 10px 3px}
+}
