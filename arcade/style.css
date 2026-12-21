@@ -136,3 +136,8 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 .compat-runtime .compat-platform-row strong{font-size:.92rem}
 .compat-runtime .compat-platform-row a{white-space:nowrap}
 .compat-runtime + .compat-reports{margin-top:1rem}
+
+.game-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.5rem 0 .75rem}.game-controls label{display:flex;gap:.35rem;align-items:center}.game-controls select{font:inherit;color:inherit;background:var(--paper,#fffaf0);border:1px solid var(--line,#d8cbb7);padding:.15rem .35rem;border-radius:.3rem}
+#shelf-views [role=tab]:focus-visible,#project-dialog button:focus-visible,#project-dialog a:focus-visible{outline:3px solid #b63521;outline-offset:3px}#shelf-views [role=tab]:focus-visible{position:relative;z-index:1}
+/* The placeholder frame remains stable while optional store art hydrates. */
+.game-shelf-card .game-store-art,.compat-game .game-row-mark{aspect-ratio:1;flex-shrink:0}

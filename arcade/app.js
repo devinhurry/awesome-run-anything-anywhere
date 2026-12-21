@@ -1,4 +1,6 @@
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon} from './games.mjs?v=b905665a';
+import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
+import {restoreTrigger,activateTab,wireTablist} from './keyboard.mjs?v=40b6edf0';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=7630999a';
 import {projectMark} from './project-mark.mjs?v=794c3e2a';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=88520cc1';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -16,24 +18,32 @@ const shapes=[
 '<path d="M21 23h84v47H21z M33 36h59 M33 46h59 M33 56h35 M29 70v8 M98 70v8"/>',
 '<path d="m15 54 28-31v16h26v18H43v16z m97-28L84 4v14H61v16h23v16z"/>'];
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
-let catalog,data=[],ways=new Map(),src='',dst='';function draw(){if(view==='games'){$('cards').classList.add('game-store');drawGameShelf();return}$('cards').classList.remove('game-store');generation++;const q=$('query').value.trim().toLowerCase();const active=ways.get(src),ids=active?new Set(dst?(active.get(dst)||[]):[...active.values()].flat()):null;const result=data.filter(p=>(!ids||ids.has(p.id))&&(!q||[p.name,p.route,p.category,p.status,p.type,p.host,p.guest].join(' ').toLowerCase().includes(q))&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));$('count').textContent=t(result.length+' projects',result.length+' 个项目');$('notice').textContent=result.length?'':t('Nothing on this shelf. Try another device or clear your filters.','没有符合条件的项目，换个设备或清除筛选试试。');$('cards').replaceChildren(...result.map(card))}
+let catalog,data=[],ways=new Map(),src='',dst='';function draw(){if(view==='games'){$('cards').classList.add('game-store');drawGameShelf();return}$('cards').classList.remove('game-store');generation++;const q=searchQuery($('query').value);const active=ways.get(src),ids=active?new Set(dst?(active.get(dst)||[]):[...active.values()].flat()):null;const eligible=data.filter(p=>matchesSearch(q,[p.name,p.route,p.category,p.status,p.type,p.host,p.guest,p.searchLabels])&&projectFilters(p));const result=eligible.filter(p=>!ids||ids.has(p.id));renderHostCounts((host,routeIds)=>eligible.filter(p=>routeIds.includes(p.id)).length);$('count').textContent=t(result.length+' projects',result.length+' 个项目');$('notice').textContent=result.length?'':t('Nothing on this shelf. Try another device or clear your filters.','没有符合条件的项目，换个设备或清除筛选试试。');$('cards').replaceChildren(...result.map(card))}
+function projectFilters(p){return filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value)))}
 function card(p){const a=el('article'),art=el('button','art'),tags=el('div','tags'),d=el('details'),hash=[...p.name].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,1),colors=palettes[(hash+p.index)%8];art.type='button';art.onclick=()=>navigateDetail({project:p.id},()=>openProject(p));art.style.setProperty('--bg',colors[0]);art.style.setProperty('--ink',colors[1]);art.append(projectMark(slug(p.name),p.name));art.append(el('small','',String(p.index+1).padStart(3,'0')+' / RAA'),el('strong','',p.name));tags.append(el('b','',p.status),el('span','',p.category));d.append(el('summary','',t('Notes & sources','简介与来源')),el('p','',p.body.join(' ')));for(const s of p.links){const l=el('a','',s.label+' ↗');l.href=s.url;d.append(l)}a.append(art,tags,el('p','route',p.route),d);return a}
-async function start(){const r=await fetch('./catalog.json?v=a80a95d4');if(!r.ok)throw Error(r.status);({data,ways}=library(catalog=visibleCatalog(await r.json()),zh?'zh':'en'));if(!data.length)throw Error('Empty catalog');data.forEach((x,i)=>x.index=i);
+async function start(){const r=await fetch('./catalog.json?v=a80a95d4');if(!r.ok)throw Error(r.status);({data,ways}=library(catalog=visibleCatalog(await r.json()),zh?'zh':'en'));if(!data.length)throw Error('Empty catalog');const originals=new Map(catalog.projects.map(p=>[p.id,p]));data.forEach((x,i)=>{x.index=i;const p=originals.get(x.id);x.searchLabels=[p.en.name,p.zh.name,p.en.route,p.zh.route,catalog.categories[p.category].en,catalog.categories[p.category].zh]});
 for(const k of filters){const opts=[...new Set(data.flatMap(x=>k==='cat'?x.category:x[k]))].sort((a,b)=>a.localeCompare(b,lang));$(k).add(new Option(t('All','全部'),''));for(const v of opts)$(k).add(new Option(v,v));$(k).onchange=()=>{saveShelf();draw()}}
-$('filters').onsubmit=e=>e.preventDefault();$('query').oninput=()=>{saveShelf();draw()};$('clear').onclick=()=>{$('filters').reset();src='';dst='';journey()};restoreLocation()}
+$('filters').onsubmit=e=>e.preventDefault();$('query').oninput=()=>{saveShelf();draw()};$('clear').onclick=()=>{$('filters').reset();$('game-sort').value='title';$('game-tested').checked=false;src='';dst='';journey()};restoreLocation()}
 start().catch(()=>{$('notice').textContent=t('Could not load the catalog. ','目录加载失败。');let l=el('a','',t('Open the original list ↗','打开原始清单 ↗'));l.href=repo+'/blob/main/'+file;$('notice').append(l)});
 
 function journey(push=true){
  if(!ways.has(src)){src='';dst=''}else if(!ways.get(src).has(dst))dst='';
  if(push)saveShelf(true);
- $('ask').textContent=t('Browse by original platform','按原平台浏览');$('where').textContent=src?t('Available on','可运行的平台'):'';
+ $('ask').textContent=t('Browse by original platform','按原平台浏览');
  for(const id of ['platforms','machines'])$(id).replaceChildren();const keys=[...ways.keys()],featured=[/Switch 1/i,/Xbox.*360/i,/^PS3$/i,/^PS4$/i,/Nintendo 64/i,/Windows.*x86/i,/GameCube/i,/Wii U/i,/PlayStation Vita/i,/Nintendo DS/i,/Nintendo 3DS/i,/Dreamcast/i,/PS1.*PS2/i,/Switch 2/i,/GB.*GBA/i,/PS5/i,/DOS/i].map(rx=>keys.find(k=>rx.test(k))).filter(Boolean);
- function chip(parent,label,selected,press,i){const b=el('button','',label);b.type='button';b.style.setProperty('--accent',palettes[i%8][0]);if(parent==='platforms'){b.style.setProperty('--ink',palettes[i%8][1]);const mark=el('i','');mark.setAttribute('aria-hidden','true');mark.append(platformMark(label));b.append(mark)}else if(parent==='machines'){const mark=el('i','hostIcon');mark.setAttribute('aria-hidden','true');mark.append(platformMark(label));b.prepend(mark)}b.setAttribute('aria-pressed',String(selected));const tick=el('span','selectedMark','✓');tick.setAttribute('aria-hidden','true');b.append(tick);b.onclick=press;$(parent).append(b)}
+ function chip(parent,label,selected,press,i,key){const b=el('button','',label);b.type='button';b.style.setProperty('--accent',palettes[i%8][0]);if(parent==='platforms'){b.style.setProperty('--ink',palettes[i%8][1]);const mark=el('i','');mark.setAttribute('aria-hidden','true');mark.append(platformMark(label));b.append(mark)}else if(parent==='machines'){const mark=el('i','hostIcon');mark.setAttribute('aria-hidden','true');mark.append(platformMark(label));b.prepend(mark)}b.setAttribute('aria-pressed',String(selected));const tick=el('span','selectedMark','✓');tick.setAttribute('aria-hidden','true');b.append(tick);if(key)b.dataset.host=key;b.onclick=ev=>{const position=[...$(parent).children].indexOf(b);press();if(ev.detail===0)$(parent).children[position]?.focus({preventScroll:true})};$(parent).append(b)}
  for(const [i,k] of [...featured,...keys.filter(k=>!featured.includes(k))].entries()){chip('platforms',k,k===src,()=>{src=k;dst='';journey()},i)}
- if(src){const group=ways.get(src);chip('machines',t('All listed hosts','所有可用平台'),!dst,()=>{dst='';journey()},0);for(const [k,ids] of group){const n=data.filter(x=>ids.includes(x.id)).length;if(n)chip('machines',k+' · '+n,k===dst,()=>{dst=k;journey()},0)}}
+ if(src){chip('machines',t('All listed hosts','所有可用平台'),!dst,()=>{dst='';journey()},0);for(const [k] of ways.get(src))chip('machines',k,k===dst,()=>{dst=k;journey()},0,k)}
  draw()
 }
 window.addEventListener('popstate',()=>{if(catalog)restoreLocation()});
+function renderHostCounts(count){
+ $('where').textContent=src?(view==='games'?t('Game records by host','按平台看游戏记录'):t('Available on','可运行的平台')):'';
+ for(const chip of $('machines').querySelectorAll('[data-host]')){
+   const host=chip.dataset.host,idList=ways.get(src)?.get(host)||[],n=count?.(host,idList);
+   chip.childNodes[1].textContent=host+(n===undefined?'':' · '+n);
+ }
+}
 
 function platformMark(s){
  const marks = [
@@ -50,7 +60,7 @@ function platformMark(s){
 }
 
 function openProject(p,selected=''){
- const modal=$('project-dialog'),content=$('project-content');
+ const modal=$('project-dialog'),content=$('project-content');rememberDialogTrigger(modal);
  $('project-title').textContent=p.name;
  $('project-mark').replaceChildren(projectMark(slug(p.name),p.name));
  const intro=el('section','project-overview'), badges=el('div','project-badges');
@@ -97,7 +107,9 @@ function openProject(p,selected=''){
  content.append(summary);
  $('project-close').textContent=t('Close','关闭');modal.scrollTop=0;if(!modal.open)modal.showModal();
 }
-$('project-dialog').addEventListener('close',()=>{if(!$('project-dialog').open)$('project-content').replaceChildren()});
+let drawerTrigger;
+function rememberDialogTrigger(dialog){if(!dialog.open)drawerTrigger=document.activeElement}
+$('project-dialog').addEventListener('close',()=>{if(!$('project-dialog').open){$('project-content').replaceChildren();restoreTrigger(drawerTrigger,$('query'));drawerTrigger=null}});
 $('project-dialog').addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
 $('project-close').onclick=e=>{e.preventDefault();closeDetail()};
 
@@ -109,47 +121,59 @@ for(const [id,label] of [['view-projects',t('Projects','项目')],['view-games',
    saveShelf(true);draw();
  };
 }
+$('shelf-views').setAttribute('aria-label',t('Browse shelves','浏览分类'));wireTablist($('shelf-views'));
+$('game-sort-label').textContent=t('Sort games','游戏排序');$('game-tested-label').textContent=t('Device tested','有设备实测');
+for(const [key,name] of [['title',t('Title','名称')],['recent',t('Recent device tests','最近实测')],['coverage',t('Most projects with records','收录项目最多')]])$('game-sort').add(new Option(name,key));
+for(const k of ['game-sort','game-tested'])$(k).onchange=()=>{saveShelf();draw()};
 function setView(next){
-   view=next;
-   for(const [key,which] of [['view-projects','projects'],['view-games','games']])$(key).setAttribute('aria-pressed',String(which===view));
+   view=next;$('game-controls').hidden=view!=='games';
+   activateTab($('shelf-views'),$(view==='games'?'view-games':'view-projects'),$('cards'));
    $('query').placeholder=view==='games'?t('Search games or devices','搜索游戏或设备'):t('Game, system or project…','游戏、系统或项目名…');
 }
 async function drawGameShelf(){
  const token=++generation,query=$('query').value.trim().toLowerCase();
- const context=JSON.stringify([src,dst,query,...filters.map(k=>$(k).value)]);
+ const sort=$('game-sort').value,measured=$('game-tested').checked,term=searchQuery(query);
+ const context=JSON.stringify([src,dst,query,sort,measured,...filters.map(k=>$(k).value)]);
  if(lastGameFilter!==context){lastGameFilter=context;gameLimit=20}
- const eligible=data.filter(p=>['nxnative','s2arm','nx2apple'].includes(p.id)&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));
- $('notice').textContent=t('Loading game records…','正在读取游戏记录…');
- const [loaded,marks]=await Promise.all([Promise.allSettled(eligible.map(async p=>[p,await loadGames(p.id)])),loadGameIcons()]);
+ const eligible=data.filter(p=>['nxnative','s2arm','nx2apple'].includes(p.id)&&projectFilters(p));
+ renderHostCounts();$('count').textContent='';$('notice').textContent=t('Loading game records…','正在读取游戏记录…');
+ const iconTask=eligible.length?loadGameIcons():Promise.resolve({});
+ const loaded=await Promise.allSettled(eligible.map(async p=>[p,await loadGames(p.id)]));
  if(token!==generation)return;
- const groups=new Map(), availableForKey=new Map();
+ const groups=new Map(), availableForKey=new Map(),recent=new Map(),hostGroups=new Map([...ways.get(src)?.keys()||[]].map(k=>[k,new Set()]));
  for(const item of loaded){
    if(item.status!=='fulfilled')continue;
    const [project,records]=item.value,seen=new Set();
    for(const row of records){
       const exact=exactGameKey(row);
       if(exact){if(!availableForKey.has(exact))availableForKey.set(exact,new Map());const known=availableForKey.get(exact);if(!known.has(project.id))known.set(project.id,{project,row,id:gameKey(row)});}
+      if(!matchGameRoute(row,src,'')||measured&&!row.observations.some(o=>o.device))continue;
+      if(!matchesSearch(term,[row.title,row.titleZh,row.hostPlatform,project.name,row.titleIds,...row.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])],row.titleIds))continue;
+      const id=gameKey(row),canonical=exactGameKey(row)||JSON.stringify([project.id,id]);
+      for(const [host,keys] of hostGroups)if(matchGameRoute(row,src,host))keys.add(canonical);
       if(!matchGameRoute(row,src,dst))continue;
-      if(query&&![row.title,row.titleZh,row.sourceId,row.hostPlatform,project.name,...row.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])].join(' ').toLowerCase().includes(query))continue;
-      const id=gameKey(row);if(seen.has(id))continue;
-      seen.add(id);const canonical=exactGameKey(row)||JSON.stringify([project.id,id]);if(!groups.has(canonical))groups.set(canonical,[]);groups.get(canonical).push({project,row,id});
+      for(const o of row.observations)if(/^\d{4}-\d{2}-\d{2}$/.test(o.testDate||'')&&(recent.get(canonical)||'')<o.testDate)recent.set(canonical,o.testDate);
+      if(seen.has(id))continue;
+      seen.add(id);if(!groups.has(canonical))groups.set(canonical,[]);groups.get(canonical).push({project,row,id});
    }
  }
- const matches=[...groups.values()].map(entries=>({...entries[0],entries}));
+ renderHostCounts(host=>hostGroups.get(host)?.size||0);
+ const matches=[...groups].map(([key,entries])=>({...entries[0],entries,date:recent.get(key)||''}));
  const unnamed=row=>!!row.titleId&&row.title===row.titleId;
- matches.sort((a,b)=>Number(unnamed(a.row))-Number(unnamed(b.row))||((zh&&a.row.titleZh)||a.row.title).localeCompare((zh&&b.row.titleZh)||b.row.title,lang));
+ matches.sort((a,b)=>(sort==='recent'?b.date.localeCompare(a.date):sort==='coverage'?b.entries.length-a.entries.length:0)||Number(unnamed(a.row))-Number(unnamed(b.row))||((zh&&a.row.titleZh)||a.row.title).localeCompare((zh&&b.row.titleZh)||b.row.title,lang));
  $('count').textContent=matches.length+t(' games / editions',' 个游戏／版本');
  const failed=loaded.some(x=>x.status==='rejected');
  $('notice').textContent=failed?t('Some compatibility sources did not load.','部分兼容资料加载失败。'):matches.length?'':t('No game records from the indexed projects for this filter.','已收录项目在当前筛选下没有游戏记录。');
+ if(failed){const retry=el('button','',t('Retry game records','重试游戏记录'));retry.type='button';retry.onclick=drawGameShelf;$('notice').append(' ',retry)}
  const cards=matches.slice(0,gameLimit).map(({row,entries})=>{
     const title=gameDisplayName(row,zh);
     const tile=el('article','game-shelf-card'),b=el('button','compat-game game-store-row');
     const art=el('span','game-store-art'),iconLabel=el('span','game-store-letters',title.trim().split(/\s+/).slice(0,2).map(word=>[...word][0]).join('').toUpperCase());
-    art.setAttribute('aria-hidden','true');art.append(iconLabel);withGameIcon(art,row,marks);
-    const image=art.firstElementChild;if(image?.tagName==='IMG'){
+    art.setAttribute('aria-hidden','true');art.append(iconLabel);hydrateGameIcon(art,row,iconTask,(node,row,icons)=>{
+      withGameIcon(node,row,icons);const image=node.firstElementChild;if(image?.tagName!=='IMG')return;
       const reveal=()=>image.classList.add('game-store-cover-ready');
       if(image.complete&&image.naturalWidth)reveal();else image.addEventListener('load',reveal,{once:true});
-    }
+    });
     const label=el('span','game-store-label'),meta=el('span','game-store-meta'),projects=el('span','game-store-support');
     label.append(el('strong','game-store-title',title));
     gameLabels(row).forEach((value,i)=>meta.append(el('span',i?'game-store-edition':'game-store-platform',value)));
@@ -178,7 +202,7 @@ async function openRelatedGame(row,project){
 }
 const detailKeys=['project','game','report'];
 const applyParams=(params,values)=>{for(const [key,value] of Object.entries(values))if(value)params.set(key,value);else params.delete(key)};
-const shelfValues=()=>({from:src,to:dst,view:view==='games'?'games':'',q:$('query').value,...Object.fromEntries(filters.map(k=>[k,$(k).value]))});
+const shelfValues=()=>({from:src,to:dst,view:view==='games'?'games':'',q:$('query').value,sort:$('game-sort').value==='title'?'':$('game-sort').value,tested:$('game-tested').checked?'1':'',...Object.fromEntries(filters.map(k=>[k,$(k).value]))});
 function saveShelf(push=false){
  applyParams(loc.searchParams,shelfValues());
  if(loc.href!==location.href)history[push?'pushState':'replaceState'](history.state,'',loc);
@@ -204,6 +228,7 @@ async function restoreLocation(){
  [src,dst]=localizeRoute(catalog,params.get('from'),params.get('to'),zh?'zh':'en');
  setView(params.get('view')==='games'?'games':'projects');
  $('query').value=(params.get('q')||'').slice(0,250);
+ $('game-sort').value=['recent','coverage'].includes(params.get('sort'))?params.get('sort'):'title';$('game-tested').checked=params.get('tested')==='1';
  for(const k of filters)$(k).value=params.get(k)||'';
  if(first||before!==JSON.stringify(shelfValues()))journey(false);
  locationReady=true;
@@ -227,7 +252,7 @@ async function restoreLocation(){
 let locationReady=false;
 let relatedRequest=0;
 function openGameGroup(entries,goBack,host='',selectedReport=''){
- const drawer=$('project-dialog'),content=$('project-content'),{row}=entries[0],views=el('section','compat-library');
+ const drawer=$('project-dialog'),content=$('project-content'),{row}=entries[0],views=el('section','compat-library');rememberDialogTrigger(drawer);
  $('project-title').textContent=gameDisplayName(row,zh);
  const mark=$('project-mark');mark.replaceChildren(el('span','game-hero-fallback',row.sourcePlatform==='Nintendo Switch 2'?'S2':'NS'));
  const stamp=++relatedRequest;

@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {nextTabIndex,wireTablist,activateTab,restoreTrigger} from '../arcade/keyboard.mjs';
+test('tab keys wrap and preserve standard keys',()=>{assert.equal(nextTabIndex('ArrowRight',1,2),0);assert.equal(nextTabIndex('ArrowLeft',0,2),1);assert.equal(nextTabIndex('Home',1,2),0);assert.equal(nextTabIndex('End',0,2),1);assert.equal(nextTabIndex('Tab',0,2),null)});
+test('keyboard activation updates the panel and restores focus to an extant trigger',()=>{let cb,focused;const panel={setAttribute(k,v){this[k]=v}};const tab=id=>({id,setAttribute(k,v){this[k]=v},focus(){focused=id},click(){activateTab(list,this,panel)},isConnected:true});const first=tab('projects'),second=tab('games'),list={addEventListener(type,fn){cb=fn},querySelectorAll(){return [first,second]}};wireTablist(list);cb({key:'ArrowRight',target:first,preventDefault(){}});assert.equal(focused,'games');assert.equal(second.tabIndex,0);assert.equal(first.tabIndex,-1);assert.equal(panel['aria-labelledby'],'games');restoreTrigger(first,second);assert.equal(focused,'projects')});

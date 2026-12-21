@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const element=(tag)=>({tag,children:[],prepend(...v){this.children.unshift(...v)},addEventListener(){},append(...v){this.children.push(...v)},replaceChildren(...v){this.children=v},setAttribute(){},focus(){this.focused=true}});
-const src=readFileSync(new URL('../arcade/games.mjs',import.meta.url),'utf8').replaceAll('export ','');
+const search=readFileSync(new URL('../arcade/search.mjs',import.meta.url),'utf8').replaceAll('export ','');
+const src=search+readFileSync(new URL('../arcade/games.mjs',import.meta.url),'utf8').replace(/^import.*\n/m,'').replaceAll('export ','');
 test('published snapshots group alternate hosts but preserve editions, and open device reports locally',async()=>{
  for(const [project,id,fps] of [['nxnative','0100F2C0115B6000','59.9 FPS'],['s2arm','01007EF00011E000','29.8 FPS']]){
    const data=JSON.parse(readFileSync(new URL('../compat/'+project+'.json',import.meta.url),'utf8'));
@@ -47,7 +48,7 @@ test('exact shared Switch identity is independent of display titles and project,
 });
 
 test('Games tab opens one exact real title tile with both project records still separated',async()=>{
- const api=vm.runInNewContext(src+';({matchGameRoute,gameKey,exactGameKey,loadGames,loadGameIcons,withGameIcon,gameLabels,gameDisplayName,deviceDisplayName})',{
+ const api=vm.runInNewContext(src+';({searchQuery,matchesSearch,hydrateGameIcon,matchGameRoute,gameKey,exactGameKey,loadGames,loadGameIcons,withGameIcon,gameLabels,gameDisplayName,deviceDisplayName})',{
    document:{getElementById:()=>null,createElement:element},
    fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+url.slice(2).split('?')[0],import.meta.url),'utf8'))})
  });
@@ -57,7 +58,7 @@ test('Games tab opens one exact real title tile with both project records still 
  const nodes=new Map(),$=key=>{if(!nodes.has(key))nodes.set(key,element(key));return nodes.get(key)};
  let opened;
  const draw=vm.runInNewContext('let generation=0,gameLimit=20,lastGameFilter="",src="Switch 1",dst="";'+shelf+';drawGameShelf',{
-   ...api,$,data:[{id:'s2arm',name:'S2Arm'},{id:'nxnative',name:'nxnative'}],filters:[],lang:'en',zh:false,t:a=>a,
+   ...api,$,projectFilters:()=>true,ways:new Map(),renderHostCounts:()=>{},data:[{id:'s2arm',name:'S2Arm'},{id:'nxnative',name:'nxnative'}],filters:[],lang:'en',zh:false,t:a=>a,
    el:(tag,cls,textContent)=>Object.assign(element(tag),{textContent}),showLinkedGame:entries=>{opened=entries}
  });
  $('query').value='0100F2C0115B6000';await draw();
@@ -136,4 +137,28 @@ test('verified device name and measured record are retained without generic evid
  assert.equal(api.deviceDisplayName('MateBook HPR-W72'),'HUAWEI MateBook Fold 非凡大师');
  assert.equal(api.deviceDisplayName('unknown model'),'unknown model');
  assert.equal(api.reportScene(' Sifumim Shrine; 1600×896 '),'Sifumim Shrine; 1600×896');
+});
+
+test('Game facets count route-specific titles and sort by stated device reports only',async()=>{
+ const app=readFileSync(new URL('../arcade/app.js',import.meta.url),'utf8'),shelf=app.match(/^async function drawGameShelf\([\s\S]+?^}/m)[0];
+ const nodes=new Map(),$=key=>{if(!nodes.has(key))nodes.set(key,element(key));return nodes.get(key)};
+ $('query').value='';$('game-sort').value='recent';$('game-tested').checked=true;
+ const make=(title,id,hostPlatform,observations=[])=>({title,sourceId:id,hostPlatform,sourcePlatform:'Nintendo Switch 2',observations});
+ const report=testDate=>[{device:'phone model',testDate}];
+ const p=[make('Alpha','A','iPhone'),make('Z Newer','N','iPhone',report('2026-12-09')),make('B Older','O','iPhone',report('2026-12-01')),make('Mac only','M','macOS',report('2026-12-20'))];
+ const other=[make('B Older','O','iPhone',report(null))];
+ const ids=[{id:'s2arm',name:'S2Arm'},{id:'nxnative',name:'nxnative'}];
+ let counts={},opened=[];
+ const draw=vm.runInNewContext('let generation=0,gameLimit=20,lastGameFilter="",src="Switch 2",dst="iPhone";'+shelf+';drawGameShelf',{
+   $,searchQuery:s=>s,matchesSearch:()=>true,hydrateGameIcon:()=>{},data:ids,filters:[],lang:'en',zh:false,t:a=>a,projectFilters:()=>true,ways:new Map([['Switch 2',new Map([['iPhone',[]],['macOS',[]]])]]),
+   renderHostCounts:f=>{if(f)counts={iPhone:f('iPhone'),macOS:f('macOS')}},
+   el:(tag,cls,textContent)=>Object.assign(element(tag),{textContent}),loadGames:async id=>id==='s2arm'?p:other,loadGameIcons:async()=>({}),
+   matchGameRoute:(row,src,host)=>!host||host===row.hostPlatform,gameKey:row=>row.sourceId,exactGameKey:row=>row.sourceId,
+   gameDisplayName:row=>row.title,gameLabels:()=>[],deviceDisplayName:x=>x,withGameIcon:()=>{},showLinkedGame:entries=>{opened=entries}
+ });
+ const names=()=>$('cards').children.map(a=>a.children[0].children[1].children[0].textContent);
+ await draw();assert.deepEqual(names(),['Z Newer','B Older']);assert.deepEqual(counts,{iPhone:2,macOS:1});
+ $('game-sort').value='coverage';await draw();assert.deepEqual(names(),['B Older','Z Newer']);
+ $('cards').children[0].children[0].onclick();assert.deepEqual(Array.from(opened,x=>x.project.id).sort(),['nxnative','s2arm']);
+ $('game-tested').checked=false;$('game-sort').value='title';await draw();assert.deepEqual(names(),['Alpha','B Older','Z Newer']);assert.deepEqual(counts,{iPhone:3,macOS:1});
 });
