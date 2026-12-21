@@ -10,7 +10,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows x86/x64 | Windows | native; Arm uses [Windows on Arm emulation](README.md#windows-on-arm-x86x64-emulation), [Red Alert 2 Recomp](README.md#red-alert-2-recomp), [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled) |
 | Windows x86/x64 | Linux | [Wine](README.md#wine), [Proton](README.md#proton), [CrossOver](README.md#crossover), [Hangover](README.md#hangover), [FEX](README.md#fex), [Box64](README.md#box64), [Red Alert 2 Recomp](README.md#red-alert-2-recomp) |
 | Windows x86/x64 | macOS | [CrossOver](README.md#crossover), [Wine](README.md#wine), [Game Porting Toolkit](README.md#game-porting-toolkit), [Rosetta 2](README.md#rosetta-2), [Parallels Desktop](README.md#parallels-desktop), [VMware Fusion](README.md#vmware-fusion), [UTM](README.md#utm), [steamac](README.md#steamac) (Proton + FEX), [Red Alert 2 Recomp](README.md#red-alert-2-recomp) |
-| Windows x86/x64 | Android | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck), [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](README.md#batman-arkham-city-recomp) |
+| Windows x86/x64 | Android | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck); *[Rise of the Tomb Raider Android AOT](README.md#rise-of-the-tomb-raider-android-aot) (one title)*; *[Shadow of the Tomb Raider Android AOT](README.md#shadow-of-the-tomb-raider-android-aot) (one title)*, [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](README.md#batman-arkham-city-recomp) |
 | Windows x86/x64 | Browser | [v86](README.md#v86), [CheerpX](README.md#cheerpx), [JSLinux](README.md#jslinux) |
 | Windows x86/x64 | SteamOS | [Proton](README.md#proton), [Wine](README.md#wine) |
 | Windows x86/x64 | iPhone | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole); *[WineGlass](README.md#wineglass) (limited scope)* |
@@ -242,7 +242,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | macOS | Famicom Disk System | [OpenEmu](README.md#openemu) |
 | macOS | SG-1000 | [OpenEmu](README.md#openemu) |
 | macOS | Odyssey² / Videopac+ | [OpenEmu](README.md#openemu) |
-| Android | Windows x86/x64 | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck), [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](README.md#batman-arkham-city-recomp) |
+| Android | Windows x86/x64 | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck); *[Rise of the Tomb Raider Android AOT](README.md#rise-of-the-tomb-raider-android-aot) (one title)*; *[Shadow of the Tomb Raider Android AOT](README.md#shadow-of-the-tomb-raider-android-aot) (one title)*, [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](README.md#batman-arkham-city-recomp) |
 | Android | Linux x86/x64 | [DroidDeck](README.md#droiddeck) |
 | Android | Linux arm64 | [DroidDeck](README.md#droiddeck) |
 | Android | GB / GBC / GBA | [mGBA](README.md#mgba), [RetroArch](README.md#retroarch) |

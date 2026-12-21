@@ -137,7 +137,7 @@
 
 | Guest | 宿主与对应项目 |
 | --- | --- |
-| Windows x86/x64 | **Windows：** 原生；Arm 上使用 [Windows on Arm 模拟](#windows-on-arm-x86x64-模拟)、[Red Alert 2 Recomp](#red-alert-2-recomp)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux：** [Wine](#wine)、[Proton](#proton)、[CrossOver](#crossover)、[Hangover](#hangover)、[FEX](#fex)、[Box64](#box64)、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS：** [CrossOver](#crossover)、[Wine](#wine)、[Game Porting Toolkit](#game-porting-toolkit)、[Rosetta 2](#rosetta-2)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**浏览器：** [v86](#v86)、[CheerpX](#cheerpx)、[JSLinux](#jslinux)<br>**SteamOS：** [Proton](#proton)、[Wine](#wine)<br>**iPhone：** [Madeira](#madeira)、[iDeck](#ideck)、[BCD Games](#bcd-games)、[Playport](#playport)、[Porthole](#porthole)；*[WineGlass](#wineglass)（范围有限）*<br>**iPad：** [Madeira](#madeira)、[BCD Games](#bcd-games)、[Porthole](#porthole)；*[recomp-kit](#recomp-kit)（范围有限）*；*[Populous Recomp](#populous-recomp)（范围有限）*<br>**macOS (Apple 芯片)：** [Whisky](#whisky)、[krun-gaming](#krun-gaming)、[Decanter (arnavbonigala)](#decanter-arnavbonigala)、[Apple Silicon Port Factory (ASPF)](#apple-silicon-port-factory-aspf)、[recomp-kit](#recomp-kit)、[Populous Recomp](#populous-recomp) |
+| Windows x86/x64 | **Windows：** 原生；Arm 上使用 [Windows on Arm 模拟](#windows-on-arm-x86x64-模拟)、[Red Alert 2 Recomp](#red-alert-2-recomp)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux：** [Wine](#wine)、[Proton](#proton)、[CrossOver](#crossover)、[Hangover](#hangover)、[FEX](#fex)、[Box64](#box64)、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS：** [CrossOver](#crossover)、[Wine](#wine)、[Game Porting Toolkit](#game-porting-toolkit)、[Rosetta 2](#rosetta-2)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)；*[Rise of the Tomb Raider Android AOT](#rise-of-the-tomb-raider-android-aot)（单作）*；*[Shadow of the Tomb Raider Android AOT](#shadow-of-the-tomb-raider-android-aot)（单作）*、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**浏览器：** [v86](#v86)、[CheerpX](#cheerpx)、[JSLinux](#jslinux)<br>**SteamOS：** [Proton](#proton)、[Wine](#wine)<br>**iPhone：** [Madeira](#madeira)、[iDeck](#ideck)、[BCD Games](#bcd-games)、[Playport](#playport)、[Porthole](#porthole)；*[WineGlass](#wineglass)（范围有限）*<br>**iPad：** [Madeira](#madeira)、[BCD Games](#bcd-games)、[Porthole](#porthole)；*[recomp-kit](#recomp-kit)（范围有限）*；*[Populous Recomp](#populous-recomp)（范围有限）*<br>**macOS (Apple 芯片)：** [Whisky](#whisky)、[krun-gaming](#krun-gaming)、[Decanter (arnavbonigala)](#decanter-arnavbonigala)、[Apple Silicon Port Factory (ASPF)](#apple-silicon-port-factory-aspf)、[recomp-kit](#recomp-kit)、[Populous Recomp](#populous-recomp) |
 | Linux x86/x64 | **Windows：** [WSL](#wsl)、[VirtualBox](#virtualbox)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（游戏经 FEX）<br>**iOS：** [iSH](#ish)、[UTM](#utm)<br>**Android：** [DroidDeck](#droiddeck)<br>**浏览器：** [v86](#v86)、[JSLinux](#jslinux)、[CheerpX](#cheerpx)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** 原生<br>**macOS (Apple 芯片)：** [Apple Virtualization (Linux)](#apple-virtualization-linux)：Arm Linux 客机中的 x86-64 用户程序，未声明支持 32 位程序。 |
 | Linux arm64 | **Windows：** [WSL](#wsl)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[steamac](#steamac)（SteamOS）<br>**iOS：** [UTM](#utm)<br>**Android：** [DroidDeck](#droiddeck)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** —<br>**iPad：** *[LinPad OS](#linpad-os)（仅 iPadOS，预发布）*<br>**macOS (Apple 芯片)：** [Apple Virtualization (Linux)](#apple-virtualization-linux) |
 | SteamOS | **Windows：** *[VirtualBox](#virtualbox)、[QEMU](#qemu)*<br>**Linux：** *[QEMU](#qemu)*<br>**SteamOS：** 原生<br>**macOS：** [steamac](#steamac)（ARM64）、*[UTM](#utm)、[QEMU](#qemu)*<br>**Android（alioth）：** *[SteamOSforAlioth](#steamosforalioth)* |
@@ -1305,6 +1305,22 @@ PS4《战神 III 重制版》的 x86-64 PC 移植，支持 Windows，另有实�
 用单作兼容层在 iPhone／iPad 上运行《赛博朋克 2077》现有 Arm64 Mac 版（指定 GOG 版本），无需 x86 转译或串流，不接收 Windows 版。
 
 [源码](https://github.com/Thijs2004/CyPort)
+
+#### Rise of the Tomb Raider Android AOT
+
+**路线：** Windows x86-64 → Android Arm64 · **状态：** 实验性 · **类型：** 单作 AOT 移植
+
+在设备上预先将 PC 版游戏代码编译为 Arm64，游玩时无需 JIT。作者在 Redmi Turbo 4 Pro（Adreno 825）拍摄的山峰关卡两张游玩截图，HUD 分别为 38 和 40 FPS。构建、设置及补帧状态未确认，仅为截图读数。
+
+[源码](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot) · [发行版](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot/releases/tag/v0.2.0) · [作者实测](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot#gameplay-evidence)
+
+#### Shadow of the Tomb Raider Android AOT
+
+**路线：** Windows x86-64 → Android Arm64 · **状态：** 实验性 · **类型：** 单作 AOT 移植
+
+在设备上预先将 PC 版游戏代码编译为 Arm64，游玩时无需 JIT。作者在 Redmi Turbo 4 Pro（Adreno 825）上用发布前 CI #127 测得约 12–25 渲染 FPS。采用 1560×720、Balanced／TAA、导入的 Turnip，开启 SGSR1 和补帧；数字不含生成帧，也不代表正式版。
+
+[源码](https://github.com/Rinto02/shadow-of-the-tomb-raider-android) · [发行版](https://github.com/Rinto02/shadow-of-the-tomb-raider-android/releases/tag/v1.2.0) · [作者实测](https://github.com/Rinto02/shadow-of-the-tomb-raider-android#readme)
 
 ## 法律与实践说明
 
