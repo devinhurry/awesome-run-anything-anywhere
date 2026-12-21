@@ -1,3 +1,4 @@
+<!-- Generated from catalog.json. See CONTRIBUTING.md. -->
 # Awesome Run Anything Anywhere
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
@@ -110,20 +111,20 @@
 这些路线需要自制系统、破解，或两者兼有；平台厂商不支持它们。
 
 | Guest | Switch 1（自制系统） | PS5（已破解）  | PS Vita（自制软件） |
-| --- | --- | ---  | --- |
+| --- | --- | --- | --- |
 | macOS ARM64 游戏 | — | — | *mina-recomp（仅《Mina the Hollower》）* |
-| GBA / GBC / GB | mGBA、RetroArch | PS5 RetroArch（mGBA 核心）  | — |
-| Nintendo DS | RetroArch（取决于核心） | —  | — |
-| Nintendo 3DS | — | —  | — |
-| Nintendo 64 | RetroArch（取决于核心） | —  | — |
-| Sega Dreamcast | Flycast | —  | — |
-| Switch 1 | 原生 | *ProsperoEden*  | — |
-| PS1 / PS2 | RetroArch（PS1） | PS5 RetroArch（LRPS2）  | — |
-| PlayStation Vita | — | —  | — |
-| PSP | RetroArch（取决于核心） | RetroArch（取决于核心）  | — |
-| Linux | Switchroot L4T Linux、Lakka | ps5-linux  | — |
-| Windows | *通过 Switchroot Linux 使用 Box64 + Wine* | *通过 ps5-linux 使用 Steam/Proton*  | — |
-| Android | Switchroot Android | *Hydroid（arm64 游戏）*  | — |
+| GBA / GBC / GB | mGBA、RetroArch | PS5 RetroArch（mGBA 核心） | — |
+| Nintendo DS | RetroArch（取决于核心） | — | — |
+| Nintendo 3DS | — | — | — |
+| Nintendo 64 | RetroArch（取决于核心） | — | — |
+| Sega Dreamcast | Flycast | — | — |
+| Switch 1 | 原生 | *ProsperoEden* | — |
+| PS1 / PS2 | RetroArch（PS1） | PS5 RetroArch（LRPS2） | — |
+| PlayStation Vita | — | — | — |
+| PSP | RetroArch（取决于核心） | RetroArch（取决于核心） | — |
+| Linux | Switchroot L4T Linux、Lakka | ps5-linux | — |
+| Windows | *通过 Switchroot Linux 使用 Box64 + Wine* | *通过 ps5-linux 使用 Steam/Proton* | — |
+| Android | Switchroot Android | *Hydroid（arm64 游戏）* | — |
 
 ## 按 Guest 分类
 
@@ -871,7 +872,6 @@ Unleashed Recompiled 是 Xbox 360 版 Sonic Unleashed 的非官方 PC 移植，�
 
 [源码](https://github.com/hedge-dev/UnleashedRecomp)
 
-
 #### SavageWindRecomp
 
 **路线：** The Legend of Zelda: Breath of the Wild（Switch 1.8.2）→ Windows 与 Linux 原生应用 · **状态：** 实验性 · **类型：** 静态重编译移植
@@ -947,7 +947,7 @@ MacNativeGames 使用你自己的 Switch 游戏文件、密钥与固件构建原
 - 每个 Pull Request 只处理一个项目，附带一手来源与具体的 Guest → Host 路线。
 - 将条目加入正确分类；如果是新路线，同时更新矩阵。
 - 说明状态与主要限制；不要把实验性项目描述为成熟项目。
-- 同时更新 `README.md` 与 `README.zh-CN.md`。
+- 修改 `catalog.json` 后运行 `node scripts/catalog.mjs`，生成中英文 README。
 - 不要添加盗版工具、ROM/固件链接或反作弊绕过。
 - 运行链接检查，或确认新链接可以访问。
 

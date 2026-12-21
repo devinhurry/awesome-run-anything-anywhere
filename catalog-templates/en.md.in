@@ -1,0 +1,133 @@
+<!-- Generated from catalog.json. See CONTRIBUTING.md. -->
+# Awesome Run Anything Anywhere
+
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+[![Link check](https://github.com/devinhurry/awesome-run-anything-anywhere/actions/workflows/links.yml/badge.svg)](https://github.com/devinhurry/awesome-run-anything-anywhere/actions/workflows/links.yml)
+
+> A curated map of projects that make software run on hardware or operating systems it was not built for.
+
+**English** · [简体中文](README.zh-CN.md)
+
+This list covers the practical routes between CPU architectures, operating-system families, and the PC/console boundary: API compatibility layers, binary translation, full-system emulation, graphics translation, virtual machines, browser sandboxes, static recompilation, and native ports.
+
+The list is deliberately opinionated. It favours projects that are usable today, records the limits that decide whether a route works, and labels experiments instead of presenting them as finished products. This list covers **91 projects**: the original 78 were checked against primary sources on **2026-10-24**, DroidDeck on **2026-10-31**, Hydroid on **2026-11-04**, PlayCover, vphone-aio, and Hookshot on **2026-11-07**, steamac, Henge, and wxa-runner on **2026-11-08**, S2Arm on **2026-11-09**, and wasmdroid on **2026-12-17**. mina-recomp and Bakugan: Battle Brawlers iOS Recomp were checked against project sources on **2026-12-18**. OPPO Pad Mini macOS was checked against project sources on **2026-12-21**.
+
+If you are here for the headline routes — Windows games on Apple silicon, Android apps on macOS and iOS, macOS on iPhone/iPad, Switch 1 games on PC/Android/PS5 and native Mac/iPhone/iPad ports, native PC and iPhone ports of Switch 2 Ocarina of Time, retro consoles on iOS, PS5 Linux and PS5 RetroArch, or GBA on everything — start with the [matrix](#guest--host-matrix), then browse [by guest](#by-guest) or [by host](#by-host).
+
+## Contents
+
+- [Scope](#scope)
+- [How to read this list](#how-to-read-this-list)
+- [Guest → host matrix](#guest--host-matrix)
+- [By guest](#by-guest)
+- [By host](#by-host)
+- [Technology routes](#technology-routes)
+  - [Compatibility layers](#compatibility-layers)
+  - [Binary translation and userspace emulation](#binary-translation-and-userspace-emulation)
+  - [Graphics API translation](#graphics-api-translation)
+  - [Virtual machines and full-system emulation](#virtual-machines-and-full-system-emulation)
+  - [Browser and WebAssembly](#browser-and-webassembly)
+  - [Game console and computer emulators](#game-console-and-computer-emulators)
+  - [Game engine reimplementations](#game-engine-reimplementations)
+  - [Static recompilation and native ports](#static-recompilation-and-native-ports)
+- [Legal and practical notes](#legal-and-practical-notes)
+- [Contributing](#contributing)
+
+## Scope
+
+**Included**
+
+- Running Windows, Linux, macOS, iOS, Android, DOS, console software, and WeChat Mini Programs on a different host.
+- CPU translation between x86, Arm, RISC-V, PowerPC, and WebAssembly.
+- API translation for graphics, audio, input, and operating-system services.
+- Virtual machines, emulators, static recompilers, and source-port projects that recreate the original runtime.
+- Commercial and closed-source tools when they define the state of the art.
+- Experimental and discontinued projects when they are historically important or still uniquely useful.
+
+**Not included**
+
+- Ordinary application containers, remote desktop, and cloud-streaming services.
+- Storefronts, launchers, and compatibility-rating databases.
+- DRM removal, anti-cheat bypasses, and piracy tools.
+- Projects that only redistribute games, firmware, BIOS files, or keys.
+
+## How to read this list
+
+Each entry gives the guest, the host, the mechanism, and the main limitation.
+
+| Label | Meaning |
+| --- | --- |
+| **Mature** | Widely used and stable for the stated route; compatibility still varies by app. |
+| **Active** | Maintained and improving, but compatibility or platform support is uneven. |
+| **Experimental** | Early-stage, limited titles or features, and expected breakage. |
+| **Legacy** | Discontinued, deprecated, or superseded; still useful for preservation or comparison. |
+| **Proprietary** | Closed-source or commercial. Free trials may exist. |
+
+The route is written as **guest → host**. A route can combine tools; for example, *Windows app → Linux on Arm* usually means Wine plus FEX or Box64. The matrix lists the shortest well-known combination, not every possible stack.
+
+## Guest → host matrix
+
+### Desktop, mobile, and browser hosts
+
+A name means a practical route exists. *Italic* means the route is experimental or limited. `—` means no established route in this list.
+
+{{matrix0}}
+
+### Device-specific bare-metal hosts
+
+{{matrix1}}
+
+### Console hosts
+
+These routes require homebrew, a jailbreak, or both. They are not supported by the platform vendors.
+
+{{matrix2}}
+
+## By guest
+
+Start from the software you want to run. Each host is followed by the projects that provide that route; the [technology routes](#technology-routes) below contain the full entries.
+
+| Guest | Hosts and projects |
+| --- | --- |
+{{guests}}
+
+## By host
+
+Start from the machine you have. Each guest is followed by the projects that provide that route; the [technology routes](#technology-routes) below contain the full entries.
+
+| Host | Guests and projects |
+| --- | --- |
+{{hosts}}
+
+## Technology routes
+
+The projects are grouped by the mechanism that makes the route work. Pick the narrowest category that matches your problem; many routes combine two or more.
+
+{{projects}}
+
+## Legal and practical notes
+
+- **No content is included.** This list does not contain ROMs, ISOs, BIOS files, console firmware, decryption keys, or game data. You must dump and use content you own, where your local law allows it.
+- **Emulators are not the same as piracy.** Many emulators are legal, but distributing or downloading copyrighted games, firmware, and keys is not. The legality of dumping and format-shifting varies by jurisdiction.
+- **Jailbreaking has consequences.** It can void warranties, block online services, and put accounts at risk. PS5 Linux and homebrew routes may be incompatible with PSN, and firmware updates can remove the exploit.
+- **Anti-cheat and DRM are out of scope.** This list does not cover bypassing kernel anti-cheat, DRM, or account restrictions.
+- **Performance is workload-specific.** A route that works for a 2D indie game may fail for a AAA title with anti-cheat, and a fast CPU does not compensate for a missing GPU feature.
+- **Upstream projects change.** Status labels reflect the primary sources checked on 2026-10-24. MoltenVK is deprecated in favour of KosmicKrisp on Apple silicon, Apple plans to end full Rosetta support after macOS 27, and the Switch emulator scene has moved to community forks and Forgejo. Open an issue if a route has changed.
+
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+In short:
+
+- One project per pull request, with a primary source and a concrete guest → host route.
+- Add the entry to the right category and update the matrix if the route is new.
+- State the status and the main limitation; do not describe an experimental project as mature.
+- Edit `catalog.json`, then run `node scripts/catalog.mjs` to regenerate both READMEs.
+- Do not add piracy tools, ROM/firmware links, or anti-cheat bypasses.
+- Run the link checker or confirm that the new links resolve.
+
+---
+
+Licensed under the [MIT License](LICENSE). Project names and trademarks belong to their respective owners.
