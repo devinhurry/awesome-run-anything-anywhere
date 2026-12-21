@@ -1,4 +1,4 @@
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,loadGameIcons,withGameIcon} from './games.mjs?v=c2567657';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,loadGameIcons,withGameIcon} from './games.mjs?v=608ae1fa';
 import {projectMark} from './project-mark.mjs?v=794c3e2a';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=88520cc1';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);

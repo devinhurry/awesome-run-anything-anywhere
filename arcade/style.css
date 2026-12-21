@@ -126,6 +126,13 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 
 .compat-profile-version{flex-basis:100%;order:1;color:var(--drawer-muted,#625b50);font-size:.74rem}
 
-.compat-host-scope{color:var(--drawer-muted,#625b50);font-size:.8rem}
 
 .project-scope{margin:.6rem 0 0;font-size:.82rem;color:var(--drawer-muted,#625b50)}
+
+.compat-runtime{margin:.65rem 0 1.15rem;padding:11px 12px 8px;border:1px solid var(--drawer-line,#e8dfcd);border-radius:8px;background:#faf3e7}
+.compat-runtime h4{margin:0 0 5px;font-size:.94rem}
+.compat-runtime .compat-platform-row{margin:0 0 0 6px;padding:6px 1px;border-color:#eadcc8}
+.compat-runtime .compat-platform-row:last-child{border-bottom:0}
+.compat-runtime .compat-platform-row strong{font-size:.92rem}
+.compat-runtime .compat-platform-row a{white-space:nowrap}
+.compat-runtime + .compat-reports{margin-top:1rem}

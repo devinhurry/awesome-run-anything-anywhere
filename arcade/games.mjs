@@ -76,13 +76,16 @@ export async function mountGames(root,project,zh,selected='',options={}){
    const name=g=>gameDisplayName(g,zh);
    const overview=g=>[name(g),...gameLabels(g)].join(' · ');
    function reports(games,backButton){
-     const g=games[0], hero=node('div'), heading=node('h3',name(g)), back=node('button',t('← All games','← 返回游戏列表'));
+     const g=games[0], hero=node('div'), gameTitle=node('h3',name(g)), back=node('button',t('← All games','← 返回游戏列表'));
      back.type='button';back.onclick=()=>{if(backButton){root.replaceChildren(find,count,list);backButton.focus()}else{showList();find.focus()}};
-     hero.className='compat-game-hero';hero.append(heading,node('p',[...gameLabels(g),g.titleIds.join(', ')].filter(Boolean).join(' · ')));
+     hero.className='compat-game-hero';hero.append(gameTitle,node('p',[...gameLabels(g),g.titleIds.join(', ')].filter(Boolean).join(' · ')));
      withGameIcon(hero,g,icons);
      const runtime=options.host?games.filter(row=>matchGameRoute(row,'',options.host)):games;
-     const compat=node('section');compat.className='compat-reports';compat.append(node('h4',t('Known runtime status','已知运行情况')));
-     const scope=node('p',options.host?t('Records for '+options.host+' only','仅显示 '+options.host+' 的记录'):t('All recorded platforms for this project','所有已收录平台'));scope.className='compat-host-scope';compat.append(scope);
+     const knownCount=new Set(runtime.map(r=>r.hostPlatform).filter(Boolean)).size;
+     const heading=options.host?t(options.host+' compatibility records',options.host+' 兼容记录')
+       :knownCount?t('Records for '+knownCount+' '+(knownCount===1?'platform':'platforms')+' in this project','当前项目有 '+knownCount+' 个平台的记录')
+       :t('Source does not specify a test device','来源未注明运行设备');
+     const compat=node('section');compat.className='compat-reports compat-runtime';compat.append(node('h4',heading));
      if(!runtime.length)compat.append(node('p',t('No records for this host.','该平台暂无记录。')));
      for(const item of runtime){
         const line=node('p');line.className='compat-platform-row';
