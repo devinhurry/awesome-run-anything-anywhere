@@ -85,11 +85,11 @@ test('configuration status and version are separate for real unknown and known h
  const data=JSON.parse(readFileSync(new URL('../compat/nxnative.json',import.meta.url),'utf8'));
  const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:data})});
  for(const [id,required,version,unwanted] of [
-   ['01007EF00011E000',['仅有配置，未注明在哪台设备上验证'],'配置版本：1.9.0','宿主未注明'],
+   ['01007EF00011E000',['仅有配置，未注明运行设备'],'配置版本：1.9.0','宿主未注明'],
    ['01004890117B2000',['macOS','仅测试开场'],'配置版本：1.9.21.1','Mac opening verified']
  ]){
    const root=element('section');await mount(root,'nxnative',true,JSON.stringify([id,null,'Nintendo Switch']),{reportOnly:true});
-   assert.equal(root.children[0].children[0].textContent,id==='01007EF00011E000'?'来源未注明运行设备':'当前项目有 1 个平台的记录');
+   assert.equal(root.children[0].children[0].textContent,'兼容情况');
    assert(!root.children.some(n=>n.className==='compat-game-hero'));
    assert(!root.children[0].children.some(n=>/帧率设置|60 fps target/.test(n.textContent)));
    const row=root.children[0].children.find(n=>n.className==='compat-platform-row'),texts=row.children.map(n=>n.textContent);
@@ -104,12 +104,13 @@ test('host scope filters both runtime rows and device reports without unknown-ho
  const title='0100F2C0115B6000',key=project=>JSON.stringify([title,project==='s2arm'?'Switch':null,'Nintendo Switch']);
  const root=element('section'),rows=()=>root.children[0].children.filter(n=>n.className==='compat-platform-row'),reports=()=>root.children[1].children.filter(n=>n.tag==='article');
  await mount(root,'s2arm',true,key('s2arm'),{reportOnly:true,host:'macOS'});
- assert.equal(root.children[0].children[0].textContent,'macOS 兼容记录');
+ assert.equal(root.children[0].children[0].textContent,'macOS 兼容情况');
  assert.deepEqual(rows().map(n=>n.children[0].textContent),['macOS']);
  assert.equal(reports().length,0);
  await mount(root,'s2arm',true,key('s2arm'),{reportOnly:true});
- assert.equal(root.children[0].children[0].textContent,'当前项目有 4 个平台的记录');
- assert(rows().some(n=>n.children[0].textContent==='HarmonyOS'));assert.equal(reports().length,1);
+ assert.equal(root.children[0].children[0].textContent,'兼容情况');
+ assert(rows().some(n=>n.children[0].textContent==='HarmonyOS'&&n.children[1].textContent==='支持（有实测记录）'));
+ assert(rows().some(n=>n.children[0].textContent==='iPhone'&&n.children[1].textContent==='支持'));assert.equal(reports().length,1);
  await mount(root,'nxnative',true,key('nxnative'),{reportOnly:true,host:'iPhone'});
  assert.equal(rows().length,0);assert.equal(reports().length,0);assert(root.children[0].children.some(n=>n.textContent==='该平台暂无记录。'));
 });

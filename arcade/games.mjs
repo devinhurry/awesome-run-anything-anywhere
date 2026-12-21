@@ -81,19 +81,21 @@ export async function mountGames(root,project,zh,selected='',options={}){
      hero.className='compat-game-hero';hero.append(gameTitle,node('p',[...gameLabels(g),g.titleIds.join(', ')].filter(Boolean).join(' · ')));
      withGameIcon(hero,g,icons);
      const runtime=options.host?games.filter(row=>matchGameRoute(row,'',options.host)):games;
-     const knownCount=new Set(runtime.map(r=>r.hostPlatform).filter(Boolean)).size;
-     const heading=options.host?t(options.host+' compatibility records',options.host+' 兼容记录')
-       :knownCount?t('Records for '+knownCount+' '+(knownCount===1?'platform':'platforms')+' in this project','当前项目有 '+knownCount+' 个平台的记录')
-       :t('Source does not specify a test device','来源未注明运行设备');
+     const heading=options.host?t(options.host+' compatibility',options.host+' 兼容情况'):t('Compatibility','兼容情况');
      const compat=node('section');compat.className='compat-reports compat-runtime';compat.append(node('h4',heading));
      if(!runtime.length)compat.append(node('p',t('No records for this host.','该平台暂无记录。')));
      for(const item of runtime){
         const line=node('p');line.className='compat-platform-row';
         const profileOnly=!item.hostPlatform&&item.compatibility==='Profile listed; see source for test scope';
-        if(profileOnly)line.append(node('strong',t('Profile available; no device test specified','仅有配置，未注明在哪台设备上验证')));
+        if(profileOnly)line.append(node('strong',t('Profile only; runtime device unspecified','仅有配置，未注明运行设备')));
         else {
           if(item.hostPlatform)line.append(node('strong',item.hostPlatform));
-          line.append(node('span',states[item.compatibility]||item.compatibility));
+          const status=item.compatibility==='declared'?t('Supported','支持')
+            :item.compatibility==='observed-gameplay'&&item.observations.length?t('Supported (device test recorded)','支持（有实测记录）')
+            :item.compatibility==='Mac gameplay tested'?t('Supported (play tested)','支持（已测试游玩）')
+            :item.compatibility==='Profile listed; see source for test scope'&&item.observations.length?t('Device test recorded','有实测记录')
+            :states[item.compatibility]||item.compatibility;
+          line.append(node('span',status));
         }
         if(item.build){const displayBuild=item.build.replace(/,?\s*(?:Mac opening verified|Mac boot only|provisional Mac profile)\s*(?=\))/gi,'').replace(/\s*\(\s*\)/g,'').trim();const version=node('small',t('Profile version: ','配置版本：')+displayBuild);version.className='compat-profile-version';line.append(version)}
         line.append(link(item.source));compat.append(line);
