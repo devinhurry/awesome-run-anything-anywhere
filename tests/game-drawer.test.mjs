@@ -62,7 +62,11 @@ test('Games tab opens one exact real title tile with both project records still 
  });
  $('query').value='0100F2C0115B6000';await draw();
  assert.equal($('cards').children.length,1);
- $('cards').children[0].children[0].onclick();
+ const row=$('cards').children[0].children[0];
+ assert.equal(row.tag,'button');assert.equal(row.type,'button');
+ assert.equal(row.children[2].children.length,2);
+ assert.match(row.children[1].children[0].textContent,/Tears of the Kingdom/);
+ row.onclick();
  assert.deepEqual(Array.from(opened,x=>x.project.id).sort(),['nxnative','s2arm']);
  assert(opened.every(x=>x.row.titleId==='0100F2C0115B6000'));
 });

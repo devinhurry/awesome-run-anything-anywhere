@@ -16,7 +16,7 @@ const shapes=[
 '<path d="M21 23h84v47H21z M33 36h59 M33 46h59 M33 56h35 M29 70v8 M98 70v8"/>',
 '<path d="m15 54 28-31v16h26v18H43v16z m97-28L84 4v14H61v16h23v16z"/>'];
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
-let catalog,data=[],ways=new Map(),src='',dst='';function draw(){if(view==='games'){drawGameShelf();return}generation++;const q=$('query').value.trim().toLowerCase();const active=ways.get(src),ids=active?new Set(dst?(active.get(dst)||[]):[...active.values()].flat()):null;const result=data.filter(p=>(!ids||ids.has(p.id))&&(!q||[p.name,p.route,p.category,p.status,p.type,p.host,p.guest].join(' ').toLowerCase().includes(q))&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));$('count').textContent=t(result.length+' projects',result.length+' 个项目');$('notice').textContent=result.length?'':t('Nothing on this shelf. Try another device or clear your filters.','没有符合条件的项目，换个设备或清除筛选试试。');$('cards').replaceChildren(...result.map(card))}
+let catalog,data=[],ways=new Map(),src='',dst='';function draw(){if(view==='games'){$('cards').classList.add('game-store');drawGameShelf();return}$('cards').classList.remove('game-store');generation++;const q=$('query').value.trim().toLowerCase();const active=ways.get(src),ids=active?new Set(dst?(active.get(dst)||[]):[...active.values()].flat()):null;const result=data.filter(p=>(!ids||ids.has(p.id))&&(!q||[p.name,p.route,p.category,p.status,p.type,p.host,p.guest].join(' ').toLowerCase().includes(q))&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));$('count').textContent=t(result.length+' projects',result.length+' 个项目');$('notice').textContent=result.length?'':t('Nothing on this shelf. Try another device or clear your filters.','没有符合条件的项目，换个设备或清除筛选试试。');$('cards').replaceChildren(...result.map(card))}
 function card(p){const a=el('article'),art=el('button','art'),tags=el('div','tags'),d=el('details'),hash=[...p.name].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,1),colors=palettes[(hash+p.index)%8];art.type='button';art.onclick=()=>openProject(p);art.style.setProperty('--bg',colors[0]);art.style.setProperty('--ink',colors[1]);art.append(projectMark(slug(p.name),p.name));art.append(el('small','',String(p.index+1).padStart(3,'0')+' / RAA'),el('strong','',p.name));tags.append(el('b','',p.status),el('span','',p.category));d.append(el('summary','',t('Notes & sources','简介与来源')),el('p','',p.body.join(' ')));for(const s of p.links){const l=el('a','',s.label+' ↗');l.href=s.url;d.append(l)}a.append(art,tags,el('p','route',p.route),d);return a}
 async function start(){const r=await fetch('./catalog.json?v=78b75c39');if(!r.ok)throw Error(r.status);({data,ways}=library(catalog=visibleCatalog(await r.json()),zh?'zh':'en'));if(!data.length)throw Error('Empty catalog');data.forEach((x,i)=>x.index=i);
 for(const k of filters){const opts=[...new Set(data.flatMap(x=>k==='cat'?x.category:x[k]))].sort((a,b)=>a.localeCompare(b,lang));$(k).add(new Option(t('All','全部'),''));for(const v of opts)$(k).add(new Option(v,v));$(k).onchange=draw}
@@ -123,12 +123,23 @@ async function drawGameShelf(){
  $('count').textContent=matches.length+t(' games / editions',' 个游戏／版本');
  const failed=loaded.some(x=>x.status==='rejected');
  $('notice').textContent=failed?t('Some compatibility sources did not load.','部分兼容资料加载失败。'):matches.length?'':t('No nxnative or S2Arm game records for this filter.','当前筛选下没有 nxnative 或 S2Arm 游戏记录。');
- const cards=matches.slice(0,gameLimit).map(({project,row,id,entries})=>{
-    const tile=el('article','game-shelf-card'),b=el('button','compat-game',(zh&&row.titleZh)||row.title);
+ const cards=matches.slice(0,gameLimit).map(({row,entries})=>{
+    const title=(zh&&row.titleZh)||row.title;
+    const tile=el('article','game-shelf-card'),b=el('button','compat-game game-store-row');
+    const art=el('span','game-store-art'),iconLabel=el('span','game-store-letters',title.trim().split(/\s+/).slice(0,2).map(word=>[...word][0]).join('').toUpperCase());
+    art.setAttribute('aria-hidden','true');art.append(iconLabel);withGameIcon(art,row,marks);
+    const label=el('span','game-store-label'),meta=el('span','game-store-meta'),projects=el('span','game-store-support');
+    label.append(el('strong','game-store-title',title));
+    if(row.sourcePlatform)meta.append(el('span','game-store-platform',row.sourcePlatform));
+    if(row.edition&&row.edition!=='Switch'&&row.edition!=='Switch 2')meta.append(el('span','game-store-edition',row.edition));
+    if(row.titleIds.length)meta.append(el('span','game-store-id',row.titleIds.join(', ')));
+    label.append(meta);
+    for(const {project} of entries)projects.append(el('span','game-store-chip',project.name));
+    const chevron=el('span','game-store-chevron','›');chevron.setAttribute('aria-hidden','true');
     b.type='button';b.onclick=()=>openGameGroup(entries);
-    tile.append(withGameIcon(b,row,marks),el('p','',[entries.map(e=>e.project.name).join(' / '),row.edition,row.sourcePlatform,row.titleIds.join(', ')].filter(Boolean).join(' · ')));return tile
+    b.append(art,label,projects,chevron);tile.append(b);return tile
  });
- if(matches.length>gameLimit){const more=el('button','',t('Show 20 more','再显示 20 条'));more.type='button';more.onclick=()=>{gameLimit+=20;drawGameShelf()};cards.push(more)}
+ if(matches.length>gameLimit){const more=el('button','game-store-more',t('Show 20 more','再显示 20 条'));more.type='button';more.onclick=()=>{gameLimit+=20;drawGameShelf()};cards.push(more)}
  $('cards').replaceChildren(...cards);
 }
 
