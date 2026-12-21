@@ -24,3 +24,22 @@ for(const lang of ['en','zh']){
  else write(path(matrixFile),matrix);
  console.log(filename+': '+data.length+' projects; '+ways.size+' active source groups');
 }
+
+// Cache keys prevent an older browser module from meeting a newer catalog or schema.
+// FNV-1a is a change detector only; this is not an integrity or security check.
+function cacheKey(source){
+ let h=2166136261; for(let i=0;i<source.length;i++)h=Math.imul(h^source.charCodeAt(i),16777619);
+ return (h>>>0).toString(16).padStart(8,'0');
+}
+function wire(file,replacements){
+ const old=read(path(file),'utf8');
+ let result=old;
+ for(const [re,asset,target] of replacements){
+   assert.equal([...result.matchAll(re)].length,1,'missing or ambiguous asset reference: '+asset);
+   result=result.replace(re,asset+'?v='+cacheKey(read(path(target),'utf8')));
+ }
+ if(check)assert.equal(result===old,true,file+' cache keys are stale');
+ else if(result!==old)write(path(file),result);
+}
+wire('arcade/app.js',[[/\.\/catalog\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./catalog.mjs','arcade/catalog.mjs'],[/\.\/catalog\.json(?:\?v=[a-f0-9]+)?(?=')/g,'./catalog.json','catalog.json']]);
+wire('index.html',[[/arcade\/app\.js(?:\?v=[a-f0-9]+)?(?=")/g,'arcade/app.js','arcade/app.js']]);
