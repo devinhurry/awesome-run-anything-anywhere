@@ -23,6 +23,9 @@ export function gameLabels(row){
  if(host==='switch 2'&&release==='switch 2 edition')return ['Nintendo Switch 2 Edition'];
  return [platform,edition].filter(Boolean);
 }
+export function gameDisplayName(row,zh){
+ return row.titleId&&row.title===row.titleId?(zh?'未命名游戏':'Untitled game'):((zh&&row.titleZh)||row.title);
+}
 export function gameIdentity(row){
  const candidates=Array.isArray(row.titleIds)?row.titleIds:String(row.sourceId||'').split(',');
  const titleIds=[...new Set(candidates.map(x=>String(x).trim().toUpperCase()).filter(x=>/^[0-9A-F]{16}$/.test(x)))];
@@ -70,7 +73,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
    const find=node('input');find.type='search';find.placeholder=t('Search games or devices','搜索游戏、程序 ID 或设备');find.setAttribute('aria-label',find.placeholder);
    const list=node('div'), count=node('p');list.className='compat-game-list';count.className='compat-count';count.setAttribute('role','status');
    let limit=20;
-   const name=g=>(zh&&g.titleZh)||g.title;
+   const name=g=>gameDisplayName(g,zh);
    const overview=g=>[name(g),...gameLabels(g)].join(' · ');
    function reports(games,backButton){
      const g=games[0], hero=node('div'), heading=node('h3',name(g)), back=node('button',t('← All games','← 返回游戏列表'));

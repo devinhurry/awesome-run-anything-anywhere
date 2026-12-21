@@ -1,4 +1,4 @@
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,loadGameIcons,withGameIcon} from './games.mjs?v=0d7790fe';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,loadGameIcons,withGameIcon} from './games.mjs?v=c2567657';
 import {projectMark} from './project-mark.mjs?v=794c3e2a';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=88520cc1';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -137,7 +137,7 @@ async function drawGameShelf(){
  const failed=loaded.some(x=>x.status==='rejected');
  $('notice').textContent=failed?t('Some compatibility sources did not load.','部分兼容资料加载失败。'):matches.length?'':t('No nxnative or S2Arm game records for this filter.','当前筛选下没有 nxnative 或 S2Arm 游戏记录。');
  const cards=matches.slice(0,gameLimit).map(({row,entries})=>{
-    const title=unnamed(row)?t('Unidentified game','未识别的游戏'):((zh&&row.titleZh)||row.title);
+    const title=gameDisplayName(row,zh);
     const tile=el('article','game-shelf-card'),b=el('button','compat-game game-store-row');
     const art=el('span','game-store-art'),iconLabel=el('span','game-store-letters',title.trim().split(/\s+/).slice(0,2).map(word=>[...word][0]).join('').toUpperCase());
     art.setAttribute('aria-hidden','true');art.append(iconLabel);withGameIcon(art,row,marks);
@@ -148,7 +148,6 @@ async function drawGameShelf(){
     const label=el('span','game-store-label'),meta=el('span','game-store-meta'),projects=el('span','game-store-support');
     label.append(el('strong','game-store-title',title));
     gameLabels(row).forEach((value,i)=>meta.append(el('span',i?'game-store-edition':'game-store-platform',value)));
-    if(row.titleIds.length)meta.append(el('span','game-store-id',row.titleIds.join(', ')));
     label.append(meta);
     for(const {project} of entries)projects.append(el('span','game-store-chip',project.name));
     const chevron=el('span','game-store-chevron','›');chevron.setAttribute('aria-hidden','true');
@@ -175,7 +174,7 @@ async function openRelatedGame(row,project){
 let relatedRequest=0;
 function openGameGroup(entries,goBack,host=''){
  const drawer=$('project-dialog'),content=$('project-content'),{row}=entries[0],views=el('section','compat-library');
- $('project-title').textContent=(zh&&row.titleZh)||row.title;
+ $('project-title').textContent=gameDisplayName(row,zh);
  const mark=$('project-mark');mark.replaceChildren(el('span','game-hero-fallback',row.sourcePlatform==='Nintendo Switch 2'?'S2':'NS'));
  const stamp=++relatedRequest;
  loadGameIcons().then(icons=>{if(stamp!==relatedRequest||!drawer.open)return;const image=el('span','');withGameIcon(image,row,icons);if(image.firstElementChild)mark.append(image.firstElementChild)});

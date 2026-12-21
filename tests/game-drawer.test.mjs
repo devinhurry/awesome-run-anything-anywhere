@@ -47,7 +47,7 @@ test('exact shared Switch identity is independent of display titles and project,
 });
 
 test('Games tab opens one exact real title tile with both project records still separated',async()=>{
- const api=vm.runInNewContext(src+';({matchGameRoute,gameKey,exactGameKey,loadGames,loadGameIcons,withGameIcon,gameLabels})',{
+ const api=vm.runInNewContext(src+';({matchGameRoute,gameKey,exactGameKey,loadGames,loadGameIcons,withGameIcon,gameLabels,gameDisplayName})',{
    document:{getElementById:()=>null,createElement:element},
    fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+url.slice(2).split('?')[0],import.meta.url),'utf8'))})
  });
@@ -66,6 +66,7 @@ test('Games tab opens one exact real title tile with both project records still 
  assert.equal(row.tag,'button');assert.equal(row.type,'button');
  assert.equal(row.children[2].children.length,2);
  assert.match(row.children[1].children[0].textContent,/Tears of the Kingdom/);
+ assert(!row.children[1].children[1].children.some(n=>n.textContent.includes('0100F2C0115B6000')));
  row.onclick();
  assert.deepEqual(Array.from(opened,x=>x.project.id).sort(),['nxnative','s2arm']);
  assert(opened.every(x=>x.row.titleId==='0100F2C0115B6000'));
@@ -111,4 +112,12 @@ test('host scope filters both runtime rows and device reports without unknown-ho
  assert(rows().some(n=>n.children[0].textContent==='HarmonyOS'));assert.equal(reports().length,1);
  await mount(root,'nxnative',true,key('nxnative'),{reportOnly:true,host:'iPhone'});
  assert.equal(rows().length,0);assert.equal(reports().length,0);assert(root.children[0].children.some(n=>n.textContent==='该平台暂无记录。'));
+});
+
+test('unnamed Switch ID has a localized label without removing its exact identity',()=>{
+ const display=vm.runInNewContext(src+';gameDisplayName',{document:{getElementById:()=>null}});
+ const id='040074A01BF12000';
+ assert.equal(display({title:id,titleId:id},true),'未命名游戏');
+ assert.equal(display({title:id,titleId:id},false),'Untitled game');
+ assert.equal(display({title:'Ordinary title',titleId:id},true),'Ordinary title');
 });
