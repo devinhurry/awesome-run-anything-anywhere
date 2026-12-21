@@ -35,9 +35,10 @@ window.addEventListener('popstate',()=>{loc.href=location.href;src=loc.searchPar
 
 function platformMark(s){
  const marks = [
+ [/Nintendo 64/i,['nintendo_64']], [/Nintendo DS/i,['nintendo_ds']], [/GBA|Game Boy/i,['nintendo_gameboy','nintendo_gameboy_color','nintendo_gameboy_advance']], [/Dreamcast/i,['sega_dreamcast']], [/virtual iPhone|虚拟 iPhone/i,['apple']],
  [/Switch\s*2/i,["nintendoswitch2"]],
  [/Switch(?!\s*2)/i,['nintendoswitch']], [/Xbox/i,['xbox']], [/Windows/i,['windows']], [/GameCube/i,['nintendogamecube','wii']], [/Wii U/i,['wiiu']], [/Nintendo 3DS/i,['nintendo3ds']],
- [/PS3.*PS4/i,['playstation3','playstation4']], [/PS1.*PS2/i,['playstation','playstation2']], [/PS5/i,['playstation5']], [/Vita/i,['playstationvita']], [/Dreamcast/i,['sega']], [/SteamOS/i,['steamdeck']], [/Linux/i,['linux']], [/Android/i,['android']], [/macOS|iOS/i,['apple']], [/Browser|浏览器|WebAssembly/i,['html5']]];
+ [/PS3.*PS4/i,['playstation3','playstation4']], [/PS1.*PS2/i,['playstation','playstation2']], [/PS5/i,['playstation5']], [/Vita/i,['playstationvita']], [/SteamOS/i,['steamdeck']], [/Linux/i,['linux']], [/Android/i,['android']], [/macOS|iOS/i,['apple']], [/Browser|浏览器|WebAssembly/i,['html5']]];
  const found=marks.find(([re])=>re.test(s));
  const span=el('span','logoUnit');
  if(/iPhone|iPad/i.test(s)){span.innerHTML='<svg width="16" height="16" viewBox="0 0 20 20"><rect x="6" y="1" width="8" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 15h2" stroke="currentColor"/></svg>';return span}
