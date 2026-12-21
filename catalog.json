@@ -876,8 +876,8 @@
         "status": "Active",
         "type": "QEMU frontend and virtual-machine host",
         "paragraphs": [
-          "UTM wraps QEMU and Apple's Virtualization framework in a native app. It supports more than 30 processor types, uses QEMU TCG for cross-architecture guests, and can boot macOS guests with Virtualization.framework on Apple silicon. On iOS, JIT requires a jailbreak or a workaround; UTM SE uses an interpreter and is slower but can be sideloaded on unmodified devices.",
-          "[Source](https://github.com/utmapp/UTM) · [Website](https://getutm.app/)"
+          "UTM wraps QEMU and Apple's Virtualization framework in a native app. It supports more than 30 processor types, uses QEMU TCG for cross-architecture guests, and can boot macOS guests with Virtualization.framework on Apple silicon. On iOS, JIT requires a jailbreak or a workaround; UTM SE is the separate App Store edition; its interpreter supports older guests such as DOS and is slower than JIT.",
+          "[Source](https://github.com/utmapp/UTM) · [Website](https://getutm.app/) · [UTM SE App Store](https://apps.apple.com/us/app/utm-se-retro-pc-emulator/id1564628856)"
         ]
       },
       "zh": {
@@ -886,8 +886,8 @@
         "status": "活跃",
         "type": "QEMU 前端与虚拟机宿主",
         "paragraphs": [
-          "UTM 以原生应用封装 QEMU 与 Apple Virtualization 框架。它支持 30 多种处理器类型，跨架构 Guest 使用 QEMU TCG，并可在 Apple silicon 上通过 Virtualization.framework 启动 macOS Guest。在 iOS 上，JIT 需要越狱或特定绕过方法；UTM SE 使用解释器，速度较慢，但可在未修改设备上侧载。",
-          "[源码](https://github.com/utmapp/UTM) · [官网](https://getutm.app/)"
+          "UTM 以原生应用封装 QEMU 与 Apple Virtualization 框架。它支持 30 多种处理器类型，跨架构 Guest 使用 QEMU TCG，并可在 Apple silicon 上通过 Virtualization.framework 启动 macOS Guest。在 iOS 上，JIT 需要越狱或特定绕过方法；UTM SE 使用解释器，速度较慢，但可在未修改设备上侧载。 App Store 的 UTM SE 使用解释执行，能模拟 DOS 等较旧系统；它运行的是来宾系统，不是原生运行 PC 游戏。",
+          "[源码](https://github.com/utmapp/UTM) · [官网](https://getutm.app/) · [UTM SE App Store](https://apps.apple.com/us/app/utm-se-retro-pc-emulator/id1564628856)"
         ]
       }
     },
@@ -1574,7 +1574,7 @@
         "type": "Console emulator",
         "paragraphs": [
           "PPSSPP is a high-level PSP emulator that does not require a BIOS. It supports Vulkan, OpenGL, and Direct3D 11, and has official Arm64 Windows builds. Compatibility is good for most titles, and the project maintains a community compatibility database. iOS builds have JIT and App Store restrictions.",
-          "[Source](https://github.com/hrydgard/ppsspp) · [Website](https://www.ppsspp.org/) · [Compatibility](https://report.ppsspp.org/games)"
+          "[Source](https://github.com/hrydgard/ppsspp) · [Website](https://www.ppsspp.org/) · [Compatibility](https://report.ppsspp.org/games) · [Official iOS downloads](https://www.ppsspp.org/download/)"
         ]
       },
       "zh": {
@@ -1584,7 +1584,7 @@
         "type": "主机模拟器",
         "paragraphs": [
           "PPSSPP 是高级 PSP 模拟器，不需要 BIOS。它支持 Vulkan、OpenGL 与 Direct3D 11，并有官方 Arm64 Windows 构建。大多数作品兼容性良好，项目维护社区兼容性数据库。iOS 构建受 JIT 与 App Store 规则限制。",
-          "[源码](https://github.com/hrydgard/ppsspp) · [官网](https://www.ppsspp.org/) · [兼容性](https://report.ppsspp.org/games)"
+          "[源码](https://github.com/hrydgard/ppsspp) · [官网](https://www.ppsspp.org/) · [兼容性](https://report.ppsspp.org/games) · [官方 iOS 下载](https://www.ppsspp.org/download/)"
         ]
       }
     },
@@ -1745,8 +1745,8 @@
         "status": "Mature",
         "type": "libretro frontend",
         "paragraphs": [
-          "RetroArch is the main frontend for the libretro API, with cores for NES, SNES, GB/GBC/GBA, DS, N64, PlayStation, PS2, PSP, arcade, DOS, and other systems. It provides shaders, netplay, rewind, and a consistent controller interface. Core quality varies, some cores need BIOS/firmware, and iOS App Store builds are constrained by JIT rules. The PS5 port is an alpha homebrew project.",
-          "[Source](https://github.com/libretro/RetroArch) · [Website](https://www.retroarch.com/) · [Cores](https://docs.libretro.com/)"
+          "RetroArch is the main frontend for the libretro API, with cores for NES, SNES, GB/GBC/GBA, DS, N64, PlayStation, PS2, PSP, arcade, DOS, and other systems. It provides shaders, netplay, rewind, and a consistent controller interface. Core quality varies, some cores need BIOS/firmware, and iOS App Store builds are constrained by JIT rules. The PS5 port is an alpha homebrew project. The App Store iPhone/iPad release has its own core list; PS2, 3DS, GameCube, Wii and Dreamcast are not listed for that build.",
+          "[Source](https://github.com/libretro/RetroArch) · [Website](https://www.retroarch.com/) · [Cores](https://docs.libretro.com/) · [iPhone / iPad core list](https://apps.apple.com/us/app/retroarch/id6499539433)"
         ]
       },
       "zh": {
@@ -1755,8 +1755,8 @@
         "status": "成熟",
         "type": "libretro 前端",
         "paragraphs": [
-          "RetroArch 是 libretro API 的主要前端，拥有 NES、SNES、GB/GBC/GBA、DS、N64、PlayStation、PS2、PSP、街机、DOS 等核心。它提供着色器、联机、倒带与统一的控制器界面。核心质量参差不齐，部分核心需要 BIOS/固件，iOS App Store 版本受 JIT 规则限制。PS5 移植是 alpha 自制项目。",
-          "[源码](https://github.com/libretro/RetroArch) · [官网](https://www.retroarch.com/) · [核心](https://docs.libretro.com/)"
+          "RetroArch 是 libretro API 的主要前端，拥有 NES、SNES、GB/GBC/GBA、DS、N64、PlayStation、PS2、PSP、街机、DOS 等核心。它提供着色器、联机、倒带与统一的控制器界面。核心质量参差不齐，部分核心需要 BIOS/固件，iOS App Store 版本受 JIT 规则限制。PS5 移植是 alpha 自制项目。 App Store 的 iPhone/iPad 版另有核心清单，没有列出 PS2、3DS、GameCube、Wii 或 Dreamcast。",
+          "[源码](https://github.com/libretro/RetroArch) · [官网](https://www.retroarch.com/) · [核心](https://docs.libretro.com/) · [iPhone / iPad 核心列表](https://apps.apple.com/us/app/retroarch/id6499539433)"
         ]
       }
     },
@@ -1781,6 +1781,150 @@
         "paragraphs": [
           "Delta 是面向未越狱 iOS/iPadOS 的多系统模拟器，提供原生界面、控制器支持、即时存档、金手指、快进与 Delta Sync。它集成成熟核心：Nestopia、Snes9x、mupen64plus、Gambatte、visualboyadvance-m、melonDS 与 Genesis Plus GX（Genesis 支持为 beta）。它通过 AltStore 与部分地区的 App Store 分发。它需要你自己的游戏转储。",
           "[源码](https://github.com/rileytestut/Delta) · [官网](https://deltaemulator.com/) · [App Store](https://apps.apple.com/us/app/delta-game-emulator/id1048524688)"
+        ]
+      }
+    },
+    {
+      "id": "provenance",
+      "category": 5,
+      "en": {
+        "name": "Provenance",
+        "route": "Selected consoles and home computers → iPhone / iPad",
+        "status": "Active",
+        "type": "Multi-system emulator",
+        "paragraphs": [
+          "The iPhone and iPad App Store release enumerates supported systems. Emulation, firmware requirements, and performance vary by core and device. Check the relevant system notes; do not infer that every core is available in every build or on Apple TV.",
+          "[Source](https://github.com/Provenance-Emu/Provenance) · [App Store systems](https://apps.apple.com/us/app/provenance-app/id1596862805) · [System notes](https://provenance-emu.com/systems/)"
+        ]
+      },
+      "zh": {
+        "name": "Provenance",
+        "route": "多种经典主机和家用电脑 → iPhone / iPad",
+        "status": "活跃",
+        "type": "多平台模拟器",
+        "paragraphs": [
+          "iPhone 和 iPad 的 App Store 页面列出了支持的系统。运行效果及固件要求随核心、设备和版本变化；不可用一个苹果平台的结果推断另一个。",
+          "[源码](https://github.com/Provenance-Emu/Provenance) · [App Store 系统列表](https://apps.apple.com/us/app/provenance-app/id1596862805) · [系统说明](https://provenance-emu.com/systems/)"
+        ]
+      }
+    },
+    {
+      "id": "folium",
+      "category": 5,
+      "en": {
+        "name": "Folium",
+        "route": "Selected Nintendo and Sega systems, WonderSwan, ColecoVision and PS1 → iPhone / iPad",
+        "status": "Active",
+        "type": "Multi-system emulator",
+        "paragraphs": [
+          "The App Store build lists 3DS, DS, Game Boy variants, NES, SNES, Genesis, WonderSwan, ColecoVision and PlayStation 1. Supported does not mean every title runs well on every device, particularly for 3DS.",
+          "[App Store](https://apps.apple.com/us/app/folium/id6498623389)"
+        ]
+      },
+      "zh": {
+        "name": "Folium",
+        "route": "部分任天堂和世嘉主机、WonderSwan、ColecoVision、PS1 → iPhone / iPad",
+        "status": "活跃",
+        "type": "多平台模拟器",
+        "paragraphs": [
+          "App Store 版列出 3DS、DS、Game Boy 系列、NES、SNES、Genesis、WonderSwan、ColecoVision 和 PS1。尤其是 3DS，支持的平台不等于每款游戏都能在所有机型流畅运行。",
+          "[App Store](https://apps.apple.com/us/app/folium/id6498623389)"
+        ]
+      }
+    },
+    {
+      "id": "mame4ios",
+      "category": 5,
+      "en": {
+        "name": "MAME4iOS",
+        "route": "Supported arcade boards and games → iPhone / iPad",
+        "status": "Active",
+        "type": "Arcade emulator",
+        "paragraphs": [
+          "This MAME port has distinct iOS and iPadOS builds. Check the MAME version and matching game set. The project publishes other Apple builds separately; Apple TV results are not iPhone compatibility evidence.",
+          "[Website](https://mame4ios.app/) · [Source](https://github.com/yoshisuga/MAME4iOS) · [Releases](https://github.com/yoshisuga/MAME4iOS/releases)"
+        ]
+      },
+      "zh": {
+        "name": "MAME4iOS",
+        "route": "受支持的街机硬件及游戏 → iPhone / iPad",
+        "status": "活跃",
+        "type": "街机模拟器",
+        "paragraphs": [
+          "这是有独立 iOS 和 iPadOS 构建的 MAME 移植。游戏文件需对应所用的 MAME 版本；Apple TV 的运行结果不能作为 iPhone 的兼容依据。",
+          "[官网](https://mame4ios.app/) · [源码](https://github.com/yoshisuga/MAME4iOS) · [发行版](https://github.com/yoshisuga/MAME4iOS/releases)"
+        ]
+      }
+    },
+    {
+      "id": "dolphinios",
+      "category": 5,
+      "en": {
+        "name": "DolphiniOS",
+        "route": "GameCube / Wii → compatible iPhone / iPad (JIT-dependent beta)",
+        "status": "Experimental",
+        "type": "Dolphin-based console emulator",
+        "paragraphs": [
+          "The project publishes a GameCube and Wii port for iOS and iPadOS. It's a separate project from desktop Dolphin. It requires JIT on supported system and device combinations; compatibility and performance vary by game.",
+          "[Project](https://dolphinios.oatmealdome.me/about) · [Official beta releases](https://github.com/OatmealDome/dolphin-ios/releases)"
+        ]
+      },
+      "zh": {
+        "name": "DolphiniOS",
+        "route": "GameCube / Wii → 兼容的 iPhone / iPad（依赖 JIT 的测试版）",
+        "status": "实验性",
+        "type": "基于 Dolphin 的主机模拟器",
+        "paragraphs": [
+          "iOS 和 iPadOS 的 GameCube、Wii 模拟器，和桌面 Dolphin 是两个项目。运行依赖受支持的系统和设备组合提供 JIT；不同游戏的兼容性和性能不一。",
+          "[项目](https://dolphinios.oatmealdome.me/about) · [官方测试版](https://github.com/OatmealDome/dolphin-ios/releases)"
+        ]
+      }
+    },
+    {
+      "id": "play-ps2",
+      "category": 5,
+      "en": {
+        "name": "Play!",
+        "route": "Selected PlayStation 2 titles → iOS/iPadOS and desktop builds",
+        "status": "Active",
+        "type": "PlayStation 2 emulator",
+        "paragraphs": [
+          "Play! publishes a non-App-Store iOS build for iPhone and iPad in addition to desktop builds. The mobile build depends on JIT; actual compatibility depends on the OS, device and game. The App Store release of RetroArch does not list PS2.",
+          "[Official downloads](https://purei.org/downloads.php) · [Source](https://github.com/jpd002/Play-)"
+        ]
+      },
+      "zh": {
+        "name": "Play!",
+        "route": "部分 PlayStation 2 游戏 → iOS/iPadOS 和桌面版",
+        "status": "活跃",
+        "type": "PlayStation 2 模拟器",
+        "paragraphs": [
+          "除桌面版外，Play! 提供面向 iPhone、iPad 的非 App Store 构建。手机版依赖 JIT，能否运行取决于系统、设备和游戏；App Store 版 RetroArch 没列出 PS2。",
+          "[官方下载](https://purei.org/downloads.php) · [源码](https://github.com/jpd002/Play-)"
+        ]
+      }
+    },
+    {
+      "id": "ifly",
+      "category": 5,
+      "en": {
+        "name": "iFly",
+        "route": "Dreamcast and selected NAOMI / Atomiswave → iPhone / iPad (beta)",
+        "status": "Experimental",
+        "type": "Flycast-based console and arcade emulator",
+        "paragraphs": [
+          "iFly is the Provenance team's separate Flycast-based Apple port. The developer publishes an iOS test or standalone build outside the App Store. Do not treat its support as a current upstream Flycast iOS release or infer Naomi 2 support.",
+          "[Website](https://ifly-emu.com/) · [Developer release notes](https://provenance-emu.com/blog/2026/10/14/october-update-icube-and-ifly-on-testflight-provenance-3.4-and-a-virtual-jaguar-desktop-app/)"
+        ]
+      },
+      "zh": {
+        "name": "iFly",
+        "route": "Dreamcast 及部分 NAOMI / Atomiswave 游戏 → iPhone / iPad（测试版）",
+        "status": "实验性",
+        "type": "基于 Flycast 的主机和街机模拟器",
+        "paragraphs": [
+          "iFly 是 Provenance 团队基于 Flycast 做的独立苹果平台移植，开发者在 App Store 之外提供 iOS 测试或独立版本。它不能证明 Flycast 上游仍发行 iOS 版，也不据此列入 Naomi 2。",
+          "[官网](https://ifly-emu.com/) · [开发者说明](https://provenance-emu.com/blog/2026/10/14/october-update-icube-and-ifly-on-testflight-provenance-3.4-and-a-virtual-jaguar-desktop-app/)"
         ]
       }
     },
@@ -1914,7 +2058,7 @@
         "type": "Game engine reimplementation",
         "paragraphs": [
           "ScummVM reimplements the engines of hundreds of adventure games, including SCUMM, Sierra, and other classic engines, and runs the original game data. It is not an emulator and does not include games. Compatibility is tracked per title, and only supported games work.",
-          "[Source](https://github.com/scummvm/scummvm) · [Website](https://www.scummvm.org/) · [Compatibility](https://www.scummvm.org/compatibility/)"
+          "[Source](https://github.com/scummvm/scummvm) · [Website](https://www.scummvm.org/) · [Compatibility](https://www.scummvm.org/compatibility/) · [App Store](https://apps.apple.com/us/app/scummvm/id6446184412)"
         ]
       },
       "zh": {
@@ -1924,7 +2068,7 @@
         "type": "游戏引擎重实现",
         "paragraphs": [
           "ScummVM 重实现了数百款冒险游戏的引擎，包括 SCUMM、Sierra 及其他经典引擎，并运行原始游戏数据。它不是模拟器，也不包含游戏。兼容性按作品跟踪，只有受支持的游戏才能运行。",
-          "[源码](https://github.com/scummvm/scummvm) · [官网](https://www.scummvm.org/) · [兼容性](https://www.scummvm.org/compatibility/)"
+          "[源码](https://github.com/scummvm/scummvm) · [官网](https://www.scummvm.org/) · [兼容性](https://www.scummvm.org/compatibility/) · [App Store](https://apps.apple.com/us/app/scummvm/id6446184412)"
         ]
       }
     },
@@ -2556,12 +2700,11 @@
             "zh": "iOS"
           },
           "description": {
-            "en": "{1}, {2}",
-            "zh": "{1}、{2}"
+            "en": "{1}",
+            "zh": "{1}"
           },
           "projects": [
-            "utm",
-            "linpad-os"
+            "utm"
           ]
         },
         {
@@ -2613,6 +2756,19 @@
             "zh": "—"
           },
           "projects": []
+        },
+        {
+          "label": {
+            "en": "iPad",
+            "zh": "iPad"
+          },
+          "description": {
+            "en": "*{1} (iPadOS-only pre-release)*",
+            "zh": "*{1}（仅 iPadOS，预发布）*"
+          },
+          "projects": [
+            "linpad-os"
+          ]
         }
       ]
     },
@@ -3038,6 +3194,21 @@
           "projects": [
             "dosbox-x"
           ]
+        },
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "utm",
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "*{1|UTM SE} (DOS system emulation)*; {2}, {3} (DOS only)",
+            "zh": "*{1|UTM SE}（DOS 整机模拟）*；{2}、{3}（仅 DOS）"
+          }
         }
       ]
     },
@@ -3086,7 +3257,9 @@
           },
           "projects": [
             "retroarch",
-            "delta"
+            "delta",
+            "provenance",
+            "folium"
           ]
         },
         {
@@ -3177,7 +3350,9 @@
           },
           "projects": [
             "retroarch",
-            "delta"
+            "delta",
+            "provenance",
+            "folium"
           ]
         },
         {
@@ -3240,6 +3415,20 @@
           "projects": [
             "azahar"
           ]
+        },
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "folium",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}; {2} (documented 3DS core, build and device restrictions apply)",
+            "zh": "{1}；{2}（已列出 3DS 核心，受构建和机型限制）"
+          }
         }
       ]
     },
@@ -3286,7 +3475,8 @@
           },
           "projects": [
             "retroarch",
-            "delta"
+            "delta",
+            "provenance"
           ]
         },
         {
@@ -3376,6 +3566,19 @@
           "projects": [
             "dolphin"
           ]
+        },
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "dolphinios"
+          ],
+          "description": {
+            "en": "*{1} (JIT-dependent beta)*",
+            "zh": "*{1}（依赖 JIT 的测试版）*"
+          }
         }
       ]
     },
@@ -3662,6 +3865,22 @@
             "pcsx2",
             "retroarch"
           ]
+        },
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance",
+            "folium",
+            "play-ps2"
+          ],
+          "description": {
+            "en": "{1}, {2}, {3} (PS1 only); *{4} (PS2, JIT, outside the App Store)*",
+            "zh": "{1}、{2}、{3}（仅 PS1）；*{4}（PS2，依赖 JIT，非 App Store 发行）*"
+          }
         }
       ]
     },
@@ -3860,6 +4079,20 @@
           "projects": [
             "flycast"
           ]
+        },
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "provenance",
+            "ifly"
+          ],
+          "description": {
+            "en": "{1}; *{2} (Flycast-based iOS beta)*",
+            "zh": "{1}；*{2}（基于 Flycast 的 iOS 测试版）*"
+          }
         }
       ]
     },
@@ -3969,6 +4202,882 @@
           "projects": [
             "wasmtime"
           ]
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "NES / Famicom",
+        "zh": "NES / 红白机"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "delta",
+            "provenance",
+            "folium"
+          ],
+          "description": {
+            "en": "{1}, {2}, {3}, {4}",
+            "zh": "{1}、{2}、{3}、{4}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "SNES / Super Famicom",
+        "zh": "SNES / 超级任天堂"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "delta",
+            "provenance",
+            "folium"
+          ],
+          "description": {
+            "en": "{1}, {2}, {3}, {4}",
+            "zh": "{1}、{2}、{3}、{4}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Virtual Boy",
+        "zh": "Virtual Boy"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Pokémon mini",
+        "zh": "Pokémon mini"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Sega Master System / Game Gear",
+        "zh": "世嘉 Master System / Game Gear"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Sega Genesis / Mega Drive",
+        "zh": "世嘉 Genesis / Mega Drive"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "delta",
+            "provenance",
+            "folium"
+          ],
+          "description": {
+            "en": "{1}, {2}, {3}, {4}",
+            "zh": "{1}、{2}、{3}、{4}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Sega CD / 32X",
+        "zh": "世嘉 CD / 32X"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Sega Saturn",
+        "zh": "世嘉土星"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Sega SG-1000",
+        "zh": "世嘉 SG-1000"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "PlayStation Portable",
+        "zh": "PSP"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "ppsspp",
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}, {3}",
+            "zh": "{1}、{2}、{3}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Arcade",
+        "zh": "街机"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "mame4ios",
+            "retroarch"
+          ],
+          "description": {
+            "en": "{1} (MAME); {2} (available arcade cores)",
+            "zh": "{1}（MAME）；{2}（已收录的街机核心）"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Sega NAOMI / Atomiswave",
+        "zh": "世嘉 NAOMI / Atomiswave"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "ifly"
+          ],
+          "description": {
+            "en": "*{1} (beta)*",
+            "zh": "*{1}（测试版）*"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Atari 2600 / 5200 / 7800",
+        "zh": "Atari 2600 / 5200 / 7800"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Atari Jaguar",
+        "zh": "Atari Jaguar"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Atari Lynx",
+        "zh": "Atari Lynx"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Atari 8-bit computers",
+        "zh": "Atari 8 位电脑"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Neo Geo / Neo Geo CD",
+        "zh": "Neo Geo / Neo Geo CD"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}; {2} (Neo Geo only)",
+            "zh": "{1}；{2}（Neo Geo，不含 CD）"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Neo Geo Pocket / Color",
+        "zh": "Neo Geo Pocket / Color"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "WonderSwan / Color",
+        "zh": "WonderSwan / Color"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance",
+            "folium"
+          ],
+          "description": {
+            "en": "{1}, {2}, {3}",
+            "zh": "{1}、{2}、{3}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "ColecoVision",
+        "zh": "ColecoVision"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance",
+            "folium"
+          ],
+          "description": {
+            "en": "{1}, {2}, {3}",
+            "zh": "{1}、{2}、{3}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Intellivision",
+        "zh": "Intellivision"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Vectrex",
+        "zh": "Vectrex"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "PC Engine / TurboGrafx",
+        "zh": "PC Engine / TurboGrafx"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1} and {2} (including documented CD / SuperGrafx cores)",
+            "zh": "{1}、{2}（含所列 CD / SuperGrafx 核心）"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "PC-FX",
+        "zh": "PC-FX"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "NEC PC-98",
+        "zh": "NEC PC-98"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "MSX",
+        "zh": "MSX"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Amiga",
+        "zh": "Amiga"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Commodore 64 and 8-bit relatives",
+        "zh": "Commodore 64 等 8 位电脑"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "ZX Spectrum",
+        "zh": "ZX Spectrum"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Sharp X68000",
+        "zh": "Sharp X68000"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Panasonic 3DO",
+        "zh": "Panasonic 3DO"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Philips CD-i",
+        "zh": "Philips CD-i"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Magnavox Odyssey²",
+        "zh": "Magnavox Odyssey²"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "BBC Micro",
+        "zh": "BBC Micro"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Amstrad CPC / GX4000",
+        "zh": "Amstrad CPC / GX4000"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Enterprise 128",
+        "zh": "Enterprise 128"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Watara Supervision",
+        "zh": "Watara Supervision"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch",
+            "provenance"
+          ],
+          "description": {
+            "en": "{1}, {2}",
+            "zh": "{1}、{2}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Fairchild Channel F",
+        "zh": "Fairchild Channel F"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Palm OS",
+        "zh": "Palm OS"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "retroarch"
+          ],
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Classic adventure-game engines",
+        "zh": "经典冒险游戏引擎"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iOS / iPadOS",
+            "zh": "iOS / iPadOS"
+          },
+          "projects": [
+            "scummvm",
+            "retroarch"
+          ],
+          "description": {
+            "en": "{1}; {2} (ScummVM core; supported games only)",
+            "zh": "{1}；{2}（ScummVM 核心；仅支持列表中的游戏）"
+          }
         }
       ]
     }
@@ -4794,126 +5903,6 @@
             "nxnative",
             "nx2apple",
             "macnativegames"
-          ]
-        }
-      ]
-    },
-    {
-      "label": {
-        "en": "iOS / iPadOS",
-        "zh": "iOS / iPadOS"
-      },
-      "groups": [
-        {
-          "label": {
-            "en": "macOS",
-            "zh": "macOS"
-          },
-          "description": {
-            "en": "*{1} (full system)*",
-            "zh": "*{1}（完整系统）*"
-          },
-          "projects": [
-            "henge"
-          ]
-        },
-        {
-          "label": {
-            "en": "Linux",
-            "zh": "Linux"
-          },
-          "description": {
-            "en": "{1}, {2}, {3}",
-            "zh": "{1}、{2}、{3}"
-          },
-          "projects": [
-            "ish",
-            "utm",
-            "linpad-os"
-          ]
-        },
-        {
-          "label": {
-            "en": "Retro consoles / GBA / N64 / DS",
-            "zh": "经典主机 / GBA / N64 / DS"
-          },
-          "description": {
-            "en": "{1}, {2}",
-            "zh": "{1}、{2}"
-          },
-          "projects": [
-            "retroarch",
-            "delta"
-          ]
-        },
-        {
-          "label": {
-            "en": "Android games",
-            "zh": "Android 游戏"
-          },
-          "description": {
-            "en": "{1}",
-            "zh": "{1}"
-          },
-          "projects": [
-            "husk"
-          ]
-        },
-        {
-          "label": {
-            "en": "PS4 (experimental)",
-            "zh": "PS4（实验性）"
-          },
-          "description": {
-            "en": "*{1}*",
-            "zh": "*{1}*"
-          },
-          "projects": [
-            "husk"
-          ]
-        },
-        {
-          "label": {
-            "en": "Switch",
-            "zh": "Switch"
-          },
-          "description": {
-            "en": "{1}, {2}, {3}, {4}, *{5}*",
-            "zh": "{1}、{2}、{3}、{4}、*{5}*"
-          },
-          "projects": [
-            "nxnative",
-            "nx2apple",
-            "touchable",
-            "macnativegames",
-            "s2arm"
-          ]
-        },
-        {
-          "label": {
-            "en": "Switch 2",
-            "zh": "Switch 2"
-          },
-          "description": {
-            "en": "*{1} (Ocarina of Time and Donkey Kong Bananza, iPhone)*, *{2} (selected iPhone/iPad reports)*",
-            "zh": "*{1}（时之笛、咚奇刚 蕉力全开，iPhone）*、*{2}（部分 iPhone/iPad 实测）*"
-          },
-          "projects": [
-            "s2arm",
-            "nx2apple"
-          ]
-        },
-        {
-          "label": {
-            "en": "PS3 (one title)",
-            "zh": "PS3（仅单作）"
-          },
-          "description": {
-            "en": "*{1|Bakugan Recomp}*",
-            "zh": "*{1|Bakugan Recomp}*"
-          },
-          "projects": [
-            "bakugan-battle-brawlers-ios-recomp"
           ]
         }
       ]
@@ -6586,6 +7575,26 @@
         "repo": "ly05010419/MacNativeGames",
         "stars": 8785,
         "lastCommit": "2026-12-21T11:27:50Z"
+      },
+      "provenance": {
+        "repo": "Provenance-Emu/Provenance",
+        "stars": 6444,
+        "lastCommit": "2026-12-21T09:24:33Z"
+      },
+      "dolphinios": {
+        "repo": "OatmealDome/dolphin-ios",
+        "stars": 609,
+        "lastCommit": "2026-06-19T23:29:15Z"
+      },
+      "play-ps2": {
+        "repo": "jpd002/Play-",
+        "stars": 2747,
+        "lastCommit": "2026-12-17T21:19:55Z"
+      },
+      "mame4ios": {
+        "repo": "yoshisuga/MAME4iOS",
+        "stars": 781,
+        "lastCommit": "2026-08-07T22:09:15Z"
       }
     }
   }

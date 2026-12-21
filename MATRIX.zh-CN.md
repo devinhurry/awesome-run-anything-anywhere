@@ -23,11 +23,12 @@
 | Linux x86/x64 | SteamOS | 原生 |
 | Linux arm64 | Windows | [WSL](README.zh-CN.md#wsl) |
 | Linux arm64 | macOS | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[steamac](README.zh-CN.md#steamac)（SteamOS） |
-| Linux arm64 | iOS | [UTM](README.zh-CN.md#utm)、[LinPad OS](README.zh-CN.md#linpad-os) |
+| Linux arm64 | iOS | [UTM](README.zh-CN.md#utm) |
 | Linux arm64 | Android | [DroidDeck](README.zh-CN.md#droiddeck) |
 | Linux arm64 | Switch | [Lakka](README.zh-CN.md#lakka) |
 | Linux arm64 | PS5 | [ps5-linux](README.zh-CN.md#ps5-linux) |
 | Linux arm64 | SteamOS | — |
+| Linux arm64 | iPad | *[LinPad OS](README.zh-CN.md#linpad-os)（仅 iPadOS，预发布）* |
 | SteamOS | Windows | *[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)* |
 | SteamOS | Linux | *[QEMU](README.zh-CN.md#qemu)* |
 | SteamOS | SteamOS | 原生 |
@@ -55,28 +56,31 @@
 | DOS / Windows 3.x–9x | Windows / Linux / macOS | [DOSBox-X](README.zh-CN.md#dosbox-x) |
 | DOS / Windows 3.x–9x | 浏览器 | [v86](README.zh-CN.md#v86)、[JSLinux](README.zh-CN.md#jslinux) |
 | DOS / Windows 3.x–9x | SteamOS | [DOSBox-X](README.zh-CN.md#dosbox-x) |
+| DOS / Windows 3.x–9x | iOS / iPadOS | *[UTM SE](README.zh-CN.md#utm)（DOS 整机模拟）*；[RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)（仅 DOS） |
 | GB / GBC / GBA | Windows / Linux / macOS | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
 | GB / GBC / GBA | Android | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
-| GB / GBC / GBA | iOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
+| GB / GBC / GBA | iOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
 | GB / GBC / GBA | Switch | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
 | GB / GBC / GBA | PS5 | [PS5 RetroArch](README.zh-CN.md#ps5-retroarch) |
 | GB / GBC / GBA | SteamOS | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
 | Nintendo DS | Windows / Linux / macOS | [melonDS](README.zh-CN.md#melonds)、[RetroArch](README.zh-CN.md#retroarch) |
 | Nintendo DS | Android | [melonDS](README.zh-CN.md#melonds)、[RetroArch](README.zh-CN.md#retroarch) |
-| Nintendo DS | iOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
+| Nintendo DS | iOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
 | Nintendo DS | Switch | [RetroArch](README.zh-CN.md#retroarch) |
 | Nintendo DS | SteamOS | [melonDS](README.zh-CN.md#melonds)、[RetroArch](README.zh-CN.md#retroarch) |
 | Nintendo 3DS | Windows / Linux / macOS / Android | [Azahar](README.zh-CN.md#azahar) |
 | Nintendo 3DS | SteamOS | [Azahar](README.zh-CN.md#azahar) |
+| Nintendo 3DS | iOS / iPadOS | [Folium](README.zh-CN.md#folium)；[Provenance](README.zh-CN.md#provenance)（已列出 3DS 核心，受构建和机型限制） |
 | Nintendo 64 | Windows / Linux / macOS | [RetroArch](README.zh-CN.md#retroarch) |
 | Nintendo 64 | Android | [RetroArch](README.zh-CN.md#retroarch) |
-| Nintendo 64 | iOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
+| Nintendo 64 | iOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance) |
 | Nintendo 64 | Switch | [RetroArch](README.zh-CN.md#retroarch) |
 | Nintendo 64 | Windows / Linux / macOS（原生移植） | [N64Recomp](README.zh-CN.md#n64recomp)、[Zelda64Recomp](README.zh-CN.md#zelda64recomp) |
 | Nintendo 64 | SteamOS | [RetroArch](README.zh-CN.md#retroarch)、[Zelda64Recomp](README.zh-CN.md#zelda64recomp) |
 | GameCube / Wii | Windows / Linux / macOS | [Dolphin](README.zh-CN.md#dolphin) |
 | GameCube / Wii | Android | [Dolphin](README.zh-CN.md#dolphin) |
 | GameCube / Wii | SteamOS | [Dolphin](README.zh-CN.md#dolphin) |
+| GameCube / Wii | iOS / iPadOS | *[DolphiniOS](README.zh-CN.md#dolphinios)（依赖 JIT 的测试版）* |
 | Wii U | Windows / Linux | [Cemu](README.zh-CN.md#cemu) |
 | Wii U | macOS | [Cemu](README.zh-CN.md#cemu)（实验性） |
 | Wii U | SteamOS | [Cemu](README.zh-CN.md#cemu) |
@@ -95,6 +99,7 @@
 | PS1 / PS2 | Android | [NetherSX2-classic](README.zh-CN.md#nethersx2-classic)、[RetroArch](README.zh-CN.md#retroarch)（PS1） |
 | PS1 / PS2 | PS5 | [PS5 RetroArch](README.zh-CN.md#ps5-retroarch) |
 | PS1 / PS2 | SteamOS | [DuckStation](README.zh-CN.md#duckstation)、[PCSX2](README.zh-CN.md#pcsx2)、[RetroArch](README.zh-CN.md#retroarch) |
+| PS1 / PS2 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium)（仅 PS1）；*[Play!](README.zh-CN.md#play)（PS2，依赖 JIT，非 App Store 发行）* |
 | PS3 | Windows / Linux / macOS | [RPCS3](README.zh-CN.md#rpcs3) |
 | PS3 | iOS / iPadOS（仅单作） | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
 | PS3 | SteamOS | [RPCS3](README.zh-CN.md#rpcs3) |
@@ -107,6 +112,7 @@
 | PlayStation Vita | SteamOS | [Vita3K](README.zh-CN.md#vita3k) |
 | Sega Dreamcast | Windows / Linux / macOS / Android / Switch / Xbox | [Flycast](README.zh-CN.md#flycast) |
 | Sega Dreamcast | SteamOS | [Flycast](README.zh-CN.md#flycast) |
+| Sega Dreamcast | iOS / iPadOS | [Provenance](README.zh-CN.md#provenance)；*[iFly](README.zh-CN.md#ifly)（基于 Flycast 的 iOS 测试版）* |
 | Xbox / Xbox 360 | Windows / Linux / macOS | [xemu](README.zh-CN.md#xemu) |
 | Xbox / Xbox 360 | Windows / Linux | [Xenia](README.zh-CN.md#xenia) |
 | Xbox / Xbox 360 | Windows / Linux（原生移植） | [XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
@@ -114,6 +120,46 @@
 | WebAssembly | Windows / Linux / macOS | [Wasmtime](README.zh-CN.md#wasmtime) |
 | WebAssembly | 浏览器 | 原生 |
 | WebAssembly | SteamOS | [Wasmtime](README.zh-CN.md#wasmtime) |
+| NES / 红白机 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| SNES / 超级任天堂 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| Virtual Boy | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Pokémon mini | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| 世嘉 Master System / Game Gear | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| 世嘉 Genesis / Mega Drive | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| 世嘉 CD / 32X | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| 世嘉土星 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| 世嘉 SG-1000 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| PSP | iOS / iPadOS | [PPSSPP](README.zh-CN.md#ppsspp)、[RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| 街机 | iOS / iPadOS | [MAME4iOS](README.zh-CN.md#mame4ios)（MAME）；[RetroArch](README.zh-CN.md#retroarch)（已收录的街机核心） |
+| 世嘉 NAOMI / Atomiswave | iOS / iPadOS | *[iFly](README.zh-CN.md#ifly)（测试版）* |
+| Atari 2600 / 5200 / 7800 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Atari Jaguar | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Atari Lynx | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Atari 8 位电脑 | iOS / iPadOS | [Provenance](README.zh-CN.md#provenance) |
+| Neo Geo / Neo Geo CD | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)；[Provenance](README.zh-CN.md#provenance)（Neo Geo，不含 CD） |
+| Neo Geo Pocket / Color | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| WonderSwan / Color | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| ColecoVision | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| Intellivision | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Vectrex | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| PC Engine / TurboGrafx | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)（含所列 CD / SuperGrafx 核心） |
+| PC-FX | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| NEC PC-98 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| MSX | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
+| Amiga | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
+| Commodore 64 等 8 位电脑 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
+| ZX Spectrum | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Sharp X68000 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
+| Panasonic 3DO | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Philips CD-i | iOS / iPadOS | [Provenance](README.zh-CN.md#provenance) |
+| Magnavox Odyssey² | iOS / iPadOS | [Provenance](README.zh-CN.md#provenance) |
+| BBC Micro | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
+| Amstrad CPC / GX4000 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
+| Enterprise 128 | iOS / iPadOS | [Provenance](README.zh-CN.md#provenance) |
+| Watara Supervision | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Fairchild Channel F | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
+| Palm OS | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
+| 经典冒险游戏引擎 | iOS / iPadOS | [ScummVM](README.zh-CN.md#scummvm)；[RetroArch](README.zh-CN.md#retroarch)（ScummVM 核心；仅支持列表中的游戏） |
 
 ## 按目标平台
 
@@ -174,11 +220,11 @@
 | SteamOS | Xbox / Xbox 360 | [xemu](README.zh-CN.md#xemu)、[Xenia](README.zh-CN.md#xenia)、[XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
 | SteamOS | WebAssembly | [Wasmtime](README.zh-CN.md#wasmtime) |
 | iOS | Linux x86/x64 | [iSH](README.zh-CN.md#ish)、[UTM](README.zh-CN.md#utm) |
-| iOS | Linux arm64 | [UTM](README.zh-CN.md#utm)、[LinPad OS](README.zh-CN.md#linpad-os) |
+| iOS | Linux arm64 | [UTM](README.zh-CN.md#utm) |
 | iOS | iOS 应用（早期） | 原生（仅旧应用） |
-| iOS | GB / GBC / GBA | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
-| iOS | Nintendo DS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
-| iOS | Nintendo 64 | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
+| iOS | GB / GBC / GBA | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| iOS | Nintendo DS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| iOS | Nintendo 64 | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance) |
 | Switch | Linux x86/x64 | [Lakka](README.zh-CN.md#lakka) |
 | Switch | Linux arm64 | [Lakka](README.zh-CN.md#lakka) |
 | Switch | Android | Switchroot Android（无独立条目） |
@@ -191,10 +237,57 @@
 | PS5 | GB / GBC / GBA | [PS5 RetroArch](README.zh-CN.md#ps5-retroarch) |
 | PS5 | Switch 1 | [ProsperoEden](README.zh-CN.md#prosperoeden) |
 | PS5 | PS1 / PS2 | [PS5 RetroArch](README.zh-CN.md#ps5-retroarch) |
+| iPad | Linux arm64 | *[LinPad OS](README.zh-CN.md#linpad-os)（仅 iPadOS，预发布）* |
+| iPad | Switch 2 | *[NX2Apple](README.zh-CN.md#nx2apple)（咚奇刚 蕉力全开）* |
 | Android（alioth） | SteamOS | *[SteamOSforAlioth](README.zh-CN.md#steamosforalioth)* |
 | iOS / iPadOS | macOS | *[Henge](README.zh-CN.md#henge)（完整 macOS Guest）* |
 | iOS / iPadOS | iOS 应用（现代） | 原生 |
 | iOS / iPadOS | Android | [Husk](README.zh-CN.md#husk) |
+| iOS / iPadOS | DOS / Windows 3.x–9x | *[UTM SE](README.zh-CN.md#utm)（DOS 整机模拟）*；[RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)（仅 DOS） |
+| iOS / iPadOS | Nintendo 3DS | [Folium](README.zh-CN.md#folium)；[Provenance](README.zh-CN.md#provenance)（已列出 3DS 核心，受构建和机型限制） |
+| iOS / iPadOS | GameCube / Wii | *[DolphiniOS](README.zh-CN.md#dolphinios)（依赖 JIT 的测试版）* |
+| iOS / iPadOS | PS1 / PS2 | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium)（仅 PS1）；*[Play!](README.zh-CN.md#play)（PS2，依赖 JIT，非 App Store 发行）* |
+| iOS / iPadOS | Sega Dreamcast | [Provenance](README.zh-CN.md#provenance)；*[iFly](README.zh-CN.md#ifly)（基于 Flycast 的 iOS 测试版）* |
+| iOS / iPadOS | NES / 红白机 | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| iOS / iPadOS | SNES / 超级任天堂 | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| iOS / iPadOS | Virtual Boy | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | Pokémon mini | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | 世嘉 Master System / Game Gear | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | 世嘉 Genesis / Mega Drive | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| iOS / iPadOS | 世嘉 CD / 32X | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | 世嘉土星 | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | 世嘉 SG-1000 | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | PSP | [PPSSPP](README.zh-CN.md#ppsspp)、[RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | 街机 | [MAME4iOS](README.zh-CN.md#mame4ios)（MAME）；[RetroArch](README.zh-CN.md#retroarch)（已收录的街机核心） |
+| iOS / iPadOS | 世嘉 NAOMI / Atomiswave | *[iFly](README.zh-CN.md#ifly)（测试版）* |
+| iOS / iPadOS | Atari 2600 / 5200 / 7800 | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | Atari Jaguar | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | Atari Lynx | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | Atari 8 位电脑 | [Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | Neo Geo / Neo Geo CD | [RetroArch](README.zh-CN.md#retroarch)；[Provenance](README.zh-CN.md#provenance)（Neo Geo，不含 CD） |
+| iOS / iPadOS | Neo Geo Pocket / Color | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | WonderSwan / Color | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| iOS / iPadOS | ColecoVision | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| iOS / iPadOS | Intellivision | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | Vectrex | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | PC Engine / TurboGrafx | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)（含所列 CD / SuperGrafx 核心） |
+| iOS / iPadOS | PC-FX | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | NEC PC-98 | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | MSX | [RetroArch](README.zh-CN.md#retroarch) |
+| iOS / iPadOS | Amiga | [RetroArch](README.zh-CN.md#retroarch) |
+| iOS / iPadOS | Commodore 64 等 8 位电脑 | [RetroArch](README.zh-CN.md#retroarch) |
+| iOS / iPadOS | ZX Spectrum | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | Sharp X68000 | [RetroArch](README.zh-CN.md#retroarch) |
+| iOS / iPadOS | Panasonic 3DO | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | Philips CD-i | [Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | Magnavox Odyssey² | [Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | BBC Micro | [RetroArch](README.zh-CN.md#retroarch) |
+| iOS / iPadOS | Amstrad CPC / GX4000 | [RetroArch](README.zh-CN.md#retroarch) |
+| iOS / iPadOS | Enterprise 128 | [Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | Watara Supervision | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| iOS / iPadOS | Fairchild Channel F | [RetroArch](README.zh-CN.md#retroarch) |
+| iOS / iPadOS | Palm OS | [RetroArch](README.zh-CN.md#retroarch) |
+| iOS / iPadOS | 经典冒险游戏引擎 | [ScummVM](README.zh-CN.md#scummvm)；[RetroArch](README.zh-CN.md#retroarch)（ScummVM 核心；仅支持列表中的游戏） |
 | PS Vita（自制软件，仅单作） | macOS | *[mina-recomp](README.zh-CN.md#mina-recomp)* |
 | OPPO Pad Mini (OPD2515) | macOS | *[OPPO Pad Mini macOS](README.zh-CN.md#oppo-pad-mini-macos)* |
 | Windows / macOS / Android / Linux | iOS 应用（早期） | [touchHLE](README.zh-CN.md#touchhle) |
@@ -220,7 +313,6 @@
 | iPhone / iPad | Switch 1 | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[Touchable](README.zh-CN.md#touchable)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
 | Windows / Linux / SteamOS | Switch 2 | *[Hookshot](README.zh-CN.md#hookshot)（时之笛原生移植）* |
 | iPhone | Switch 2 | *[S2Arm](README.zh-CN.md#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](README.zh-CN.md#nx2apple)（部分作品）* |
-| iPad | Switch 2 | *[NX2Apple](README.zh-CN.md#nx2apple)（咚奇刚 蕉力全开）* |
 | iOS / Switch（PS1） | PS1 / PS2 | [RetroArch](README.zh-CN.md#retroarch) |
 | iOS / iPadOS（仅单作） | PS3 | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
 | iOS / iPadOS（实验性） | PS4 | *[Husk](README.zh-CN.md#husk)* |

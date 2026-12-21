@@ -139,7 +139,7 @@
 | --- | --- |
 | Windows x86/x64 | **Windows：** 原生；Arm 上使用 [Windows on Arm 模拟](#windows-on-arm-x86x64-模拟)<br>**Linux：** [Wine](#wine)、[Proton](#proton)、[CrossOver](#crossover)、[Hangover](#hangover)、[FEX](#fex)、[Box64](#box64)<br>**macOS：** [CrossOver](#crossover)、[Wine](#wine)、[Game Porting Toolkit](#game-porting-toolkit)、[Rosetta 2](#rosetta-2)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）<br>**Android：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)<br>**浏览器：** [v86](#v86)、[CheerpX](#cheerpx)、[JSLinux](#jslinux)<br>**SteamOS：** [Proton](#proton)、[Wine](#wine) |
 | Linux x86/x64 | **Windows：** [WSL](#wsl)、[VirtualBox](#virtualbox)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（游戏经 FEX）<br>**iOS：** [iSH](#ish)、[UTM](#utm)<br>**Android：** [DroidDeck](#droiddeck)<br>**浏览器：** [v86](#v86)、[JSLinux](#jslinux)、[CheerpX](#cheerpx)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** 原生 |
-| Linux arm64 | **Windows：** [WSL](#wsl)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[steamac](#steamac)（SteamOS）<br>**iOS：** [UTM](#utm)、[LinPad OS](#linpad-os)<br>**Android：** [DroidDeck](#droiddeck)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** — |
+| Linux arm64 | **Windows：** [WSL](#wsl)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[steamac](#steamac)（SteamOS）<br>**iOS：** [UTM](#utm)<br>**Android：** [DroidDeck](#droiddeck)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** —<br>**iPad：** *[LinPad OS](#linpad-os)（仅 iPadOS，预发布）* |
 | SteamOS | **Windows：** *[VirtualBox](#virtualbox)、[QEMU](#qemu)*<br>**Linux：** *[QEMU](#qemu)*<br>**SteamOS：** 原生<br>**macOS：** [steamac](#steamac)（ARM64）、*[UTM](#utm)、[QEMU](#qemu)*<br>**Android（alioth）：** *[SteamOSforAlioth](#steamosforalioth)* |
 | macOS | **macOS：** 原生；Intel 应用经 [Rosetta 2](#rosetta-2)<br>**Linux：** [Darling](#darling)<br>**iOS / iPadOS：** *[Henge](#henge)（完整 macOS Guest）*<br>**SteamOS：** —<br>**PS Vita（自制软件，仅单作）：** *[mina-recomp](#mina-recomp)*<br>**OPPO Pad Mini (OPD2515)：** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos)* |
 | iOS 应用（早期） | **Windows / macOS / Android / Linux：** [touchHLE](#touchhle)<br>**iOS：** 原生（仅旧应用）<br>**SteamOS：** — |
@@ -147,23 +147,63 @@
 | iOS 系统（虚拟 iPhone） | **macOS（Apple silicon）：** *[vphone-aio](#vphone-aio)* |
 | Android | **Linux：** [Waydroid](#waydroid)、[redroid](#redroid)、[libhybris](#libhybris)、*[apksim](#apksim)（Docker 无界面 UI 测试）*<br>**macOS：** [Mac.apk](#macapk)、[UTM](#utm)、*[apksim](#apksim)（Apple 芯片）*<br>**iOS / iPadOS：** [Husk](#husk)<br>**Switch：** Switchroot Android（无独立条目）<br>**PS5：** *[Hydroid](#hydroid)（arm64 游戏）*<br>**SteamOS：** *[Waydroid](#waydroid)（通过 Distrobox）*<br>**浏览器：** *[wasmdroid](#wasmdroid)* |
 | 微信小程序 | 无当前可用路线；[wxa-runner](#wxa-runner) 已下线。 |
-| DOS / Windows 3.x–9x | **Windows / Linux / macOS：** [DOSBox-X](#dosbox-x)<br>**浏览器：** [v86](#v86)、[JSLinux](#jslinux)<br>**SteamOS：** [DOSBox-X](#dosbox-x) |
-| GB / GBC / GBA | **Windows / Linux / macOS：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**Android：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**iOS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Switch：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**PS5：** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS：** [mGBA](#mgba)、[RetroArch](#retroarch) |
-| Nintendo DS | **Windows / Linux / macOS：** [melonDS](#melonds)、[RetroArch](#retroarch)<br>**Android：** [melonDS](#melonds)、[RetroArch](#retroarch)<br>**iOS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Switch：** [RetroArch](#retroarch)<br>**SteamOS：** [melonDS](#melonds)、[RetroArch](#retroarch) |
-| Nintendo 3DS | **Windows / Linux / macOS / Android：** [Azahar](#azahar)<br>**SteamOS：** [Azahar](#azahar) |
-| Nintendo 64 | **Windows / Linux / macOS：** [RetroArch](#retroarch)<br>**Android：** [RetroArch](#retroarch)<br>**iOS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Switch：** [RetroArch](#retroarch)<br>**Windows / Linux / macOS（原生移植）：** [N64Recomp](#n64recomp)、[Zelda64Recomp](#zelda64recomp)<br>**SteamOS：** [RetroArch](#retroarch)、[Zelda64Recomp](#zelda64recomp) |
-| GameCube / Wii | **Windows / Linux / macOS：** [Dolphin](#dolphin)<br>**Android：** [Dolphin](#dolphin)<br>**SteamOS：** [Dolphin](#dolphin) |
+| DOS / Windows 3.x–9x | **Windows / Linux / macOS：** [DOSBox-X](#dosbox-x)<br>**浏览器：** [v86](#v86)、[JSLinux](#jslinux)<br>**SteamOS：** [DOSBox-X](#dosbox-x)<br>**iOS / iPadOS：** *[UTM SE](#utm)（DOS 整机模拟）*；[RetroArch](#retroarch)、[Provenance](#provenance)（仅 DOS） |
+| GB / GBC / GBA | **Windows / Linux / macOS：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**Android：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**iOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium)<br>**Switch：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**PS5：** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS：** [mGBA](#mgba)、[RetroArch](#retroarch) |
+| Nintendo DS | **Windows / Linux / macOS：** [melonDS](#melonds)、[RetroArch](#retroarch)<br>**Android：** [melonDS](#melonds)、[RetroArch](#retroarch)<br>**iOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium)<br>**Switch：** [RetroArch](#retroarch)<br>**SteamOS：** [melonDS](#melonds)、[RetroArch](#retroarch) |
+| Nintendo 3DS | **Windows / Linux / macOS / Android：** [Azahar](#azahar)<br>**SteamOS：** [Azahar](#azahar)<br>**iOS / iPadOS：** [Folium](#folium)；[Provenance](#provenance)（已列出 3DS 核心，受构建和机型限制） |
+| Nintendo 64 | **Windows / Linux / macOS：** [RetroArch](#retroarch)<br>**Android：** [RetroArch](#retroarch)<br>**iOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)<br>**Switch：** [RetroArch](#retroarch)<br>**Windows / Linux / macOS（原生移植）：** [N64Recomp](#n64recomp)、[Zelda64Recomp](#zelda64recomp)<br>**SteamOS：** [RetroArch](#retroarch)、[Zelda64Recomp](#zelda64recomp) |
+| GameCube / Wii | **Windows / Linux / macOS：** [Dolphin](#dolphin)<br>**Android：** [Dolphin](#dolphin)<br>**SteamOS：** [Dolphin](#dolphin)<br>**iOS / iPadOS：** *[DolphiniOS](#dolphinios)（依赖 JIT 的测试版）* |
 | Wii U | **Windows / Linux：** [Cemu](#cemu)<br>**macOS：** [Cemu](#cemu)（实验性）<br>**SteamOS：** [Cemu](#cemu) |
 | Switch 1 | **Windows / Linux：** [Ryujinx](#ryujinx)、[Eden](#eden)、*[SavageWindRecomp](#savagewindrecomp)（BOTW）*<br>**macOS：** [Ryujinx](#ryujinx)、[Eden](#eden)、[nxnative](#nxnative)、[NX2Apple](#nx2apple)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**Android：** [Eden](#eden)<br>**iPhone / iPad：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**PS5：** [ProsperoEden](#prosperoeden)<br>**SteamOS：** [Ryujinx](#ryujinx)、[Eden](#eden) |
 | Switch 2 | **Windows / Linux / SteamOS：** *[Hookshot](#hookshot)（时之笛原生移植）*<br>**iPhone：** *[S2Arm](#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](#nx2apple)（部分作品）*<br>**macOS：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（部分作品，实验性）*<br>**iPad：** *[NX2Apple](#nx2apple)（咚奇刚 蕉力全开）* |
-| PS1 / PS2 | **Windows / Linux / macOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / Switch（PS1）：** [RetroArch](#retroarch)<br>**Android：** [NetherSX2-classic](#nethersx2-classic)、[RetroArch](#retroarch)（PS1）<br>**PS5：** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch) |
+| PS1 / PS2 | **Windows / Linux / macOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / Switch（PS1）：** [RetroArch](#retroarch)<br>**Android：** [NetherSX2-classic](#nethersx2-classic)、[RetroArch](#retroarch)（PS1）<br>**PS5：** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium)（仅 PS1）；*[Play!](#play)（PS2，依赖 JIT，非 App Store 发行）* |
 | PS3 | **Windows / Linux / macOS：** [RPCS3](#rpcs3)<br>**iOS / iPadOS（仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS：** [RPCS3](#rpcs3) |
 | PS4 | **Windows / Linux / macOS：** [shadPS4](#shadps4)<br>**iOS / iPadOS（实验性）：** *[Husk](#husk)*<br>**SteamOS：** [shadPS4](#shadps4) |
 | PS5 | **Windows / Linux / macOS：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)（实验性）<br>**SteamOS：** *[KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)* |
 | PlayStation Vita | **Windows / Linux / macOS / Android：** [Vita3K](#vita3k)<br>**SteamOS：** [Vita3K](#vita3k) |
-| Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox：** [Flycast](#flycast)<br>**SteamOS：** [Flycast](#flycast) |
+| Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox：** [Flycast](#flycast)<br>**SteamOS：** [Flycast](#flycast)<br>**iOS / iPadOS：** [Provenance](#provenance)；*[iFly](#ifly)（基于 Flycast 的 iOS 测试版）* |
 | Xbox / Xbox 360 | **Windows / Linux / macOS：** [xemu](#xemu)<br>**Windows / Linux：** [Xenia](#xenia)<br>**Windows / Linux（原生移植）：** [XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**SteamOS：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp) |
 | WebAssembly | **Windows / Linux / macOS：** [Wasmtime](#wasmtime)<br>**浏览器：** 原生<br>**SteamOS：** [Wasmtime](#wasmtime) |
+| NES / 红白机 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium) |
+| SNES / 超级任天堂 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium) |
+| Virtual Boy | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| Pokémon mini | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| 世嘉 Master System / Game Gear | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| 世嘉 Genesis / Mega Drive | **iOS / iPadOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium) |
+| 世嘉 CD / 32X | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| 世嘉土星 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| 世嘉 SG-1000 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| PSP | **iOS / iPadOS：** [PPSSPP](#ppsspp)、[RetroArch](#retroarch)、[Provenance](#provenance) |
+| 街机 | **iOS / iPadOS：** [MAME4iOS](#mame4ios)（MAME）；[RetroArch](#retroarch)（已收录的街机核心） |
+| 世嘉 NAOMI / Atomiswave | **iOS / iPadOS：** *[iFly](#ifly)（测试版）* |
+| Atari 2600 / 5200 / 7800 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| Atari Jaguar | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| Atari Lynx | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| Atari 8 位电脑 | **iOS / iPadOS：** [Provenance](#provenance) |
+| Neo Geo / Neo Geo CD | **iOS / iPadOS：** [RetroArch](#retroarch)；[Provenance](#provenance)（Neo Geo，不含 CD） |
+| Neo Geo Pocket / Color | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| WonderSwan / Color | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium) |
+| ColecoVision | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium) |
+| Intellivision | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| Vectrex | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| PC Engine / TurboGrafx | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)（含所列 CD / SuperGrafx 核心） |
+| PC-FX | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| NEC PC-98 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| MSX | **iOS / iPadOS：** [RetroArch](#retroarch) |
+| Amiga | **iOS / iPadOS：** [RetroArch](#retroarch) |
+| Commodore 64 等 8 位电脑 | **iOS / iPadOS：** [RetroArch](#retroarch) |
+| ZX Spectrum | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| Sharp X68000 | **iOS / iPadOS：** [RetroArch](#retroarch) |
+| Panasonic 3DO | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| Philips CD-i | **iOS / iPadOS：** [Provenance](#provenance) |
+| Magnavox Odyssey² | **iOS / iPadOS：** [Provenance](#provenance) |
+| BBC Micro | **iOS / iPadOS：** [RetroArch](#retroarch) |
+| Amstrad CPC / GX4000 | **iOS / iPadOS：** [RetroArch](#retroarch) |
+| Enterprise 128 | **iOS / iPadOS：** [Provenance](#provenance) |
+| Watara Supervision | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| Fairchild Channel F | **iOS / iPadOS：** [RetroArch](#retroarch) |
+| Palm OS | **iOS / iPadOS：** [RetroArch](#retroarch) |
+| 经典冒险游戏引擎 | **iOS / iPadOS：** [ScummVM](#scummvm)；[RetroArch](#retroarch)（ScummVM 核心；仅支持列表中的游戏） |
 
 ## 按 Host 分类
 
@@ -179,7 +219,14 @@
 | Linux on Arm64 | **Windows：** [FEX](#fex)、[Box64](#box64)、[Box86](#box86)、[Hangover](#hangover)<br>**Linux：** 原生<br>**Android：** [Waydroid](#waydroid)、[redroid](#redroid)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[PPSSPP](#ppsspp)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden) |
 | SteamOS | **Linux：** 原生<br>**Windows：** [Proton](#proton)、[Wine](#wine)<br>**Android：** *[Waydroid](#waydroid)（通过 Distrobox）*<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)<br>**Switch 2：** *[Hookshot](#hookshot)（时之笛）*<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime) |
 | macOS | **Windows：** [CrossOver](#crossover)、[Game Porting Toolkit](#game-porting-toolkit)、[Wine](#wine)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）<br>**macOS：** 原生；Intel 应用经 [Rosetta 2](#rosetta-2)<br>**Linux：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（x86 游戏经 FEX）<br>**SteamOS：** [steamac](#steamac)（ARM64）<br>**iOS 应用：** [touchHLE](#touchhle)（早期应用）、[PlayCover](#playcover)（Apple silicon）<br>**iOS 系统：** *[vphone-aio](#vphone-aio)*（Apple silicon）<br>**Android：** [Mac.apk](#macapk)、[UTM](#utm)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、[nxnative](#nxnative)、[NX2Apple](#nx2apple)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime)<br>**Switch 2：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（部分作品，实验性）* |
-| iOS / iPadOS | **macOS：** *[Henge](#henge)（完整系统）*<br>**Linux：** [iSH](#ish)、[UTM](#utm)、[LinPad OS](#linpad-os)<br>**经典主机 / GBA / N64 / DS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Android 游戏：** [Husk](#husk)<br>**PS4（实验性）：** *[Husk](#husk)*<br>**Switch：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**Switch 2：** *[S2Arm](#s2arm)（时之笛、咚奇刚 蕉力全开，iPhone）*、*[NX2Apple](#nx2apple)（部分 iPhone/iPad 实测）*<br>**PS3（仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)* |
+| iOS | **Linux x86/x64：** [iSH](#ish)、[UTM](#utm)<br>**Linux arm64：** [UTM](#utm)<br>**GB / GBC / GBA：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium)<br>**Nintendo DS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium)<br>**Nintendo 64：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance) |
+| iPad | **Linux arm64：** *[LinPad OS](#linpad-os)（仅 iPadOS，预发布）*<br>**Switch 2：** *[NX2Apple](#nx2apple)（咚奇刚 蕉力全开）* |
+| iOS / iPadOS | **macOS：** *[Henge](#henge)（完整 macOS Guest）*<br>**Android：** [Husk](#husk)<br>**DOS / Windows 3.x–9x：** *[UTM SE](#utm)（DOS 整机模拟）*；[RetroArch](#retroarch)、[Provenance](#provenance)（仅 DOS）<br>**Nintendo 3DS：** [Folium](#folium)；[Provenance](#provenance)（已列出 3DS 核心，受构建和机型限制）<br>**GameCube / Wii：** *[DolphiniOS](#dolphinios)（依赖 JIT 的测试版）*<br>**PS1 / PS2：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium)（仅 PS1）；*[Play!](#play)（PS2，依赖 JIT，非 App Store 发行）*<br>**Sega Dreamcast：** [Provenance](#provenance)；*[iFly](#ifly)（基于 Flycast 的 iOS 测试版）*<br>**NES / 红白机：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium)<br>**SNES / 超级任天堂：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium)<br>**Virtual Boy：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**Pokémon mini：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**世嘉 Master System / Game Gear：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**世嘉 Genesis / Mega Drive：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium)<br>**世嘉 CD / 32X：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**世嘉土星：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**世嘉 SG-1000：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**PSP：** [PPSSPP](#ppsspp)、[RetroArch](#retroarch)、[Provenance](#provenance)<br>**街机：** [MAME4iOS](#mame4ios)（MAME）；[RetroArch](#retroarch)（已收录的街机核心）<br>**世嘉 NAOMI / Atomiswave：** *[iFly](#ifly)（测试版）*<br>**Atari 2600 / 5200 / 7800：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**Atari Jaguar：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**Atari Lynx：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**Atari 8 位电脑：** [Provenance](#provenance)<br>**Neo Geo / Neo Geo CD：** [RetroArch](#retroarch)；[Provenance](#provenance)（Neo Geo，不含 CD）<br>**Neo Geo Pocket / Color：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**WonderSwan / Color：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium)<br>**ColecoVision：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium)<br>**Intellivision：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**Vectrex：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**PC Engine / TurboGrafx：** [RetroArch](#retroarch)、[Provenance](#provenance)（含所列 CD / SuperGrafx 核心）<br>**PC-FX：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**NEC PC-98：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**MSX：** [RetroArch](#retroarch)<br>**Amiga：** [RetroArch](#retroarch)<br>**Commodore 64 等 8 位电脑：** [RetroArch](#retroarch)<br>**ZX Spectrum：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**Sharp X68000：** [RetroArch](#retroarch)<br>**Panasonic 3DO：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**Philips CD-i：** [Provenance](#provenance)<br>**Magnavox Odyssey²：** [Provenance](#provenance)<br>**BBC Micro：** [RetroArch](#retroarch)<br>**Amstrad CPC / GX4000：** [RetroArch](#retroarch)<br>**Enterprise 128：** [Provenance](#provenance)<br>**Watara Supervision：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**Fairchild Channel F：** [RetroArch](#retroarch)<br>**Palm OS：** [RetroArch](#retroarch)<br>**经典冒险游戏引擎：** [ScummVM](#scummvm)；[RetroArch](#retroarch)（ScummVM 核心；仅支持列表中的游戏） |
+| iPhone / iPad | **Switch 1：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)* |
+| iPhone | **Switch 2：** *[S2Arm](#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](#nx2apple)（部分作品）* |
+| iOS / Switch（PS1） | **PS1 / PS2：** [RetroArch](#retroarch) |
+| iOS / iPadOS（仅单作） | **PS3：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)* |
+| iOS / iPadOS（实验性） | **PS4：** *[Husk](#husk)* |
 | Android | **Windows：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)<br>**Linux：** [DroidDeck](#droiddeck)<br>**Android：** 原生<br>**经典主机：** [mGBA](#mgba)、[melonDS](#melonds)、[Dolphin](#dolphin)、[PPSSPP](#ppsspp)、[Azahar](#azahar)、[Vita3K](#vita3k)、[Flycast](#flycast)<br>**PS1 / PS2：** [RetroArch](#retroarch)、[NetherSX2-classic](#nethersx2-classic)<br>**Switch：** [Eden](#eden) |
 | OPPO Pad Mini (OPD2515) | **macOS 27.3：** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos)（裸机双启动）* |
 | Redmi K40 / POCO F3（alioth） | **SteamOS：** *[SteamOSforAlioth](#steamosforalioth)*（替换 Android）<br>**Windows：** [Proton](#proton)、[FEX](#fex)<br>**Linux：** 原生 |
@@ -500,9 +547,9 @@ Henge 使用自研 JIT、软件 MMU、设备模型和以 Metal 为后端的虚�
 
 **路线：** Windows、Linux 及其他操作系统 → macOS、iOS、iPadOS 与 visionOS · **状态：** 活跃 · **类型：** QEMU 前端与虚拟机宿主
 
-UTM 以原生应用封装 QEMU 与 Apple Virtualization 框架。它支持 30 多种处理器类型，跨架构 Guest 使用 QEMU TCG，并可在 Apple silicon 上通过 Virtualization.framework 启动 macOS Guest。在 iOS 上，JIT 需要越狱或特定绕过方法；UTM SE 使用解释器，速度较慢，但可在未修改设备上侧载。
+UTM 以原生应用封装 QEMU 与 Apple Virtualization 框架。它支持 30 多种处理器类型，跨架构 Guest 使用 QEMU TCG，并可在 Apple silicon 上通过 Virtualization.framework 启动 macOS Guest。在 iOS 上，JIT 需要越狱或特定绕过方法；UTM SE 使用解释器，速度较慢，但可在未修改设备上侧载。 App Store 的 UTM SE 使用解释执行，能模拟 DOS 等较旧系统；它运行的是来宾系统，不是原生运行 PC 游戏。
 
-[源码](https://github.com/utmapp/UTM) · [官网](https://getutm.app/)
+[源码](https://github.com/utmapp/UTM) · [官网](https://getutm.app/) · [UTM SE App Store](https://apps.apple.com/us/app/utm-se-retro-pc-emulator/id1564628856)
 
 #### ps5-linux
 
@@ -642,15 +689,15 @@ shadPS4 是一个用 C++ 编写的早期 PS4 模拟器。它执行 PS4 的 x86-6
 
 PPSSPP 是高级 PSP 模拟器，不需要 BIOS。它支持 Vulkan、OpenGL 与 Direct3D 11，并有官方 Arm64 Windows 构建。大多数作品兼容性良好，项目维护社区兼容性数据库。iOS 构建受 JIT 与 App Store 规则限制。
 
-[源码](https://github.com/hrydgard/ppsspp) · [官网](https://www.ppsspp.org/) · [兼容性](https://report.ppsspp.org/games)
+[源码](https://github.com/hrydgard/ppsspp) · [官网](https://www.ppsspp.org/) · [兼容性](https://report.ppsspp.org/games) · [官方 iOS 下载](https://www.ppsspp.org/download/)
 
 #### RetroArch
 
 **路线：** 多种经典主机与电脑 → Windows、Linux、macOS、Android、iOS、Switch、PS5 自制系统等 · **状态：** 成熟 · **类型：** libretro 前端
 
-RetroArch 是 libretro API 的主要前端，拥有 NES、SNES、GB/GBC/GBA、DS、N64、PlayStation、PS2、PSP、街机、DOS 等核心。它提供着色器、联机、倒带与统一的控制器界面。核心质量参差不齐，部分核心需要 BIOS/固件，iOS App Store 版本受 JIT 规则限制。PS5 移植是 alpha 自制项目。
+RetroArch 是 libretro API 的主要前端，拥有 NES、SNES、GB/GBC/GBA、DS、N64、PlayStation、PS2、PSP、街机、DOS 等核心。它提供着色器、联机、倒带与统一的控制器界面。核心质量参差不齐，部分核心需要 BIOS/固件，iOS App Store 版本受 JIT 规则限制。PS5 移植是 alpha 自制项目。 App Store 的 iPhone/iPad 版另有核心清单，没有列出 PS2、3DS、GameCube、Wii 或 Dreamcast。
 
-[源码](https://github.com/libretro/RetroArch) · [官网](https://www.retroarch.com/) · [核心](https://docs.libretro.com/)
+[源码](https://github.com/libretro/RetroArch) · [官网](https://www.retroarch.com/) · [核心](https://docs.libretro.com/) · [iPhone / iPad 核心列表](https://apps.apple.com/us/app/retroarch/id6499539433)
 
 #### Dolphin
 
@@ -675,6 +722,14 @@ DuckStation 是注重准确性、速度与现代前端的 PS1 模拟器。它带
 mGBA 是精确的 GBA 模拟器，也支持 GB 与 GBC 游戏。它提供联机线、实时时钟、太阳能传感器、Game Boy Camera/Printer、e-Reader、Lua 脚本与 GDB 调试。少数 mapper 仅部分支持。它是 RetroArch 推荐的 GBA 核心，也是 GBA 游戏进入 Switch 与 PS5 的方式。
 
 [源码](https://github.com/mgba-emu/mgba) · [官网](https://mgba.io/) · [下载](https://mgba.io/downloads.html)
+
+#### Provenance
+
+**路线：** 多种经典主机和家用电脑 → iPhone / iPad · **状态：** 活跃 · **类型：** 多平台模拟器
+
+iPhone 和 iPad 的 App Store 页面列出了支持的系统。运行效果及固件要求随核心、设备和版本变化；不可用一个苹果平台的结果推断另一个。
+
+[源码](https://github.com/Provenance-Emu/Provenance) · [App Store 系统列表](https://apps.apple.com/us/app/provenance-app/id1596862805) · [系统说明](https://provenance-emu.com/systems/)
 
 #### SharpEmu
 
@@ -732,6 +787,14 @@ Flycast 是源自 reicast 的多平台 Dreamcast 与街机模拟器，支持 Dre
 
 [源码](https://github.com/flyinghead/flycast) · [构建](https://flyinghead.github.io/flycast-builds/)
 
+#### Play!
+
+**路线：** 部分 PlayStation 2 游戏 → iOS/iPadOS 和桌面版 · **状态：** 活跃 · **类型：** PlayStation 2 模拟器
+
+除桌面版外，Play! 提供面向 iPhone、iPad 的非 App Store 构建。手机版依赖 JIT，能否运行取决于系统、设备和游戏；App Store 版 RetroArch 没列出 PS2。
+
+[官方下载](https://purei.org/downloads.php) · [源码](https://github.com/jpd002/Play-)
+
 #### KytyPS5
 
 **路线：** PlayStation 5 → Windows 与 Linux；macOS 通过 Rosetta 2 与 MoltenVK 实验性支持 · **状态：** 活跃 · **类型：** PS5 翻译层
@@ -764,6 +827,14 @@ PS5 RetroArch 是面向已破解 PS5 的原生 RetroArch 自制应用，带原�
 
 [源码](https://github.com/mihawk-99/PS5_RetroArch) · [镜像](https://github.com/SocialMDev/ps5_retroarch)
 
+#### MAME4iOS
+
+**路线：** 受支持的街机硬件及游戏 → iPhone / iPad · **状态：** 活跃 · **类型：** 街机模拟器
+
+这是有独立 iOS 和 iPadOS 构建的 MAME 移植。游戏文件需对应所用的 MAME 版本；Apple TV 的运行结果不能作为 iPhone 的兼容依据。
+
+[官网](https://mame4ios.app/) · [源码](https://github.com/yoshisuga/MAME4iOS) · [发行版](https://github.com/yoshisuga/MAME4iOS/releases)
+
 #### NetherSX2-classic
 
 **路线：** PlayStation 2 → Arm Android · **状态：** 活跃 · **类型：** Android 模拟器构建
@@ -779,6 +850,30 @@ NetherSX2-classic 是 AetherSX2（本身基于 PCSX2）面向 Android 的社区�
 Xenia 是实验性 Xbox 360 模拟器，提供 Windows 与 Linux 构建。它可以运行不少零售游戏，并维护公开兼容性列表，但兼容性与性能差异很大。它需要合法获取的游戏转储，部分场景需要 Xbox 360 系统文件。它不能运行初代 Xbox 游戏；后者应使用 xemu。
 
 [源码](https://github.com/xenia-project/xenia) · [官网](https://xenia.jp/)
+
+#### DolphiniOS
+
+**路线：** GameCube / Wii → 兼容的 iPhone / iPad（依赖 JIT 的测试版） · **状态：** 实验性 · **类型：** 基于 Dolphin 的主机模拟器
+
+iOS 和 iPadOS 的 GameCube、Wii 模拟器，和桌面 Dolphin 是两个项目。运行依赖受支持的系统和设备组合提供 JIT；不同游戏的兼容性和性能不一。
+
+[项目](https://dolphinios.oatmealdome.me/about) · [官方测试版](https://github.com/OatmealDome/dolphin-ios/releases)
+
+#### Folium
+
+**路线：** 部分任天堂和世嘉主机、WonderSwan、ColecoVision、PS1 → iPhone / iPad · **状态：** 活跃 · **类型：** 多平台模拟器
+
+App Store 版列出 3DS、DS、Game Boy 系列、NES、SNES、Genesis、WonderSwan、ColecoVision 和 PS1。尤其是 3DS，支持的平台不等于每款游戏都能在所有机型流畅运行。
+
+[App Store](https://apps.apple.com/us/app/folium/id6498623389)
+
+#### iFly
+
+**路线：** Dreamcast 及部分 NAOMI / Atomiswave 游戏 → iPhone / iPad（测试版） · **状态：** 实验性 · **类型：** 基于 Flycast 的主机和街机模拟器
+
+iFly 是 Provenance 团队基于 Flycast 做的独立苹果平台移植，开发者在 App Store 之外提供 iOS 测试或独立版本。它不能证明 Flycast 上游仍发行 iOS 版，也不据此列入 Naomi 2。
+
+[官网](https://ifly-emu.com/) · [开发者说明](https://provenance-emu.com/blog/2026/10/14/october-update-icube-and-ifly-on-testflight-provenance-3.4-and-a-virtual-jaguar-desktop-app/)
 
 #### Ryujinx
 
@@ -828,7 +923,7 @@ OpenMW 是 Morrowind 引擎的开源重实现。它加载原版游戏数据，�
 
 ScummVM 重实现了数百款冒险游戏的引擎，包括 SCUMM、Sierra 及其他经典引擎，并运行原始游戏数据。它不是模拟器，也不包含游戏。兼容性按作品跟踪，只有受支持的游戏才能运行。
 
-[源码](https://github.com/scummvm/scummvm) · [官网](https://www.scummvm.org/) · [兼容性](https://www.scummvm.org/compatibility/)
+[源码](https://github.com/scummvm/scummvm) · [官网](https://www.scummvm.org/) · [兼容性](https://www.scummvm.org/compatibility/) · [App Store](https://apps.apple.com/us/app/scummvm/id6446184412)
 
 ### 静态重编译与原生移植
 
