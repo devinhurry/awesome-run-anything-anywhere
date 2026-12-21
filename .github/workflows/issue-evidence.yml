@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '32 2 * * *'
   workflow_dispatch:
+  push:
+    branches: [feature/raa-issue-evidence-runner]
 permissions:
   contents: read
 concurrency:
