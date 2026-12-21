@@ -50,7 +50,7 @@ test('exact shared Switch identity is independent of display titles and project,
 });
 
 test('Games tab opens one exact real title tile with both project records still separated',async()=>{
- const api=vm.runInNewContext(src+';({searchQuery,matchesSearch,hydrateGameIcon,matchGameRoute,gameKey,exactGameKey,loadGames,loadGameIcons,withGameIcon,gameLabels,gameDisplayName,deviceDisplayName})',{
+ const api=vm.runInNewContext(src+';({hasGameProject,searchQuery,matchesSearch,hydrateGameIcon,matchGameRoute,gameKey,exactGameKey,loadGames,loadGameIcons,withGameIcon,gameLabels,gameDisplayName,deviceDisplayName})',{
    document:{getElementById:()=>null,createElement:element},
    fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+url.slice(2).split('?')[0],import.meta.url),'utf8'))})
  });
@@ -152,7 +152,7 @@ test('Game facets count route-specific titles and sort by stated device reports 
  const ids=[{id:'s2arm',name:'S2Arm'},{id:'nxnative',name:'nxnative'}];
  let counts={},opened=[];
  const draw=vm.runInNewContext('let generation=0,gameLimit=20,lastGameFilter="",src="Switch 2",dst="iPhone";'+shelf+';drawGameShelf',{
-   $,searchQuery:s=>s,matchesSearch:()=>true,hydrateGameIcon:()=>{},data:ids,filters:[],lang:'en',zh:false,t:a=>a,projectFilters:()=>true,ways:new Map([['Switch 2',new Map([['iPhone',[]],['macOS',[]]])]]),
+   $,hasGameProject:()=>true,searchQuery:s=>s,matchesSearch:()=>true,hydrateGameIcon:()=>{},data:ids,filters:[],lang:'en',zh:false,t:a=>a,projectFilters:()=>true,ways:new Map([['Switch 2',new Map([['iPhone',[]],['macOS',[]]])]]),
    renderHostCounts:f=>{if(f)counts={iPhone:f('iPhone'),macOS:f('macOS')}},
    el:(tag,cls,textContent)=>Object.assign(element(tag),{textContent}),loadGames:async id=>id==='s2arm'?p:other,loadGameIcons:async()=>({}),
    matchGameRoute:(row,src,host)=>!host||host===row.hostPlatform,gameKey:row=>row.sourceId,exactGameKey:row=>row.sourceId,

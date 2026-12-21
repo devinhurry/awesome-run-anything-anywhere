@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "project": "krun-gaming",
+  "games": [
+    {
+      "sourceId": "steam:242920",
+      "title": "Banished",
+      "titleZh": "放逐之城",
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "macOS",
+      "build": null,
+      "compatibility": "observed-gameplay",
+      "notes": null,
+      "frameRatePatch": null,
+      "source": {
+        "scope": "upstream",
+        "url": "https://michaellocher.github.io/krun-gaming/#what-works"
+      },
+      "observations": [
+        {
+          "device": "MacBook Pro M1 Pro (16 GB, macOS 27.0.1)",
+          "fps": 60,
+          "metric": "upstream-reported-fps",
+          "testDate": "2026-11-08",
+          "conditions": "2560×1440; Direct3D 11 via DXVK; gameplay and menu reached display rate.",
+          "source": {
+            "scope": "upstream",
+            "url": "https://michaellocher.github.io/krun-gaming/#what-works"
+          }
+        }
+      ]
+    }
+  ]
+}
