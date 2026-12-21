@@ -26,6 +26,19 @@ try{
   await page.locator('#query').fill('Windows on Arm x86/x64 Emulation');
   await page.locator('#cards .art').filter({hasText:'Windows on Arm x86/x64 模拟'}).waitFor();
   await page.goto(base+'/?lang=en');
+  // Exercise names long enough to wrap through the original icon positions.
+  for(const [container,label,mark] of [['#platforms button','.platform-name','i'],['#cards .art','strong','.projectMark']]){
+   const tile=page.locator(container).first();
+   const geometry=await tile.evaluate((tile,{label,mark})=>{
+    const name=tile.querySelector(label),icon=tile.querySelector(mark),original=name.textContent;
+    name.textContent='Nintendo Switch Editions 超长原平台和项目标题 · Windows x86/x64 '.repeat(4);
+    const range=document.createRange();range.selectNodeContents(name);
+    const rects=[...range.getClientRects()],tileBox=tile.getBoundingClientRect(),iconBox=icon.getBoundingClientRect();
+    const result={lines:new Set(rects.map(r=>r.top)).size,clear:rects.every(r=>r.right<=iconBox.left||r.left>=iconBox.right||r.bottom<=iconBox.top||r.top>=iconBox.bottom),fits:rects.every(r=>r.left>=tileBox.left-1&&r.right<=tileBox.right+1&&r.bottom<=tileBox.bottom+1)};
+    name.textContent=original;return result;
+   },{label,mark});
+   assert(geometry.lines>2&&geometry.clear&&geometry.fits,JSON.stringify({width,container,...geometry}));
+  }
   const source=name=>page.locator('#platforms').getByRole('button',{name,exact:true});
   const track=page.locator('#platform-scroll');
   if(width<=700){
