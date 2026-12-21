@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const element=(tag)=>({tag,children:[],prepend(...v){this.children.unshift(...v)},addEventListener(){},append(...v){this.children.push(...v)},replaceChildren(...v){this.children=v},setAttribute(){},focus(){this.focused=true}});
 const search=readFileSync(new URL('../arcade/search.mjs',import.meta.url),'utf8').replaceAll('export ','');
 const textNodes=n=>[n.textContent,...n.children.flatMap(textNodes)].filter(x=>typeof x==='string'&&x);
-const src=search+readFileSync(new URL('../arcade/games.mjs',import.meta.url),'utf8').replace(/^import.*\n/m,'').replaceAll('export ','');
+const src='const issueEvidence=[];\n'+search+readFileSync(new URL('../arcade/games.mjs',import.meta.url),'utf8').replace(/^import.*\n/gm,'').replaceAll('export ','');
 test('published snapshots group alternate hosts but preserve editions, and open device reports locally',async()=>{
  for(const [project,id,fps] of [['nxnative','0100F2C0115B6000','59.9 FPS'],['s2arm','01007EF00011E000','29.8 FPS']]){
    const data=JSON.parse(readFileSync(new URL('../compat/'+project+'.json',import.meta.url),'utf8'));
