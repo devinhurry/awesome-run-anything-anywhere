@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "project": "nx2apple",
+  "games": [
+    {
+      "sourceId": "040074A01BF12000",
+      "title": "Donkey Kong Bananza",
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "macOS",
+      "compatibility": "Launcher gameplay tested",
+      "build": null,
+      "source": {
+        "url": "https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md#switch-2-games",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "040074A01BF12000",
+      "title": "Donkey Kong Bananza",
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "iPhone",
+      "compatibility": "Launcher gameplay tested",
+      "build": null,
+      "source": {
+        "url": "https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md#switch-2-games",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "040074A01BF12000",
+      "title": "Donkey Kong Bananza",
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "iPad",
+      "compatibility": "Launcher gameplay tested",
+      "build": null,
+      "source": {
+        "url": "https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md#switch-2-games",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "04007EF01F8AE000",
+      "title": "Fire Emblem Fortune’s Weave",
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "iPhone",
+      "compatibility": "Gameplay tested",
+      "build": "v131072",
+      "source": {
+        "url": "https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md#switch-2-games",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "iPhone 18 Pro Max",
+          "fps": null,
+          "testDate": null,
+          "conditions": "On this fork; exact device stated. No FPS metric specified.",
+          "source": {
+            "url": "https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md#switch-2-games",
+            "scope": "upstream"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "0400486024DEC000",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "macOS",
+      "compatibility": "Played through the ending on one fork build",
+      "build": null,
+      "source": {
+        "url": "https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md#switch-2-games",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}
