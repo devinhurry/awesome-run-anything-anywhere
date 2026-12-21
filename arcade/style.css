@@ -226,5 +226,12 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 .results #cards .art > small,.results #cards .art > strong{position:static;grid-column:1;min-width:0;max-width:none;overflow-wrap:anywhere}
 .results #cards .art > strong{grid-row:2;align-self:end}
 .results #cards .art > .projectMark{position:static;grid-area:1/2/3/3;place-self:center;width:100%;height:auto;aspect-ratio:1;min-width:0;font-size:clamp(12px,2.2vw,36px)}
-.market #platforms button{align-self:start;height:max-content}
-.results #cards .art{height:max-content;min-height:100px;aspect-ratio:auto}
+.market #platforms{grid-auto-rows:max-content}
+@media(max-width:700px){.market #platforms{grid-template-rows:repeat(2,max-content)}}
+.market #platforms button{align-self:stretch;height:auto;grid-template-rows:auto auto;align-content:start;align-items:start}
+.results #cards .art{height:100%;min-height:100px;aspect-ratio:auto;grid-template-rows:auto auto;align-content:start}
+.results #cards .art > strong{align-self:start}
+.results #cards .art > .projectMark{align-self:start}
+@supports(grid-template-rows:subgrid){
+ .results #cards:not(.game-store) > article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-self:stretch}
+}

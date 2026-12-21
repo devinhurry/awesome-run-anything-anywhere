@@ -8,7 +8,7 @@ const {chromium}=await import(pathToFileURL(process.env.RAA_PLAYWRIGHT_MODULE).h
 const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
 const server=createServer(async (req,res)=>{
  const pathname=new URL(req.url,'http://localhost').pathname;
- if(pathname!=='/'&&!/^\/(index\.html|catalog\.json|(?:compat|arcade)\/[\w./-]+)$/.test(pathname)){res.writeHead(404).end();return}
+ if(pathname!=='/'&&!/^\/((?:index|games)\.html|catalog\.json|(?:compat|arcade)\/[\w./-]+)$/.test(pathname)){res.writeHead(404).end();return}
  try{const path=pathname==='/'?'index.html':pathname.slice(1);const body=await readFile(new URL('../../'+path,import.meta.url));res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream'}).end(body)}catch{res.writeHead(404).end()}
 });
 server.listen(0,'127.0.0.1');await once(server,'listening');
@@ -20,6 +20,19 @@ try{
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  if(width===1440){
+  for(const path of ['/?lang=en&from=Switch+2','/games.html']){
+   const html=await page.request.get(base+path);
+   assert.equal(html.status(),200);
+   const head=(await html.text()).split('<body',1)[0];
+   for(const [name,mime] of [['favicon.svg','image/svg+xml'],['favicon-32.png','image/png'],['apple-touch-icon.png','image/png']]){
+    assert(head.includes('href="./arcade/'+name+'"'));
+    const icon=await page.request.get(new URL('./arcade/'+name,base+path).href);
+    assert.equal(icon.status(),200);
+    assert.equal(icon.headers()['content-type'],mime);
+   }
+  }
+  }
   await page.goto(base+'/?lang=zh');
   await page.locator('#cards .art').filter({hasText:'Windows on Arm x86/x64 模拟'}).waitFor();
   assert(!((await page.locator('#notice').innerText()).includes('目录加载失败')));
@@ -34,6 +47,12 @@ try{
     name.textContent='Nintendo Switch Editions 超长原平台和项目标题 · Windows x86/x64 '.repeat(2);
     const range=document.createRange();range.selectNodeContents(name);
     const rects=[...range.getClientRects()],tileBox=tile.getBoundingClientRect(),iconBox=icon.getBoundingClientRect();
+    const siblings=[...tile.parentElement.children].map(el=>el.matches('article')?el.querySelector('.art'):el).filter(Boolean);
+    const neighbor=siblings.find(el=>el!==tile&&el.querySelector(label)&&Math.abs(el.getBoundingClientRect().top-tileBox.top)<1);
+    if(neighbor){
+      const b=neighbor.getBoundingClientRect(),l=neighbor.querySelector(label).getBoundingClientRect(),i=neighbor.querySelector(mark).getBoundingClientRect(),n=name.getBoundingClientRect();
+      if(Math.abs(b.height-tileBox.height)>1||Math.abs(l.top-n.top)>1||Math.abs(i.top-iconBox.top)>1)throw Error('Uneven tile, label or icon in shared row: '+label);
+    }
     const result={lines:new Set(rects.map(r=>r.top)).size,clear:rects.every(r=>r.right<=iconBox.left||r.left>=iconBox.right||r.bottom<=iconBox.top||r.top>=iconBox.bottom),fits:rects.every(r=>r.left>=tileBox.left-1&&r.right<=tileBox.right+1&&r.bottom<=tileBox.bottom+1)};
     name.textContent=original;return result;
    },{label,mark});
