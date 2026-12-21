@@ -1228,7 +1228,7 @@ Windows x86-64 原生版有剧情片段及战斗的游玩记录。Linux 可构�
 
 #### Decanter (arnavbonigala)
 
-**路线：** Windows x86/x64 → macOS (Apple silicon) · **状态：** 实验性 · **类型：** 静态重编译
+**路线：** Windows x86-64 → macOS (Apple silicon) · **状态：** 实验性 · **类型：** 静态重编译
 
 按游戏将 Windows x86-64 代码静态重编译为 Arm64。作者在 Apple M3 上报告《如龙 0》自由探索 75–95 FPS，《Meccha Chameleon》（UE5）Epic 画质联机对战 20–35 FPS，仅代表上述场景。
 
@@ -1236,7 +1236,7 @@ Windows x86-64 原生版有剧情片段及战斗的游玩记录。Linux 可构�
 
 #### Apple Silicon Port Factory (ASPF)
 
-**路线：** Windows x86/x64 → macOS (Apple silicon) · **状态：** 实验性 · **类型：** 实验性运行时与移植工具
+**路线：** Windows x86-64 → macOS (Apple silicon) · **状态：** 实验性 · **类型：** 实验性运行时与移植工具
 
 Arm64 运行时支持解释执行、分块 JIT 与 AOT。《心灵杀手 2》有单独的研究目标，尚不能据此认定可玩。
 
@@ -1244,7 +1244,7 @@ Arm64 运行时支持解释执行、分块 JIT 与 AOT。《心灵杀手 2》有
 
 #### recomp-kit
 
-**路线：** Windows x86/x64 → macOS (Apple silicon) / iPad · **状态：** 实验性 · **类型：** 32 位静态重编译工具
+**路线：** Windows x86（32 位） → macOS (Apple silicon) / iPad · **状态：** 实验性 · **类型：** 32 位静态重编译工具
 
 面向 32 位 x86 Windows 游戏的静态重编译工具，运行时无需 JIT。macOS 和 iPad 路线由《上帝也疯狂：开端》的单作项目展示，不代表其他游戏可直接运行。
 
@@ -1252,7 +1252,7 @@ Arm64 运行时支持解释执行、分块 JIT 与 AOT。《心灵杀手 2》有
 
 #### Populous Recomp
 
-**路线：** Windows x86/x64 → macOS (Apple silicon) / iPad · **状态：** 实验性 · **类型：** 单作静态重编译
+**路线：** Windows x86（32 位） → macOS (Apple silicon) / iPad · **状态：** 实验性 · **类型：** 单作静态重编译
 
 基于 recomp-kit 将《上帝也疯狂：开端》原生移植到 macOS 和 iPad，使用 Metal 渲染并支持触屏。
 

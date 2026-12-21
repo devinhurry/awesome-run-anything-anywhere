@@ -1228,7 +1228,7 @@ A game-specific static recompilation of Pokémon Legends: Arceus to Windows x86-
 
 #### Decanter (arnavbonigala)
 
-**Route:** Windows x86/x64 → macOS (Apple silicon) · **Status:** Experimental · **Type:** Static recompilation
+**Route:** Windows x86-64 → macOS (Apple silicon) · **Status:** Experimental · **Type:** Static recompilation
 
 Experimental per-game Windows x86-64 recompilation to native Arm64. On Apple M3 the author reports Yakuza 0 free roam at 75–95 FPS and UE5 title Meccha Chameleon online matches at 20–35 FPS on Epic settings. These are individual test results, not general compatibility.
 
@@ -1236,7 +1236,7 @@ Experimental per-game Windows x86-64 recompilation to native Arm64. On Apple M3 
 
 #### Apple Silicon Port Factory (ASPF)
 
-**Route:** Windows x86/x64 → macOS (Apple silicon) · **Status:** Experimental · **Type:** Experimental runtime and porting toolkit
+**Route:** Windows x86-64 → macOS (Apple silicon) · **Status:** Experimental · **Type:** Experimental runtime and porting toolkit
 
 Arm64 runtime with interpreter, block JIT and AOT paths. Alan Wake 2 has an opt-in research target; this does not establish gameplay support.
 
@@ -1244,7 +1244,7 @@ Arm64 runtime with interpreter, block JIT and AOT paths. Alan Wake 2 has an opt-
 
 #### recomp-kit
 
-**Route:** Windows x86/x64 → macOS (Apple silicon) / iPad · **Status:** Experimental · **Type:** 32-bit static recompilation toolkit
+**Route:** Windows x86 (32-bit) → macOS (Apple silicon) / iPad · **Status:** Experimental · **Type:** 32-bit static recompilation toolkit
 
 Toolkit for porting 32-bit x86 Windows games without runtime JIT. The title-specific Populous Recomp demonstrates macOS and iPad hosts; the toolkit alone does not make other games playable.
 
@@ -1252,7 +1252,7 @@ Toolkit for porting 32-bit x86 Windows games without runtime JIT. The title-spec
 
 #### Populous Recomp
 
-**Route:** Windows x86/x64 → macOS (Apple silicon) / iPad · **Status:** Experimental · **Type:** Single-game static recompilation
+**Route:** Windows x86 (32-bit) → macOS (Apple silicon) / iPad · **Status:** Experimental · **Type:** Single-game static recompilation
 
 A recomp-kit-based native build of Populous: The Beginning for macOS and iPad, with Metal rendering and touch input.
 

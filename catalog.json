@@ -2988,7 +2988,7 @@
       "category": 7,
       "en": {
         "name": "Decanter (arnavbonigala)",
-        "route": "Windows x86/x64 → macOS (Apple silicon)",
+        "route": "Windows x86-64 → macOS (Apple silicon)",
         "status": "Experimental",
         "type": "Static recompilation",
         "paragraphs": [
@@ -2998,7 +2998,7 @@
       },
       "zh": {
         "name": "Decanter (arnavbonigala)",
-        "route": "Windows x86/x64 → macOS (Apple silicon)",
+        "route": "Windows x86-64 → macOS (Apple silicon)",
         "status": "实验性",
         "type": "静态重编译",
         "paragraphs": [
@@ -3012,7 +3012,7 @@
       "category": 7,
       "en": {
         "name": "Apple Silicon Port Factory (ASPF)",
-        "route": "Windows x86/x64 → macOS (Apple silicon)",
+        "route": "Windows x86-64 → macOS (Apple silicon)",
         "status": "Experimental",
         "type": "Experimental runtime and porting toolkit",
         "paragraphs": [
@@ -3022,7 +3022,7 @@
       },
       "zh": {
         "name": "Apple Silicon Port Factory (ASPF)",
-        "route": "Windows x86/x64 → macOS (Apple silicon)",
+        "route": "Windows x86-64 → macOS (Apple silicon)",
         "status": "实验性",
         "type": "实验性运行时与移植工具",
         "paragraphs": [
@@ -3036,7 +3036,7 @@
       "category": 7,
       "en": {
         "name": "recomp-kit",
-        "route": "Windows x86/x64 → macOS (Apple silicon) / iPad",
+        "route": "Windows x86 (32-bit) → macOS (Apple silicon) / iPad",
         "status": "Experimental",
         "type": "32-bit static recompilation toolkit",
         "paragraphs": [
@@ -3046,7 +3046,7 @@
       },
       "zh": {
         "name": "recomp-kit",
-        "route": "Windows x86/x64 → macOS (Apple silicon) / iPad",
+        "route": "Windows x86（32 位） → macOS (Apple silicon) / iPad",
         "status": "实验性",
         "type": "32 位静态重编译工具",
         "paragraphs": [
@@ -3060,7 +3060,7 @@
       "category": 7,
       "en": {
         "name": "Populous Recomp",
-        "route": "Windows x86/x64 → macOS (Apple silicon) / iPad",
+        "route": "Windows x86 (32-bit) → macOS (Apple silicon) / iPad",
         "status": "Experimental",
         "type": "Single-game static recompilation",
         "paragraphs": [
@@ -3070,7 +3070,7 @@
       },
       "zh": {
         "name": "Populous Recomp",
-        "route": "Windows x86/x64 → macOS (Apple silicon) / iPad",
+        "route": "Windows x86（32 位） → macOS (Apple silicon) / iPad",
         "status": "实验性",
         "type": "单作静态重编译",
         "paragraphs": [
