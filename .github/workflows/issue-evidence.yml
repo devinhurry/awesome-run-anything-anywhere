@@ -1,0 +1,40 @@
+name: Collect upstream issue evidence
+on:
+  schedule:
+    - cron: '32 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raa-issue-evidence
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/issue-evidence/*.test.mjs
+      - uses: actions/cache/restore@v4
+        with:
+          path: .raa-issue-cache/state.json
+          key: issue-evidence-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            issue-evidence-v1-
+      - run: node scripts/issue-evidence/sync.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: issue-review-state
+          path: .raa-issue-cache/state.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/cache/save@v4
+        with:
+          path: .raa-issue-cache/state.json
+          key: issue-evidence-v1-${{ github.run_id }}-${{ github.run_attempt }}
