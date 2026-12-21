@@ -7,7 +7,7 @@ for(const l of ['en','zh'])test('PlayStation 3 and 4 routes do not leak in '+l,(
  const {ways,data}=library(c,l), originals=Object.fromEntries(c.projects.map((p,i)=>[p.id,data[i].id]));
  const targets=(n)=>[...new Set([...ways.get(n).values()].flat())].sort();
  assert.deepEqual(targets('PS3'),[originals.rpcs3,originals['bakugan-battle-brawlers-ios-recomp']].sort());
- assert.deepEqual(targets('PS4'),[originals.shadps4,originals.husk,...['bloodborne-mac','ps4recomp','gr2port','driveclub-recomp'].map(id=>originals[id])].sort());
+ assert.deepEqual(targets('PS4'),[originals.shadps4,originals.husk,...['bloodborne-mac','ps4recomp','gr2port','driveclub-recomp','gow3-macos-arm64','gow3-daedalus','bloodborne-android','olympus-gow3','spartanport'].map(id=>originals[id])].sort());
  assert.deepEqual(localizeRoute(c,'PS3 / PS4','Windows / Linux / macOS',l),['','']);
  assert.equal(localizeRoute(c,'PS3 / PS4','iOS / iPadOS（PS3，仅单作）',l)[0],'PS3');
  assert.equal(localizeRoute(c,'PS3 / PS4','iOS / iPadOS (PS4)',l)[0],'PS4');
@@ -28,7 +28,21 @@ for(const l of ['en','zh'])test('curated single-title recompilation routes stay 
 for(const l of ['en','zh'])test('Windows games on Apple mobile are scoped local routes in '+l,()=>{
  const {ways,data}=library(c,l), id=Object.fromEntries(data.map(p=>[p.sourceId,p.id]));
  const targets=ways.get('Windows x86/x64');
- assert.deepEqual(targets.get('iPhone'),['madeira','ideck','bcd-games','playport','porthole'].map(p=>id[p]));
- assert.deepEqual(targets.get('iPad'),['madeira','bcd-games','porthole'].map(p=>id[p]));
+ assert.deepEqual(targets.get('iPhone'),['madeira','ideck','bcd-games','playport','porthole','wineglass'].map(p=>id[p]));
+ assert.deepEqual(targets.get('iPad'),['madeira','bcd-games','porthole','recomp-kit','populous-recomp'].map(p=>id[p]));
  assert.ok(!targets.get('iPad').includes(id.ideck));
+});
+
+for (const l of ['en','zh']) test('new PC and PlayStation ports keep exact source and host provenance in '+l,()=>{
+ const {ways,data}=library(c,l), ids=Object.fromEntries(data.map(p=>[p.sourceId,p.id]));
+ const has=(source,host,id)=>{ const [from,to]=localizeRoute(c,source,host,l); return ways.get(from)?.get(to)?.includes(ids[id]); };
+ for (const [source,host,id] of [
+ ['macOS','iOS / iPadOS','cyport'],['PS4','iPhone','olympus-gow3'],
+ ['PS4','Android','bloodborne-android'],['PS4','Android','gow3-daedalus'],
+ ['PS4','Linux','spartanport'],['PS4','macOS','gow3-macos-arm64'],
+ ['Windows x86/x64','macOS (Apple silicon)','decanter'],['Windows x86/x64','macOS (Apple silicon)','apple-silicon-port-factory']
+ ]) assert.ok(has(source,host,id),id);
+ assert.ok(!has('Windows x86/x64','iPad','cyport'));
+ assert.ok(!has('PS4','iOS / iPadOS (experimental)','olympus-gow3'));
+ assert.ok(!has('Windows x86/x64','iPhone','apple-silicon-port-factory'));
 });

@@ -2853,7 +2853,7 @@
         "status": "Experimental",
         "type": "Multi-store Madeira launcher",
         "paragraphs": [
-          "A local Windows game launcher for iPhone and iPad using Madeira. Provides a combined library for supported storefronts and local game files; the storefront front end is listed separately from projects that demonstrate Steam Big Picture.",
+          "An iPhone/iPad launcher using the Madeira runtime. The author reports around 57 FPS in Factorio on an M4 iPad Pro. The public app documents JIT; a separate AOT experiment is not a generally available JIT-free path.",
           "[Source](https://github.com/tylerkaska112/Porthole)"
         ]
       },
@@ -2863,7 +2863,7 @@
         "status": "实验性",
         "type": "基于 Madeira 的多商店启动器",
         "paragraphs": [
-          "基于 Madeira 在 iPhone 与 iPad 本地运行 Windows 游戏。把支持的商店及本地游戏整合到一个库；它的商店前端与已展示 Steam 大屏模式的项目分别记录。",
+          "基于 Madeira 的 iPhone／iPad 本地游戏启动器。作者报告《异星工厂》在 M4 iPad Pro 约 57 FPS。公开版文档仍列出 JIT，另有 AOT 实验，不代表公开版已普遍支持免 JIT。",
           "[源码](https://github.com/tylerkaska112/Porthole)"
         ]
       }
@@ -2982,6 +2982,270 @@
           "[来源](https://developer.apple.com/documentation/virtualization/running-intel-binaries-in-linux-vms)"
         ]
       }
+    },
+    {
+      "id": "decanter",
+      "category": 7,
+      "en": {
+        "name": "Decanter (arnavbonigala)",
+        "route": "Windows x86/x64 → macOS (Apple silicon)",
+        "status": "Experimental",
+        "type": "Static recompilation",
+        "paragraphs": [
+          "Experimental per-game Windows x86-64 recompilation to native Arm64. On Apple M3 the author reports Yakuza 0 free roam at 75–95 FPS and UE5 title Meccha Chameleon online matches at 20–35 FPS on Epic settings. These are individual test results, not general compatibility.",
+          "[Source](https://github.com/arnavbonigala/decanter)"
+        ]
+      },
+      "zh": {
+        "name": "Decanter (arnavbonigala)",
+        "route": "Windows x86/x64 → macOS (Apple silicon)",
+        "status": "实验性",
+        "type": "静态重编译",
+        "paragraphs": [
+          "按游戏将 Windows x86-64 代码静态重编译为 Arm64。作者在 Apple M3 上报告《如龙 0》自由探索 75–95 FPS，《Meccha Chameleon》（UE5）Epic 画质联机对战 20–35 FPS，仅代表上述场景。",
+          "[源码](https://github.com/arnavbonigala/decanter)"
+        ]
+      }
+    },
+    {
+      "id": "apple-silicon-port-factory",
+      "category": 7,
+      "en": {
+        "name": "Apple Silicon Port Factory (ASPF)",
+        "route": "Windows x86/x64 → macOS (Apple silicon)",
+        "status": "Experimental",
+        "type": "Experimental runtime and porting toolkit",
+        "paragraphs": [
+          "Arm64 runtime with interpreter, block JIT and AOT paths. Alan Wake 2 has an opt-in research target; this does not establish gameplay support.",
+          "[Source](https://github.com/mweinbach/apple-silicon-port-factory)"
+        ]
+      },
+      "zh": {
+        "name": "Apple Silicon Port Factory (ASPF)",
+        "route": "Windows x86/x64 → macOS (Apple silicon)",
+        "status": "实验性",
+        "type": "实验性运行时与移植工具",
+        "paragraphs": [
+          "Arm64 运行时支持解释执行、分块 JIT 与 AOT。《心灵杀手 2》有单独的研究目标，尚不能据此认定可玩。",
+          "[源码](https://github.com/mweinbach/apple-silicon-port-factory)"
+        ]
+      }
+    },
+    {
+      "id": "recomp-kit",
+      "category": 7,
+      "en": {
+        "name": "recomp-kit",
+        "route": "Windows x86/x64 → macOS (Apple silicon) / iPad",
+        "status": "Experimental",
+        "type": "32-bit static recompilation toolkit",
+        "paragraphs": [
+          "Toolkit for porting 32-bit x86 Windows games without runtime JIT. The title-specific Populous Recomp demonstrates macOS and iPad hosts; the toolkit alone does not make other games playable.",
+          "[Source](https://github.com/veritr1x/recomp-kit)"
+        ]
+      },
+      "zh": {
+        "name": "recomp-kit",
+        "route": "Windows x86/x64 → macOS (Apple silicon) / iPad",
+        "status": "实验性",
+        "type": "32 位静态重编译工具",
+        "paragraphs": [
+          "面向 32 位 x86 Windows 游戏的静态重编译工具，运行时无需 JIT。macOS 和 iPad 路线由《上帝也疯狂：开端》的单作项目展示，不代表其他游戏可直接运行。",
+          "[源码](https://github.com/veritr1x/recomp-kit)"
+        ]
+      }
+    },
+    {
+      "id": "populous-recomp",
+      "category": 7,
+      "en": {
+        "name": "Populous Recomp",
+        "route": "Windows x86/x64 → macOS (Apple silicon) / iPad",
+        "status": "Experimental",
+        "type": "Single-game static recompilation",
+        "paragraphs": [
+          "A recomp-kit-based native build of Populous: The Beginning for macOS and iPad, with Metal rendering and touch input.",
+          "[Source](https://github.com/veritr1x/populous-recomp)"
+        ]
+      },
+      "zh": {
+        "name": "Populous Recomp",
+        "route": "Windows x86/x64 → macOS (Apple silicon) / iPad",
+        "status": "实验性",
+        "type": "单作静态重编译",
+        "paragraphs": [
+          "基于 recomp-kit 将《上帝也疯狂：开端》原生移植到 macOS 和 iPad，使用 Metal 渲染并支持触屏。",
+          "[源码](https://github.com/veritr1x/populous-recomp)"
+        ]
+      }
+    },
+    {
+      "id": "wineglass",
+      "category": 0,
+      "en": {
+        "name": "WineGlass",
+        "route": "Windows x86/x64 → iPhone",
+        "status": "Experimental",
+        "type": "JIT translation and Win32 compatibility",
+        "paragraphs": [
+          "Experimental x86/x64 Windows program support on iPhone using blink JIT and a Win32 compatibility layer. It is not evidence of broad game support.",
+          "[Source](https://github.com/Contonion/WineGlass)"
+        ]
+      },
+      "zh": {
+        "name": "WineGlass",
+        "route": "Windows x86/x64 → iPhone",
+        "status": "实验性",
+        "type": "JIT 翻译与 Win32 兼容",
+        "paragraphs": [
+          "通过 blink JIT 和 Win32 兼容层在 iPhone 上运行部分 Windows x86/x64 程序。仍为实验项目，不能视为广泛的游戏兼容。",
+          "[源码](https://github.com/Contonion/WineGlass)"
+        ]
+      }
+    },
+    {
+      "id": "gow3-macos-arm64",
+      "category": 7,
+      "en": {
+        "name": "God of War III Remastered for macOS",
+        "route": "PS4 → macOS",
+        "status": "Experimental",
+        "type": "Single-game AOT port",
+        "paragraphs": [
+          "Native Arm64 port of the PS4 Remastered edition with CPU AOT and separate graphics preparation. It does not target the original PS3 edition.",
+          "[Source](https://github.com/xPXavierx/gow3-macos-arm64)"
+        ]
+      },
+      "zh": {
+        "name": "God of War III Remastered for macOS",
+        "route": "PS4 → macOS",
+        "status": "实验性",
+        "type": "单作 AOT 移植",
+        "paragraphs": [
+          "面向 PS4《战神 III 重制版》的 Apple 芯片 Mac 移植，采用 CPU AOT，图形准备单独进行。不支持把 PS3 原版当作输入。",
+          "[源码](https://github.com/xPXavierx/gow3-macos-arm64)"
+        ]
+      }
+    },
+    {
+      "id": "gow3-daedalus",
+      "category": 7,
+      "en": {
+        "name": "God of War III — Daedalus Android Fork",
+        "route": "PS4 → Android",
+        "status": "Experimental",
+        "type": "Single-game AOT port",
+        "paragraphs": [
+          "The Android/Bionic 3.0 fork for PS4 God of War III Remastered replaces the earlier FEX path with ahead-of-time Arm64 compilation. It is a single-title port.",
+          "[Source](https://github.com/erickmendes22/gow3_android_daedalus_fork)"
+        ]
+      },
+      "zh": {
+        "name": "God of War III — Daedalus Android Fork",
+        "route": "PS4 → Android",
+        "status": "实验性",
+        "type": "单作 AOT 移植",
+        "paragraphs": [
+          "安卓版 3.0 Bionic 分支把 PS4《战神 III 重制版》的 CPU 路线改成 Arm64 AOT，取代早期 FEX 路线，仅适用于该作。",
+          "[源码](https://github.com/erickmendes22/gow3_android_daedalus_fork)"
+        ]
+      }
+    },
+    {
+      "id": "bloodborne-android",
+      "category": 7,
+      "en": {
+        "name": "Bloodborne-Android",
+        "route": "PS4 → Android",
+        "status": "Experimental",
+        "type": "Single-game AOT port",
+        "paragraphs": [
+          "Experimental AOT port of Bloodborne PS4 v1.09 for Snapdragon/Adreno Android devices. The app and rebuild tool are separate; Mali is not supported.",
+          "[Source](https://github.com/ducvd89/Bloodborne-Android) · [Rebuild tool](https://github.com/ducvd89/Bloodborne-android-rebuild-tool)"
+        ]
+      },
+      "zh": {
+        "name": "Bloodborne-Android",
+        "route": "PS4 → Android",
+        "status": "实验性",
+        "type": "单作 AOT 移植",
+        "paragraphs": [
+          "PS4《血源诅咒》1.09 的实验性 AOT 移植，面向骁龙／Adreno Android 设备。游戏运行端与重建工具分开，Mali 未获支持。",
+          "[源码](https://github.com/ducvd89/Bloodborne-Android) · [重建工具](https://github.com/ducvd89/Bloodborne-android-rebuild-tool)"
+        ]
+      }
+    },
+    {
+      "id": "olympus-gow3",
+      "category": 7,
+      "en": {
+        "name": "Olympus (God of War III)",
+        "route": "PS4 → iPhone",
+        "status": "Experimental",
+        "type": "Single-game JIT port",
+        "paragraphs": [
+          "Uses FEX JIT for the PS4 Remastered edition. The project reports gameplay and the Poseidon boss fight on iPhone 17; this is not a JIT-free port or iPad validation.",
+          "[Source](https://github.com/MohinShaikh5689/god-of-war-3-ios)"
+        ]
+      },
+      "zh": {
+        "name": "Olympus (God of War III)",
+        "route": "PS4 → iPhone",
+        "status": "实验性",
+        "type": "单作 JIT 移植",
+        "paragraphs": [
+          "通过 FEX JIT 运行 PS4《战神 III 重制版》。作者报告在 iPhone 17 上进入实战并打到波塞冬；不属于无 JIT 移植，也不等同于已验证 iPad。",
+          "[源码](https://github.com/MohinShaikh5689/god-of-war-3-ios)"
+        ]
+      }
+    },
+    {
+      "id": "spartanport",
+      "category": 7,
+      "en": {
+        "name": "SpartanPort",
+        "route": "PS4 → Windows / Linux",
+        "status": "Experimental",
+        "type": "Same-architecture native port",
+        "paragraphs": [
+          "Single-title PC port of the PS4 God of War III Remastered for x86-64 Windows, with experimental Linux AppImage. Not an Arm recompiler.",
+          "[Source](https://github.com/FelipePrado0/SpartanPort)"
+        ]
+      },
+      "zh": {
+        "name": "SpartanPort",
+        "route": "PS4 → Windows / Linux",
+        "status": "实验性",
+        "type": "同架构原生移植",
+        "paragraphs": [
+          "PS4《战神 III 重制版》的 x86-64 PC 移植，支持 Windows，另有实验性 Linux AppImage。不是 Arm 重编译器。",
+          "[源码](https://github.com/FelipePrado0/SpartanPort)"
+        ]
+      }
+    },
+    {
+      "id": "cyport",
+      "category": 7,
+      "en": {
+        "name": "CyPort",
+        "route": "macOS → iOS / iPadOS",
+        "status": "Experimental",
+        "type": "Same-architecture compatibility port",
+        "paragraphs": [
+          "Runs selected GOG releases of the existing Arm64 Mac Cyberpunk 2077 build on iPhone/iPad using a title-specific compatibility layer, without x86 translation or streaming. Does not take the Windows game.",
+          "[Source](https://github.com/Thijs2004/CyPort)"
+        ]
+      },
+      "zh": {
+        "name": "CyPort",
+        "route": "macOS → iOS / iPadOS",
+        "status": "实验性",
+        "type": "同架构兼容移植",
+        "paragraphs": [
+          "用单作兼容层在 iPhone／iPad 上运行《赛博朋克 2077》现有 Arm64 Mac 版（指定 GOG 版本），无需 x86 转译或串流，不接收 Windows 版。",
+          "[源码](https://github.com/Thijs2004/CyPort)"
+        ]
+      }
     }
   ],
   "guests": [
@@ -3098,15 +3362,16 @@
             "zh": "iPhone"
           },
           "description": {
-            "en": "{1}, {2}, {3}, {4}, {5}",
-            "zh": "{1}、{2}、{3}、{4}、{5}"
+            "en": "{1}, {2}, {3}, {4}, {5}; *{6} (limited scope)*",
+            "zh": "{1}、{2}、{3}、{4}、{5}；*{6}（范围有限）*"
           },
           "projects": [
             "madeira",
             "ideck",
             "bcd-games",
             "playport",
-            "porthole"
+            "porthole",
+            "wineglass"
           ]
         },
         {
@@ -3115,13 +3380,15 @@
             "zh": "iPad"
           },
           "description": {
-            "en": "{1}, {2}, {3}",
-            "zh": "{1}、{2}、{3}"
+            "en": "{1}, {2}, {3}; *{4} (limited scope)*; *{5} (limited scope)*",
+            "zh": "{1}、{2}、{3}；*{4}（范围有限）*；*{5}（范围有限）*"
           },
           "projects": [
             "madeira",
             "bcd-games",
-            "porthole"
+            "porthole",
+            "recomp-kit",
+            "populous-recomp"
           ]
         },
         {
@@ -3131,7 +3398,11 @@
           },
           "projects": [
             "whisky",
-            "krun-gaming"
+            "krun-gaming",
+            "decanter",
+            "apple-silicon-port-factory",
+            "recomp-kit",
+            "populous-recomp"
           ]
         }
       ]
@@ -3501,11 +3772,12 @@
             "zh": "iOS / iPadOS"
           },
           "description": {
-            "en": "*{1} (full macOS guest)*",
-            "zh": "*{1}（完整 macOS Guest）*"
+            "en": "*{1} (full macOS guest)*; *{2} (limited scope)*",
+            "zh": "*{1}（完整 macOS Guest）*；*{2}（范围有限）*"
           },
           "projects": [
-            "henge"
+            "henge",
+            "cyport"
           ]
         },
         {
@@ -4677,7 +4949,8 @@
             "bloodborne-mac",
             "ps4recomp",
             "gr2port",
-            "driveclub-recomp"
+            "driveclub-recomp",
+            "gow3-macos-arm64"
           ]
         },
         {
@@ -4691,7 +4964,8 @@
           },
           "projects": [
             "gr2port",
-            "driveclub-recomp"
+            "driveclub-recomp",
+            "spartanport"
           ]
         },
         {
@@ -4705,7 +4979,8 @@
           },
           "projects": [
             "gr2port",
-            "driveclub-recomp"
+            "driveclub-recomp",
+            "spartanport"
           ]
         },
         {
@@ -4718,7 +4993,22 @@
             "zh": ""
           },
           "projects": [
-            "gr2port"
+            "gr2port",
+            "gow3-daedalus",
+            "bloodborne-android"
+          ]
+        },
+        {
+          "label": {
+            "en": "iPhone",
+            "zh": "iPhone"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "olympus-gow3"
           ]
         }
       ]

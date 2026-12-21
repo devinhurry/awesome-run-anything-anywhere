@@ -13,9 +13,9 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows x86/x64 | Android | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck), [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](README.md#batman-arkham-city-recomp) |
 | Windows x86/x64 | Browser | [v86](README.md#v86), [CheerpX](README.md#cheerpx), [JSLinux](README.md#jslinux) |
 | Windows x86/x64 | SteamOS | [Proton](README.md#proton), [Wine](README.md#wine) |
-| Windows x86/x64 | iPhone | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole) |
-| Windows x86/x64 | iPad | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole) |
-| Windows x86/x64 | macOS (Apple silicon) | [Whisky](README.md#whisky), [krun-gaming](README.md#krun-gaming) |
+| Windows x86/x64 | iPhone | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole); *[WineGlass](README.md#wineglass) (limited scope)* |
+| Windows x86/x64 | iPad | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole); *[recomp-kit](README.md#recomp-kit) (limited scope)*; *[Populous Recomp](README.md#populous-recomp) (limited scope)* |
+| Windows x86/x64 | macOS (Apple silicon) | [Whisky](README.md#whisky), [krun-gaming](README.md#krun-gaming), [Decanter (arnavbonigala)](README.md#decanter-arnavbonigala), [Apple Silicon Port Factory (ASPF)](README.md#apple-silicon-port-factory-aspf), [recomp-kit](README.md#recomp-kit), [Populous Recomp](README.md#populous-recomp) |
 | Linux x86/x64 | Windows | [WSL](README.md#wsl), [VirtualBox](README.md#virtualbox) |
 | Linux x86/x64 | macOS | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu), [steamac](README.md#steamac) (games via FEX) |
 | Linux x86/x64 | iOS | [iSH](README.md#ish), [UTM](README.md#utm) |
@@ -41,7 +41,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | SteamOS | Android (alioth) | *[SteamOSforAlioth](README.md#steamosforalioth)* |
 | macOS | macOS | native; Intel apps via [Rosetta 2](README.md#rosetta-2) |
 | macOS | Linux | [Darling](README.md#darling) |
-| macOS | iOS / iPadOS | *[Henge](README.md#henge) (full macOS guest)* |
+| macOS | iOS / iPadOS | *[Henge](README.md#henge) (full macOS guest)*; *[CyPort](README.md#cyport) (limited scope)* |
 | macOS | SteamOS | — |
 | macOS | PS Vita (homebrew, one title) | *[mina-recomp](README.md#mina-recomp)* |
 | macOS | OPPO Pad Mini (OPD2515) | *[OPPO Pad Mini macOS](README.md#oppo-pad-mini-macos)* |
@@ -116,10 +116,11 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS4 | Windows / Linux / macOS | [shadPS4](README.md#shadps4) |
 | PS4 | iOS / iPadOS (experimental) | *[Husk](README.md#husk)* |
 | PS4 | SteamOS | [shadPS4](README.md#shadps4) |
-| PS4 | macOS | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
-| PS4 | Windows | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
-| PS4 | Linux | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
-| PS4 | Android | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port) |
+| PS4 | macOS | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [God of War III Remastered for macOS](README.md#god-of-war-iii-remastered-for-macos) |
+| PS4 | Windows | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
+| PS4 | Linux | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
+| PS4 | Android | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [God of War III — Daedalus Android Fork](README.md#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](README.md#bloodborne-android) |
+| PS4 | iPhone | [Olympus (God of War III)](README.md#olympus-god-of-war-iii) |
 | PS5 | Windows / Linux / macOS | [KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu) (experimental) |
 | PS5 | SteamOS | *[KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu)* |
 | PlayStation Vita | Windows / Linux / macOS / Android | [Vita3K](README.md#vita3k) |
@@ -204,14 +205,14 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows | SteamOS | *[VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu)* |
 | Windows | Switch 1 | [TotK PC Recomp](README.md#totk-pc-recomp), [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp), [Xenoblade Chronicles 3 Recomp](README.md#xenoblade-chronicles-3-recomp), [Pokémon Legends: Arceus Recomp](README.md#pokémon-legends-arceus-recomp) |
 | Windows | Switch 2 | [Liftoff · Orbitals PC Recomp](README.md#liftoff--orbitals-pc-recomp) |
-| Windows | PS4 | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
+| Windows | PS4 | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
 | Linux | Windows x86/x64 | [Wine](README.md#wine), [Proton](README.md#proton), [CrossOver](README.md#crossover), [Hangover](README.md#hangover), [FEX](README.md#fex), [Box64](README.md#box64), [Red Alert 2 Recomp](README.md#red-alert-2-recomp) |
 | Linux | SteamOS | *[QEMU](README.md#qemu)* |
 | Linux | macOS | [Darling](README.md#darling) |
 | Linux | Android | [Waydroid](README.md#waydroid), [redroid](README.md#redroid), [libhybris](README.md#libhybris), *[apksim](README.md#apksim) (headless Docker UI tests)* |
 | Linux | Switch 1 | [TotK PC Recomp](README.md#totk-pc-recomp), [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp) |
 | Linux | Switch 2 | [Liftoff · Orbitals PC Recomp](README.md#liftoff--orbitals-pc-recomp) |
-| Linux | PS4 | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
+| Linux | PS4 | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
 | macOS | Windows x86/x64 | [CrossOver](README.md#crossover), [Wine](README.md#wine), [Game Porting Toolkit](README.md#game-porting-toolkit), [Rosetta 2](README.md#rosetta-2), [Parallels Desktop](README.md#parallels-desktop), [VMware Fusion](README.md#vmware-fusion), [UTM](README.md#utm), [steamac](README.md#steamac) (Proton + FEX), [Red Alert 2 Recomp](README.md#red-alert-2-recomp) |
 | macOS | Linux x86/x64 | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu), [steamac](README.md#steamac) (games via FEX) |
 | macOS | Linux arm64 | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [steamac](README.md#steamac) (SteamOS) |
@@ -221,7 +222,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | macOS | Wii U | [Cemu](README.md#cemu) (experimental) |
 | macOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)*, [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp) |
 | macOS | Switch 2 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (selected experimental titles)* |
-| macOS | PS4 | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
+| macOS | PS4 | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [God of War III Remastered for macOS](README.md#god-of-war-iii-remastered-for-macos) |
 | macOS | NES / Famicom | [OpenEmu](README.md#openemu) |
 | macOS | SNES / Super Famicom | [OpenEmu](README.md#openemu) |
 | macOS | Virtual Boy | [OpenEmu](README.md#openemu) |
@@ -250,7 +251,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Android | GameCube / Wii | [Dolphin](README.md#dolphin) |
 | Android | Switch 1 | [Eden](README.md#eden) |
 | Android | PS1 / PS2 | [NetherSX2-classic](README.md#nethersx2-classic), [RetroArch](README.md#retroarch) (PS1) |
-| Android | PS4 | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port) |
+| Android | PS4 | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [God of War III — Daedalus Android Fork](README.md#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](README.md#bloodborne-android) |
 | Browser | Windows x86/x64 | [v86](README.md#v86), [CheerpX](README.md#cheerpx), [JSLinux](README.md#jslinux) |
 | Browser | Linux x86/x64 | [v86](README.md#v86), [JSLinux](README.md#jslinux), [CheerpX](README.md#cheerpx) |
 | Browser | Android | *[wasmdroid](README.md#wasmdroid)* |
@@ -280,12 +281,13 @@ Compound platform labels and title/device restrictions retain their documented m
 | SteamOS | Sega Dreamcast | [Flycast](README.md#flycast) |
 | SteamOS | Xbox / Xbox 360 | [xemu](README.md#xemu), [Xenia](README.md#xenia), [XenonRecomp](README.md#xenonrecomp), [UnleashedRecomp](README.md#unleashedrecomp) |
 | SteamOS | WebAssembly | [Wasmtime](README.md#wasmtime) |
-| iPhone | Windows x86/x64 | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole) |
+| iPhone | Windows x86/x64 | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole); *[WineGlass](README.md#wineglass) (limited scope)* |
 | iPhone | Switch 2 | *[S2Arm](README.md#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](README.md#nx2apple) (selected titles)* |
-| iPad | Windows x86/x64 | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole) |
+| iPhone | PS4 | [Olympus (God of War III)](README.md#olympus-god-of-war-iii) |
+| iPad | Windows x86/x64 | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole); *[recomp-kit](README.md#recomp-kit) (limited scope)*; *[Populous Recomp](README.md#populous-recomp) (limited scope)* |
 | iPad | Linux arm64 | *[LinPad OS](README.md#linpad-os) (iPadOS-only pre-release)* |
 | iPad | Switch 2 | *[NX2Apple](README.md#nx2apple) (Donkey Kong Bananza)* |
-| macOS (Apple silicon) | Windows x86/x64 | [Whisky](README.md#whisky), [krun-gaming](README.md#krun-gaming) |
+| macOS (Apple silicon) | Windows x86/x64 | [Whisky](README.md#whisky), [krun-gaming](README.md#krun-gaming), [Decanter (arnavbonigala)](README.md#decanter-arnavbonigala), [Apple Silicon Port Factory (ASPF)](README.md#apple-silicon-port-factory-aspf), [recomp-kit](README.md#recomp-kit), [Populous Recomp](README.md#populous-recomp) |
 | macOS (Apple silicon) | Linux x86/x64 | [Apple Virtualization (Linux)](README.md#apple-virtualization-linux): x86-64 user programs in Arm Linux; no 32-bit support claimed. |
 | macOS (Apple silicon) | Linux arm64 | [Apple Virtualization (Linux)](README.md#apple-virtualization-linux) |
 | macOS (Apple silicon) | iOS apps (modern) | [PlayCover](README.md#playcover) |
@@ -309,7 +311,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS5 | Switch 1 | [ProsperoEden](README.md#prosperoeden) |
 | PS5 | PS1 / PS2 | [PS5 RetroArch](README.md#ps5-retroarch) |
 | Android (alioth) | SteamOS | *[SteamOSforAlioth](README.md#steamosforalioth)* |
-| iOS / iPadOS | macOS | *[Henge](README.md#henge) (full macOS guest)* |
+| iOS / iPadOS | macOS | *[Henge](README.md#henge) (full macOS guest)*; *[CyPort](README.md#cyport) (limited scope)* |
 | iOS / iPadOS | iOS apps (modern) | native |
 | iOS / iPadOS | Android | [Husk](README.md#husk) |
 | iOS / iPadOS | DOS / Windows 3.x–9x | *[UTM SE](README.md#utm) (DOS system emulation)*; [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) (DOS only) |
