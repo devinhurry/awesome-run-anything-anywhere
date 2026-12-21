@@ -1,7 +1,7 @@
 <!-- Generated from catalog.json. See CONTRIBUTING.md. -->
 # Awesome Run Anything Anywhere
 
-Within each category, projects with verified data are ranked by stars (65%, logarithmic up to 10,000) and latest default-branch commit (35%, 90-day half-life). Unscored projects follow. Active indicates development, not compatibility.
+Within each category, projects with verified data are ranked by stars (65%, diminishing returns without a cap) and latest default-branch commit (35%, 90-day half-life). Unscored projects follow. Active indicates development, not compatibility.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Link check](https://github.com/devinhurry/awesome-run-anything-anywhere/actions/workflows/links.yml/badge.svg)](https://github.com/devinhurry/awesome-run-anything-anywhere/actions/workflows/links.yml)
@@ -192,6 +192,14 @@ The projects are grouped by the mechanism that makes the route work. Pick the na
 
 ### Compatibility layers
 
+#### WSL
+
+**Route:** Linux x86/x64 and arm64 → Windows 10/11 · **Status:** Mature · **Type:** Lightweight virtual machine with OS integration
+
+Windows Subsystem for Linux runs a real Linux kernel in a lightweight VM and integrates filesystem, networking, and process launching with Windows. WSLg adds GUI application support. It is the default way to run Linux tooling on Windows, but it is not a full desktop replacement and does not make arbitrary Linux kernel modules or hardware passthrough work.
+
+[Source](https://github.com/microsoft/WSL) · [Documentation](https://learn.microsoft.com/windows/wsl/)
+
 #### DroidDeck
 
 **Route:** Windows x86/x64 games and Linux applications → Android on Arm64 · **Status:** Active · **Type:** ARM64 Proton and FEX in a Linux runtime
@@ -207,14 +215,6 @@ DroidDeck runs Valve's Steam client in Big Picture locally on Android, using ARM
 Darling implements macOS's Mach IPC, POSIX, and Darwin syscall interfaces on top of Linux, together with reimplementations of Apple frameworks. It uses DPREFIXes in the spirit of Wine prefixes. Command-line tools are the most usable target; GUI support, AppKit, and the Metal-on-Vulkan backend are still in development. It does not support `.mpkg` installers yet, and prefixes require overlayfs.
 
 [Source](https://github.com/darlinghq/darling)
-
-#### WSL
-
-**Route:** Linux x86/x64 and arm64 → Windows 10/11 · **Status:** Mature · **Type:** Lightweight virtual machine with OS integration
-
-Windows Subsystem for Linux runs a real Linux kernel in a lightweight VM and integrates filesystem, networking, and process launching with Windows. WSLg adds GUI application support. It is the default way to run Linux tooling on Windows, but it is not a full desktop replacement and does not make arbitrary Linux kernel modules or hardware passthrough work.
-
-[Source](https://github.com/microsoft/WSL) · [Documentation](https://learn.microsoft.com/windows/wsl/)
 
 #### Waydroid
 
@@ -240,30 +240,6 @@ Wine reimplements the Windows NT user and kernel interfaces as Unix libraries, s
 
 [Website](https://www.winehq.org/) · [Source](https://github.com/wine-mirror/wine)
 
-#### Proton
-
-**Route:** Windows games → Linux (Steam Deck and desktop Steam) · **Status:** Mature · **Type:** Wine distribution with graphics translation
-
-Proton bundles Wine with DXVK, VKD3D-Proton, FAudio, and game-specific patches, and integrates with Steam Play. It is the default route for most Windows games on Linux. It is not a general-purpose Windows desktop, and games with kernel anti-cheat or unsupported launchers may still fail. Valve's own README notes that Arm64 Proton builds are intended for Arm Steam, not x86 Steam running through FEX.
-
-[Source](https://github.com/ValveSoftware/Proton)
-
-#### Mac.apk
-
-**Route:** Android apps → macOS 26.4+ on Apple silicon · **Status:** Active · **Type:** Android application environment
-
-Mac.apk implements the Android application environment directly on macOS instead of booting Android in an emulator or virtual machine. Apps launch as ordinary Mac processes, use the Mac GPU, and run arm64 code natively; a recompiler handles older 32-bit ARM native libraries. It requires macOS 26.4 or later and Apple silicon, and its compatibility list reports 58 fully playable apps out of 71 tested (October 2026). It is alpha software, and apps run with your macOS user permissions rather than a phone-style sandbox.
-
-[Source](https://github.com/kksimp/Mac.apk) · [Compatibility](https://github.com/kksimp/Mac.apk/blob/main/COMPATIBILITY.md)
-
-#### Husk
-
-**Route:** Android apps and games (arm64) → iPhone/iPad; experimental PS4 games → iPhone/iPad · **Status:** Active · **Type:** Android compatibility layer and emulator
-
-Husk runs Android APKs on iOS. Its translation layer executes the game's 64-bit Android code directly on the iPhone CPU and supplies Android's C library, Java calls, OpenGL ES through ANGLE, Vulkan through MoltenVK, audio, touch, and controllers; a QEMU/LineageOS emulation mode handles apps the translation layer cannot run. It requires iOS 16 or later, sideloading through SideStore, AltStore, or TrollStore, JIT through StikJIT, StikDebug, or a jailbreak, and arm64-v8a APKs. Java-only apps need the slower emulation path, and Play services appear installed but signed out. Husk 3.0 also adds an experimental PS4 layer for PKG and folder-based games.
-
-[Source](https://github.com/Leviidev/Husk)
-
 #### Hangover
 
 **Route:** Windows x86/x64 applications → Arm64 Linux · **Status:** Active · **Type:** Wine WoW64 with ARM64EC and FEX
@@ -271,14 +247,6 @@ Husk runs Android APKs on iOS. Its translation layer executes the game's 64-bit 
 Hangover runs x86 and x86-64 Windows applications on Arm64 Wine using ARM64EC and emulator DLLs. Only the application code is emulated; Windows and Unix calls execute natively outside the emulator. It also runs native Arm64 Windows binaries. It is Arm64 Linux only, DXVK needs a Vulkan 1.3 driver, and the project is explicitly experimental.
 
 [Source](https://github.com/AndreRH/hangover)
-
-#### PlayCover
-
-**Route:** iOS apps and games → macOS 12+ on Apple silicon · **Status:** Active · **Type:** Native application compatibility wrapper
-
-PlayCover wraps iOS apps in an environment that imitates an iPad, letting them run natively on Apple silicon with mouse, keyboard, controller support, and custom touch-to-key mappings. It imports decrypted IPA files obtained legally; it does not decrypt apps or boot a complete iOS virtual machine. Intel Macs are unsupported, and app compatibility, login flows, and game controls vary by title.
-
-[Source](https://github.com/PlayCover/PlayCover) · [Documentation](https://docs.playcover.io/)
 
 #### Boxedwine
 
@@ -288,13 +256,29 @@ Boxedwine emulates a 32-bit Linux kernel and CPU, then runs a 32-bit Wine build 
 
 [Source](https://github.com/danoon2/Boxedwine)
 
-#### touchHLE
+#### Husk
 
-**Route:** Early iOS apps (iPhone OS 2.x–4.0) → Windows, macOS, Android, and Linux builds · **Status:** Active · **Type:** High-level emulator
+**Route:** Android apps and games (arm64) → iPhone/iPad; experimental PS4 games → iPhone/iPad · **Status:** Active · **Type:** Android compatibility layer and emulator
 
-touchHLE does not emulate iPhone hardware. It takes the place of iOS and provides its own Foundation, UIKit, OpenGL ES, and OpenAL implementations, while Dynarmic executes the 32-bit app code. It targets early games rather than modern apps. Compatibility is tracked in a community database, but most apps from the era still do not work, and 64-bit iOS is explicitly out of scope.
+Husk runs Android APKs on iOS. Its translation layer executes the game's 64-bit Android code directly on the iPhone CPU and supplies Android's C library, Java calls, OpenGL ES through ANGLE, Vulkan through MoltenVK, audio, touch, and controllers; a QEMU/LineageOS emulation mode handles apps the translation layer cannot run. It requires iOS 16 or later, sideloading through SideStore, AltStore, or TrollStore, JIT through StikJIT, StikDebug, or a jailbreak, and arm64-v8a APKs. Java-only apps need the slower emulation path, and Play services appear installed but signed out. Husk 3.0 also adds an experimental PS4 layer for PKG and folder-based games.
 
-[Source](https://github.com/touchHLE/touchHLE) · [Compatibility database](https://appdb.touchhle.org/)
+[Source](https://github.com/Leviidev/Husk)
+
+#### Mac.apk
+
+**Route:** Android apps → macOS 26.4+ on Apple silicon · **Status:** Active · **Type:** Android application environment
+
+Mac.apk implements the Android application environment directly on macOS instead of booting Android in an emulator or virtual machine. Apps launch as ordinary Mac processes, use the Mac GPU, and run arm64 code natively; a recompiler handles older 32-bit ARM native libraries. It requires macOS 26.4 or later and Apple silicon, and its compatibility list reports 58 fully playable apps out of 71 tested (October 2026). It is alpha software, and apps run with your macOS user permissions rather than a phone-style sandbox.
+
+[Source](https://github.com/kksimp/Mac.apk) · [Compatibility](https://github.com/kksimp/Mac.apk/blob/main/COMPATIBILITY.md)
+
+#### Proton
+
+**Route:** Windows games → Linux (Steam Deck and desktop Steam) · **Status:** Mature · **Type:** Wine distribution with graphics translation
+
+Proton bundles Wine with DXVK, VKD3D-Proton, FAudio, and game-specific patches, and integrates with Steam Play. It is the default route for most Windows games on Linux. It is not a general-purpose Windows desktop, and games with kernel anti-cheat or unsupported launchers may still fail. Valve's own README notes that Arm64 Proton builds are intended for Arm Steam, not x86 Steam running through FEX.
+
+[Source](https://github.com/ValveSoftware/Proton)
 
 #### LinPad OS
 
@@ -304,13 +288,21 @@ LinPad OS is a pre-release Linux desktop environment for iPad built on Alpine Li
 
 [Website](https://linpados.com/) · [Source](https://github.com/fspecii/LinPad)
 
-#### redroid
+#### PlayCover
 
-**Route:** Android → Linux hosts using Docker, Podman, or Kubernetes · **Status:** Active · **Type:** Multi-arch Android container
+**Route:** iOS apps and games → macOS 12+ on Apple silicon · **Status:** Active · **Type:** Native application compatibility wrapper
 
-redroid runs Android in a container on arm64 and amd64 Linux hosts, with GPU support and an optional native bridge for Arm apps on x86. It is aimed at cloud Android and remote-device workloads. It is not a desktop Android emulator, Google Mobile Services are not bundled, and the host kernel must provide the required Android features.
+PlayCover wraps iOS apps in an environment that imitates an iPad, letting them run natively on Apple silicon with mouse, keyboard, controller support, and custom touch-to-key mappings. It imports decrypted IPA files obtained legally; it does not decrypt apps or boot a complete iOS virtual machine. Intel Macs are unsupported, and app compatibility, login flows, and game controls vary by title.
 
-[Source](https://github.com/remote-android/redroid-doc)
+[Source](https://github.com/PlayCover/PlayCover) · [Documentation](https://docs.playcover.io/)
+
+#### touchHLE
+
+**Route:** Early iOS apps (iPhone OS 2.x–4.0) → Windows, macOS, Android, and Linux builds · **Status:** Active · **Type:** High-level emulator
+
+touchHLE does not emulate iPhone hardware. It takes the place of iOS and provides its own Foundation, UIKit, OpenGL ES, and OpenAL implementations, while Dynarmic executes the 32-bit app code. It targets early games rather than modern apps. Compatibility is tracked in a community database, but most apps from the era still do not work, and 64-bit iOS is explicitly out of scope.
+
+[Source](https://github.com/touchHLE/touchHLE) · [Compatibility database](https://appdb.touchhle.org/)
 
 #### Hydroid
 
@@ -319,6 +311,14 @@ redroid runs Android in a container on arm64 and amd64 Linux hosts, with GPU sup
 Hydroid uses Dynarmic to translate a game's arm64 code to x86-64 and implements the Android C/Java interfaces and graphics, audio, and input services it needs. Supported titles run as individual PS5 homebrew apps without an Android system image. Only APKs with `lib/arm64-v8a` work; compatibility depends on per-game engine/API support and tested game versions. It requires a PS5 that can run homebrew, and users must provide their own game files.
 
 [Source](https://github.com/ZiZc3/Hydroid)
+
+#### redroid
+
+**Route:** Android → Linux hosts using Docker, Podman, or Kubernetes · **Status:** Active · **Type:** Multi-arch Android container
+
+redroid runs Android in a container on arm64 and amd64 Linux hosts, with GPU support and an optional native bridge for Arm apps on x86. It is aimed at cloud Android and remote-device workloads. It is not a desktop Android emulator, Google Mobile Services are not bundled, and the host kernel must provide the required Android features.
+
+[Source](https://github.com/remote-android/redroid-doc)
 
 #### libhybris
 
@@ -346,6 +346,14 @@ FEX runs 32-bit and 64-bit x86 Linux programs on Arm64 Linux and is commonly pai
 
 [Source](https://github.com/FEX-Emu/FEX)
 
+#### Box64
+
+**Route:** x86-64 Linux binaries → Arm64, RISC-V 64, and LoongArch Linux · **Status:** Mature · **Type:** Userspace emulator with dynamic recompiler
+
+Box64 translates x86-64 Linux programs on non-x86 64-bit little-endian hosts and wraps native libraries such as libc, SDL, OpenGL, and Vulkan. Its DynaRec is typically 5–10 times faster than interpretation. It supports Wine64 and Proton; 32-bit Windows components need Box86 or Box32. Unity games and OpenGL 3+ titles can still be difficult on low-end Arm or RISC-V boards.
+
+[Source](https://github.com/ptitSeb/box64) · [Compatibility list](https://box86.org/app/)
+
 #### blink
 
 **Route:** x86-64 Linux binaries → Linux, macOS, and other POSIX hosts · **Status:** Active · **Type:** Minimal userspace emulator
@@ -361,14 +369,6 @@ blink is a very small x86-64-linux userspace emulator with a JIT and an interpre
 iSH runs an Alpine Linux shell on iOS by emulating x86 and translating Linux system calls. Its interpreter uses threaded code rather than JIT, which is why it can ship on the App Store. It is useful for shell tools and small Linux utilities, but it is 32-bit x86 only, cannot use GPU acceleration, and is slow for heavy workloads.
 
 [Source](https://github.com/ish-app/ish) · [App Store](https://apps.apple.com/app/ish-shell/id1436902243)
-
-#### Box64
-
-**Route:** x86-64 Linux binaries → Arm64, RISC-V 64, and LoongArch Linux · **Status:** Mature · **Type:** Userspace emulator with dynamic recompiler
-
-Box64 translates x86-64 Linux programs on non-x86 64-bit little-endian hosts and wraps native libraries such as libc, SDL, OpenGL, and Vulkan. Its DynaRec is typically 5–10 times faster than interpretation. It supports Wine64 and Proton; 32-bit Windows components need Box86 or Box32. Unity games and OpenGL 3+ titles can still be difficult on low-end Arm or RISC-V boards.
-
-[Source](https://github.com/ptitSeb/box64) · [Compatibility list](https://box86.org/app/)
 
 #### Box86
 
@@ -454,14 +454,6 @@ Apple's Game Porting Toolkit combines D3DMetal (Direct3D 9/10/11/12 to Metal), a
 
 ### Virtual machines and full-system emulation
 
-#### QEMU
-
-**Route:** Any supported guest architecture → many host operating systems; full-system and Linux user-mode · **Status:** Mature · **Type:** Emulator and virtual machine monitor
-
-QEMU can emulate a complete machine or run Linux user-mode binaries for another architecture. With KVM, HVF, or another hypervisor it accelerates same-architecture guests to near-native speed; without acceleration it uses TCG dynamic translation. Full-system performance and device emulation vary, and user-mode QEMU only covers the Linux ABI.
-
-[Website](https://www.qemu.org/) · [Source](https://github.com/qemu/qemu)
-
 #### Lima
 
 **Route:** Linux virtual machines → macOS, Linux, and NetBSD hosts · **Status:** Active · **Type:** Linux VM manager
@@ -469,6 +461,14 @@ QEMU can emulate a complete machine or run Linux user-mode binaries for another 
 Lima launches Linux virtual machines with automatic file sharing and port forwarding, in the spirit of WSL2 for macOS. It supports containerd, Docker, Podman, and Kubernetes, and uses QEMU or Apple's Virtualization framework under the hood. It is Linux-guest-only and CLI-first, so it is not a route for Windows or macOS guests.
 
 [Source](https://github.com/lima-vm/lima) · [Website](https://lima-vm.io/)
+
+#### QEMU
+
+**Route:** Any supported guest architecture → many host operating systems; full-system and Linux user-mode · **Status:** Mature · **Type:** Emulator and virtual machine monitor
+
+QEMU can emulate a complete machine or run Linux user-mode binaries for another architecture. With KVM, HVF, or another hypervisor it accelerates same-architecture guests to near-native speed; without acceleration it uses TCG dynamic translation. Full-system performance and device emulation vary, and user-mode QEMU only covers the Linux ABI.
+
+[Website](https://www.qemu.org/) · [Source](https://github.com/qemu/qemu)
 
 #### steamac
 
@@ -478,14 +478,6 @@ steamac (distributed as FX Steam Launcher) boots Valve's ARM64 Steam Frame image
 
 [Source](https://github.com/fxgl/steamac) · [Website](https://fxgl.github.io/steamac/)
 
-#### UTM
-
-**Route:** Windows, Linux, and other operating systems → macOS, iOS, iPadOS, and visionOS · **Status:** Active · **Type:** QEMU frontend and virtual-machine host
-
-UTM wraps QEMU and Apple's Virtualization framework in a native app. It supports more than 30 processor types, uses QEMU TCG for cross-architecture guests, and can boot macOS guests with Virtualization.framework on Apple silicon. On iOS, JIT requires a jailbreak or a workaround; UTM SE uses an interpreter and is slower but can be sideloaded on unmodified devices.
-
-[Source](https://github.com/utmapp/UTM) · [Website](https://getutm.app/)
-
 #### Henge
 
 **Route:** Arm64 macOS → iOS / iPadOS 17+ on A14 / M1 or newer · **Status:** Active · **Type:** Full-system emulator with Arm64-to-Arm64 JIT
@@ -494,13 +486,13 @@ Henge boots a complete macOS guest using its own JIT, software MMU, device model
 
 [Source](https://github.com/Leviidev/Henge) · [Architecture](https://github.com/Leviidev/Henge/blob/main/docs/architecture.md) · [0.1 release](https://github.com/Leviidev/Henge/releases/tag/0.1)
 
-#### vphone-aio
+#### UTM
 
-**Route:** iOS 26.1 virtual iPhone → macOS on Apple silicon · **Status:** Experimental · **Type:** All-in-one setup around vphone-cli
+**Route:** Windows, Linux, and other operating systems → macOS, iOS, iPadOS, and visionOS · **Status:** Active · **Type:** QEMU frontend and virtual-machine host
 
-vphone-aio automates unpacking, building, and booting a preconfigured vphone-cli environment with a jailbroken iOS 26.1 guest and bootstrap installed, then exposes SSH and VNC connections. The underlying vphone-cli uses Apple's Virtualization.framework and PCC research virtual machines; this is a full-system research route, not a guarantee that arbitrary IPA files work. The bundled setup needs Xcode and command-line dependencies, requires disabling SIP and AMFI protections, and recommends over 128 GB of free space. Its author recommends current vphone-cli for newer updates and support. This entry documents the tooling; verify rights to any bundled system image before using it.
+UTM wraps QEMU and Apple's Virtualization framework in a native app. It supports more than 30 processor types, uses QEMU TCG for cross-architecture guests, and can boot macOS guests with Virtualization.framework on Apple silicon. On iOS, JIT requires a jailbreak or a workaround; UTM SE uses an interpreter and is slower but can be sideloaded on unmodified devices.
 
-[Source](https://github.com/34306/vphone-aio) · [Upstream vphone-cli](https://github.com/Lakr233/vphone-cli)
+[Source](https://github.com/utmapp/UTM) · [Website](https://getutm.app/)
 
 #### ps5-linux
 
@@ -509,6 +501,14 @@ vphone-aio automates unpacking, building, and booting a preconfigured vphone-cli
 ps5-linux uses patched hypervisor vulnerabilities to boot a custom Linux image on a PS5, turning the console into a Linux PC with eight cores, sixteen threads, and access to the GPU. It supports USB and M.2 installation, and can run Steam games and emulators. It requires a jailbroken console on a specific firmware, cannot be downgraded, and sacrifices PSN access. The lead developer stepped away from the scene in 2026, so treat long-term support as uncertain.
 
 [Source](https://github.com/ps5-linux/ps5-linux-loader)
+
+#### vphone-aio
+
+**Route:** iOS 26.1 virtual iPhone → macOS on Apple silicon · **Status:** Experimental · **Type:** All-in-one setup around vphone-cli
+
+vphone-aio automates unpacking, building, and booting a preconfigured vphone-cli environment with a jailbroken iOS 26.1 guest and bootstrap installed, then exposes SSH and VNC connections. The underlying vphone-cli uses Apple's Virtualization.framework and PCC research virtual machines; this is a full-system research route, not a guarantee that arbitrary IPA files work. The bundled setup needs Xcode and command-line dependencies, requires disabling SIP and AMFI protections, and recommends over 128 GB of free space. Its author recommends current vphone-cli for newer updates and support. This entry documents the tooling; verify rights to any bundled system image before using it.
+
+[Source](https://github.com/34306/vphone-aio) · [Upstream vphone-cli](https://github.com/Lakr233/vphone-cli)
 
 #### SteamOSforAlioth
 
@@ -560,14 +560,6 @@ Wasmtime is a fast, secure, standards-compliant WebAssembly runtime from the Byt
 
 [Source](https://github.com/bytecodealliance/wasmtime) · [Website](https://wasmtime.dev/)
 
-#### v86
-
-**Route:** x86 PC operating systems → web browsers · **Status:** Active · **Type:** x86-to-WebAssembly JIT
-
-v86 emulates an x86-compatible CPU and PC hardware in the browser. It boots 32-bit Linux distributions, DOS, Windows 1.01 through 2000, Android-x86, and other x86 systems. It is a full PC emulator, not a Linux ABI layer. 64-bit kernels are not supported, performance is modest, and there is no GPU passthrough.
-
-[Source](https://github.com/copy/v86) · [Demo](https://copy.sh/v86/)
-
 #### wasmdroid
 
 **Route:** Android 15, 16, and 17 and arm64 APKs → web browsers · **Status:** Active · **Type:** WebAssembly Linux kernel and arm64 JIT
@@ -575,6 +567,14 @@ v86 emulates an x86-compatible CPU and PC hardware in the browser. It boots 32-b
 wasmdroid boots LineageOS inside a local browser tab and can install APKs. It uses unkernel's WebAssembly Linux kernel and JIT translation of arm64 userspace to WebAssembly, with OpenGL ES routed through virgl to WebGL 2. The first launch needs about 400 MB of downloads up front, and the guest uses about 2 GB of memory before browser overhead. Only arm64 apps are supported, and iPhone and iPad are not supported yet.
 
 [Source](https://github.com/Aditya1404Sal/wasmdroid) · [Website](https://wasmdroid.dev/)
+
+#### v86
+
+**Route:** x86 PC operating systems → web browsers · **Status:** Active · **Type:** x86-to-WebAssembly JIT
+
+v86 emulates an x86-compatible CPU and PC hardware in the browser. It boots 32-bit Linux distributions, DOS, Windows 1.01 through 2000, Android-x86, and other x86 systems. It is a full PC emulator, not a Linux ABI layer. 64-bit kernels are not supported, performance is modest, and there is no GPU passthrough.
+
+[Source](https://github.com/copy/v86) · [Demo](https://copy.sh/v86/)
 
 #### wxa-runner
 
@@ -602,13 +602,13 @@ JSLinux is Fabrice Bellard's collection of emulated systems that run entirely in
 
 ### Game console and computer emulators
 
-#### DuckStation
+#### RPCS3
 
-**Route:** PlayStation 1 → Windows, Linux, and macOS · **Status:** Active · **Type:** Console emulator
+**Route:** PlayStation 3 → Windows, Linux, macOS, and FreeBSD · **Status:** Mature · **Type:** Console emulator and debugger
 
-DuckStation is a PS1 emulator focused on accuracy, speed, and a modern frontend. It has a CPU recompiler for x86-64, Arm, and RISC-V, hardware rendering through Direct3D 11/12, OpenGL, Vulkan, and Metal, plus upscaling, PGXP, and save states. It requires a PS1 or PS2 BIOS image. It does not run PS2 games; use PCSX2 or NetherSX2 for those.
+RPCS3 is the leading open-source PS3 emulator, with PPU and SPU recompilers and a Vulkan renderer. It is CPU-intensive and compatibility varies by title, but the compatibility list is extensive. It requires PS3 firmware and legally obtained game dumps.
 
-[Source](https://github.com/stenzek/duckstation)
+[Source](https://github.com/RPCS3/rpcs3) · [Website](https://rpcs3.net/)
 
 #### PCSX2
 
@@ -617,6 +617,14 @@ DuckStation is a PS1 emulator focused on accuracy, speed, and a modern frontend.
 PCSX2 has more than 20 years of development and runs most PS2 games at full speed, with more than 2,500 titles tested in its compatibility database. It requires a PS2 BIOS dump and offers Vulkan, Direct3D 12, and OpenGL backends. Per-game settings are often needed; check the current macOS requirements before installing.
 
 [Source](https://github.com/PCSX2/pcsx2) · [Website](https://pcsx2.net/) · [Compatibility](https://pcsx2.net/compat/)
+
+#### shadPS4
+
+**Route:** PlayStation 4 → Windows, Linux, and macOS on Apple silicon · **Status:** Active · **Type:** Console emulator
+
+shadPS4 is an early PS4 emulator written in C++. It executes the PS4's x86-64 code and uses Vulkan for graphics, with a community compatibility list. Many games still fail to boot or render correctly. The macOS build requires macOS 26.0 or later and does not support Intel Macs.
+
+[Source](https://github.com/shadps4-emu/shadPS4) · [Compatibility](https://github.com/shadps4-compatibility/shadps4-game-compatibility)
 
 #### PPSSPP
 
@@ -634,14 +642,6 @@ RetroArch is the main frontend for the libretro API, with cores for NES, SNES, G
 
 [Source](https://github.com/libretro/RetroArch) · [Website](https://www.retroarch.com/) · [Cores](https://docs.libretro.com/)
 
-#### RPCS3
-
-**Route:** PlayStation 3 → Windows, Linux, macOS, and FreeBSD · **Status:** Mature · **Type:** Console emulator and debugger
-
-RPCS3 is the leading open-source PS3 emulator, with PPU and SPU recompilers and a Vulkan renderer. It is CPU-intensive and compatibility varies by title, but the compatibility list is extensive. It requires PS3 firmware and legally obtained game dumps.
-
-[Source](https://github.com/RPCS3/rpcs3) · [Website](https://rpcs3.net/)
-
 #### Dolphin
 
 **Route:** GameCube and Wii → Windows, Linux, macOS, and recent Android · **Status:** Mature · **Type:** Console emulator
@@ -650,29 +650,13 @@ Dolphin emulates the GameCube and Wii with JIT recompilers for x86-64 and Arm64,
 
 [Source](https://github.com/dolphin-emu/dolphin) · [Website](https://dolphin-emu.org/)
 
-#### shadPS4
+#### DuckStation
 
-**Route:** PlayStation 4 → Windows, Linux, and macOS on Apple silicon · **Status:** Active · **Type:** Console emulator
+**Route:** PlayStation 1 → Windows, Linux, and macOS · **Status:** Active · **Type:** Console emulator
 
-shadPS4 is an early PS4 emulator written in C++. It executes the PS4's x86-64 code and uses Vulkan for graphics, with a community compatibility list. Many games still fail to boot or render correctly. The macOS build requires macOS 26.0 or later and does not support Intel Macs.
+DuckStation is a PS1 emulator focused on accuracy, speed, and a modern frontend. It has a CPU recompiler for x86-64, Arm, and RISC-V, hardware rendering through Direct3D 11/12, OpenGL, Vulkan, and Metal, plus upscaling, PGXP, and save states. It requires a PS1 or PS2 BIOS image. It does not run PS2 games; use PCSX2 or NetherSX2 for those.
 
-[Source](https://github.com/shadps4-emu/shadPS4) · [Compatibility](https://github.com/shadps4-compatibility/shadps4-game-compatibility)
-
-#### Cemu
-
-**Route:** Wii U → Windows, Linux, and macOS (experimental) · **Status:** Active · **Type:** Console emulator
-
-Cemu emulates the Wii U and supports Vulkan and OpenGL rendering. The native macOS build is experimental and is known to have performance issues due to MoltenVK and Rosetta on Apple silicon. It requires legally dumped game files and keys, and online functionality is not a priority.
-
-[Source](https://github.com/cemu-project/Cemu) · [Website](https://cemu.info/)
-
-#### Azahar
-
-**Route:** Nintendo 3DS → Windows, Linux, macOS, and Android · **Status:** Active · **Type:** Console emulator
-
-Azahar is a community continuation of Citra and emulates the Nintendo 3DS with higher resolutions, modern controllers, and save states. It is available for Windows, Linux, macOS (universal, Arm64, and x86-64 builds), and Android. It requires 3DS game dumps and, in some cases, system files. Compatibility varies by title, and it is not affiliated with Nintendo.
-
-[Source](https://github.com/azahar-emu/azahar) · [Website](https://azahar-emu.org/)
+[Source](https://github.com/stenzek/duckstation)
 
 #### mGBA
 
@@ -690,6 +674,14 @@ SharpEmu is an experimental PS5 emulator written from scratch in C#. It can load
 
 [Source](https://github.com/sharpemu/sharpemu) · [Compatibility](https://sharpemu.app/compatibility/)
 
+#### Cemu
+
+**Route:** Wii U → Windows, Linux, and macOS (experimental) · **Status:** Active · **Type:** Console emulator
+
+Cemu emulates the Wii U and supports Vulkan and OpenGL rendering. The native macOS build is experimental and is known to have performance issues due to MoltenVK and Rosetta on Apple silicon. It requires legally dumped game files and keys, and online functionality is not a priority.
+
+[Source](https://github.com/cemu-project/Cemu) · [Website](https://cemu.info/)
+
 #### Vita3K
 
 **Route:** PlayStation Vita → Windows, Linux, macOS, and Android · **Status:** Active · **Type:** Console emulator
@@ -698,13 +690,13 @@ Vita3K is an experimental PS Vita emulator that runs most homebrew and many comm
 
 [Source](https://github.com/Vita3K/Vita3K) · [Website](https://vita3k.org/)
 
-#### KytyPS5
+#### Azahar
 
-**Route:** PlayStation 5 → Windows and Linux; macOS experimentally through Rosetta 2 and MoltenVK · **Status:** Active · **Type:** PS5 translation layer
+**Route:** Nintendo 3DS → Windows, Linux, macOS, and Android · **Status:** Active · **Type:** Console emulator
 
-KytyPS5 is a free and open-source PS5 translation layer derived from Kyty. It executes native PS5 code and targets Vulkan 1.3, with Windows and Linux as the primary platforms. Some 2D and Unreal/Unity titles reach menus or gameplay, but most of the library does not run well. The macOS build is x86-64 and runs under Rosetta 2 on Apple silicon.
+Azahar is a community continuation of Citra and emulates the Nintendo 3DS with higher resolutions, modern controllers, and save states. It is available for Windows, Linux, macOS (universal, Arm64, and x86-64 builds), and Android. It requires 3DS game dumps and, in some cases, system files. Compatibility varies by title, and it is not affiliated with Nintendo.
 
-[Source](https://github.com/KytyPS5/KytyPS5) · [Website](https://kytyps5.github.io/)
+[Source](https://github.com/azahar-emu/azahar) · [Website](https://azahar-emu.org/)
 
 #### xemu
 
@@ -722,14 +714,6 @@ DOSBox-X is a DOSBox fork focused on accurate emulation and configurability. It 
 
 [Source](https://github.com/joncampbell123/dosbox-x) · [Website](https://dosbox-x.com/)
 
-#### melonDS
-
-**Route:** Nintendo DS → Windows, Linux, macOS, and Android · **Status:** Active · **Type:** Console emulator
-
-melonDS emulates the Nintendo DS and DSi, with an OpenGL renderer and support for direct game boot or firmware boot. Firmware boot requires a BIOS/firmware dump from an original DS or DS Lite; DSi and 3DS firmware dumps are only suitable for direct boot. Some DSi features and Wi-Fi behavior remain incomplete.
-
-[Source](https://github.com/melonDS-emu/melonDS) · [Website](https://melonds.kuribo64.net/)
-
 #### Flycast
 
 **Route:** Sega Dreamcast, Naomi, Naomi 2, and Atomiswave → Windows, Linux, macOS, Android, Switch, and Xbox · **Status:** Active · **Type:** Console emulator
@@ -737,6 +721,22 @@ melonDS emulates the Nintendo DS and DSi, with an OpenGL renderer and support fo
 Flycast is a multi-platform Dreamcast and arcade emulator derived from reicast. It supports Dreamcast, Naomi, Naomi 2, and Atomiswave, with Vulkan, OpenGL, or Direct3D backends depending on the platform. It is available on Windows, Linux, macOS, Android, Switch, and Xbox. It requires game dumps and, for some arcade titles, BIOS files.
 
 [Source](https://github.com/flyinghead/flycast) · [Builds](https://flyinghead.github.io/flycast-builds/)
+
+#### KytyPS5
+
+**Route:** PlayStation 5 → Windows and Linux; macOS experimentally through Rosetta 2 and MoltenVK · **Status:** Active · **Type:** PS5 translation layer
+
+KytyPS5 is a free and open-source PS5 translation layer derived from Kyty. It executes native PS5 code and targets Vulkan 1.3, with Windows and Linux as the primary platforms. Some 2D and Unreal/Unity titles reach menus or gameplay, but most of the library does not run well. The macOS build is x86-64 and runs under Rosetta 2 on Apple silicon.
+
+[Source](https://github.com/KytyPS5/KytyPS5) · [Website](https://kytyps5.github.io/)
+
+#### melonDS
+
+**Route:** Nintendo DS → Windows, Linux, macOS, and Android · **Status:** Active · **Type:** Console emulator
+
+melonDS emulates the Nintendo DS and DSi, with an OpenGL renderer and support for direct game boot or firmware boot. Firmware boot requires a BIOS/firmware dump from an original DS or DS Lite; DSi and 3DS firmware dumps are only suitable for direct boot. Some DSi features and Wi-Fi behavior remain incomplete.
+
+[Source](https://github.com/melonDS-emu/melonDS) · [Website](https://melonds.kuribo64.net/)
 
 #### Delta
 
@@ -754,14 +754,6 @@ PS5 RetroArch is a native RetroArch homebrew title for jailbroken PS5 consoles, 
 
 [Source](https://github.com/mihawk-99/PS5_RetroArch) · [Mirror](https://github.com/SocialMDev/ps5_retroarch)
 
-#### Xenia
-
-**Route:** Xbox 360 → Windows and Linux · **Status:** Experimental · **Type:** Console emulator
-
-Xenia is an experimental Xbox 360 emulator with Windows and Linux builds. It runs a number of retail games and maintains a public compatibility list, but compatibility and performance vary widely. It requires legally obtained game dumps and, in some cases, Xbox 360 system files. It does not run original Xbox games; use xemu for those.
-
-[Source](https://github.com/xenia-project/xenia) · [Website](https://xenia.jp/)
-
 #### NetherSX2-classic
 
 **Route:** PlayStation 2 → Android on Arm · **Status:** Active · **Type:** Android emulator build
@@ -769,6 +761,14 @@ Xenia is an experimental Xbox 360 emulator with Windows and Linux builds. It run
 NetherSX2-classic is a community continuation of AetherSX2, itself based on PCSX2, for Android. It fixes RetroAchievements notifications, updates the game database and controller support, adds widescreen patches, and resigns the APK so Play Store updates cannot overwrite it. It requires a PS2 BIOS and game dumps. It is a patched build rather than an upstream emulator, and compatibility depends on the device GPU and driver.
 
 [Source](https://github.com/Trixarian/NetherSX2-classic)
+
+#### Xenia
+
+**Route:** Xbox 360 → Windows and Linux · **Status:** Experimental · **Type:** Console emulator
+
+Xenia is an experimental Xbox 360 emulator with Windows and Linux builds. It runs a number of retail games and maintains a public compatibility list, but compatibility and performance vary widely. It requires legally obtained game dumps and, in some cases, Xbox 360 system files. It does not run original Xbox games; use xemu for those.
+
+[Source](https://github.com/xenia-project/xenia) · [Website](https://xenia.jp/)
 
 #### Ryujinx
 
@@ -862,14 +862,6 @@ S2Arm rewrites game code to ARM64 ahead of time, translates graphics directly to
 
 [Source](https://github.com/jhaizhou-ops/S2Arm) · [Releases](https://github.com/jhaizhou-ops/S2Arm/releases) · [Validation evidence](https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/validation/EVIDENCE.md)
 
-#### UnleashedRecomp
-
-**Route:** Sonic Unleashed (Xbox 360) → Windows and Linux · **Status:** Active · **Type:** Static recompilation port
-
-Unleashed Recompiled is an unofficial PC port of the Xbox 360 version of Sonic Unleashed, built with XenonRecomp and XenosRecomp. It adds high frame rates, ultrawide support, improved performance, and modding. It requires US or EU game files; the Japanese version is not supported, and the CPU must support AVX.
-
-[Source](https://github.com/hedge-dev/UnleashedRecomp)
-
 #### OPPO Pad Mini macOS
 
 **Route:** ARM64e macOS 27.3 → OPPO Pad Mini (OPD2515, Snapdragon 8 Gen 5) · **Status:** Active · **Type:** Bare-metal OS port
@@ -877,6 +869,14 @@ Unleashed Recompiled is an unofficial PC port of the Xbox 360 version of Sonic U
 The project boots macOS directly on the tablet using the UniXNU boot chain and device-specific drivers, with Android dual boot. Its authors demonstrate high-refresh OLED, touch, and stylus input on hardware. Public validation covers only OPD2515; setup requires an unlocked bootloader and dedicated storage, and the project boot package does not include the full macOS system.
 
 [Project](https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release)
+
+#### UnleashedRecomp
+
+**Route:** Sonic Unleashed (Xbox 360) → Windows and Linux · **Status:** Active · **Type:** Static recompilation port
+
+Unleashed Recompiled is an unofficial PC port of the Xbox 360 version of Sonic Unleashed, built with XenonRecomp and XenosRecomp. It adds high frame rates, ultrawide support, improved performance, and modding. It requires US or EU game files; the Japanese version is not supported, and the CPU must support AVX.
+
+[Source](https://github.com/hedge-dev/UnleashedRecomp)
 
 #### N64Recomp
 
@@ -894,14 +894,6 @@ Zelda 64: Recompiled uses N64Recomp to turn Majora's Mask into a native port wit
 
 [Source](https://github.com/Zelda64Recomp/Zelda64Recomp) · [Website](https://zelda64.dev/)
 
-#### XenonRecomp
-
-**Route:** Xbox 360 executables → C++ → native executables · **Status:** Active · **Type:** Static recompiler
-
-XenonRecomp converts Xbox 360 PowerPC executables into C++ that can be compiled for modern platforms. Many VMX instructions are implemented with x86 intrinsics or SIMDe, and setjmp/longjmp are redirected to native implementations. MMIO and exceptions are not fully supported, so each game needs additional reverse engineering.
-
-[Source](https://github.com/hedge-dev/XenonRecomp)
-
 #### Touchable
 
 **Route:** Selected Nintendo Switch 1 games → native iPhone/iPad apps, built on macOS · **Status:** Active · **Type:** Native iOS port framework
@@ -917,6 +909,14 @@ Touchable adapts specific Switch games into native iOS/iPadOS apps with Liquid G
 Recompiles the ARM64 game executable to C and maps Metal calls to OpenGL ES via vitaGL. The author shows it running on a real PS Vita. It only targets the October 2026 Steam macOS build specified by the project. Bring your own game copy and build the port yourself.
 
 [Source](https://github.com/HenryKun55/mina-recomp)
+
+#### XenonRecomp
+
+**Route:** Xbox 360 executables → C++ → native executables · **Status:** Active · **Type:** Static recompiler
+
+XenonRecomp converts Xbox 360 PowerPC executables into C++ that can be compiled for modern platforms. Many VMX instructions are implemented with x86 intrinsics or SIMDe, and setjmp/longjmp are redirected to native implementations. MMIO and exceptions are not fully supported, so each game needs additional reverse engineering.
+
+[Source](https://github.com/hedge-dev/XenonRecomp)
 
 #### Bakugan: Battle Brawlers iOS Recomp
 

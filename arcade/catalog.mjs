@@ -75,7 +75,7 @@ export function hiddenByActivity(project,activity){
 export function rankScore(record,asOf){
  const days=(Date.parse(asOf+'T00:00:00Z')-Date.parse(record?.lastCommit?.slice(0,10)+'T00:00:00Z'))/864e5;
  if(!Number.isFinite(days)||days<0||!Number.isInteger(record?.stars)||record.stars<0)return null;
- return 65*Math.min(1,Math.log1p(record.stars)/Math.log1p(10000))+35*2**(-days/90);
+ return 65*(Math.log1p(record.stars)/(Math.log1p(record.stars)+Math.log1p(100)))+35*2**(-days/90);
 }
 export function visibleCatalog(source){
  const c={...source,projects:source.projects.map((p,i)=>{
