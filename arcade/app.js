@@ -1,4 +1,4 @@
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute} from './games.mjs?v=1e9b64b0';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute} from './games.mjs?v=0b915248';
 import {projectMark} from './project-mark.mjs?v=794c3e2a';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=88520cc1';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -50,24 +50,35 @@ function platformMark(s){
 }
 
 function openProject(p,selected=''){
- const modal=$('project-dialog'), title=$('project-title'), content=$('project-content');
- title.textContent=p.name;
- const scope=el('p','route',p.route), tags=el('p','',p.category+' · '+p.status+' · '+p.type);
- const summary=p.body.map(line=>el('p','',line));
- const sources=el('ul','project-sources');
- for(const item of p.links){
-   const link=el('a','',item.label+' ↗'),row=el('li','');link.href=item.url;row.append(link);sources.append(row);
- }
- content.replaceChildren(tags,scope,...summary);
+ const modal=$('project-dialog'),content=$('project-content');
+ $('project-title').textContent=p.name;
+ $('project-mark').replaceChildren(projectMark(slug(p.name),p.name));
+ const intro=el('section','project-overview'), badges=el('div','project-badges');
+ badges.append(el('strong','project-status',p.status),el('span','',p.category),el('span','',p.type));
+ const route=el('div','project-route'), split=p.route.split('→');
+ if(split.length===2&&!split[0].includes('；')&&!split[0].includes(';')){
+   for(const [label,value] of [[t('Source','原平台'),split[0]],[t('Runs on','可运行的平台'),split[1]]]){
+     const cell=el('div','route-cell');cell.append(el('small','',label),el('strong','',value.trim()));route.append(cell)
+   }
+ }else route.append(el('p','',p.route));
+ intro.append(badges,route);
+ content.replaceChildren(intro);
  if(['nxnative','s2arm'].includes(p.id)){
-   const title=t('Game compatibility','兼容游戏'),game=el('div','compat-library');
-   content.append(el('h3','',title),game);
-   mountGames(game,p.id,zh,selected);
+   const section=el('section','project-section'),game=el('div','compat-library');
+   section.append(el('h3','',t('Compatible games','兼容游戏')),game);content.append(section);
+   mountGames(game,p.id,zh,selected,{onGame:row=>openRelatedGame(row,p)});
  }
- if(p.links.length)content.append(el('h3','',t('Sources','来源')),sources);
- $('project-close').textContent=t('Close','关闭');modal.showModal();
+ const summary=el('section','project-section project-about');
+ summary.append(el('h3','',t('About','项目简介')),...p.body.map(line=>el('p','',line)));
+ if(p.links.length){
+   const sources=el('div','project-sources');
+   for(const item of p.links){const link=el('a','',item.label+' ↗');link.href=item.url;sources.append(link)}
+   summary.append(el('h4','',t('Sources','资料来源')),sources)
+ }
+ content.append(summary);
+ $('project-close').textContent=t('Close','关闭');modal.scrollTop=0;if(!modal.open)modal.showModal();
 }
-$('project-dialog').addEventListener('close',()=>$('project-content').replaceChildren());
+$('project-dialog').addEventListener('close',()=>{relatedRequest++;$('project-content').replaceChildren()});
 
 let view='projects',generation=0,gameLimit=20,lastGameFilter='';
 for(const [id,label] of [['view-projects',t('Projects','项目')],['view-games',t('Games','游戏')]]){
@@ -112,19 +123,37 @@ async function drawGameShelf(){
  $('cards').replaceChildren(...cards);
 }
 
-function openGameGroup(entries){
- if(entries.length===1){const {project,id}=entries[0];openProject(project,id);return}
+async function openRelatedGame(row,project){
+ const own={row,project,id:gameKey(row)},key=exactGameKey(row),token=++relatedRequest;
+ const others=key?data.filter(p=>p.id!==project.id&&['nxnative','s2arm'].includes(p.id)):[];
+ const matches=await Promise.allSettled(others.map(async p=>{
+   const found=(await loadGames(p.id)).find(item=>exactGameKey(item)===key);
+   return found?{row:found,project:p,id:gameKey(found)}:null
+ }));
+ if(token!==relatedRequest||!$('project-dialog').open)return;
+ openGameGroup([own,...matches.flatMap(x=>x.status==='fulfilled'&&x.value?[x.value]:[])],()=>openProject(project));
+}
+let relatedRequest=0;
+function openGameGroup(entries,goBack){
  const drawer=$('project-dialog'),content=$('project-content'),{row}=entries[0],views=el('section','compat-library');
  $('project-title').textContent=(zh&&row.titleZh)||row.title;
+ const mark=$('project-mark');mark.replaceChildren(el('span','game-hero-fallback',row.sourcePlatform==='Nintendo Switch 2'?'S2':'NS'));
  $('project-close').textContent=t('Close','关闭');
- const chooser=el('div','shelf-tabs'),pick=el('p','',t('Choose a project’s test reports','选择项目，查看各自的测试记录'));
- chooser.setAttribute('role','group');chooser.setAttribute('aria-label',pick.textContent);
- for(const {project,id} of entries){
-    const button=el('button','',project.name);button.type='button';button.setAttribute('aria-pressed','false');
-    button.onclick=()=>{for(const b of chooser.children)b.setAttribute('aria-pressed',String(b===button));mountGames(views,project.id,zh,id)};
-    chooser.append(button)
+ const meta=el('div','project-overview game-screen-meta');
+ if(goBack){const back=el('button','compat-back',t('← Project overview','← 返回项目'));back.type='button';back.onclick=goBack;meta.append(back)}
+ meta.append(el('p','',[row.sourcePlatform,row.edition,row.titleIds.join(', ')].filter(Boolean).join(' · ')));
+ content.replaceChildren(meta);
+ const chooser=el('div','shelf-tabs game-project-tabs');chooser.setAttribute('role','group');chooser.setAttribute('aria-label',t('Projects with records','支持项目'));
+ function select(entry,button){
+   if(button)for(const b of chooser.children)b.setAttribute('aria-pressed',String(b===button));
+   mountGames(views,entry.project.id,zh,entry.id,{reportOnly:true});
  }
- content.replaceChildren(el('p','',row.titleIds.join(', ')),pick,chooser,views);
- drawer.showModal();
- chooser.children[0].click();
+ if(entries.length>1){
+   for(const entry of entries){
+      const b=el('button','',entry.project.name);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>select(entry,b);chooser.append(b)
+   }
+   content.append(chooser);
+ }else content.append(el('div','game-one-project',entries[0].project.name));
+ content.append(views);drawer.scrollTop=0;if(!drawer.open)drawer.showModal();
+ select(entries[0],chooser.children[0]);
 }

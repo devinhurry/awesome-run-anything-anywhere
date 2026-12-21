@@ -48,3 +48,36 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
  .market #journey h2{flex:none}
  .market #platforms{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;align-content:start;padding:4px 7px 10px 3px}
 }
+
+/* Editorial detail drawer: project identity, route, game list, then provenance. */
+#project-dialog{--drawer-paper:#fffdf7;--drawer-ink:#2a271e;--drawer-line:#e8dfcd;--drawer-muted:#625b50;background:var(--drawer-paper);color:var(--drawer-ink);padding:0}
+#project-dialog .project-header{position:sticky;top:0;z-index:1;background:var(--drawer-paper);display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;margin:0;padding:14px clamp(14px,3vw,24px);border-bottom:1px solid var(--drawer-line)}
+#project-dialog .project-header h2{font-size:clamp(20px,3.4vw,30px);line-height:1.1;overflow-wrap:anywhere;letter-spacing:-.045em}
+#project-mark{position:relative;width:48px;height:48px;display:grid;place-items:center;border-radius:8px;background:#f7ecd6;color:#49351d}
+#project-mark .projectMark{position:static;width:34px;height:34px;font-size:19px;object-fit:contain;opacity:1;filter:none}
+#project-close,.compat-back{background:transparent;color:inherit;border:1px solid var(--drawer-line,#ddcfb5);border-radius:999px;padding:6px 11px;white-space:nowrap}
+#project-content{padding:0 clamp(14px,3vw,24px) 24px}
+.project-overview{padding:13px 0}
+.project-badges{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.79rem;color:var(--drawer-muted)}
+.project-status{background:#f7e2b5;color:#62370b;border-radius:4px;padding:3px 7px}
+.project-route{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));border:1px solid var(--drawer-line);background:#faf3e7;border-radius:8px;gap:8px;margin-top:11px;padding:10px}
+.route-cell{min-width:0}.route-cell small,.route-cell strong{display:block}.route-cell small{color:var(--drawer-muted)}.route-cell strong{font-weight:650;font-size:.86rem}.project-route>p{margin:0;font-size:.86rem}
+.project-section{padding:13px 0;border-top:1px solid var(--drawer-line)}.project-section h3{margin:0 0 10px;font-size:1.1rem}.project-section h4{margin:.8rem 0 .4rem;font-size:.86rem}.project-about p{font-size:.92rem;color:var(--drawer-muted)}
+.project-sources{display:flex;gap:7px;flex-wrap:wrap}.project-sources a{border:1px solid var(--drawer-line);border-radius:5px;padding:4px 8px;font-size:.83rem}
+.compat-library input{border:1px solid var(--drawer-line,#dfd4bf);border-radius:6px;background:#fffefb;color:#27251f;padding:9px 12px}
+.compat-count{font-size:.8rem;color:var(--drawer-muted,#625b50);margin:.55rem 0 .3rem}
+.compat-game-list .compat-game{display:flex;align-items:center;gap:10px;padding:9px 4px;margin:0;border:0;border-bottom:1px solid var(--drawer-line,#e8dfcd);border-radius:0;background:transparent}
+.compat-game-list .compat-game:hover{background:#f8edda}.game-row-label{flex:1;min-width:0}.game-row-label strong,.game-row-label small{display:block;overflow-wrap:anywhere}
+.game-row-label strong{font-size:.9rem}.game-row-label small{font-size:.74rem;color:var(--drawer-muted,#625b50)}.game-row-chevron{font-size:1.35rem;color:#875320}
+.game-row-mark:empty{display:none}
+.compat-game-hero{margin:.65rem 0;padding:11px 12px;background:#faf3e7;border-radius:8px}.compat-game-hero h3{margin:0;font-size:1rem}.compat-game-hero p{font-size:.8rem;margin:.2rem 0 0;color:#625b50;overflow-wrap:anywhere}
+.compat-reports h4{margin:12px 0 5px;font-size:.92rem}.compat-reports>p{margin:.35rem 0;font-size:.82rem}
+.compat-report{border-color:var(--drawer-line,#e8dfcd);border-left:3px solid #b76b29;padding:9px 11px}.compat-report p,.compat-report a,.compat-report small{font-size:.82rem}.compat-report strong{color:#754217}
+@media(max-width:440px){#project-dialog .project-header{grid-template-columns:40px minmax(0,1fr) auto;gap:8px}#project-mark{width:40px;height:40px}#project-mark .projectMark{width:28px;height:28px}}
+
+.game-screen-meta p{margin:.4rem 0 0;color:var(--drawer-muted);font-size:.85rem;overflow-wrap:anywhere}
+.game-project-tabs{border-bottom:1px solid var(--drawer-line);padding:0 0 9px;margin:0 0 8px}
+.game-project-tabs button{border:1px solid var(--drawer-line);border-radius:6px;padding:7px 12px;background:#faf3e7;color:#3b2e24}
+.game-project-tabs button[aria-pressed=true]{background:#463223;color:#fffdf7}
+.game-one-project{font-size:.83rem;font-weight:700;border-bottom:1px solid var(--drawer-line);padding:0 0 9px}
+.game-hero-fallback{font-weight:900;font-size:.92rem}

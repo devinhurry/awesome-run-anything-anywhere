@@ -29,6 +29,8 @@ test('game tab filters exact evidence routes, never treats unknown or a sibling 
  assert(matches({sourcePlatform:'Nintendo Switch 2',hostPlatform:'iPhone'},'Switch 2','iPhone'));
  assert(!matches({sourcePlatform:'Nintendo Switch',hostPlatform:'iPhone'},'Switch 2','iPhone'));
  assert(!matches({sourcePlatform:'Nintendo Switch 2',hostPlatform:null},'Switch 2','iPhone'));
+ assert(matches({sourcePlatform:'Nintendo Switch 2',hostPlatform:'iPadOS'},'Switch 2','iPad'));
+ assert(!matches({sourcePlatform:'Nintendo Switch 2',hostPlatform:'iPhone'},'Switch 2','iPad'));
  assert(!matches({sourcePlatform:null,hostPlatform:'iPhone'},'Switch 2','iPhone'));
  assert(matches({sourcePlatform:null,hostPlatform:'iPhone'},'',''));
  assert(!matches({sourcePlatform:'Nintendo Switch',hostPlatform:'Android'},'Switch 1','iPhone / iPad'));
