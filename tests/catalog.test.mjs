@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {library,routeMatrix,indexRows} from '../arcade/catalog.mjs';
+import {library,routeMatrix,indexRows,localizeRoute} from '../arcade/catalog.mjs';
 const c=JSON.parse(readFileSync(new URL('../catalog.json',import.meta.url)));
 for(const lang of ['en','zh'])test(lang+' catalog preserves scoped routes',()=>{
  const {data,ways}=library(c,lang), rows=new Map(data.map(p=>[p.id,p]));
@@ -26,5 +26,15 @@ test('one route edit reaches the browser, both indices, and the README without t
    assert(indexRows(copy,[guest],lang).includes(host));
    const matrix=routeMatrix(copy,lang);
    assert(matrix.includes('| Switch 2 | '+host+' | [S2Arm]('));assert(matrix.includes('| '+host+' | Switch 2 | [S2Arm]('));
+ }
+});
+
+test('translated source and host retain the same project IDs and accept old labels',()=>{
+ for(const [from,to,count] of [['iOS apps (early)','Windows / macOS / Android / Linux',1],['Windows x86/x64','Browser',3]]){
+   const [source,host]=localizeRoute(c,from,to,'zh');
+   assert(source!==from||host!==to);
+   const en=library(c,'en').ways.get(from).get(to),zh=library(c,'zh').ways.get(source).get(host);
+   assert.equal(en.length,count); assert.deepEqual(zh,en);
+   assert.deepEqual(localizeRoute(c,source,host,'en'),[from,to]);
  }
 });

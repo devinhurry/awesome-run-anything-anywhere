@@ -1,4 +1,4 @@
-import {library,slug} from './catalog.mjs?v=717ff6f6';
+import {library,slug,localizeRoute} from './catalog.mjs?v=c2052472';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
 const lang=loc.searchParams.get('lang')||(navigator.language.startsWith('zh')?'zh':'en'),zh=lang==='zh',t=(a,b)=>zh?b:a,file=zh?'README.zh-CN.md':'README.md',filters=['guest','host','cat','status'];document.documentElement.lang=zh?'zh-CN':'en';
 const words={title:t('Cross-platform arcade','跨平台游戏市集'),ey:t('RAA COLLECTION / FIELD GUIDE','RAA 收藏架 / 跨平台项目'),deck:t('Console games, PC classics and the projects that carry them across platforms.','从主机游戏到 PC 经典，收集让它们跨平台运行的项目。'),find:t('Search the shelves','搜索项目'),guestLabel:t('What to run','想运行什么'),hostLabel:t('Your device','你的设备'),categoryLabel:t('Collection','项目分类'),statusLabel:t('Status','项目状态'),clear:t('Reset','清除筛选'),lang:t('中文','English')};
@@ -14,11 +14,11 @@ const shapes=[
 '<path d="M21 23h84v47H21z M33 36h59 M33 46h59 M33 56h35 M29 70v8 M98 70v8"/>',
 '<path d="m15 54 28-31v16h26v18H43v16z m97-28L84 4v14H61v16h23v16z"/>'];
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
-let data=[],ways=new Map(),src='',dst='';function draw(){const q=$('query').value.trim().toLowerCase();const active=ways.get(src),ids=active?new Set(dst?(active.get(dst)||[]):[...active.values()].flat()):null;const result=data.filter(p=>(!ids||ids.has(p.id))&&(!q||[p.name,p.route,p.category,p.status,p.type,p.host,p.guest].join(' ').toLowerCase().includes(q))&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));$('count').textContent=t(result.length+' projects',result.length+' 个项目');$('notice').textContent=result.length?'':t('Nothing on this shelf. Try another device or clear your filters.','没有符合条件的项目，换个设备或清除筛选试试。');$('cards').replaceChildren(...result.map(card))}
+let catalog,data=[],ways=new Map(),src='',dst='';function draw(){const q=$('query').value.trim().toLowerCase();const active=ways.get(src),ids=active?new Set(dst?(active.get(dst)||[]):[...active.values()].flat()):null;const result=data.filter(p=>(!ids||ids.has(p.id))&&(!q||[p.name,p.route,p.category,p.status,p.type,p.host,p.guest].join(' ').toLowerCase().includes(q))&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));$('count').textContent=t(result.length+' projects',result.length+' 个项目');$('notice').textContent=result.length?'':t('Nothing on this shelf. Try another device or clear your filters.','没有符合条件的项目，换个设备或清除筛选试试。');$('cards').replaceChildren(...result.map(card))}
 function card(p){const a=el('article'),art=el('a','art'),tags=el('div','tags'),d=el('details'),hash=[...p.name].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,1),colors=palettes[(hash+p.index)%8];art.href=repo+'/blob/main/'+file+'#'+slug(p.name);art.style.setProperty('--bg',colors[0]);art.style.setProperty('--ink',colors[1]);art.innerHTML='<svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="currentColor" stroke-width="3" fill="none">'+shapes[(hash>>>6)%8]+'</g></svg>';art.append(el('small','',String(p.index+1).padStart(3,'0')+' / RAA'),el('strong','',p.name));tags.append(el('b','',p.status),el('span','',p.category));d.append(el('summary','',t('Notes & sources','简介与来源')),el('p','',p.body.join(' ')));for(const s of p.links){const l=el('a','',s.label+' ↗');l.href=s.url;d.append(l)}a.append(art,tags,el('p','route',p.route),d);return a}
-async function start(){const r=await fetch('./catalog.json?v=aaf6fea8');if(!r.ok)throw Error(r.status);({data,ways}=library(await r.json(),zh?'zh':'en'));if(!data.length)throw Error('Empty catalog');data.forEach((x,i)=>x.index=i);
+async function start(){const r=await fetch('./catalog.json?v=aaf6fea8');if(!r.ok)throw Error(r.status);({data,ways}=library(catalog=await r.json(),zh?'zh':'en'));if(!data.length)throw Error('Empty catalog');data.forEach((x,i)=>x.index=i);
 for(const k of filters){const opts=[...new Set(data.flatMap(x=>k==='cat'?x.category:x[k]))].sort((a,b)=>a.localeCompare(b,lang));$(k).add(new Option(t('All','全部'),''));for(const v of opts)$(k).add(new Option(v,v));$(k).onchange=draw}
-$('filters').onsubmit=e=>e.preventDefault();$('query').oninput=draw;$('clear').onclick=()=>{$('filters').reset();src='';dst='';journey()};src=loc.searchParams.get('from')||'';dst=loc.searchParams.get('to')||'';journey()}
+$('filters').onsubmit=e=>e.preventDefault();$('query').oninput=draw;$('clear').onclick=()=>{$('filters').reset();src='';dst='';journey()};[src,dst]=localizeRoute(catalog,loc.searchParams.get('from'),loc.searchParams.get('to'),zh?'zh':'en');journey()}
 start().catch(()=>{$('notice').textContent=t('Could not load the catalog. ','目录加载失败。');let l=el('a','',t('Open the original list ↗','打开原始清单 ↗'));l.href=repo+'/blob/main/'+file;$('notice').append(l)});
 
 function journey(){
@@ -31,7 +31,7 @@ function journey(){
  if(src){const group=ways.get(src);chip('machines',t('All listed hosts','所有可用平台'),!dst,()=>{dst='';journey()},0);for(const [k,ids] of group){const n=data.filter(x=>ids.includes(x.id)).length;if(n)chip('machines',k+' · '+n,k===dst,()=>{dst=k;journey()},0)}}
  draw()
 }
-window.addEventListener('popstate',()=>{loc.href=location.href;src=loc.searchParams.get('from')||'';dst=loc.searchParams.get('to')||'';journey()});
+window.addEventListener('popstate',()=>{loc.href=location.href;[src,dst]=localizeRoute(catalog,loc.searchParams.get('from'),loc.searchParams.get('to'),zh?'zh':'en');journey()});
 
 function platformMark(s){
  const marks = [

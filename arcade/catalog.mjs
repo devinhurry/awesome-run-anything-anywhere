@@ -54,3 +54,11 @@ export function render(c,template,l){
    return [columns,columns.map(()=>'---'),...rows].map(row=>'| '+row.join(' | ')+' |').join('\n');
  });
 }
+
+export function localizeRoute(c,from,to,lang){
+ const labels=p=>[p[lang],p[lang==='zh'?'en':'zh']];
+ const row=from&&c.guests.find(r=>labels(r.label).includes(from));
+ if(!row)return ['', ''];
+ const host=to&&row.groups.find(g=>g.projects.length&&labels(g.label).includes(to));
+ return [row.label[lang],host?host.label[lang]:''];
+}
