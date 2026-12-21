@@ -13,6 +13,8 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows x86/x64 | Android | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck), [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](README.md#batman-arkham-city-recomp) |
 | Windows x86/x64 | Browser | [v86](README.md#v86), [CheerpX](README.md#cheerpx), [JSLinux](README.md#jslinux) |
 | Windows x86/x64 | SteamOS | [Proton](README.md#proton), [Wine](README.md#wine) |
+| Windows x86/x64 | iPhone | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole) |
+| Windows x86/x64 | iPad | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole) |
 | Linux x86/x64 | Windows | [WSL](README.md#wsl), [VirtualBox](README.md#virtualbox) |
 | Linux x86/x64 | macOS | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu), [steamac](README.md#steamac) (games via FEX) |
 | Linux x86/x64 | iOS | [iSH](README.md#ish), [UTM](README.md#utm) |
@@ -191,6 +193,10 @@ Compound platform labels and title/device restrictions retain their documented m
 | SteamOS | Sega Dreamcast | [Flycast](README.md#flycast) |
 | SteamOS | Xbox / Xbox 360 | [xemu](README.md#xemu), [Xenia](README.md#xenia), [XenonRecomp](README.md#xenonrecomp), [UnleashedRecomp](README.md#unleashedrecomp) |
 | SteamOS | WebAssembly | [Wasmtime](README.md#wasmtime) |
+| iPhone | Windows x86/x64 | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole) |
+| iPhone | Switch 2 | *[S2Arm](README.md#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](README.md#nx2apple) (selected titles)* |
+| iPad | Windows x86/x64 | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole) |
+| iPad | Switch 2 | *[NX2Apple](README.md#nx2apple) (Donkey Kong Bananza)* |
 | iOS | Linux x86/x64 | [iSH](README.md#ish), [UTM](README.md#utm) |
 | iOS | Linux arm64 | [UTM](README.md#utm), [LinPad OS](README.md#linpad-os) |
 | iOS | iOS apps (early) | native (old apps only) |
@@ -237,8 +243,6 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows / Linux | Xbox / Xbox 360 | [Xenia](README.md#xenia) |
 | iPhone / iPad | Switch 1 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [Touchable](README.md#touchable), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
 | Windows / Linux / SteamOS | Switch 2 | *[Hookshot](README.md#hookshot) (Ocarina of Time native port)* |
-| iPhone | Switch 2 | *[S2Arm](README.md#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](README.md#nx2apple) (selected titles)* |
-| iPad | Switch 2 | *[NX2Apple](README.md#nx2apple) (Donkey Kong Bananza)* |
 | iOS / Switch (PS1) | PS1 / PS2 | [RetroArch](README.md#retroarch) |
 | iOS / iPadOS (one title) | PS3 | *[Bakugan Recomp](README.md#bakugan-battle-brawlers-ios-recomp)* |
 | iOS / iPadOS (experimental) | PS4 | *[Husk](README.md#husk)* |

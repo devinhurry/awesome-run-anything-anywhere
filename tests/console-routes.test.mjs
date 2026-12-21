@@ -25,3 +25,10 @@ for(const l of ['en','zh'])test('curated single-title recompilation routes stay 
  assert.ok(!ways.get('PS4').get('Windows').includes(id['bloodborne-mac']));
  assert.equal(data.find(p=>p.sourceId==='pcrecomp').guest.length,0);
 });
+for(const l of ['en','zh'])test('Windows games on Apple mobile are scoped local routes in '+l,()=>{
+ const {ways,data}=library(c,l), id=Object.fromEntries(data.map(p=>[p.sourceId,p.id]));
+ const targets=ways.get('Windows x86/x64');
+ assert.deepEqual(targets.get('iPhone'),['madeira','ideck','bcd-games','playport','porthole'].map(p=>id[p]));
+ assert.deepEqual(targets.get('iPad'),['madeira','bcd-games','porthole'].map(p=>id[p]));
+ assert.ok(!targets.get('iPad').includes(id.ideck));
+});

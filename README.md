@@ -137,7 +137,7 @@ Start from the software you want to run. Each host is followed by the projects t
 
 | Guest | Hosts and projects |
 | --- | --- |
-| Windows x86/x64 | **Windows:** native; Arm uses [Windows on Arm emulation](#windows-on-arm-x86x64-emulation), [Red Alert 2 Recomp](#red-alert-2-recomp), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux:** [Wine](#wine), [Proton](#proton), [CrossOver](#crossover), [Hangover](#hangover), [FEX](#fex), [Box64](#box64), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS:** [CrossOver](#crossover), [Wine](#wine), [Game Porting Toolkit](#game-porting-toolkit), [Rosetta 2](#rosetta-2), [Parallels Desktop](#parallels-desktop), [VMware Fusion](#vmware-fusion), [UTM](#utm), [steamac](#steamac) (Proton + FEX), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android:** [Winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Browser:** [v86](#v86), [CheerpX](#cheerpx), [JSLinux](#jslinux)<br>**SteamOS:** [Proton](#proton), [Wine](#wine) |
+| Windows x86/x64 | **Windows:** native; Arm uses [Windows on Arm emulation](#windows-on-arm-x86x64-emulation), [Red Alert 2 Recomp](#red-alert-2-recomp), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux:** [Wine](#wine), [Proton](#proton), [CrossOver](#crossover), [Hangover](#hangover), [FEX](#fex), [Box64](#box64), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS:** [CrossOver](#crossover), [Wine](#wine), [Game Porting Toolkit](#game-porting-toolkit), [Rosetta 2](#rosetta-2), [Parallels Desktop](#parallels-desktop), [VMware Fusion](#vmware-fusion), [UTM](#utm), [steamac](#steamac) (Proton + FEX), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android:** [Winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Browser:** [v86](#v86), [CheerpX](#cheerpx), [JSLinux](#jslinux)<br>**SteamOS:** [Proton](#proton), [Wine](#wine)<br>**iPhone:** [Madeira](#madeira), [iDeck](#ideck), [BCD Games](#bcd-games), [Playport](#playport), [Porthole](#porthole)<br>**iPad:** [Madeira](#madeira), [BCD Games](#bcd-games), [Porthole](#porthole) |
 | Linux x86/x64 | **Windows:** [WSL](#wsl), [VirtualBox](#virtualbox)<br>**macOS:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [QEMU](#qemu), [steamac](#steamac) (games via FEX)<br>**iOS:** [iSH](#ish), [UTM](#utm)<br>**Android:** [DroidDeck](#droiddeck)<br>**Browser:** [v86](#v86), [JSLinux](#jslinux), [CheerpX](#cheerpx)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux](#ps5-linux)<br>**SteamOS:** native |
 | Linux arm64 | **Windows:** [WSL](#wsl)<br>**macOS:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [steamac](#steamac) (SteamOS)<br>**iOS:** [UTM](#utm), [LinPad OS](#linpad-os)<br>**Android:** [DroidDeck](#droiddeck)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux](#ps5-linux)<br>**SteamOS:** — |
 | SteamOS | **Windows:** *[VirtualBox](#virtualbox), [QEMU](#qemu)*<br>**Linux:** *[QEMU](#qemu)*<br>**SteamOS:** native<br>**macOS:** [steamac](#steamac) (ARM64), *[UTM](#utm), [QEMU](#qemu)*<br>**Android (alioth):** *[SteamOSforAlioth](#steamosforalioth)* |
@@ -179,7 +179,7 @@ Start from the machine you have. Each guest is followed by the projects that pro
 | Linux on Arm64 | **Windows:** [FEX](#fex), [Box64](#box64), [Box86](#box86), [Hangover](#hangover)<br>**Linux:** native<br>**Android:** [Waydroid](#waydroid), [redroid](#redroid)<br>**DOS:** [DOSBox-X](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [Dolphin](#dolphin), [DuckStation](#duckstation), [PCSX2](#pcsx2), [RPCS3](#rpcs3), [shadPS4](#shadps4), [mGBA](#mgba), [melonDS](#melonds), [PPSSPP](#ppsspp)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden)<br>**PS4:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port) |
 | SteamOS | **Linux:** native<br>**Windows:** [Proton](#proton), [Wine](#wine)<br>**Android:** *[Waydroid](#waydroid) via Distrobox*<br>**DOS:** [DOSBox-X](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [Dolphin](#dolphin), [DuckStation](#duckstation), [PCSX2](#pcsx2), [RPCS3](#rpcs3), [shadPS4](#shadps4), [mGBA](#mgba), [melonDS](#melonds), [Azahar](#azahar), [PPSSPP](#ppsspp), [Vita3K](#vita3k), [Flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden), [Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**Switch 2:** *[Hookshot](#hookshot) (Ocarina of Time)*, [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**PS5:** [KytyPS5](#kytyps5), [SharpEmu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [Xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [Wasmtime](#wasmtime) |
 | macOS | **Windows:** [CrossOver](#crossover), [Game Porting Toolkit](#game-porting-toolkit), [Wine](#wine), [Parallels Desktop](#parallels-desktop), [VMware Fusion](#vmware-fusion), [UTM](#utm), [steamac](#steamac) (Proton + FEX), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS:** native; Intel apps via [Rosetta 2](#rosetta-2)<br>**Linux:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [QEMU](#qemu), [steamac](#steamac) (x86 games via FEX)<br>**SteamOS:** [steamac](#steamac) (ARM64)<br>**iOS apps:** [touchHLE](#touchhle) (early apps), [PlayCover](#playcover) (Apple silicon)<br>**iOS system:** *[vphone-aio](#vphone-aio)* (Apple silicon)<br>**Android:** [Mac.apk](#macapk), [UTM](#utm)<br>**DOS:** [DOSBox-X](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [Dolphin](#dolphin), [DuckStation](#duckstation), [PCSX2](#pcsx2), [RPCS3](#rpcs3), [shadPS4](#shadps4), [mGBA](#mgba), [melonDS](#melonds), [Azahar](#azahar), [PPSSPP](#ppsspp), [Vita3K](#vita3k), [Flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden), [nxnative](#nxnative), [NX2Apple](#nx2apple), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*, [Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**PS5:** [KytyPS5](#kytyps5), [SharpEmu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [Xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [Wasmtime](#wasmtime)<br>**Switch 2:** [nxnative](#nxnative), [NX2Apple](#nx2apple), *[MacNativeGames](#macnativegames) (selected experimental titles)*<br>**PS4:** [Bloodborne Native for Mac](#bloodborne-native-for-mac), [PS4Recomp](#ps4recomp), [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port) |
-| iOS / iPadOS | **macOS:** *[Henge](#henge) (full system)*<br>**Linux:** [iSH](#ish), [UTM](#utm), [LinPad OS](#linpad-os)<br>**Retro consoles / GBA / N64 / DS:** [RetroArch](#retroarch), [Delta](#delta)<br>**Android games:** [Husk](#husk)<br>**PS4 (experimental):** *[Husk](#husk)*<br>**Switch:** [nxnative](#nxnative), [NX2Apple](#nx2apple), [Touchable](#touchable), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*<br>**Switch 2:** *[S2Arm](#s2arm) (Ocarina of Time and Donkey Kong Bananza, iPhone)*, *[NX2Apple](#nx2apple) (selected iPhone/iPad reports)*<br>**PS3 (one title):** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)* |
+| iOS / iPadOS | **macOS:** *[Henge](#henge) (full system)*<br>**Linux:** [iSH](#ish), [UTM](#utm), [LinPad OS](#linpad-os)<br>**Retro consoles / GBA / N64 / DS:** [RetroArch](#retroarch), [Delta](#delta)<br>**Android games:** [Husk](#husk)<br>**PS4 (experimental):** *[Husk](#husk)*<br>**Switch:** [nxnative](#nxnative), [NX2Apple](#nx2apple), [Touchable](#touchable), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*<br>**Switch 2:** *[S2Arm](#s2arm) (Ocarina of Time and Donkey Kong Bananza, iPhone)*, *[NX2Apple](#nx2apple) (selected iPhone/iPad reports)*<br>**PS3 (one title):** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**Windows:** [Madeira](#madeira), [iDeck](#ideck), [BCD Games](#bcd-games), [Playport](#playport), [Porthole](#porthole) |
 | Android | **Windows:** [Winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Linux:** [DroidDeck](#droiddeck)<br>**Android:** native<br>**Classic consoles:** [mGBA](#mgba), [melonDS](#melonds), [Dolphin](#dolphin), [PPSSPP](#ppsspp), [Azahar](#azahar), [Vita3K](#vita3k), [Flycast](#flycast)<br>**PS1 / PS2:** [RetroArch](#retroarch), [NetherSX2-classic](#nethersx2-classic)<br>**Switch:** [Eden](#eden)<br>**PS4:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port) |
 | OPPO Pad Mini (OPD2515) | **macOS 27.3:** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos) (bare-metal dual boot)* |
 | Redmi K40 / POCO F3 (alioth) | **SteamOS:** *[SteamOSforAlioth](#steamosforalioth)* (replaces Android)<br>**Windows:** [Proton](#proton), [FEX](#fex)<br>**Linux:** native |
@@ -345,6 +345,46 @@ libhybris lets glibc systems load and use bionic-based Android hardware adaptati
 CrossOver is CodeWeavers' supported Wine build with installers, a polished UI, and per-application fixes. On Apple silicon it runs x86 Windows binaries through Rosetta 2 and can use Apple's D3DMetal or Vulkan-based graphics paths. It is the least fiddly way to run many Windows productivity apps on a Mac, but it is paid software and does not solve anti-cheat or driver-level dependencies.
 
 [Website](https://www.codeweavers.com/crossover)
+
+#### Madeira
+
+**Route:** Windows PC games → local iPhone / iPad · **Status:** Experimental · **Type:** Compatibility runtime
+
+Runs compatible Windows PC games on iPhone and iPad with Wine, FEX and Metal. Madeira Dock runs Valve’s Windows Steam client for games that need it. The game runs on the device rather than streaming from another computer.
+
+[Source](https://github.com/willfaust/Madeira)
+
+#### iDeck
+
+**Route:** Windows PC games → local iPhone · **Status:** Experimental · **Type:** Steam Big Picture launcher using Madeira
+
+Uses the real Valve Steam client in Big Picture with local Windows gameplay provided by Madeira. The project reports interactive Steam login and local gameplay on a test iPhone. The iPad is a target, but iPad gameplay testing remains open.
+
+[Source](https://github.com/kuscholar/iDeck)
+
+#### BCD Games
+
+**Route:** Windows PC games → local iPhone / iPad · **Status:** Experimental · **Type:** Madeira-based compatibility app
+
+A local Windows game runtime for iOS and iPadOS. The project documents Steam library downloads and BCD Dock launching titles through Valve’s own Windows Steam client. Compatibility depends on the title and device.
+
+[Source](https://github.com/thebcd69/bcd-games)
+
+#### Playport
+
+**Route:** Windows PC games → local iPhone · **Status:** Experimental · **Type:** Windows game launcher and runtime
+
+Runs selected Windows games locally on iPhone with a Madeira-derived runtime. The publisher documents multiple storefront libraries and a Portal 2 playtest; sign-in and downloads are not evidence of interactive Valve Steam Big Picture.
+
+[Source](https://github.com/playportdev/playport) · [Release notes](https://playport.dev/releases/)
+
+#### Porthole
+
+**Route:** Windows PC games → local iPhone / iPad · **Status:** Experimental · **Type:** Multi-store Madeira launcher
+
+A local Windows game launcher for iPhone and iPad using Madeira. Provides a combined library for supported storefronts and local game files; the storefront front end is listed separately from projects that demonstrate Steam Big Picture.
+
+[Source](https://github.com/tylerkaska112/Porthole)
 
 ### Binary translation and userspace emulation
 

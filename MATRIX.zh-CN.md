@@ -13,6 +13,8 @@
 | Windows x86/x64 | Android | [Winlator](README.zh-CN.md#winlator)、[Boxedwine](README.zh-CN.md#boxedwine)、[DroidDeck](README.zh-CN.md#droiddeck)、[Need for Speed Underground 2 Recompiled](README.zh-CN.md#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](README.zh-CN.md#batman-arkham-city-recomp) |
 | Windows x86/x64 | 浏览器 | [v86](README.zh-CN.md#v86)、[CheerpX](README.zh-CN.md#cheerpx)、[JSLinux](README.zh-CN.md#jslinux) |
 | Windows x86/x64 | SteamOS | [Proton](README.zh-CN.md#proton)、[Wine](README.zh-CN.md#wine) |
+| Windows x86/x64 | iPhone | [Madeira](README.zh-CN.md#madeira)、[iDeck](README.zh-CN.md#ideck)、[BCD Games](README.zh-CN.md#bcd-games)、[Playport](README.zh-CN.md#playport)、[Porthole](README.zh-CN.md#porthole) |
+| Windows x86/x64 | iPad | [Madeira](README.zh-CN.md#madeira)、[BCD Games](README.zh-CN.md#bcd-games)、[Porthole](README.zh-CN.md#porthole) |
 | Linux x86/x64 | Windows | [WSL](README.zh-CN.md#wsl)、[VirtualBox](README.zh-CN.md#virtualbox) |
 | Linux x86/x64 | macOS | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)、[steamac](README.zh-CN.md#steamac)（游戏经 FEX） |
 | Linux x86/x64 | iOS | [iSH](README.zh-CN.md#ish)、[UTM](README.zh-CN.md#utm) |
@@ -191,6 +193,10 @@
 | SteamOS | Sega Dreamcast | [Flycast](README.zh-CN.md#flycast) |
 | SteamOS | Xbox / Xbox 360 | [xemu](README.zh-CN.md#xemu)、[Xenia](README.zh-CN.md#xenia)、[XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
 | SteamOS | WebAssembly | [Wasmtime](README.zh-CN.md#wasmtime) |
+| iPhone | Windows x86/x64 | [Madeira](README.zh-CN.md#madeira)、[iDeck](README.zh-CN.md#ideck)、[BCD Games](README.zh-CN.md#bcd-games)、[Playport](README.zh-CN.md#playport)、[Porthole](README.zh-CN.md#porthole) |
+| iPhone | Switch 2 | *[S2Arm](README.zh-CN.md#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](README.zh-CN.md#nx2apple)（部分作品）* |
+| iPad | Windows x86/x64 | [Madeira](README.zh-CN.md#madeira)、[BCD Games](README.zh-CN.md#bcd-games)、[Porthole](README.zh-CN.md#porthole) |
+| iPad | Switch 2 | *[NX2Apple](README.zh-CN.md#nx2apple)（咚奇刚 蕉力全开）* |
 | iOS | Linux x86/x64 | [iSH](README.zh-CN.md#ish)、[UTM](README.zh-CN.md#utm) |
 | iOS | Linux arm64 | [UTM](README.zh-CN.md#utm)、[LinPad OS](README.zh-CN.md#linpad-os) |
 | iOS | iOS 应用（早期） | 原生（仅旧应用） |
@@ -237,8 +243,6 @@
 | Windows / Linux | Xbox / Xbox 360 | [Xenia](README.zh-CN.md#xenia) |
 | iPhone / iPad | Switch 1 | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[Touchable](README.zh-CN.md#touchable)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
 | Windows / Linux / SteamOS | Switch 2 | *[Hookshot](README.zh-CN.md#hookshot)（时之笛原生移植）* |
-| iPhone | Switch 2 | *[S2Arm](README.zh-CN.md#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](README.zh-CN.md#nx2apple)（部分作品）* |
-| iPad | Switch 2 | *[NX2Apple](README.zh-CN.md#nx2apple)（咚奇刚 蕉力全开）* |
 | iOS / Switch（PS1） | PS1 / PS2 | [RetroArch](README.zh-CN.md#retroarch) |
 | iOS / iPadOS（仅单作） | PS3 | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
 | iOS / iPadOS（实验性） | PS4 | *[Husk](README.zh-CN.md#husk)* |

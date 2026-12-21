@@ -137,7 +137,7 @@
 
 | Guest | 宿主与对应项目 |
 | --- | --- |
-| Windows x86/x64 | **Windows：** 原生；Arm 上使用 [Windows on Arm 模拟](#windows-on-arm-x86x64-模拟)、[Red Alert 2 Recomp](#red-alert-2-recomp)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux：** [Wine](#wine)、[Proton](#proton)、[CrossOver](#crossover)、[Hangover](#hangover)、[FEX](#fex)、[Box64](#box64)、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS：** [CrossOver](#crossover)、[Wine](#wine)、[Game Porting Toolkit](#game-porting-toolkit)、[Rosetta 2](#rosetta-2)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**浏览器：** [v86](#v86)、[CheerpX](#cheerpx)、[JSLinux](#jslinux)<br>**SteamOS：** [Proton](#proton)、[Wine](#wine) |
+| Windows x86/x64 | **Windows：** 原生；Arm 上使用 [Windows on Arm 模拟](#windows-on-arm-x86x64-模拟)、[Red Alert 2 Recomp](#red-alert-2-recomp)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux：** [Wine](#wine)、[Proton](#proton)、[CrossOver](#crossover)、[Hangover](#hangover)、[FEX](#fex)、[Box64](#box64)、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS：** [CrossOver](#crossover)、[Wine](#wine)、[Game Porting Toolkit](#game-porting-toolkit)、[Rosetta 2](#rosetta-2)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**浏览器：** [v86](#v86)、[CheerpX](#cheerpx)、[JSLinux](#jslinux)<br>**SteamOS：** [Proton](#proton)、[Wine](#wine)<br>**iPhone：** [Madeira](#madeira)、[iDeck](#ideck)、[BCD Games](#bcd-games)、[Playport](#playport)、[Porthole](#porthole)<br>**iPad：** [Madeira](#madeira)、[BCD Games](#bcd-games)、[Porthole](#porthole) |
 | Linux x86/x64 | **Windows：** [WSL](#wsl)、[VirtualBox](#virtualbox)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（游戏经 FEX）<br>**iOS：** [iSH](#ish)、[UTM](#utm)<br>**Android：** [DroidDeck](#droiddeck)<br>**浏览器：** [v86](#v86)、[JSLinux](#jslinux)、[CheerpX](#cheerpx)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** 原生 |
 | Linux arm64 | **Windows：** [WSL](#wsl)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[steamac](#steamac)（SteamOS）<br>**iOS：** [UTM](#utm)、[LinPad OS](#linpad-os)<br>**Android：** [DroidDeck](#droiddeck)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** — |
 | SteamOS | **Windows：** *[VirtualBox](#virtualbox)、[QEMU](#qemu)*<br>**Linux：** *[QEMU](#qemu)*<br>**SteamOS：** 原生<br>**macOS：** [steamac](#steamac)（ARM64）、*[UTM](#utm)、[QEMU](#qemu)*<br>**Android（alioth）：** *[SteamOSforAlioth](#steamosforalioth)* |
@@ -179,7 +179,7 @@
 | Linux on Arm64 | **Windows：** [FEX](#fex)、[Box64](#box64)、[Box86](#box86)、[Hangover](#hangover)<br>**Linux：** 原生<br>**Android：** [Waydroid](#waydroid)、[redroid](#redroid)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[PPSSPP](#ppsspp)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)<br>**PS4：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port) |
 | SteamOS | **Linux：** 原生<br>**Windows：** [Proton](#proton)、[Wine](#wine)<br>**Android：** *[Waydroid](#waydroid)（通过 Distrobox）*<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、[Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**Switch 2：** *[Hookshot](#hookshot)（时之笛）*、[Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime) |
 | macOS | **Windows：** [CrossOver](#crossover)、[Game Porting Toolkit](#game-porting-toolkit)、[Wine](#wine)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS：** 原生；Intel 应用经 [Rosetta 2](#rosetta-2)<br>**Linux：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（x86 游戏经 FEX）<br>**SteamOS：** [steamac](#steamac)（ARM64）<br>**iOS 应用：** [touchHLE](#touchhle)（早期应用）、[PlayCover](#playcover)（Apple silicon）<br>**iOS 系统：** *[vphone-aio](#vphone-aio)*（Apple silicon）<br>**Android：** [Mac.apk](#macapk)、[UTM](#utm)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、[nxnative](#nxnative)、[NX2Apple](#nx2apple)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*、[Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime)<br>**Switch 2：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（部分作品，实验性）*<br>**PS4：** [Bloodborne Native for Mac](#bloodborne-native-for-mac)、[PS4Recomp](#ps4recomp)、[Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port) |
-| iOS / iPadOS | **macOS：** *[Henge](#henge)（完整系统）*<br>**Linux：** [iSH](#ish)、[UTM](#utm)、[LinPad OS](#linpad-os)<br>**经典主机 / GBA / N64 / DS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Android 游戏：** [Husk](#husk)<br>**PS4（实验性）：** *[Husk](#husk)*<br>**Switch：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**Switch 2：** *[S2Arm](#s2arm)（时之笛、咚奇刚 蕉力全开，iPhone）*、*[NX2Apple](#nx2apple)（部分 iPhone/iPad 实测）*<br>**PS3（仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)* |
+| iOS / iPadOS | **macOS：** *[Henge](#henge)（完整系统）*<br>**Linux：** [iSH](#ish)、[UTM](#utm)、[LinPad OS](#linpad-os)<br>**经典主机 / GBA / N64 / DS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Android 游戏：** [Husk](#husk)<br>**PS4（实验性）：** *[Husk](#husk)*<br>**Switch：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**Switch 2：** *[S2Arm](#s2arm)（时之笛、咚奇刚 蕉力全开，iPhone）*、*[NX2Apple](#nx2apple)（部分 iPhone/iPad 实测）*<br>**PS3（仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**Windows：** [Madeira](#madeira)、[iDeck](#ideck)、[BCD Games](#bcd-games)、[Playport](#playport)、[Porthole](#porthole) |
 | Android | **Windows：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Linux：** [DroidDeck](#droiddeck)<br>**Android：** 原生<br>**经典主机：** [mGBA](#mgba)、[melonDS](#melonds)、[Dolphin](#dolphin)、[PPSSPP](#ppsspp)、[Azahar](#azahar)、[Vita3K](#vita3k)、[Flycast](#flycast)<br>**PS1 / PS2：** [RetroArch](#retroarch)、[NetherSX2-classic](#nethersx2-classic)<br>**Switch：** [Eden](#eden)<br>**PS4：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port) |
 | OPPO Pad Mini (OPD2515) | **macOS 27.3：** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos)（裸机双启动）* |
 | Redmi K40 / POCO F3（alioth） | **SteamOS：** *[SteamOSforAlioth](#steamosforalioth)*（替换 Android）<br>**Windows：** [Proton](#proton)、[FEX](#fex)<br>**Linux：** 原生 |
@@ -345,6 +345,46 @@ libhybris 让 glibc 系统加载并使用基于 bionic 的 Android 硬件适配�
 CrossOver 是 CodeWeavers 提供支持的 Wine 版本，带有安装器、完善界面与针对应用的修复。在 Apple silicon 上，它通过 Rosetta 2 运行 x86 Windows 二进制，并可使用 Apple 的 D3DMetal 或基于 Vulkan 的图形路径。它是在 Mac 上运行许多 Windows 生产力应用最省心的方式，但属于付费软件，也无法解决反作弊或驱动级依赖。
 
 [官网](https://www.codeweavers.com/crossover)
+
+#### Madeira
+
+**路线：** Windows PC 游戏 → iPhone 与 iPad 本地运行 · **状态：** 实验性 · **类型：** 本地兼容运行时
+
+用 Wine、FEX 和 Metal 在 iPhone 与 iPad 本地运行兼容的 Windows 游戏。需要 Steam 客户端的游戏可通过 Madeira Dock 使用 Valve 的 Windows Steam 客户端，游戏不靠另一台电脑串流。
+
+[源码](https://github.com/willfaust/Madeira)
+
+#### iDeck
+
+**路线：** Windows PC 游戏 → iPhone 本地运行 · **状态：** 实验性 · **类型：** 基于 Madeira 的 Steam 大屏启动器
+
+通过 Madeira 在设备本地运行 Windows 游戏，并提供真正的 Valve Steam 大屏模式。项目记录了一台 iPhone 上的 Steam 互动登录和本地游玩；iPad 是目标平台，仍待实测。
+
+[源码](https://github.com/kuscholar/iDeck)
+
+#### BCD Games
+
+**路线：** Windows PC 游戏 → iPhone 与 iPad 本地运行 · **状态：** 实验性 · **类型：** 基于 Madeira 的兼容应用
+
+iPhone 与 iPad 本地运行 Windows 游戏的应用。项目记录 Steam 游戏库下载，以及用 BCD Dock 通过 Valve 的 Windows Steam 客户端启动游戏。兼容情况取决于游戏和设备。
+
+[源码](https://github.com/thebcd69/bcd-games)
+
+#### Playport
+
+**路线：** Windows PC 游戏 → iPhone 本地运行 · **状态：** 实验性 · **类型：** Windows 游戏启动器及运行时
+
+使用基于 Madeira 的运行时在 iPhone 本地运行部分 Windows 游戏。开发者记录了多个商店的游戏库与《传送门 2》游玩测试；商店登录和下载不代表支持 Valve 的 Steam 大屏模式。
+
+[源码](https://github.com/playportdev/playport) · [发行说明](https://playport.dev/releases/)
+
+#### Porthole
+
+**路线：** Windows PC 游戏 → iPhone 与 iPad 本地运行 · **状态：** 实验性 · **类型：** 基于 Madeira 的多商店启动器
+
+基于 Madeira 在 iPhone 与 iPad 本地运行 Windows 游戏。把支持的商店及本地游戏整合到一个库；它的商店前端与已展示 Steam 大屏模式的项目分别记录。
+
+[源码](https://github.com/tylerkaska112/Porthole)
 
 ### 二进制翻译与用户态模拟
 

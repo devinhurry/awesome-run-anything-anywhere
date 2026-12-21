@@ -2603,6 +2603,126 @@
           "[源码](https://github.com/artesanalintelligence/PLARecomp)"
         ]
       }
+    },
+    {
+      "id": "madeira",
+      "category": 0,
+      "en": {
+        "name": "Madeira",
+        "route": "Windows PC games → local iPhone / iPad",
+        "status": "Experimental",
+        "type": "Compatibility runtime",
+        "paragraphs": [
+          "Runs compatible Windows PC games on iPhone and iPad with Wine, FEX and Metal. Madeira Dock runs Valve’s Windows Steam client for games that need it. The game runs on the device rather than streaming from another computer.",
+          "[Source](https://github.com/willfaust/Madeira)"
+        ]
+      },
+      "zh": {
+        "name": "Madeira",
+        "route": "Windows PC 游戏 → iPhone 与 iPad 本地运行",
+        "status": "实验性",
+        "type": "本地兼容运行时",
+        "paragraphs": [
+          "用 Wine、FEX 和 Metal 在 iPhone 与 iPad 本地运行兼容的 Windows 游戏。需要 Steam 客户端的游戏可通过 Madeira Dock 使用 Valve 的 Windows Steam 客户端，游戏不靠另一台电脑串流。",
+          "[源码](https://github.com/willfaust/Madeira)"
+        ]
+      }
+    },
+    {
+      "id": "ideck",
+      "category": 0,
+      "en": {
+        "name": "iDeck",
+        "route": "Windows PC games → local iPhone",
+        "status": "Experimental",
+        "type": "Steam Big Picture launcher using Madeira",
+        "paragraphs": [
+          "Uses the real Valve Steam client in Big Picture with local Windows gameplay provided by Madeira. The project reports interactive Steam login and local gameplay on a test iPhone. The iPad is a target, but iPad gameplay testing remains open.",
+          "[Source](https://github.com/kuscholar/iDeck)"
+        ]
+      },
+      "zh": {
+        "name": "iDeck",
+        "route": "Windows PC 游戏 → iPhone 本地运行",
+        "status": "实验性",
+        "type": "基于 Madeira 的 Steam 大屏启动器",
+        "paragraphs": [
+          "通过 Madeira 在设备本地运行 Windows 游戏，并提供真正的 Valve Steam 大屏模式。项目记录了一台 iPhone 上的 Steam 互动登录和本地游玩；iPad 是目标平台，仍待实测。",
+          "[源码](https://github.com/kuscholar/iDeck)"
+        ]
+      }
+    },
+    {
+      "id": "bcd-games",
+      "category": 0,
+      "en": {
+        "name": "BCD Games",
+        "route": "Windows PC games → local iPhone / iPad",
+        "status": "Experimental",
+        "type": "Madeira-based compatibility app",
+        "paragraphs": [
+          "A local Windows game runtime for iOS and iPadOS. The project documents Steam library downloads and BCD Dock launching titles through Valve’s own Windows Steam client. Compatibility depends on the title and device.",
+          "[Source](https://github.com/thebcd69/bcd-games)"
+        ]
+      },
+      "zh": {
+        "name": "BCD Games",
+        "route": "Windows PC 游戏 → iPhone 与 iPad 本地运行",
+        "status": "实验性",
+        "type": "基于 Madeira 的兼容应用",
+        "paragraphs": [
+          "iPhone 与 iPad 本地运行 Windows 游戏的应用。项目记录 Steam 游戏库下载，以及用 BCD Dock 通过 Valve 的 Windows Steam 客户端启动游戏。兼容情况取决于游戏和设备。",
+          "[源码](https://github.com/thebcd69/bcd-games)"
+        ]
+      }
+    },
+    {
+      "id": "playport",
+      "category": 0,
+      "en": {
+        "name": "Playport",
+        "route": "Windows PC games → local iPhone",
+        "status": "Experimental",
+        "type": "Windows game launcher and runtime",
+        "paragraphs": [
+          "Runs selected Windows games locally on iPhone with a Madeira-derived runtime. The publisher documents multiple storefront libraries and a Portal 2 playtest; sign-in and downloads are not evidence of interactive Valve Steam Big Picture.",
+          "[Source](https://github.com/playportdev/playport) · [Release notes](https://playport.dev/releases/)"
+        ]
+      },
+      "zh": {
+        "name": "Playport",
+        "route": "Windows PC 游戏 → iPhone 本地运行",
+        "status": "实验性",
+        "type": "Windows 游戏启动器及运行时",
+        "paragraphs": [
+          "使用基于 Madeira 的运行时在 iPhone 本地运行部分 Windows 游戏。开发者记录了多个商店的游戏库与《传送门 2》游玩测试；商店登录和下载不代表支持 Valve 的 Steam 大屏模式。",
+          "[源码](https://github.com/playportdev/playport) · [发行说明](https://playport.dev/releases/)"
+        ]
+      }
+    },
+    {
+      "id": "porthole",
+      "category": 0,
+      "en": {
+        "name": "Porthole",
+        "route": "Windows PC games → local iPhone / iPad",
+        "status": "Experimental",
+        "type": "Multi-store Madeira launcher",
+        "paragraphs": [
+          "A local Windows game launcher for iPhone and iPad using Madeira. Provides a combined library for supported storefronts and local game files; the storefront front end is listed separately from projects that demonstrate Steam Big Picture.",
+          "[Source](https://github.com/tylerkaska112/Porthole)"
+        ]
+      },
+      "zh": {
+        "name": "Porthole",
+        "route": "Windows PC 游戏 → iPhone 与 iPad 本地运行",
+        "status": "实验性",
+        "type": "基于 Madeira 的多商店启动器",
+        "paragraphs": [
+          "基于 Madeira 在 iPhone 与 iPad 本地运行 Windows 游戏。把支持的商店及本地游戏整合到一个库；它的商店前端与已展示 Steam 大屏模式的项目分别记录。",
+          "[源码](https://github.com/tylerkaska112/Porthole)"
+        ]
+      }
     }
   ],
   "guests": [
@@ -2711,6 +2831,38 @@
           "projects": [
             "proton",
             "wine"
+          ]
+        },
+        {
+          "label": {
+            "en": "iPhone",
+            "zh": "iPhone"
+          },
+          "description": {
+            "en": "{1}, {2}, {3}, {4}, {5}",
+            "zh": "{1}、{2}、{3}、{4}、{5}"
+          },
+          "projects": [
+            "madeira",
+            "ideck",
+            "bcd-games",
+            "playport",
+            "porthole"
+          ]
+        },
+        {
+          "label": {
+            "en": "iPad",
+            "zh": "iPad"
+          },
+          "description": {
+            "en": "{1}, {2}, {3}",
+            "zh": "{1}、{2}、{3}"
+          },
+          "projects": [
+            "madeira",
+            "bcd-games",
+            "porthole"
           ]
         }
       ]
@@ -5433,6 +5585,23 @@
           },
           "projects": [
             "bakugan-battle-brawlers-ios-recomp"
+          ]
+        },
+        {
+          "label": {
+            "en": "Windows",
+            "zh": "Windows"
+          },
+          "description": {
+            "en": "{1}, {2}, {3}, {4}, {5}",
+            "zh": "{1}、{2}、{3}、{4}、{5}"
+          },
+          "projects": [
+            "madeira",
+            "ideck",
+            "bcd-games",
+            "playport",
+            "porthole"
           ]
         }
       ]
