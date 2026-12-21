@@ -148,7 +148,7 @@ function openGameGroup(entries,goBack){
  $('project-title').textContent=(zh&&row.titleZh)||row.title;
  const mark=$('project-mark');mark.replaceChildren(el('span','game-hero-fallback',row.sourcePlatform==='Nintendo Switch 2'?'S2':'NS'));
  const stamp=++relatedRequest;
- loadGameIcons().then(icons=>{if(stamp!==relatedRequest||!drawer.open)return;const image=el('span','');withGameIcon(image,row,icons);if(image.firstElementChild)mark.replaceChildren(image.firstElementChild)});
+ loadGameIcons().then(icons=>{if(stamp!==relatedRequest||!drawer.open)return;const image=el('span','');withGameIcon(image,row,icons);if(image.firstElementChild)mark.append(image.firstElementChild)});
  $('project-close').textContent=t('Close','关闭');
  const meta=el('div','project-overview game-screen-meta');
  if(goBack){const back=el('button','compat-back',t('← Project overview','← 返回项目'));back.type='button';back.onclick=goBack;meta.append(back)}
