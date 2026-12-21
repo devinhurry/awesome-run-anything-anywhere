@@ -25,11 +25,12 @@ Compound platform labels and title/device restrictions retain their documented m
 | Linux x86/x64 | SteamOS | native |
 | Linux arm64 | Windows | [WSL](README.md#wsl) |
 | Linux arm64 | macOS | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [steamac](README.md#steamac) (SteamOS) |
-| Linux arm64 | iOS | [UTM](README.md#utm), [LinPad OS](README.md#linpad-os) |
+| Linux arm64 | iOS | [UTM](README.md#utm) |
 | Linux arm64 | Android | [DroidDeck](README.md#droiddeck) |
 | Linux arm64 | Switch | [Lakka](README.md#lakka) |
 | Linux arm64 | PS5 | [ps5-linux](README.md#ps5-linux) |
 | Linux arm64 | SteamOS | — |
+| Linux arm64 | iPad | *[LinPad OS](README.md#linpad-os) (iPadOS-only pre-release)* |
 | SteamOS | Windows | *[VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu)* |
 | SteamOS | Linux | *[QEMU](README.md#qemu)* |
 | SteamOS | SteamOS | native |
@@ -57,28 +58,31 @@ Compound platform labels and title/device restrictions retain their documented m
 | DOS / Windows 3.x–9x | Windows / Linux / macOS | [DOSBox-X](README.md#dosbox-x) |
 | DOS / Windows 3.x–9x | Browser | [v86](README.md#v86), [JSLinux](README.md#jslinux) |
 | DOS / Windows 3.x–9x | SteamOS | [DOSBox-X](README.md#dosbox-x) |
+| DOS / Windows 3.x–9x | iOS / iPadOS | *[UTM SE](README.md#utm) (DOS system emulation)*; [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) (DOS only) |
 | GB / GBC / GBA | Windows / Linux / macOS | [mGBA](README.md#mgba), [RetroArch](README.md#retroarch) |
 | GB / GBC / GBA | Android | [mGBA](README.md#mgba), [RetroArch](README.md#retroarch) |
-| GB / GBC / GBA | iOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta) |
+| GB / GBC / GBA | iOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
 | GB / GBC / GBA | Switch | [mGBA](README.md#mgba), [RetroArch](README.md#retroarch) |
 | GB / GBC / GBA | PS5 | [PS5 RetroArch](README.md#ps5-retroarch) |
 | GB / GBC / GBA | SteamOS | [mGBA](README.md#mgba), [RetroArch](README.md#retroarch) |
 | Nintendo DS | Windows / Linux / macOS | [melonDS](README.md#melonds), [RetroArch](README.md#retroarch) |
 | Nintendo DS | Android | [melonDS](README.md#melonds), [RetroArch](README.md#retroarch) |
-| Nintendo DS | iOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta) |
+| Nintendo DS | iOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
 | Nintendo DS | Switch | [RetroArch](README.md#retroarch) |
 | Nintendo DS | SteamOS | [melonDS](README.md#melonds), [RetroArch](README.md#retroarch) |
 | Nintendo 3DS | Windows / Linux / macOS / Android | [Azahar](README.md#azahar) |
 | Nintendo 3DS | SteamOS | [Azahar](README.md#azahar) |
+| Nintendo 3DS | iOS / iPadOS | [Folium](README.md#folium); [Provenance](README.md#provenance) (documented 3DS core, build and device restrictions apply) |
 | Nintendo 64 | Windows / Linux / macOS | [RetroArch](README.md#retroarch) |
 | Nintendo 64 | Android | [RetroArch](README.md#retroarch) |
-| Nintendo 64 | iOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta) |
+| Nintendo 64 | iOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance) |
 | Nintendo 64 | Switch | [RetroArch](README.md#retroarch) |
 | Nintendo 64 | Windows / Linux / macOS (native ports) | [N64Recomp](README.md#n64recomp), [Zelda64Recomp](README.md#zelda64recomp) |
 | Nintendo 64 | SteamOS | [RetroArch](README.md#retroarch), [Zelda64Recomp](README.md#zelda64recomp) |
 | GameCube / Wii | Windows / Linux / macOS | [Dolphin](README.md#dolphin) |
 | GameCube / Wii | Android | [Dolphin](README.md#dolphin) |
 | GameCube / Wii | SteamOS | [Dolphin](README.md#dolphin) |
+| GameCube / Wii | iOS / iPadOS | *[DolphiniOS](README.md#dolphinios) (JIT-dependent beta)* |
 | Wii U | Windows / Linux | [Cemu](README.md#cemu) |
 | Wii U | macOS | [Cemu](README.md#cemu) (experimental) |
 | Wii U | SteamOS | [Cemu](README.md#cemu) |
@@ -102,6 +106,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS1 / PS2 | Android | [NetherSX2-classic](README.md#nethersx2-classic), [RetroArch](README.md#retroarch) (PS1) |
 | PS1 / PS2 | PS5 | [PS5 RetroArch](README.md#ps5-retroarch) |
 | PS1 / PS2 | SteamOS | [DuckStation](README.md#duckstation), [PCSX2](README.md#pcsx2), [RetroArch](README.md#retroarch) |
+| PS1 / PS2 | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance), [Folium](README.md#folium) (PS1 only); *[Play!](README.md#play) (PS2, JIT, outside the App Store)* |
 | PS3 | Windows / Linux / macOS | [RPCS3](README.md#rpcs3) |
 | PS3 | iOS / iPadOS (one title) | *[Bakugan Recomp](README.md#bakugan-battle-brawlers-ios-recomp)* |
 | PS3 | SteamOS | [RPCS3](README.md#rpcs3) |
@@ -118,6 +123,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | PlayStation Vita | SteamOS | [Vita3K](README.md#vita3k) |
 | Sega Dreamcast | Windows / Linux / macOS / Android / Switch / Xbox | [Flycast](README.md#flycast) |
 | Sega Dreamcast | SteamOS | [Flycast](README.md#flycast) |
+| Sega Dreamcast | iOS / iPadOS | [Provenance](README.md#provenance); *[iFly](README.md#ifly) (Flycast-based iOS beta)* |
 | Xbox / Xbox 360 | Windows / Linux / macOS | [xemu](README.md#xemu) |
 | Xbox / Xbox 360 | Windows / Linux | [Xenia](README.md#xenia) |
 | Xbox / Xbox 360 | Windows / Linux (native ports) | [XenonRecomp](README.md#xenonrecomp), [UnleashedRecomp](README.md#unleashedrecomp) |
@@ -125,6 +131,46 @@ Compound platform labels and title/device restrictions retain their documented m
 | WebAssembly | Windows / Linux / macOS | [Wasmtime](README.md#wasmtime) |
 | WebAssembly | Browser | native |
 | WebAssembly | SteamOS | [Wasmtime](README.md#wasmtime) |
+| NES / Famicom | iOS / iPadOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| SNES / Super Famicom | iOS / iPadOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| Virtual Boy | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Pokémon mini | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Sega Master System / Game Gear | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Sega Genesis / Mega Drive | iOS / iPadOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| Sega CD / 32X | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Sega Saturn | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Sega SG-1000 | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| PlayStation Portable | iOS / iPadOS | [PPSSPP](README.md#ppsspp), [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Arcade | iOS / iPadOS | [MAME4iOS](README.md#mame4ios) (MAME); [RetroArch](README.md#retroarch) (available arcade cores) |
+| Sega NAOMI / Atomiswave | iOS / iPadOS | *[iFly](README.md#ifly) (beta)* |
+| Atari 2600 / 5200 / 7800 | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Atari Jaguar | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Atari Lynx | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Atari 8-bit computers | iOS / iPadOS | [Provenance](README.md#provenance) |
+| Neo Geo / Neo Geo CD | iOS / iPadOS | [RetroArch](README.md#retroarch); [Provenance](README.md#provenance) (Neo Geo only) |
+| Neo Geo Pocket / Color | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| WonderSwan / Color | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| ColecoVision | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| Intellivision | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Vectrex | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| PC Engine / TurboGrafx | iOS / iPadOS | [RetroArch](README.md#retroarch) and [Provenance](README.md#provenance) (including documented CD / SuperGrafx cores) |
+| PC-FX | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| NEC PC-98 | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| MSX | iOS / iPadOS | [RetroArch](README.md#retroarch) |
+| Amiga | iOS / iPadOS | [RetroArch](README.md#retroarch) |
+| Commodore 64 and 8-bit relatives | iOS / iPadOS | [RetroArch](README.md#retroarch) |
+| ZX Spectrum | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Sharp X68000 | iOS / iPadOS | [RetroArch](README.md#retroarch) |
+| Panasonic 3DO | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Philips CD-i | iOS / iPadOS | [Provenance](README.md#provenance) |
+| Magnavox Odyssey² | iOS / iPadOS | [Provenance](README.md#provenance) |
+| BBC Micro | iOS / iPadOS | [RetroArch](README.md#retroarch) |
+| Amstrad CPC / GX4000 | iOS / iPadOS | [RetroArch](README.md#retroarch) |
+| Enterprise 128 | iOS / iPadOS | [Provenance](README.md#provenance) |
+| Watara Supervision | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Fairchild Channel F | iOS / iPadOS | [RetroArch](README.md#retroarch) |
+| Palm OS | iOS / iPadOS | [RetroArch](README.md#retroarch) |
+| Classic adventure-game engines | iOS / iPadOS | [ScummVM](README.md#scummvm); [RetroArch](README.md#retroarch) (ScummVM core; supported games only) |
 
 ## By destination
 
@@ -196,13 +242,14 @@ Compound platform labels and title/device restrictions retain their documented m
 | iPhone | Windows x86/x64 | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole) |
 | iPhone | Switch 2 | *[S2Arm](README.md#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](README.md#nx2apple) (selected titles)* |
 | iPad | Windows x86/x64 | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole) |
+| iPad | Linux arm64 | *[LinPad OS](README.md#linpad-os) (iPadOS-only pre-release)* |
 | iPad | Switch 2 | *[NX2Apple](README.md#nx2apple) (Donkey Kong Bananza)* |
 | iOS | Linux x86/x64 | [iSH](README.md#ish), [UTM](README.md#utm) |
-| iOS | Linux arm64 | [UTM](README.md#utm), [LinPad OS](README.md#linpad-os) |
+| iOS | Linux arm64 | [UTM](README.md#utm) |
 | iOS | iOS apps (early) | native (old apps only) |
-| iOS | GB / GBC / GBA | [RetroArch](README.md#retroarch), [Delta](README.md#delta) |
-| iOS | Nintendo DS | [RetroArch](README.md#retroarch), [Delta](README.md#delta) |
-| iOS | Nintendo 64 | [RetroArch](README.md#retroarch), [Delta](README.md#delta) |
+| iOS | GB / GBC / GBA | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| iOS | Nintendo DS | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| iOS | Nintendo 64 | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance) |
 | Switch | Linux x86/x64 | [Lakka](README.md#lakka) |
 | Switch | Linux arm64 | [Lakka](README.md#lakka) |
 | Switch | Android | Switchroot Android (no separate entry) |
@@ -219,6 +266,51 @@ Compound platform labels and title/device restrictions retain their documented m
 | iOS / iPadOS | macOS | *[Henge](README.md#henge) (full macOS guest)* |
 | iOS / iPadOS | iOS apps (modern) | native |
 | iOS / iPadOS | Android | [Husk](README.md#husk) |
+| iOS / iPadOS | DOS / Windows 3.x–9x | *[UTM SE](README.md#utm) (DOS system emulation)*; [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) (DOS only) |
+| iOS / iPadOS | Nintendo 3DS | [Folium](README.md#folium); [Provenance](README.md#provenance) (documented 3DS core, build and device restrictions apply) |
+| iOS / iPadOS | GameCube / Wii | *[DolphiniOS](README.md#dolphinios) (JIT-dependent beta)* |
+| iOS / iPadOS | PS1 / PS2 | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance), [Folium](README.md#folium) (PS1 only); *[Play!](README.md#play) (PS2, JIT, outside the App Store)* |
+| iOS / iPadOS | Sega Dreamcast | [Provenance](README.md#provenance); *[iFly](README.md#ifly) (Flycast-based iOS beta)* |
+| iOS / iPadOS | NES / Famicom | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| iOS / iPadOS | SNES / Super Famicom | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| iOS / iPadOS | Virtual Boy | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Pokémon mini | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Sega Master System / Game Gear | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Sega Genesis / Mega Drive | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| iOS / iPadOS | Sega CD / 32X | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Sega Saturn | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Sega SG-1000 | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | PlayStation Portable | [PPSSPP](README.md#ppsspp), [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Arcade | [MAME4iOS](README.md#mame4ios) (MAME); [RetroArch](README.md#retroarch) (available arcade cores) |
+| iOS / iPadOS | Sega NAOMI / Atomiswave | *[iFly](README.md#ifly) (beta)* |
+| iOS / iPadOS | Atari 2600 / 5200 / 7800 | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Atari Jaguar | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Atari Lynx | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Atari 8-bit computers | [Provenance](README.md#provenance) |
+| iOS / iPadOS | Neo Geo / Neo Geo CD | [RetroArch](README.md#retroarch); [Provenance](README.md#provenance) (Neo Geo only) |
+| iOS / iPadOS | Neo Geo Pocket / Color | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | WonderSwan / Color | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| iOS / iPadOS | ColecoVision | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| iOS / iPadOS | Intellivision | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Vectrex | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | PC Engine / TurboGrafx | [RetroArch](README.md#retroarch) and [Provenance](README.md#provenance) (including documented CD / SuperGrafx cores) |
+| iOS / iPadOS | PC-FX | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | NEC PC-98 | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | MSX | [RetroArch](README.md#retroarch) |
+| iOS / iPadOS | Amiga | [RetroArch](README.md#retroarch) |
+| iOS / iPadOS | Commodore 64 and 8-bit relatives | [RetroArch](README.md#retroarch) |
+| iOS / iPadOS | ZX Spectrum | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Sharp X68000 | [RetroArch](README.md#retroarch) |
+| iOS / iPadOS | Panasonic 3DO | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Philips CD-i | [Provenance](README.md#provenance) |
+| iOS / iPadOS | Magnavox Odyssey² | [Provenance](README.md#provenance) |
+| iOS / iPadOS | BBC Micro | [RetroArch](README.md#retroarch) |
+| iOS / iPadOS | Amstrad CPC / GX4000 | [RetroArch](README.md#retroarch) |
+| iOS / iPadOS | Enterprise 128 | [Provenance](README.md#provenance) |
+| iOS / iPadOS | Watara Supervision | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| iOS / iPadOS | Fairchild Channel F | [RetroArch](README.md#retroarch) |
+| iOS / iPadOS | Palm OS | [RetroArch](README.md#retroarch) |
+| iOS / iPadOS | Classic adventure-game engines | [ScummVM](README.md#scummvm); [RetroArch](README.md#retroarch) (ScummVM core; supported games only) |
 | PS Vita (homebrew, one title) | macOS | *[mina-recomp](README.md#mina-recomp)* |
 | OPPO Pad Mini (OPD2515) | macOS | *[OPPO Pad Mini macOS](README.md#oppo-pad-mini-macos)* |
 | Windows / macOS / Android / Linux | iOS apps (early) | [touchHLE](README.md#touchhle) |

@@ -1,6 +1,20 @@
 // Shared by GitHub Pages and the dependency-free documentation generator.
 export function slug(s){return s.toLowerCase().replace(/[^\p{L}\p{N} _-]/gu,'').replace(/ /g,'-')}
+// Apple-mobile reverse routes come from the same edges shown by the site.
+// Keep exact destination labels, scope notes and the distinction from tvOS.
+export function hostIndex(c){
+ const mobile=new Map();
+ for(const source of c.guests)for(const group of source.groups){
+   if(!group.projects.length||!/^(?:iOS|iPadOS|iPhone|iPad)(?:$|[ /(])/i.test(group.label.en))continue;
+   if(!mobile.has(group.label.en))mobile.set(group.label.en,{label:group.label,groups:[]});
+   mobile.get(group.label.en).groups.push({...group,label:source.label});
+ }
+ const existing=c.hostIndex.filter(row=>row.label.en!=='iOS / iPadOS');
+ const slot=existing.findIndex(row=>row.label.en==='macOS')+1;
+ return [...existing.slice(0,slot),...mobile.values(),...existing.slice(slot)];
+}
 export function library(c,lang){
+ const hosts=hostIndex(c);
  const byId=new Map(c.projects.map(p=>[p.id,p])), localized=id=>slug(byId.get(id)[lang].name);
  const facets=(rows,id)=>rows.filter(row=>row.groups.some(g=>g.projects.includes(id))).map(row=>row.label[lang]);
  const data=c.projects.map(p=>{
@@ -9,7 +23,7 @@ export function library(c,lang){
      for(const m of line.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g))if(!links.some(l=>l.url===m[2]))links.push({label:m[1],url:m[2]});
      if(!line.startsWith('[')&&line!=='---')body.push(line.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*|__|\x60/g,''));
    }
-   return {id:localized(p.id),sourceId:p.id,icon:p.icon?.url,name,route,status,type,body,links,category:c.categories[p.category][lang],guest:facets(c.guests,p.id),host:facets(c.hostIndex,p.id)};
+   return {id:localized(p.id),sourceId:p.id,icon:p.icon?.url,name,route,status,type,body,links,category:c.categories[p.category][lang],guest:facets(c.guests,p.id),host:facets(hosts,p.id)};
  });
  const ways=new Map();
  for(const row of c.guests){
@@ -49,7 +63,7 @@ export function render(c,template,l){
  const sections=c.categories.map((cat,i)=>['### '+cat[l],...c.projects.filter(p=>p.category===i).map(p=>{const {name,route,status,type,paragraphs}=p[l];return ['#### '+name,[route,status,type].map((v,k)=>'**'+(k===0&&p.historical?(l==='zh'?'历史路线：':'Historical route:'):labels[k])+'** '+v).join(' · '),...paragraphs].join('\n\n')})].join('\n\n')).join('\n\n');
  return template.replace(/\{\{(projects|guests|hosts|matrix\d+)\}\}/g,(_,key)=>{
    if(key==='projects')return sections;
-   if(key==='guests'||key==='hosts')return indexRows(c,key==='guests'?c.guests:c.hostIndex,l);
+   if(key==='guests'||key==='hosts')return indexRows(c,key==='guests'?c.guests:hostIndex(c),l);
    const {columns,rows}=c.overview[Number(key.slice(6))][l];
    return [columns,columns.map(()=>'---'),...rows].map(row=>'| '+row.join(' | ')+' |').join('\n');
  });
