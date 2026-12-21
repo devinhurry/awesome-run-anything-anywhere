@@ -10,3 +10,14 @@
 #journey .selectedMark,#machines .selectedMark{display:none}#journey button[aria-pressed=true] .selectedMark,#machines button[aria-pressed=true] .selectedMark{display:inline-block;font-weight:900;margin-left:5px}#machines button{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:4px 9px}#machines .hostIcon{font:800 10px ui-monospace,monospace;font-style:normal}#machines .hostIcon img{width:15px;height:15px}#machines button[aria-pressed=true]{background:#222820;color:#fff;border-color:#222820}#machines button[aria-pressed=true] img{filter:invert(1)}
 
 .logoUnit img[src*="nintendo_"],.logoUnit img[src*="sega_dreamcast"]{width:32px;object-fit:contain}.logoUnit{gap:4px}
+
+article button.art{width:100%;cursor:pointer;text-align:left;font-family:inherit}
+article button.art:focus-visible,#project-close:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#project-dialog{width:min(760px,calc(100% - 2rem));max-height:calc(100% - 2rem);border:1px solid #8e8183;border-radius:12px;padding:1.25rem;background:#fff8f5;color:#261b23;overflow:auto}
+#project-dialog::backdrop{background:#1e1524aa}
+#project-dialog header{width:auto;height:auto;margin:0 0 1rem;border:0;display:flex;align-items:start;justify-content:space-between;gap:1rem}
+#project-dialog header h2{margin:0}
+#project-dialog button{font:inherit}
+#project-dialog iframe{width:100%;height:min(58vh,560px);border:1px solid #cabbc0;border-radius:8px}
+.compat-embedded main{max-width:none;margin:0;padding:.75rem}
+.compat-embedded #back,.compat-embedded #title{display:none}
