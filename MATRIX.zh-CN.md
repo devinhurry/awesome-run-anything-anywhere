@@ -7,10 +7,10 @@
 
 | 原平台 | 可运行的平台 | 项目与适用范围 |
 | --- | --- | --- |
-| Windows x86/x64 | Windows | 原生；Arm 上使用 [Windows on Arm 模拟](README.zh-CN.md#windows-on-arm-x86x64-模拟) |
-| Windows x86/x64 | Linux | [Wine](README.zh-CN.md#wine)、[Proton](README.zh-CN.md#proton)、[CrossOver](README.zh-CN.md#crossover)、[Hangover](README.zh-CN.md#hangover)、[FEX](README.zh-CN.md#fex)、[Box64](README.zh-CN.md#box64) |
-| Windows x86/x64 | macOS | [CrossOver](README.zh-CN.md#crossover)、[Wine](README.zh-CN.md#wine)、[Game Porting Toolkit](README.zh-CN.md#game-porting-toolkit)、[Rosetta 2](README.zh-CN.md#rosetta-2)、[Parallels Desktop](README.zh-CN.md#parallels-desktop)、[VMware Fusion](README.zh-CN.md#vmware-fusion)、[UTM](README.zh-CN.md#utm)、[steamac](README.zh-CN.md#steamac)（Proton + FEX） |
-| Windows x86/x64 | Android | [Winlator](README.zh-CN.md#winlator)、[Boxedwine](README.zh-CN.md#boxedwine)、[DroidDeck](README.zh-CN.md#droiddeck) |
+| Windows x86/x64 | Windows | 原生；Arm 上使用 [Windows on Arm 模拟](README.zh-CN.md#windows-on-arm-x86x64-模拟)、[Red Alert 2 Recomp](README.zh-CN.md#red-alert-2-recomp)、[Need for Speed Underground 2 Recompiled](README.zh-CN.md#need-for-speed-underground-2-recompiled) |
+| Windows x86/x64 | Linux | [Wine](README.zh-CN.md#wine)、[Proton](README.zh-CN.md#proton)、[CrossOver](README.zh-CN.md#crossover)、[Hangover](README.zh-CN.md#hangover)、[FEX](README.zh-CN.md#fex)、[Box64](README.zh-CN.md#box64)、[Red Alert 2 Recomp](README.zh-CN.md#red-alert-2-recomp) |
+| Windows x86/x64 | macOS | [CrossOver](README.zh-CN.md#crossover)、[Wine](README.zh-CN.md#wine)、[Game Porting Toolkit](README.zh-CN.md#game-porting-toolkit)、[Rosetta 2](README.zh-CN.md#rosetta-2)、[Parallels Desktop](README.zh-CN.md#parallels-desktop)、[VMware Fusion](README.zh-CN.md#vmware-fusion)、[UTM](README.zh-CN.md#utm)、[steamac](README.zh-CN.md#steamac)（Proton + FEX）、[Red Alert 2 Recomp](README.zh-CN.md#red-alert-2-recomp) |
+| Windows x86/x64 | Android | [Winlator](README.zh-CN.md#winlator)、[Boxedwine](README.zh-CN.md#boxedwine)、[DroidDeck](README.zh-CN.md#droiddeck)、[Need for Speed Underground 2 Recompiled](README.zh-CN.md#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](README.zh-CN.md#batman-arkham-city-recomp) |
 | Windows x86/x64 | 浏览器 | [v86](README.zh-CN.md#v86)、[CheerpX](README.zh-CN.md#cheerpx)、[JSLinux](README.zh-CN.md#jslinux) |
 | Windows x86/x64 | SteamOS | [Proton](README.zh-CN.md#proton)、[Wine](README.zh-CN.md#wine) |
 | Linux x86/x64 | Windows | [WSL](README.zh-CN.md#wsl)、[VirtualBox](README.zh-CN.md#virtualbox) |
@@ -81,15 +81,20 @@
 | Wii U | macOS | [Cemu](README.zh-CN.md#cemu)（实验性） |
 | Wii U | SteamOS | [Cemu](README.zh-CN.md#cemu) |
 | Switch 1 | Windows / Linux | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、*[SavageWindRecomp](README.zh-CN.md#savagewindrecomp)（BOTW）* |
-| Switch 1 | macOS | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
+| Switch 1 | macOS | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)*、[Super Odyssey PC Recomp](README.zh-CN.md#super-odyssey-pc-recomp) |
 | Switch 1 | Android | [Eden](README.zh-CN.md#eden) |
 | Switch 1 | iPhone / iPad | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[Touchable](README.zh-CN.md#touchable)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
 | Switch 1 | PS5 | [ProsperoEden](README.zh-CN.md#prosperoeden) |
-| Switch 1 | SteamOS | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden) |
+| Switch 1 | SteamOS | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[Super Odyssey PC Recomp](README.zh-CN.md#super-odyssey-pc-recomp) |
+| Switch 1 | Windows | [TotK PC Recomp](README.zh-CN.md#totk-pc-recomp)、[Super Odyssey PC Recomp](README.zh-CN.md#super-odyssey-pc-recomp)、[Xenoblade Chronicles 3 Recomp](README.zh-CN.md#xenoblade-chronicles-3-recomp)、[Pokémon Legends: Arceus Recomp](README.zh-CN.md#pokémon-legends-arceus-recomp) |
+| Switch 1 | Linux | [TotK PC Recomp](README.zh-CN.md#totk-pc-recomp)、[Super Odyssey PC Recomp](README.zh-CN.md#super-odyssey-pc-recomp) |
 | Switch 2 | Windows / Linux / SteamOS | *[Hookshot](README.zh-CN.md#hookshot)（时之笛原生移植）* |
 | Switch 2 | iPhone | *[S2Arm](README.zh-CN.md#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](README.zh-CN.md#nx2apple)（部分作品）* |
 | Switch 2 | macOS | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、*[MacNativeGames](README.zh-CN.md#macnativegames)（部分作品，实验性）* |
 | Switch 2 | iPad | *[NX2Apple](README.zh-CN.md#nx2apple)（咚奇刚 蕉力全开）* |
+| Switch 2 | Windows | [Liftoff · Orbitals PC Recomp](README.zh-CN.md#liftoff--orbitals-pc-recomp) |
+| Switch 2 | Linux | [Liftoff · Orbitals PC Recomp](README.zh-CN.md#liftoff--orbitals-pc-recomp) |
+| Switch 2 | SteamOS | [Liftoff · Orbitals PC Recomp](README.zh-CN.md#liftoff--orbitals-pc-recomp) |
 | PS1 / PS2 | Windows / Linux / macOS | [DuckStation](README.zh-CN.md#duckstation)、[PCSX2](README.zh-CN.md#pcsx2)、[RetroArch](README.zh-CN.md#retroarch) |
 | PS1 / PS2 | iOS / Switch（PS1） | [RetroArch](README.zh-CN.md#retroarch) |
 | PS1 / PS2 | Android | [NetherSX2-classic](README.zh-CN.md#nethersx2-classic)、[RetroArch](README.zh-CN.md#retroarch)（PS1） |
@@ -101,6 +106,10 @@
 | PS4 | Windows / Linux / macOS | [shadPS4](README.zh-CN.md#shadps4) |
 | PS4 | iOS / iPadOS（实验性） | *[Husk](README.zh-CN.md#husk)* |
 | PS4 | SteamOS | [shadPS4](README.zh-CN.md#shadps4) |
+| PS4 | macOS | [Bloodborne Native for Mac](README.zh-CN.md#bloodborne-native-for-mac)、[PS4Recomp](README.zh-CN.md#ps4recomp)、[Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port)、[DriveClub Native Port](README.zh-CN.md#driveclub-native-port) |
+| PS4 | Windows | [Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port)、[DriveClub Native Port](README.zh-CN.md#driveclub-native-port) |
+| PS4 | Linux | [Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port)、[DriveClub Native Port](README.zh-CN.md#driveclub-native-port) |
+| PS4 | Android | [Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port) |
 | PS5 | Windows / Linux / macOS | [KytyPS5](README.zh-CN.md#kytyps5)、[SharpEmu](README.zh-CN.md#sharpemu)（实验性） |
 | PS5 | SteamOS | *[KytyPS5](README.zh-CN.md#kytyps5)、[SharpEmu](README.zh-CN.md#sharpemu)* |
 | PlayStation Vita | Windows / Linux / macOS / Android | [Vita3K](README.zh-CN.md#vita3k) |
@@ -119,24 +128,31 @@
 
 | 可运行的平台 | 原平台 | 项目与适用范围 |
 | --- | --- | --- |
-| Windows | Windows x86/x64 | 原生；Arm 上使用 [Windows on Arm 模拟](README.zh-CN.md#windows-on-arm-x86x64-模拟) |
+| Windows | Windows x86/x64 | 原生；Arm 上使用 [Windows on Arm 模拟](README.zh-CN.md#windows-on-arm-x86x64-模拟)、[Red Alert 2 Recomp](README.zh-CN.md#red-alert-2-recomp)、[Need for Speed Underground 2 Recompiled](README.zh-CN.md#need-for-speed-underground-2-recompiled) |
 | Windows | Linux x86/x64 | [WSL](README.zh-CN.md#wsl)、[VirtualBox](README.zh-CN.md#virtualbox) |
 | Windows | Linux arm64 | [WSL](README.zh-CN.md#wsl) |
 | Windows | SteamOS | *[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)* |
-| Linux | Windows x86/x64 | [Wine](README.zh-CN.md#wine)、[Proton](README.zh-CN.md#proton)、[CrossOver](README.zh-CN.md#crossover)、[Hangover](README.zh-CN.md#hangover)、[FEX](README.zh-CN.md#fex)、[Box64](README.zh-CN.md#box64) |
+| Windows | Switch 1 | [TotK PC Recomp](README.zh-CN.md#totk-pc-recomp)、[Super Odyssey PC Recomp](README.zh-CN.md#super-odyssey-pc-recomp)、[Xenoblade Chronicles 3 Recomp](README.zh-CN.md#xenoblade-chronicles-3-recomp)、[Pokémon Legends: Arceus Recomp](README.zh-CN.md#pokémon-legends-arceus-recomp) |
+| Windows | Switch 2 | [Liftoff · Orbitals PC Recomp](README.zh-CN.md#liftoff--orbitals-pc-recomp) |
+| Windows | PS4 | [Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port)、[DriveClub Native Port](README.zh-CN.md#driveclub-native-port) |
+| Linux | Windows x86/x64 | [Wine](README.zh-CN.md#wine)、[Proton](README.zh-CN.md#proton)、[CrossOver](README.zh-CN.md#crossover)、[Hangover](README.zh-CN.md#hangover)、[FEX](README.zh-CN.md#fex)、[Box64](README.zh-CN.md#box64)、[Red Alert 2 Recomp](README.zh-CN.md#red-alert-2-recomp) |
 | Linux | SteamOS | *[QEMU](README.zh-CN.md#qemu)* |
 | Linux | macOS | [Darling](README.zh-CN.md#darling) |
 | Linux | Android | [Waydroid](README.zh-CN.md#waydroid)、[redroid](README.zh-CN.md#redroid)、[libhybris](README.zh-CN.md#libhybris)、*[apksim](README.zh-CN.md#apksim)（Docker 无界面 UI 测试）* |
-| macOS | Windows x86/x64 | [CrossOver](README.zh-CN.md#crossover)、[Wine](README.zh-CN.md#wine)、[Game Porting Toolkit](README.zh-CN.md#game-porting-toolkit)、[Rosetta 2](README.zh-CN.md#rosetta-2)、[Parallels Desktop](README.zh-CN.md#parallels-desktop)、[VMware Fusion](README.zh-CN.md#vmware-fusion)、[UTM](README.zh-CN.md#utm)、[steamac](README.zh-CN.md#steamac)（Proton + FEX） |
+| Linux | Switch 1 | [TotK PC Recomp](README.zh-CN.md#totk-pc-recomp)、[Super Odyssey PC Recomp](README.zh-CN.md#super-odyssey-pc-recomp) |
+| Linux | Switch 2 | [Liftoff · Orbitals PC Recomp](README.zh-CN.md#liftoff--orbitals-pc-recomp) |
+| Linux | PS4 | [Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port)、[DriveClub Native Port](README.zh-CN.md#driveclub-native-port) |
+| macOS | Windows x86/x64 | [CrossOver](README.zh-CN.md#crossover)、[Wine](README.zh-CN.md#wine)、[Game Porting Toolkit](README.zh-CN.md#game-porting-toolkit)、[Rosetta 2](README.zh-CN.md#rosetta-2)、[Parallels Desktop](README.zh-CN.md#parallels-desktop)、[VMware Fusion](README.zh-CN.md#vmware-fusion)、[UTM](README.zh-CN.md#utm)、[steamac](README.zh-CN.md#steamac)（Proton + FEX）、[Red Alert 2 Recomp](README.zh-CN.md#red-alert-2-recomp) |
 | macOS | Linux x86/x64 | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)、[steamac](README.zh-CN.md#steamac)（游戏经 FEX） |
 | macOS | Linux arm64 | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[steamac](README.zh-CN.md#steamac)（SteamOS） |
 | macOS | SteamOS | [steamac](README.zh-CN.md#steamac)（ARM64）、*[UTM](README.zh-CN.md#utm)、[QEMU](README.zh-CN.md#qemu)* |
 | macOS | macOS | 原生；Intel 应用经 [Rosetta 2](README.zh-CN.md#rosetta-2) |
 | macOS | Android | [Mac.apk](README.zh-CN.md#macapk)、[UTM](README.zh-CN.md#utm)、*[apksim](README.zh-CN.md#apksim)（Apple 芯片）* |
 | macOS | Wii U | [Cemu](README.zh-CN.md#cemu)（实验性） |
-| macOS | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
+| macOS | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)*、[Super Odyssey PC Recomp](README.zh-CN.md#super-odyssey-pc-recomp) |
 | macOS | Switch 2 | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、*[MacNativeGames](README.zh-CN.md#macnativegames)（部分作品，实验性）* |
-| Android | Windows x86/x64 | [Winlator](README.zh-CN.md#winlator)、[Boxedwine](README.zh-CN.md#boxedwine)、[DroidDeck](README.zh-CN.md#droiddeck) |
+| macOS | PS4 | [Bloodborne Native for Mac](README.zh-CN.md#bloodborne-native-for-mac)、[PS4Recomp](README.zh-CN.md#ps4recomp)、[Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port)、[DriveClub Native Port](README.zh-CN.md#driveclub-native-port) |
+| Android | Windows x86/x64 | [Winlator](README.zh-CN.md#winlator)、[Boxedwine](README.zh-CN.md#boxedwine)、[DroidDeck](README.zh-CN.md#droiddeck)、[Need for Speed Underground 2 Recompiled](README.zh-CN.md#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](README.zh-CN.md#batman-arkham-city-recomp) |
 | Android | Linux x86/x64 | [DroidDeck](README.zh-CN.md#droiddeck) |
 | Android | Linux arm64 | [DroidDeck](README.zh-CN.md#droiddeck) |
 | Android | GB / GBC / GBA | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
@@ -145,6 +161,7 @@
 | Android | GameCube / Wii | [Dolphin](README.zh-CN.md#dolphin) |
 | Android | Switch 1 | [Eden](README.zh-CN.md#eden) |
 | Android | PS1 / PS2 | [NetherSX2-classic](README.zh-CN.md#nethersx2-classic)、[RetroArch](README.zh-CN.md#retroarch)（PS1） |
+| Android | PS4 | [Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port) |
 | 浏览器 | Windows x86/x64 | [v86](README.zh-CN.md#v86)、[CheerpX](README.zh-CN.md#cheerpx)、[JSLinux](README.zh-CN.md#jslinux) |
 | 浏览器 | Linux x86/x64 | [v86](README.zh-CN.md#v86)、[JSLinux](README.zh-CN.md#jslinux)、[CheerpX](README.zh-CN.md#cheerpx) |
 | 浏览器 | Android | *[wasmdroid](README.zh-CN.md#wasmdroid)* |
@@ -164,7 +181,8 @@
 | SteamOS | Nintendo 64 | [RetroArch](README.zh-CN.md#retroarch)、[Zelda64Recomp](README.zh-CN.md#zelda64recomp) |
 | SteamOS | GameCube / Wii | [Dolphin](README.zh-CN.md#dolphin) |
 | SteamOS | Wii U | [Cemu](README.zh-CN.md#cemu) |
-| SteamOS | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden) |
+| SteamOS | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[Super Odyssey PC Recomp](README.zh-CN.md#super-odyssey-pc-recomp) |
+| SteamOS | Switch 2 | [Liftoff · Orbitals PC Recomp](README.zh-CN.md#liftoff--orbitals-pc-recomp) |
 | SteamOS | PS1 / PS2 | [DuckStation](README.zh-CN.md#duckstation)、[PCSX2](README.zh-CN.md#pcsx2)、[RetroArch](README.zh-CN.md#retroarch) |
 | SteamOS | PS3 | [RPCS3](README.zh-CN.md#rpcs3) |
 | SteamOS | PS4 | [shadPS4](README.zh-CN.md#shadps4) |

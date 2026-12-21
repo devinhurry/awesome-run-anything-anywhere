@@ -137,7 +137,7 @@
 
 | Guest | 宿主与对应项目 |
 | --- | --- |
-| Windows x86/x64 | **Windows：** 原生；Arm 上使用 [Windows on Arm 模拟](#windows-on-arm-x86x64-模拟)<br>**Linux：** [Wine](#wine)、[Proton](#proton)、[CrossOver](#crossover)、[Hangover](#hangover)、[FEX](#fex)、[Box64](#box64)<br>**macOS：** [CrossOver](#crossover)、[Wine](#wine)、[Game Porting Toolkit](#game-porting-toolkit)、[Rosetta 2](#rosetta-2)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）<br>**Android：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)<br>**浏览器：** [v86](#v86)、[CheerpX](#cheerpx)、[JSLinux](#jslinux)<br>**SteamOS：** [Proton](#proton)、[Wine](#wine) |
+| Windows x86/x64 | **Windows：** 原生；Arm 上使用 [Windows on Arm 模拟](#windows-on-arm-x86x64-模拟)、[Red Alert 2 Recomp](#red-alert-2-recomp)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux：** [Wine](#wine)、[Proton](#proton)、[CrossOver](#crossover)、[Hangover](#hangover)、[FEX](#fex)、[Box64](#box64)、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS：** [CrossOver](#crossover)、[Wine](#wine)、[Game Porting Toolkit](#game-porting-toolkit)、[Rosetta 2](#rosetta-2)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**浏览器：** [v86](#v86)、[CheerpX](#cheerpx)、[JSLinux](#jslinux)<br>**SteamOS：** [Proton](#proton)、[Wine](#wine) |
 | Linux x86/x64 | **Windows：** [WSL](#wsl)、[VirtualBox](#virtualbox)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（游戏经 FEX）<br>**iOS：** [iSH](#ish)、[UTM](#utm)<br>**Android：** [DroidDeck](#droiddeck)<br>**浏览器：** [v86](#v86)、[JSLinux](#jslinux)、[CheerpX](#cheerpx)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** 原生 |
 | Linux arm64 | **Windows：** [WSL](#wsl)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[steamac](#steamac)（SteamOS）<br>**iOS：** [UTM](#utm)、[LinPad OS](#linpad-os)<br>**Android：** [DroidDeck](#droiddeck)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** — |
 | SteamOS | **Windows：** *[VirtualBox](#virtualbox)、[QEMU](#qemu)*<br>**Linux：** *[QEMU](#qemu)*<br>**SteamOS：** 原生<br>**macOS：** [steamac](#steamac)（ARM64）、*[UTM](#utm)、[QEMU](#qemu)*<br>**Android（alioth）：** *[SteamOSforAlioth](#steamosforalioth)* |
@@ -154,11 +154,11 @@
 | Nintendo 64 | **Windows / Linux / macOS：** [RetroArch](#retroarch)<br>**Android：** [RetroArch](#retroarch)<br>**iOS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Switch：** [RetroArch](#retroarch)<br>**Windows / Linux / macOS（原生移植）：** [N64Recomp](#n64recomp)、[Zelda64Recomp](#zelda64recomp)<br>**SteamOS：** [RetroArch](#retroarch)、[Zelda64Recomp](#zelda64recomp) |
 | GameCube / Wii | **Windows / Linux / macOS：** [Dolphin](#dolphin)<br>**Android：** [Dolphin](#dolphin)<br>**SteamOS：** [Dolphin](#dolphin) |
 | Wii U | **Windows / Linux：** [Cemu](#cemu)<br>**macOS：** [Cemu](#cemu)（实验性）<br>**SteamOS：** [Cemu](#cemu) |
-| Switch 1 | **Windows / Linux：** [Ryujinx](#ryujinx)、[Eden](#eden)、*[SavageWindRecomp](#savagewindrecomp)（BOTW）*<br>**macOS：** [Ryujinx](#ryujinx)、[Eden](#eden)、[nxnative](#nxnative)、[NX2Apple](#nx2apple)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**Android：** [Eden](#eden)<br>**iPhone / iPad：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**PS5：** [ProsperoEden](#prosperoeden)<br>**SteamOS：** [Ryujinx](#ryujinx)、[Eden](#eden) |
-| Switch 2 | **Windows / Linux / SteamOS：** *[Hookshot](#hookshot)（时之笛原生移植）*<br>**iPhone：** *[S2Arm](#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](#nx2apple)（部分作品）*<br>**macOS：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（部分作品，实验性）*<br>**iPad：** *[NX2Apple](#nx2apple)（咚奇刚 蕉力全开）* |
+| Switch 1 | **Windows / Linux：** [Ryujinx](#ryujinx)、[Eden](#eden)、*[SavageWindRecomp](#savagewindrecomp)（BOTW）*<br>**macOS：** [Ryujinx](#ryujinx)、[Eden](#eden)、[nxnative](#nxnative)、[NX2Apple](#nx2apple)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*、[Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**Android：** [Eden](#eden)<br>**iPhone / iPad：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**PS5：** [ProsperoEden](#prosperoeden)<br>**SteamOS：** [Ryujinx](#ryujinx)、[Eden](#eden)、[Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**Windows：** [TotK PC Recomp](#totk-pc-recomp)、[Super Odyssey PC Recomp](#super-odyssey-pc-recomp)、[Xenoblade Chronicles 3 Recomp](#xenoblade-chronicles-3-recomp)、[Pokémon Legends: Arceus Recomp](#pokémon-legends-arceus-recomp)<br>**Linux：** [TotK PC Recomp](#totk-pc-recomp)、[Super Odyssey PC Recomp](#super-odyssey-pc-recomp) |
+| Switch 2 | **Windows / Linux / SteamOS：** *[Hookshot](#hookshot)（时之笛原生移植）*<br>**iPhone：** *[S2Arm](#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](#nx2apple)（部分作品）*<br>**macOS：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（部分作品，实验性）*<br>**iPad：** *[NX2Apple](#nx2apple)（咚奇刚 蕉力全开）*<br>**Windows：** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**Linux：** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**SteamOS：** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp) |
 | PS1 / PS2 | **Windows / Linux / macOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / Switch（PS1）：** [RetroArch](#retroarch)<br>**Android：** [NetherSX2-classic](#nethersx2-classic)、[RetroArch](#retroarch)（PS1）<br>**PS5：** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch) |
 | PS3 | **Windows / Linux / macOS：** [RPCS3](#rpcs3)<br>**iOS / iPadOS（仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS：** [RPCS3](#rpcs3) |
-| PS4 | **Windows / Linux / macOS：** [shadPS4](#shadps4)<br>**iOS / iPadOS（实验性）：** *[Husk](#husk)*<br>**SteamOS：** [shadPS4](#shadps4) |
+| PS4 | **Windows / Linux / macOS：** [shadPS4](#shadps4)<br>**iOS / iPadOS（实验性）：** *[Husk](#husk)*<br>**SteamOS：** [shadPS4](#shadps4)<br>**macOS：** [Bloodborne Native for Mac](#bloodborne-native-for-mac)、[PS4Recomp](#ps4recomp)、[Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)<br>**Windows：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)<br>**Linux：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)<br>**Android：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port) |
 | PS5 | **Windows / Linux / macOS：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)（实验性）<br>**SteamOS：** *[KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)* |
 | PlayStation Vita | **Windows / Linux / macOS / Android：** [Vita3K](#vita3k)<br>**SteamOS：** [Vita3K](#vita3k) |
 | Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox：** [Flycast](#flycast)<br>**SteamOS：** [Flycast](#flycast) |
@@ -173,14 +173,14 @@
 
 | 宿主 | Guest 与对应项目 |
 | --- | --- |
-| Windows | **Windows：** 原生<br>**Linux：** [WSL](#wsl)、[VirtualBox](#virtualbox)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、*[SavageWindRecomp](#savagewindrecomp)（BOTW）*<br>**Switch 2：** *[Hookshot](#hookshot)（时之笛）*<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime) |
+| Windows | **Windows：** 原生、[Red Alert 2 Recomp](#red-alert-2-recomp)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux：** [WSL](#wsl)、[VirtualBox](#virtualbox)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、*[SavageWindRecomp](#savagewindrecomp)（BOTW）*、[TotK PC Recomp](#totk-pc-recomp)、[Super Odyssey PC Recomp](#super-odyssey-pc-recomp)、[Xenoblade Chronicles 3 Recomp](#xenoblade-chronicles-3-recomp)、[Pokémon Legends: Arceus Recomp](#pokémon-legends-arceus-recomp)<br>**Switch 2：** *[Hookshot](#hookshot)（时之笛）*、[Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime)<br>**PS4：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port) |
 | Windows on Arm | **Windows x86/x64：** [Windows on Arm 模拟](#windows-on-arm-x86x64-模拟)<br>**Linux：** [WSL](#wsl)<br>**Arm Guest：** [VirtualBox](#virtualbox) |
-| Linux | **Windows：** [Wine](#wine)、[Proton](#proton)、[FEX](#fex)、[Box64](#box64)、[Hangover](#hangover)<br>**Linux：** 原生<br>**Android：** [Waydroid](#waydroid)、[redroid](#redroid)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、*[SavageWindRecomp](#savagewindrecomp)（BOTW）*<br>**Switch 2：** *[Hookshot](#hookshot)（时之笛）*<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime) |
-| Linux on Arm64 | **Windows：** [FEX](#fex)、[Box64](#box64)、[Box86](#box86)、[Hangover](#hangover)<br>**Linux：** 原生<br>**Android：** [Waydroid](#waydroid)、[redroid](#redroid)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[PPSSPP](#ppsspp)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden) |
-| SteamOS | **Linux：** 原生<br>**Windows：** [Proton](#proton)、[Wine](#wine)<br>**Android：** *[Waydroid](#waydroid)（通过 Distrobox）*<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)<br>**Switch 2：** *[Hookshot](#hookshot)（时之笛）*<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime) |
-| macOS | **Windows：** [CrossOver](#crossover)、[Game Porting Toolkit](#game-porting-toolkit)、[Wine](#wine)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）<br>**macOS：** 原生；Intel 应用经 [Rosetta 2](#rosetta-2)<br>**Linux：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（x86 游戏经 FEX）<br>**SteamOS：** [steamac](#steamac)（ARM64）<br>**iOS 应用：** [touchHLE](#touchhle)（早期应用）、[PlayCover](#playcover)（Apple silicon）<br>**iOS 系统：** *[vphone-aio](#vphone-aio)*（Apple silicon）<br>**Android：** [Mac.apk](#macapk)、[UTM](#utm)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、[nxnative](#nxnative)、[NX2Apple](#nx2apple)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime)<br>**Switch 2：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（部分作品，实验性）* |
+| Linux | **Windows：** [Wine](#wine)、[Proton](#proton)、[FEX](#fex)、[Box64](#box64)、[Hangover](#hangover)、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Linux：** 原生<br>**Android：** [Waydroid](#waydroid)、[redroid](#redroid)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、*[SavageWindRecomp](#savagewindrecomp)（BOTW）*、[TotK PC Recomp](#totk-pc-recomp)、[Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**Switch 2：** *[Hookshot](#hookshot)（时之笛）*、[Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime)<br>**PS4：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port) |
+| Linux on Arm64 | **Windows：** [FEX](#fex)、[Box64](#box64)、[Box86](#box86)、[Hangover](#hangover)<br>**Linux：** 原生<br>**Android：** [Waydroid](#waydroid)、[redroid](#redroid)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[PPSSPP](#ppsspp)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)<br>**PS4：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port) |
+| SteamOS | **Linux：** 原生<br>**Windows：** [Proton](#proton)、[Wine](#wine)<br>**Android：** *[Waydroid](#waydroid)（通过 Distrobox）*<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、[Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**Switch 2：** *[Hookshot](#hookshot)（时之笛）*、[Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime) |
+| macOS | **Windows：** [CrossOver](#crossover)、[Game Porting Toolkit](#game-porting-toolkit)、[Wine](#wine)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS：** 原生；Intel 应用经 [Rosetta 2](#rosetta-2)<br>**Linux：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（x86 游戏经 FEX）<br>**SteamOS：** [steamac](#steamac)（ARM64）<br>**iOS 应用：** [touchHLE](#touchhle)（早期应用）、[PlayCover](#playcover)（Apple silicon）<br>**iOS 系统：** *[vphone-aio](#vphone-aio)*（Apple silicon）<br>**Android：** [Mac.apk](#macapk)、[UTM](#utm)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、[nxnative](#nxnative)、[NX2Apple](#nx2apple)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*、[Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime)<br>**Switch 2：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（部分作品，实验性）*<br>**PS4：** [Bloodborne Native for Mac](#bloodborne-native-for-mac)、[PS4Recomp](#ps4recomp)、[Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port) |
 | iOS / iPadOS | **macOS：** *[Henge](#henge)（完整系统）*<br>**Linux：** [iSH](#ish)、[UTM](#utm)、[LinPad OS](#linpad-os)<br>**经典主机 / GBA / N64 / DS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Android 游戏：** [Husk](#husk)<br>**PS4（实验性）：** *[Husk](#husk)*<br>**Switch：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**Switch 2：** *[S2Arm](#s2arm)（时之笛、咚奇刚 蕉力全开，iPhone）*、*[NX2Apple](#nx2apple)（部分 iPhone/iPad 实测）*<br>**PS3（仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)* |
-| Android | **Windows：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)<br>**Linux：** [DroidDeck](#droiddeck)<br>**Android：** 原生<br>**经典主机：** [mGBA](#mgba)、[melonDS](#melonds)、[Dolphin](#dolphin)、[PPSSPP](#ppsspp)、[Azahar](#azahar)、[Vita3K](#vita3k)、[Flycast](#flycast)<br>**PS1 / PS2：** [RetroArch](#retroarch)、[NetherSX2-classic](#nethersx2-classic)<br>**Switch：** [Eden](#eden) |
+| Android | **Windows：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Linux：** [DroidDeck](#droiddeck)<br>**Android：** 原生<br>**经典主机：** [mGBA](#mgba)、[melonDS](#melonds)、[Dolphin](#dolphin)、[PPSSPP](#ppsspp)、[Azahar](#azahar)、[Vita3K](#vita3k)、[Flycast](#flycast)<br>**PS1 / PS2：** [RetroArch](#retroarch)、[NetherSX2-classic](#nethersx2-classic)<br>**Switch：** [Eden](#eden)<br>**PS4：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port) |
 | OPPO Pad Mini (OPD2515) | **macOS 27.3：** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos)（裸机双启动）* |
 | Redmi K40 / POCO F3（alioth） | **SteamOS：** *[SteamOSforAlioth](#steamosforalioth)*（替换 Android）<br>**Windows：** [Proton](#proton)、[FEX](#fex)<br>**Linux：** 原生 |
 | 浏览器 | **DOS：** [v86](#v86)、[JSLinux](#jslinux)<br>**旧版 Windows：** [v86](#v86)、[JSLinux](#jslinux)<br>**Linux：** [v86](#v86)、[JSLinux](#jslinux)、[CheerpX](#cheerpx)<br>**Android：** *[wasmdroid](#wasmdroid)*<br>**WebAssembly：** 原生 |
@@ -943,6 +943,110 @@ XenonRecomp 将 Xbox 360 PowerPC 可执行文件转换为可编译到现代平�
 Hookshot 在你的 PC 上将游戏的 ARM64 代码重编译为 C，重新实现主机系统服务，并将 NVN2 图形翻译为 Vulkan。它是单款游戏的原生移植，不是通用 Switch 2 模拟器。上游报告已在一台 Ryzen 5 7600X / RTX 4060 Ti PC 上验证科奇里森林的游戏过程、音频、输入与存档；海拉鲁平原及游戏其余部分，以及 AMD、Intel GPU 均尚未测试。它需要你自己的 v131072 更新版游戏（构建 `e0f3ccfa`）、64 位 Windows 10/11 或 glibc 2.35+ 的 x86-64 Linux、支持网格着色器的 Vulkan 1.3 GPU、至少 16 GB 内存，以及构建时约 60 GB 可用空间。项目提供 Windows 构建器与 Linux AppImage 构建工作流，不包含游戏数据、密钥或现成游戏可执行文件。
 
 [源码](https://github.com/NotRexed/Hookshot)
+
+#### TotK PC Recomp
+
+**路线：** Switch 1 → Windows, Linux · **状态：** 实验性 · **类型：** 静态重编译
+
+《王国之泪》的 Windows 和 Linux x86-64 原生版，支持 1.1.0、1.2.1 和 1.4.3。维护者报告可玩，但仍可能出现画面错误和崩溃。
+
+[源码](https://github.com/valentderah/totk-pc-recomp)
+
+#### PCRecomp
+
+**路线：** 旧 DOS / Windows 程序 → C 与各项目运行时 · **状态：** 活跃 · **类型：** 静态重编译工具链
+
+将旧 DOS 和 Windows 程序静态翻译为 C 的共用工具和运行时。《红色警戒 2 重编译版》等单作移植使用这套工具；能在哪个平台运行取决于具体移植项目。
+
+[源码](https://github.com/sp00nznet/pcrecomp)
+
+#### Red Alert 2 Recomp
+
+**路线：** Windows x86/x64 → Windows, Linux, macOS · **状态：** 活跃 · **类型：** 静态重编译
+
+基于 PCRecomp 的《红色警戒 2》和《尤里的复仇》原生移植。0.1.0 报告菜单、遭遇战与两套战役可运行，项目提供 Windows/Linux x64 和 Apple 芯片 macOS 安装程序。
+
+[源码](https://github.com/sp00nznet/redalert2-recomp)
+
+#### Need for Speed Underground 2 Recompiled
+
+**路线：** Windows x86/x64 → Windows, Android ARM64 · **状态：** 实验性 · **类型：** 静态重编译
+
+使用 PCRecomp 将 PC 原版提前翻译，项目记录 Windows 和 ARM64 Android 进入快速比赛；不代表已验证完整生涯。
+
+[源码](https://github.com/sasky828373/nfsu2-recompiled)
+
+#### Bloodborne Native for Mac
+
+**路线：** PlayStation 4 → Apple 芯片 macOS · **状态：** 实验性 · **类型：** 原生移植，可选静态重编译
+
+Apple 芯片 macOS 应用由针对《血源诅咒》的运行时及可选静态重编译器组成。项目有实际游玩记录，包括 M3 Pro 在约瑟夫卡诊所的测试，不代表其他机型已验证。
+
+[源码](https://github.com/bloodborne-native/bloodborne-mac) · [重编译器](https://github.com/bloodborne-native/bloodborne-recomp)
+
+#### PS4Recomp
+
+**路线：** PlayStation 4 → macOS · **状态：** 实验性 · **类型：** 多游戏静态重编译工具链
+
+面向 Apple 芯片 macOS 的实验性 PS4 工具。兼容表记录《如龙 0》首个任务及《德雷克合集》中的第一部等有限测试，不代表整个 PS4 游戏库都能运行。
+
+[源码](https://github.com/wie-project/PS4Recomp)
+
+#### Gravity Rush 2 Native Port
+
+**路线：** PlayStation 4 → Windows x86-64, Linux x86-64/ARM64, macOS ARM64, Android ARM64 · **状态：** 实验性 · **类型：** 原生移植，ARM64 路径为静态重编译
+
+Windows 和 Linux x86-64 路径通过运行时直接执行原指令；Linux、macOS 和 Android ARM64 版提前翻译，仍有少量运行时回退。各平台的执行方式并不相同。
+
+[源码](https://github.com/junminlee2004/GR2port)
+
+#### DriveClub Native Port
+
+**路线：** PlayStation 4 → Windows, Linux, Apple 芯片 macOS (实验性) · **状态：** 实验性 · **类型：** 原生移植
+
+v0.5.0 提供 Windows、Linux 原生构建，以及实验性的 Apple 芯片 macOS 构建。发行说明指出基础款 M1 表现较低，并省略依赖几何着色器的效果；不将各主机的运行方式都归为静态重编译。
+
+[源码](https://github.com/OverkillLabs3/driveclub-recomp) · [发行说明](https://github.com/OverkillLabs3/driveclub-recomp/releases/tag/v0.5.0)
+
+#### Liftoff · Orbitals PC Recomp
+
+**路线：** Switch 2 → Windows, Linux, SteamOS · **状态：** 实验性 · **类型：** 静态重编译
+
+基于 SwitchRecomp 的《Orbitals》非官方原生移植，面向 Windows 和 Linux，含 Steam Deck。0.1.6 仍记录了部分 GPU 的渲染问题；桌面与掌机的测试范围不同。
+
+[源码](https://github.com/Dimi-Sama/OrbitalsPCRecomp) · [发行说明](https://github.com/Dimi-Sama/OrbitalsPCRecomp/blob/main/docs/RELEASE_NOTES_v0.1.6.md)
+
+#### Batman: Arkham City Recomp
+
+**路线：** Windows x86/x64 → Android ARM64 · **状态：** 实验性 · **类型：** 静态重编译
+
+将 Windows 年度版静态重编译为 Android ARM64。开发者在 Retroid Pocket 5 验证了菜单、新游戏、过场、游玩与存档，性能仍待优化。
+
+[源码](https://github.com/Plastiquewind/BatmanArkhamCityRecomp)
+
+#### Super Odyssey PC Recomp
+
+**路线：** Switch 1 → Windows, Linux, SteamOS, Apple 芯片 macOS (实验性) · **状态：** 实验性 · **类型：** 静态重编译
+
+针对《超级马力欧 奥德赛》1.0.0 和 1.4.1，面向 Windows、Linux 及 Steam Deck。发布检查记录 Windows 版到达首个国度；Apple 芯片 macOS 版仍属实验。
+
+[源码](https://github.com/Simon3Sarkis/super-odyssey-pc-recomp)
+
+#### Xenoblade Chronicles 3 Recomp
+
+**路线：** Switch 1 → Windows · **状态：** 实验性 · **类型：** 静态重编译
+
+Windows x86-64 原生版有剧情片段及战斗的游玩记录。Linux 可构建，测试环境可启动；真实 Linux GPU 和 Steam Deck 游玩未验证。
+
+[源码](https://github.com/jmars125/xc3-recomp)
+
+#### Pokémon Legends: Arceus Recomp
+
+**路线：** Switch 1 → Windows · **状态：** 实验性 · **类型：** 静态重编译
+
+《宝可梦传说 阿尔宙斯》的单作静态重编译，目标为 Windows x86-64。项目记录了可玩的 Windows 版，没有确立 Linux 支持。
+
+[源码](https://github.com/artesanalintelligence/PLARecomp)
 
 ## 法律与实践说明
 

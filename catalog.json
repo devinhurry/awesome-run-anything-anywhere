@@ -2291,6 +2291,318 @@
           "[源码](https://github.com/ly05010419/MacNativeGames) · [《时之笛》Mac 实测](https://github.com/ly05010419/MacNativeGames/blob/main/games/oot/README.md) · [Switch 2 实验记录](https://github.com/ly05010419/MacNativeGames/blob/main/README.md#switch-2-games-experimental)"
         ]
       }
+    },
+    {
+      "id": "totk-pc-recomp",
+      "category": 7,
+      "en": {
+        "name": "TotK PC Recomp",
+        "route": "Switch 1 → Windows, Linux",
+        "status": "Experimental",
+        "type": "Static recompilation",
+        "paragraphs": [
+          "Native x86-64 Windows and Linux builds of Tears of the Kingdom, supporting game updates 1.1.0, 1.2.1 and 1.4.3. Maintainers describe it as playable, with graphics bugs and crashes still expected.",
+          "[Source](https://github.com/valentderah/totk-pc-recomp)"
+        ]
+      },
+      "zh": {
+        "name": "TotK PC Recomp",
+        "route": "Switch 1 → Windows, Linux",
+        "status": "实验性",
+        "type": "静态重编译",
+        "paragraphs": [
+          "《王国之泪》的 Windows 和 Linux x86-64 原生版，支持 1.1.0、1.2.1 和 1.4.3。维护者报告可玩，但仍可能出现画面错误和崩溃。",
+          "[源码](https://github.com/valentderah/totk-pc-recomp)"
+        ]
+      }
+    },
+    {
+      "id": "pcrecomp",
+      "category": 7,
+      "en": {
+        "name": "PCRecomp",
+        "route": "Legacy DOS / Windows → C and per-port runtimes",
+        "status": "Active",
+        "type": "Static recompilation toolkit",
+        "paragraphs": [
+          "A shared toolchain and runtime for statically translating legacy DOS and Windows programs to C. It is used by game-specific ports such as Red Alert 2 Recomp; host support depends on the individual port.",
+          "[Source](https://github.com/sp00nznet/pcrecomp)"
+        ]
+      },
+      "zh": {
+        "name": "PCRecomp",
+        "route": "旧 DOS / Windows 程序 → C 与各项目运行时",
+        "status": "活跃",
+        "type": "静态重编译工具链",
+        "paragraphs": [
+          "将旧 DOS 和 Windows 程序静态翻译为 C 的共用工具和运行时。《红色警戒 2 重编译版》等单作移植使用这套工具；能在哪个平台运行取决于具体移植项目。",
+          "[源码](https://github.com/sp00nznet/pcrecomp)"
+        ]
+      }
+    },
+    {
+      "id": "redalert2-recomp",
+      "category": 7,
+      "en": {
+        "name": "Red Alert 2 Recomp",
+        "route": "Windows x86/x64 → Windows, Linux, macOS",
+        "status": "Active",
+        "type": "Static recompilation",
+        "paragraphs": [
+          "PCRecomp-based native port of Red Alert 2 and Yuri’s Revenge. Version 0.1.0 reports menus, skirmishes and both campaigns working; the project lists installers for Windows/Linux x64 and Apple silicon macOS.",
+          "[Source](https://github.com/sp00nznet/redalert2-recomp)"
+        ]
+      },
+      "zh": {
+        "name": "Red Alert 2 Recomp",
+        "route": "Windows x86/x64 → Windows, Linux, macOS",
+        "status": "活跃",
+        "type": "静态重编译",
+        "paragraphs": [
+          "基于 PCRecomp 的《红色警戒 2》和《尤里的复仇》原生移植。0.1.0 报告菜单、遭遇战与两套战役可运行，项目提供 Windows/Linux x64 和 Apple 芯片 macOS 安装程序。",
+          "[源码](https://github.com/sp00nznet/redalert2-recomp)"
+        ]
+      }
+    },
+    {
+      "id": "nfsu2-recompiled",
+      "category": 7,
+      "en": {
+        "name": "Need for Speed Underground 2 Recompiled",
+        "route": "Windows x86/x64 → Windows, Android ARM64",
+        "status": "Experimental",
+        "type": "Static recompilation",
+        "paragraphs": [
+          "The PC game is statically translated through PCRecomp. The project documents quick races on Windows and ARM64 Android; that is not a full-career test.",
+          "[Source](https://github.com/sasky828373/nfsu2-recompiled)"
+        ]
+      },
+      "zh": {
+        "name": "Need for Speed Underground 2 Recompiled",
+        "route": "Windows x86/x64 → Windows, Android ARM64",
+        "status": "实验性",
+        "type": "静态重编译",
+        "paragraphs": [
+          "使用 PCRecomp 将 PC 原版提前翻译，项目记录 Windows 和 ARM64 Android 进入快速比赛；不代表已验证完整生涯。",
+          "[源码](https://github.com/sasky828373/nfsu2-recompiled)"
+        ]
+      }
+    },
+    {
+      "id": "bloodborne-mac",
+      "category": 7,
+      "en": {
+        "name": "Bloodborne Native for Mac",
+        "route": "PlayStation 4 → Apple silicon macOS",
+        "status": "Experimental",
+        "type": "Native gameplay port with optional static recompilation",
+        "paragraphs": [
+          "The Apple silicon macOS app combines a title-specific runtime with an optional ahead-of-time game-code recompiler. The project reports gameplay, including an M3 Pro test in Iosefka’s Clinic; other hardware is not implied.",
+          "[Source](https://github.com/bloodborne-native/bloodborne-mac) · [Recompiler](https://github.com/bloodborne-native/bloodborne-recomp)"
+        ]
+      },
+      "zh": {
+        "name": "Bloodborne Native for Mac",
+        "route": "PlayStation 4 → Apple 芯片 macOS",
+        "status": "实验性",
+        "type": "原生移植，可选静态重编译",
+        "paragraphs": [
+          "Apple 芯片 macOS 应用由针对《血源诅咒》的运行时及可选静态重编译器组成。项目有实际游玩记录，包括 M3 Pro 在约瑟夫卡诊所的测试，不代表其他机型已验证。",
+          "[源码](https://github.com/bloodborne-native/bloodborne-mac) · [重编译器](https://github.com/bloodborne-native/bloodborne-recomp)"
+        ]
+      }
+    },
+    {
+      "id": "ps4recomp",
+      "category": 7,
+      "en": {
+        "name": "PS4Recomp",
+        "route": "PlayStation 4 → macOS",
+        "status": "Experimental",
+        "type": "Multi-game static recompilation toolkit",
+        "paragraphs": [
+          "Experimental PS4-to-Apple-silicon toolkit. The compatibility table documents scoped tests such as Yakuza 0’s first mission and Drake’s Fortune within The Nathan Drake Collection; this is not platform-wide compatibility.",
+          "[Source](https://github.com/wie-project/PS4Recomp)"
+        ]
+      },
+      "zh": {
+        "name": "PS4Recomp",
+        "route": "PlayStation 4 → macOS",
+        "status": "实验性",
+        "type": "多游戏静态重编译工具链",
+        "paragraphs": [
+          "面向 Apple 芯片 macOS 的实验性 PS4 工具。兼容表记录《如龙 0》首个任务及《德雷克合集》中的第一部等有限测试，不代表整个 PS4 游戏库都能运行。",
+          "[源码](https://github.com/wie-project/PS4Recomp)"
+        ]
+      }
+    },
+    {
+      "id": "gr2port",
+      "category": 7,
+      "en": {
+        "name": "Gravity Rush 2 Native Port",
+        "route": "PlayStation 4 → Windows x86-64, Linux x86-64/ARM64, macOS ARM64, Android ARM64",
+        "status": "Experimental",
+        "type": "Native port with ARM64 static recompilation",
+        "paragraphs": [
+          "Uses direct x86-64 execution with a runtime on Windows and Linux x86-64, and ahead-of-time translation for Linux, macOS and Android ARM64 builds. The ARM64 project notes a small runtime fallback; this is not the same method on every host.",
+          "[Source](https://github.com/junminlee2004/GR2port)"
+        ]
+      },
+      "zh": {
+        "name": "Gravity Rush 2 Native Port",
+        "route": "PlayStation 4 → Windows x86-64, Linux x86-64/ARM64, macOS ARM64, Android ARM64",
+        "status": "实验性",
+        "type": "原生移植，ARM64 路径为静态重编译",
+        "paragraphs": [
+          "Windows 和 Linux x86-64 路径通过运行时直接执行原指令；Linux、macOS 和 Android ARM64 版提前翻译，仍有少量运行时回退。各平台的执行方式并不相同。",
+          "[源码](https://github.com/junminlee2004/GR2port)"
+        ]
+      }
+    },
+    {
+      "id": "driveclub-recomp",
+      "category": 7,
+      "en": {
+        "name": "DriveClub Native Port",
+        "route": "PlayStation 4 → Windows, Linux, Apple silicon macOS (experimental)",
+        "status": "Experimental",
+        "type": "Native port",
+        "paragraphs": [
+          "The v0.5.0 release lists native Windows and Linux builds plus experimental Apple silicon macOS support. The release notes lower performance on base M1 and omitted geometry-shader effects; it does not establish a uniform translation method across hosts.",
+          "[Source](https://github.com/OverkillLabs3/driveclub-recomp) · [Release notes](https://github.com/OverkillLabs3/driveclub-recomp/releases/tag/v0.5.0)"
+        ]
+      },
+      "zh": {
+        "name": "DriveClub Native Port",
+        "route": "PlayStation 4 → Windows, Linux, Apple 芯片 macOS (实验性)",
+        "status": "实验性",
+        "type": "原生移植",
+        "paragraphs": [
+          "v0.5.0 提供 Windows、Linux 原生构建，以及实验性的 Apple 芯片 macOS 构建。发行说明指出基础款 M1 表现较低，并省略依赖几何着色器的效果；不将各主机的运行方式都归为静态重编译。",
+          "[源码](https://github.com/OverkillLabs3/driveclub-recomp) · [发行说明](https://github.com/OverkillLabs3/driveclub-recomp/releases/tag/v0.5.0)"
+        ]
+      }
+    },
+    {
+      "id": "orbitals-pc-recomp",
+      "category": 7,
+      "en": {
+        "name": "Liftoff · Orbitals PC Recomp",
+        "route": "Switch 2 → Windows, Linux, SteamOS",
+        "status": "Experimental",
+        "type": "Static recompilation",
+        "paragraphs": [
+          "Unofficial native Orbitals port based on SwitchRecomp for Windows and Linux, including Steam Deck. Version 0.1.6 documents remaining renderer issues on some GPUs; desktop and handheld validation is not identical.",
+          "[Source](https://github.com/Dimi-Sama/OrbitalsPCRecomp) · [Release notes](https://github.com/Dimi-Sama/OrbitalsPCRecomp/blob/main/docs/RELEASE_NOTES_v0.1.6.md)"
+        ]
+      },
+      "zh": {
+        "name": "Liftoff · Orbitals PC Recomp",
+        "route": "Switch 2 → Windows, Linux, SteamOS",
+        "status": "实验性",
+        "type": "静态重编译",
+        "paragraphs": [
+          "基于 SwitchRecomp 的《Orbitals》非官方原生移植，面向 Windows 和 Linux，含 Steam Deck。0.1.6 仍记录了部分 GPU 的渲染问题；桌面与掌机的测试范围不同。",
+          "[源码](https://github.com/Dimi-Sama/OrbitalsPCRecomp) · [发行说明](https://github.com/Dimi-Sama/OrbitalsPCRecomp/blob/main/docs/RELEASE_NOTES_v0.1.6.md)"
+        ]
+      }
+    },
+    {
+      "id": "batman-arkham-city-recomp",
+      "category": 7,
+      "en": {
+        "name": "Batman: Arkham City Recomp",
+        "route": "Windows x86/x64 → Android ARM64",
+        "status": "Experimental",
+        "type": "Static recompilation",
+        "paragraphs": [
+          "The Windows GOTY build is statically recompiled to Android ARM64. The developer tested menus, new game, cutscenes, gameplay and saves on Retroid Pocket 5, with performance still an open issue.",
+          "[Source](https://github.com/Plastiquewind/BatmanArkhamCityRecomp)"
+        ]
+      },
+      "zh": {
+        "name": "Batman: Arkham City Recomp",
+        "route": "Windows x86/x64 → Android ARM64",
+        "status": "实验性",
+        "type": "静态重编译",
+        "paragraphs": [
+          "将 Windows 年度版静态重编译为 Android ARM64。开发者在 Retroid Pocket 5 验证了菜单、新游戏、过场、游玩与存档，性能仍待优化。",
+          "[源码](https://github.com/Plastiquewind/BatmanArkhamCityRecomp)"
+        ]
+      }
+    },
+    {
+      "id": "super-odyssey-pc-recomp",
+      "category": 7,
+      "en": {
+        "name": "Super Odyssey PC Recomp",
+        "route": "Switch 1 → Windows, Linux, SteamOS, Apple silicon macOS (experimental)",
+        "status": "Experimental",
+        "type": "Static recompilation",
+        "paragraphs": [
+          "Targets Super Mario Odyssey 1.0.0 and 1.4.1 on Windows and Linux including Steam Deck. The release gate explicitly checks the Windows build reaches the first kingdom; the Apple silicon macOS build is experimental.",
+          "[Source](https://github.com/Simon3Sarkis/super-odyssey-pc-recomp)"
+        ]
+      },
+      "zh": {
+        "name": "Super Odyssey PC Recomp",
+        "route": "Switch 1 → Windows, Linux, SteamOS, Apple 芯片 macOS (实验性)",
+        "status": "实验性",
+        "type": "静态重编译",
+        "paragraphs": [
+          "针对《超级马力欧 奥德赛》1.0.0 和 1.4.1，面向 Windows、Linux 及 Steam Deck。发布检查记录 Windows 版到达首个国度；Apple 芯片 macOS 版仍属实验。",
+          "[源码](https://github.com/Simon3Sarkis/super-odyssey-pc-recomp)"
+        ]
+      }
+    },
+    {
+      "id": "xc3-recomp",
+      "category": 7,
+      "en": {
+        "name": "Xenoblade Chronicles 3 Recomp",
+        "route": "Switch 1 → Windows",
+        "status": "Experimental",
+        "type": "Static recompilation",
+        "paragraphs": [
+          "Native Windows x86-64 gameplay is reported, including story scenes and battles. Linux builds and boots in the test setup; gameplay on a real Linux GPU and Steam Deck remains unverified.",
+          "[Source](https://github.com/jmars125/xc3-recomp)"
+        ]
+      },
+      "zh": {
+        "name": "Xenoblade Chronicles 3 Recomp",
+        "route": "Switch 1 → Windows",
+        "status": "实验性",
+        "type": "静态重编译",
+        "paragraphs": [
+          "Windows x86-64 原生版有剧情片段及战斗的游玩记录。Linux 可构建，测试环境可启动；真实 Linux GPU 和 Steam Deck 游玩未验证。",
+          "[源码](https://github.com/jmars125/xc3-recomp)"
+        ]
+      }
+    },
+    {
+      "id": "pla-recomp",
+      "category": 7,
+      "en": {
+        "name": "Pokémon Legends: Arceus Recomp",
+        "route": "Switch 1 → Windows",
+        "status": "Experimental",
+        "type": "Static recompilation",
+        "paragraphs": [
+          "A game-specific static recompilation of Pokémon Legends: Arceus to Windows x86-64. The project documents a playable Windows build; it does not establish Linux support.",
+          "[Source](https://github.com/artesanalintelligence/PLARecomp)"
+        ]
+      },
+      "zh": {
+        "name": "Pokémon Legends: Arceus Recomp",
+        "route": "Switch 1 → Windows",
+        "status": "实验性",
+        "type": "静态重编译",
+        "paragraphs": [
+          "《宝可梦传说 阿尔宙斯》的单作静态重编译，目标为 Windows x86-64。项目记录了可玩的 Windows 版，没有确立 Linux 支持。",
+          "[源码](https://github.com/artesanalintelligence/PLARecomp)"
+        ]
+      }
     }
   ],
   "guests": [
@@ -2310,7 +2622,9 @@
             "zh": "原生；Arm 上使用 {1|Windows on Arm 模拟}"
           },
           "projects": [
-            "windows-on-arm-x86x64-emulation"
+            "windows-on-arm-x86x64-emulation",
+            "redalert2-recomp",
+            "nfsu2-recompiled"
           ]
         },
         {
@@ -2328,7 +2642,8 @@
             "crossover",
             "hangover",
             "fex",
-            "box64"
+            "box64",
+            "redalert2-recomp"
           ]
         },
         {
@@ -2348,7 +2663,8 @@
             "parallels-desktop",
             "vmware-fusion",
             "utm",
-            "steamac"
+            "steamac",
+            "redalert2-recomp"
           ]
         },
         {
@@ -2363,7 +2679,9 @@
           "projects": [
             "winlator",
             "boxedwine",
-            "droiddeck"
+            "droiddeck",
+            "nfsu2-recompiled",
+            "batman-arkham-city-recomp"
           ]
         },
         {
@@ -3462,7 +3780,8 @@
             "nxnative",
             "nx2apple",
             "macnativegames",
-            "s2arm"
+            "s2arm",
+            "super-odyssey-pc-recomp"
           ]
         },
         {
@@ -3519,7 +3838,38 @@
           },
           "projects": [
             "ryujinx",
-            "eden"
+            "eden",
+            "super-odyssey-pc-recomp"
+          ]
+        },
+        {
+          "label": {
+            "en": "Windows",
+            "zh": "Windows"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "totk-pc-recomp",
+            "super-odyssey-pc-recomp",
+            "xc3-recomp",
+            "pla-recomp"
+          ]
+        },
+        {
+          "label": {
+            "en": "Linux",
+            "zh": "Linux"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "totk-pc-recomp",
+            "super-odyssey-pc-recomp"
           ]
         }
       ]
@@ -3583,6 +3933,45 @@
           },
           "projects": [
             "nx2apple"
+          ]
+        },
+        {
+          "label": {
+            "en": "Windows",
+            "zh": "Windows"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "orbitals-pc-recomp"
+          ]
+        },
+        {
+          "label": {
+            "en": "Linux",
+            "zh": "Linux"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "orbitals-pc-recomp"
+          ]
+        },
+        {
+          "label": {
+            "en": "SteamOS",
+            "zh": "SteamOS"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "orbitals-pc-recomp"
           ]
         }
       ]
@@ -3755,6 +4144,63 @@
           },
           "projects": [
             "shadps4"
+          ]
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "bloodborne-mac",
+            "ps4recomp",
+            "gr2port",
+            "driveclub-recomp"
+          ]
+        },
+        {
+          "label": {
+            "en": "Windows",
+            "zh": "Windows"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "gr2port",
+            "driveclub-recomp"
+          ]
+        },
+        {
+          "label": {
+            "en": "Linux",
+            "zh": "Linux"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "gr2port",
+            "driveclub-recomp"
+          ]
+        },
+        {
+          "label": {
+            "en": "Android",
+            "zh": "Android"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "gr2port"
           ]
         }
       ]
@@ -3989,7 +4435,10 @@
             "en": "native",
             "zh": "原生"
           },
-          "projects": []
+          "projects": [
+            "redalert2-recomp",
+            "nfsu2-recompiled"
+          ]
         },
         {
           "label": {
@@ -4055,7 +4504,11 @@
           "projects": [
             "ryujinx",
             "eden",
-            "savagewindrecomp"
+            "savagewindrecomp",
+            "totk-pc-recomp",
+            "super-odyssey-pc-recomp",
+            "xc3-recomp",
+            "pla-recomp"
           ]
         },
         {
@@ -4068,7 +4521,8 @@
             "zh": "*{1}（时之笛）*"
           },
           "projects": [
-            "hookshot"
+            "hookshot",
+            "orbitals-pc-recomp"
           ]
         },
         {
@@ -4112,6 +4566,20 @@
           },
           "projects": [
             "wasmtime"
+          ]
+        },
+        {
+          "label": {
+            "en": "PS4",
+            "zh": "PS4"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "gr2port",
+            "driveclub-recomp"
           ]
         }
       ]
@@ -4183,7 +4651,8 @@
             "proton",
             "fex",
             "box64",
-            "hangover"
+            "hangover",
+            "redalert2-recomp"
           ]
         },
         {
@@ -4261,7 +4730,9 @@
           "projects": [
             "ryujinx",
             "eden",
-            "savagewindrecomp"
+            "savagewindrecomp",
+            "totk-pc-recomp",
+            "super-odyssey-pc-recomp"
           ]
         },
         {
@@ -4274,7 +4745,8 @@
             "zh": "*{1}（时之笛）*"
           },
           "projects": [
-            "hookshot"
+            "hookshot",
+            "orbitals-pc-recomp"
           ]
         },
         {
@@ -4318,6 +4790,20 @@
           },
           "projects": [
             "wasmtime"
+          ]
+        },
+        {
+          "label": {
+            "en": "PS4",
+            "zh": "PS4"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "gr2port",
+            "driveclub-recomp"
           ]
         }
       ]
@@ -4416,6 +4902,19 @@
             "ryujinx",
             "eden"
           ]
+        },
+        {
+          "label": {
+            "en": "PS4",
+            "zh": "PS4"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "gr2port"
+          ]
         }
       ]
     },
@@ -4512,7 +5011,8 @@
           },
           "projects": [
             "ryujinx",
-            "eden"
+            "eden",
+            "super-odyssey-pc-recomp"
           ]
         },
         {
@@ -4525,7 +5025,8 @@
             "zh": "*{1}（时之笛）*"
           },
           "projects": [
-            "hookshot"
+            "hookshot",
+            "orbitals-pc-recomp"
           ]
         },
         {
@@ -4595,7 +5096,8 @@
             "parallels-desktop",
             "vmware-fusion",
             "utm",
-            "steamac"
+            "steamac",
+            "redalert2-recomp"
           ]
         },
         {
@@ -4735,7 +5237,8 @@
             "nxnative",
             "nx2apple",
             "macnativegames",
-            "s2arm"
+            "s2arm",
+            "super-odyssey-pc-recomp"
           ]
         },
         {
@@ -4794,6 +5297,22 @@
             "nxnative",
             "nx2apple",
             "macnativegames"
+          ]
+        },
+        {
+          "label": {
+            "en": "PS4",
+            "zh": "PS4"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "bloodborne-mac",
+            "ps4recomp",
+            "gr2port",
+            "driveclub-recomp"
           ]
         }
       ]
@@ -4936,7 +5455,9 @@
           "projects": [
             "winlator",
             "boxedwine",
-            "droiddeck"
+            "droiddeck",
+            "nfsu2-recompiled",
+            "batman-arkham-city-recomp"
           ]
         },
         {
@@ -5007,6 +5528,19 @@
           },
           "projects": [
             "eden"
+          ]
+        },
+        {
+          "label": {
+            "en": "PS4",
+            "zh": "PS4"
+          },
+          "description": {
+            "en": "",
+            "zh": ""
+          },
+          "projects": [
+            "gr2port"
           ]
         }
       ]

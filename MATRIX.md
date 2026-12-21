@@ -7,10 +7,10 @@ Compound platform labels and title/device restrictions retain their documented m
 
 | Source | Destination | Projects and scope |
 | --- | --- | --- |
-| Windows x86/x64 | Windows | native; Arm uses [Windows on Arm emulation](README.md#windows-on-arm-x86x64-emulation) |
-| Windows x86/x64 | Linux | [Wine](README.md#wine), [Proton](README.md#proton), [CrossOver](README.md#crossover), [Hangover](README.md#hangover), [FEX](README.md#fex), [Box64](README.md#box64) |
-| Windows x86/x64 | macOS | [CrossOver](README.md#crossover), [Wine](README.md#wine), [Game Porting Toolkit](README.md#game-porting-toolkit), [Rosetta 2](README.md#rosetta-2), [Parallels Desktop](README.md#parallels-desktop), [VMware Fusion](README.md#vmware-fusion), [UTM](README.md#utm), [steamac](README.md#steamac) (Proton + FEX) |
-| Windows x86/x64 | Android | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck) |
+| Windows x86/x64 | Windows | native; Arm uses [Windows on Arm emulation](README.md#windows-on-arm-x86x64-emulation), [Red Alert 2 Recomp](README.md#red-alert-2-recomp), [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled) |
+| Windows x86/x64 | Linux | [Wine](README.md#wine), [Proton](README.md#proton), [CrossOver](README.md#crossover), [Hangover](README.md#hangover), [FEX](README.md#fex), [Box64](README.md#box64), [Red Alert 2 Recomp](README.md#red-alert-2-recomp) |
+| Windows x86/x64 | macOS | [CrossOver](README.md#crossover), [Wine](README.md#wine), [Game Porting Toolkit](README.md#game-porting-toolkit), [Rosetta 2](README.md#rosetta-2), [Parallels Desktop](README.md#parallels-desktop), [VMware Fusion](README.md#vmware-fusion), [UTM](README.md#utm), [steamac](README.md#steamac) (Proton + FEX), [Red Alert 2 Recomp](README.md#red-alert-2-recomp) |
+| Windows x86/x64 | Android | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck), [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](README.md#batman-arkham-city-recomp) |
 | Windows x86/x64 | Browser | [v86](README.md#v86), [CheerpX](README.md#cheerpx), [JSLinux](README.md#jslinux) |
 | Windows x86/x64 | SteamOS | [Proton](README.md#proton), [Wine](README.md#wine) |
 | Linux x86/x64 | Windows | [WSL](README.md#wsl), [VirtualBox](README.md#virtualbox) |
@@ -81,15 +81,20 @@ Compound platform labels and title/device restrictions retain their documented m
 | Wii U | macOS | [Cemu](README.md#cemu) (experimental) |
 | Wii U | SteamOS | [Cemu](README.md#cemu) |
 | Switch 1 | Windows / Linux | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), *[SavageWindRecomp](README.md#savagewindrecomp) (BOTW)* |
-| Switch 1 | macOS | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
+| Switch 1 | macOS | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)*, [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp) |
 | Switch 1 | Android | [Eden](README.md#eden) |
 | Switch 1 | iPhone / iPad | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [Touchable](README.md#touchable), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
 | Switch 1 | PS5 | [ProsperoEden](README.md#prosperoeden) |
-| Switch 1 | SteamOS | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden) |
+| Switch 1 | SteamOS | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp) |
+| Switch 1 | Windows | [TotK PC Recomp](README.md#totk-pc-recomp), [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp), [Xenoblade Chronicles 3 Recomp](README.md#xenoblade-chronicles-3-recomp), [Pokémon Legends: Arceus Recomp](README.md#pokémon-legends-arceus-recomp) |
+| Switch 1 | Linux | [TotK PC Recomp](README.md#totk-pc-recomp), [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp) |
 | Switch 2 | Windows / Linux / SteamOS | *[Hookshot](README.md#hookshot) (Ocarina of Time native port)* |
 | Switch 2 | iPhone | *[S2Arm](README.md#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](README.md#nx2apple) (selected titles)* |
 | Switch 2 | macOS | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (selected experimental titles)* |
 | Switch 2 | iPad | *[NX2Apple](README.md#nx2apple) (Donkey Kong Bananza)* |
+| Switch 2 | Windows | [Liftoff · Orbitals PC Recomp](README.md#liftoff--orbitals-pc-recomp) |
+| Switch 2 | Linux | [Liftoff · Orbitals PC Recomp](README.md#liftoff--orbitals-pc-recomp) |
+| Switch 2 | SteamOS | [Liftoff · Orbitals PC Recomp](README.md#liftoff--orbitals-pc-recomp) |
 | PS1 / PS2 | Windows / Linux / macOS | [DuckStation](README.md#duckstation), [PCSX2](README.md#pcsx2), [RetroArch](README.md#retroarch) |
 | PS1 / PS2 | iOS / Switch (PS1) | [RetroArch](README.md#retroarch) |
 | PS1 / PS2 | Android | [NetherSX2-classic](README.md#nethersx2-classic), [RetroArch](README.md#retroarch) (PS1) |
@@ -101,6 +106,10 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS4 | Windows / Linux / macOS | [shadPS4](README.md#shadps4) |
 | PS4 | iOS / iPadOS (experimental) | *[Husk](README.md#husk)* |
 | PS4 | SteamOS | [shadPS4](README.md#shadps4) |
+| PS4 | macOS | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
+| PS4 | Windows | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
+| PS4 | Linux | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
+| PS4 | Android | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port) |
 | PS5 | Windows / Linux / macOS | [KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu) (experimental) |
 | PS5 | SteamOS | *[KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu)* |
 | PlayStation Vita | Windows / Linux / macOS / Android | [Vita3K](README.md#vita3k) |
@@ -119,24 +128,31 @@ Compound platform labels and title/device restrictions retain their documented m
 
 | Destination | Source | Projects and scope |
 | --- | --- | --- |
-| Windows | Windows x86/x64 | native; Arm uses [Windows on Arm emulation](README.md#windows-on-arm-x86x64-emulation) |
+| Windows | Windows x86/x64 | native; Arm uses [Windows on Arm emulation](README.md#windows-on-arm-x86x64-emulation), [Red Alert 2 Recomp](README.md#red-alert-2-recomp), [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled) |
 | Windows | Linux x86/x64 | [WSL](README.md#wsl), [VirtualBox](README.md#virtualbox) |
 | Windows | Linux arm64 | [WSL](README.md#wsl) |
 | Windows | SteamOS | *[VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu)* |
-| Linux | Windows x86/x64 | [Wine](README.md#wine), [Proton](README.md#proton), [CrossOver](README.md#crossover), [Hangover](README.md#hangover), [FEX](README.md#fex), [Box64](README.md#box64) |
+| Windows | Switch 1 | [TotK PC Recomp](README.md#totk-pc-recomp), [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp), [Xenoblade Chronicles 3 Recomp](README.md#xenoblade-chronicles-3-recomp), [Pokémon Legends: Arceus Recomp](README.md#pokémon-legends-arceus-recomp) |
+| Windows | Switch 2 | [Liftoff · Orbitals PC Recomp](README.md#liftoff--orbitals-pc-recomp) |
+| Windows | PS4 | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
+| Linux | Windows x86/x64 | [Wine](README.md#wine), [Proton](README.md#proton), [CrossOver](README.md#crossover), [Hangover](README.md#hangover), [FEX](README.md#fex), [Box64](README.md#box64), [Red Alert 2 Recomp](README.md#red-alert-2-recomp) |
 | Linux | SteamOS | *[QEMU](README.md#qemu)* |
 | Linux | macOS | [Darling](README.md#darling) |
 | Linux | Android | [Waydroid](README.md#waydroid), [redroid](README.md#redroid), [libhybris](README.md#libhybris), *[apksim](README.md#apksim) (headless Docker UI tests)* |
-| macOS | Windows x86/x64 | [CrossOver](README.md#crossover), [Wine](README.md#wine), [Game Porting Toolkit](README.md#game-porting-toolkit), [Rosetta 2](README.md#rosetta-2), [Parallels Desktop](README.md#parallels-desktop), [VMware Fusion](README.md#vmware-fusion), [UTM](README.md#utm), [steamac](README.md#steamac) (Proton + FEX) |
+| Linux | Switch 1 | [TotK PC Recomp](README.md#totk-pc-recomp), [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp) |
+| Linux | Switch 2 | [Liftoff · Orbitals PC Recomp](README.md#liftoff--orbitals-pc-recomp) |
+| Linux | PS4 | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
+| macOS | Windows x86/x64 | [CrossOver](README.md#crossover), [Wine](README.md#wine), [Game Porting Toolkit](README.md#game-porting-toolkit), [Rosetta 2](README.md#rosetta-2), [Parallels Desktop](README.md#parallels-desktop), [VMware Fusion](README.md#vmware-fusion), [UTM](README.md#utm), [steamac](README.md#steamac) (Proton + FEX), [Red Alert 2 Recomp](README.md#red-alert-2-recomp) |
 | macOS | Linux x86/x64 | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu), [steamac](README.md#steamac) (games via FEX) |
 | macOS | Linux arm64 | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [steamac](README.md#steamac) (SteamOS) |
 | macOS | SteamOS | [steamac](README.md#steamac) (ARM64), *[UTM](README.md#utm), [QEMU](README.md#qemu)* |
 | macOS | macOS | native; Intel apps via [Rosetta 2](README.md#rosetta-2) |
 | macOS | Android | [Mac.apk](README.md#macapk), [UTM](README.md#utm), *[apksim](README.md#apksim) (Apple silicon)* |
 | macOS | Wii U | [Cemu](README.md#cemu) (experimental) |
-| macOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
+| macOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)*, [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp) |
 | macOS | Switch 2 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (selected experimental titles)* |
-| Android | Windows x86/x64 | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck) |
+| macOS | PS4 | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
+| Android | Windows x86/x64 | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck), [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](README.md#batman-arkham-city-recomp) |
 | Android | Linux x86/x64 | [DroidDeck](README.md#droiddeck) |
 | Android | Linux arm64 | [DroidDeck](README.md#droiddeck) |
 | Android | GB / GBC / GBA | [mGBA](README.md#mgba), [RetroArch](README.md#retroarch) |
@@ -145,6 +161,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Android | GameCube / Wii | [Dolphin](README.md#dolphin) |
 | Android | Switch 1 | [Eden](README.md#eden) |
 | Android | PS1 / PS2 | [NetherSX2-classic](README.md#nethersx2-classic), [RetroArch](README.md#retroarch) (PS1) |
+| Android | PS4 | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port) |
 | Browser | Windows x86/x64 | [v86](README.md#v86), [CheerpX](README.md#cheerpx), [JSLinux](README.md#jslinux) |
 | Browser | Linux x86/x64 | [v86](README.md#v86), [JSLinux](README.md#jslinux), [CheerpX](README.md#cheerpx) |
 | Browser | Android | *[wasmdroid](README.md#wasmdroid)* |
@@ -164,7 +181,8 @@ Compound platform labels and title/device restrictions retain their documented m
 | SteamOS | Nintendo 64 | [RetroArch](README.md#retroarch), [Zelda64Recomp](README.md#zelda64recomp) |
 | SteamOS | GameCube / Wii | [Dolphin](README.md#dolphin) |
 | SteamOS | Wii U | [Cemu](README.md#cemu) |
-| SteamOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden) |
+| SteamOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp) |
+| SteamOS | Switch 2 | [Liftoff · Orbitals PC Recomp](README.md#liftoff--orbitals-pc-recomp) |
 | SteamOS | PS1 / PS2 | [DuckStation](README.md#duckstation), [PCSX2](README.md#pcsx2), [RetroArch](README.md#retroarch) |
 | SteamOS | PS3 | [RPCS3](README.md#rpcs3) |
 | SteamOS | PS4 | [shadPS4](README.md#shadps4) |
