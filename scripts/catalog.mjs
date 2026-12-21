@@ -41,5 +41,6 @@ function wire(file,replacements){
  if(check)assert.equal(result===old,true,file+' cache keys are stale');
  else if(result!==old)write(path(file),result);
 }
-wire('arcade/app.js',[[/\.\/catalog\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./catalog.mjs','arcade/catalog.mjs'],[/\.\/catalog\.json(?:\?v=[a-f0-9]+)?(?=')/g,'./catalog.json','catalog.json']]);
-wire('index.html',[[/arcade\/app\.js(?:\?v=[a-f0-9]+)?(?=")/g,'arcade/app.js','arcade/app.js']]);
+wire('arcade/project-mark.mjs',[[/\.\/project-icons\/index\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./project-icons/index.mjs','arcade/project-icons/index.mjs']]);
+wire('arcade/app.js',[[/\.\/project-mark\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./project-mark.mjs','arcade/project-mark.mjs'],[/\.\/catalog\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./catalog.mjs','arcade/catalog.mjs'],[/\.\/catalog\.json(?:\?v=[a-f0-9]+)?(?=')/g,'./catalog.json','catalog.json']]);
+wire('index.html',[[/arcade\/style\.css(?:\?v=[a-f0-9]+)?(?=")/g,'arcade/style.css','arcade/style.css'],[/arcade\/app\.js(?:\?v=[a-f0-9]+)?(?=")/g,'arcade/app.js','arcade/app.js']]);

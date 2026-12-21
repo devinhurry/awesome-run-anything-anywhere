@@ -1,0 +1,31 @@
+{
+  "utm": {
+    "url": "https://raw.githubusercontent.com/utmapp/UTM/HEAD/Platform/Assets.xcassets/AppIcon.appiconset/icon_32pt@2x.png",
+    "credit": "https://github.com/utmapp/UTM/blob/HEAD/Platform/Assets.xcassets/AppIcon.appiconset/icon_32pt@2x.png"
+  },
+  "dolphin": {
+    "url": "https://raw.githubusercontent.com/dolphin-emu/dolphin/HEAD/Data/Sys/Resources/dolphin_logo.png",
+    "credit": "https://github.com/dolphin-emu/dolphin/blob/HEAD/Data/Sys/Resources/dolphin_logo.png"
+  },
+  "retroarch": {
+    "url": "https://raw.githubusercontent.com/libretro/RetroArch/HEAD/media/ico_src/icon64.png",
+    "credit": "https://github.com/libretro/RetroArch/blob/HEAD/media/ico_src/icon64.png"
+  },
+  "s2arm": {
+    "url": "https://raw.githubusercontent.com/jhaizhou-ops/S2Arm/main/launchers/macos/Branding/AppIcon-iOS.png",
+    "credit": "https://github.com/jhaizhou-ops/S2Arm/blob/main/launchers/macos/Branding/AppIcon-iOS.png",
+    "resize": 96
+  },
+  "ppsspp": {
+    "url": "https://raw.githubusercontent.com/hrydgard/ppsspp/HEAD/android/normal/res/mipmap-xhdpi/ic_launcher.png",
+    "credit": "https://github.com/hrydgard/ppsspp/blob/HEAD/android/normal/res/mipmap-xhdpi/ic_launcher.png"
+  },
+  "dosbox-x": {
+    "url": "https://raw.githubusercontent.com/joncampbell123/dosbox-x/HEAD/contrib/icons/dosbox-x.png",
+    "credit": "https://github.com/joncampbell123/dosbox-x/blob/HEAD/contrib/icons/dosbox-x.png"
+  },
+  "mgba": {
+    "url": "https://raw.githubusercontent.com/mgba-emu/mgba/HEAD/res/mgba-96.png",
+    "credit": "https://github.com/mgba-emu/mgba/blob/HEAD/res/mgba-96.png"
+  }
+}
