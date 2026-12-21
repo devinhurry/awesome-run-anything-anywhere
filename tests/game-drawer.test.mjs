@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const element=(tag)=>({tag,children:[],append(...v){this.children.push(...v)},replaceChildren(...v){this.children=v},setAttribute(){},focus(){this.focused=true}});
+const src=readFileSync(new URL('../arcade/games.mjs',import.meta.url),'utf8').replaceAll('export ','');
 test('published snapshots group alternate hosts but preserve editions, and open device reports locally',async()=>{
- const src=readFileSync(new URL('../arcade/games.mjs',import.meta.url),'utf8').replaceAll('export ','');
  for(const [project,id,fps] of [['nxnative','0100F2C0115B6000','59.9 FPS'],['s2arm','01007EF00011E000','29.8 FPS']]){
    const data=JSON.parse(readFileSync(new URL('../compat/'+project+'.json',import.meta.url),'utf8'));
    const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,getElementById:()=>null},fetch:async()=>({ok:true,json:async()=>data})});
