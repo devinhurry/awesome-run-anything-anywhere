@@ -12,7 +12,8 @@ function profileRows(html){
   if(!/^[a-z0-9][a-z0-9-]*$/.test(slug)||!['Switch','Switch 2'].includes(edition)||!ids.every(x=>/^[0-9A-F]{16}$/i.test(x)))throw Error('Unexpected S2Arm profile '+slug);
   rows.push({slug,title,titleZh,ids:ids.map(x=>x.toUpperCase()),edition,status,platforms:platforms.map(x=>{if(!hosts[x])throw Error('Unknown S2Arm host '+x);return hosts[x]})});
  }
- if(!rows.length||new Set(rows.map(x=>x.slug)).size!==rows.length)throw Error('S2Arm profile markup changed');
+ const declared=[...html.matchAll(/\bgameCount:(\d+)\b/g)].map(m=>Number(m[1]));
+ if(!rows.length||!declared.includes(rows.length)||new Set(rows.map(x=>x.slug)).size!==rows.length)throw Error('S2Arm profile markup changed');
  return rows
 }
 function runRows(tsv){
