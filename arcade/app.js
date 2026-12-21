@@ -1,3 +1,4 @@
+import {mountGames} from './games.mjs?v=6e7a4c43';
 import {library,slug,localizeRoute} from './catalog.mjs?v=c2052472';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
 const lang=loc.searchParams.get('lang')||(navigator.language.startsWith('zh')?'zh':'en'),zh=lang==='zh',t=(a,b)=>zh?b:a,file=zh?'README.zh-CN.md':'README.md',filters=['guest','host','cat','status'];document.documentElement.lang=zh?'zh-CN':'en';
@@ -58,9 +59,9 @@ function openProject(p){
  }
  content.replaceChildren(tags,scope,...summary);
  if(['nxnative','s2arm'].includes(p.id)){
-   const title=t('Game compatibility','兼容游戏'),game=el('iframe','game-frame');
-   game.title=title;game.src='./games.html?'+new URLSearchParams({project:p.id,lang:zh?'zh':'en',embed:'1'});
+   const title=t('Game compatibility','兼容游戏'),game=el('div','compat-library');
    content.append(el('h3','',title),game);
+   mountGames(game,p.id,zh);
  }
  if(p.links.length)content.append(el('h3','',t('Sources','来源')),sources);
  $('project-close').textContent=t('Close','关闭');modal.showModal();

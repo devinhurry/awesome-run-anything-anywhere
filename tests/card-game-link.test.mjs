@@ -8,9 +8,9 @@ test('all project title controls open in-page detail, with compatibility include
  const rendered=app.match(/^function card\(.*$/m)?.[0],modal=app.match(/^function openProject\([\s\S]+?^}/m)?.[0];
  assert(rendered&&modal);
  for(const zh of [true,false]){
-   const nodes=new Map(),$=key=>{if(!nodes.has(key))nodes.set(key,element(key));return nodes.get(key)};
+   const mounted=[];const nodes=new Map(),$=key=>{if(!nodes.has(key))nodes.set(key,element(key));return nodes.get(key)};
    $('project-dialog').showModal=()=>$('project-dialog').open=true;
-   const card=vm.runInNewContext(rendered+'\n'+modal+'\ncard',{el:element,$,zh,t:(a,b)=>zh?b:a,URLSearchParams,palettes:Array(8).fill(['','']),shapes:Array(8).fill('')});
+   const card=vm.runInNewContext(rendered+'\n'+modal+'\ncard',{el:element,$,zh,t:(a,b)=>zh?b:a,URLSearchParams,mountGames:(view,id)=>mounted.push([view,id]),palettes:Array(8).fill(['','']),shapes:Array(8).fill('')});
    for(const id of ['s2arm','nxnative','wine']){
      const primary=card({id,name:id,index:0,category:'Tools',route:'A → B',status:'Active',type:'Native',body:['Description'],links:[{url:'https://example.org',label:'Source'}]}).children[0];
      assert.equal(primary.tag,'button');assert.equal(primary.type,'button');assert.equal(primary.href,undefined);
@@ -18,9 +18,9 @@ test('all project title controls open in-page detail, with compatibility include
      assert.equal($('project-title').textContent,id);
      assert($('project-content').children.some(x=>x.textContent==='Description'));
      assert($('project-content').children.some(x=>x.tag==='ul'&&x.children[0].children[0].href==='https://example.org'));
-     const game=$('project-content').children.find(x=>x.tag==='iframe');
+     const game=$('project-content').children.find(x=>x.cls==='compat-library');
      if(id==='wine')assert.equal(game,undefined);
-     else {assert(game.src.includes('project='+id));assert(game.src.includes('embed=1'))}
+     else {assert.deepEqual(mounted.at(-1),[game,id])}
    }
  }
 });

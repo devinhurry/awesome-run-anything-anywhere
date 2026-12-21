@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const element=(tag)=>({tag,children:[],append(...v){this.children.push(...v)},replaceChildren(...v){this.children=v},setAttribute(){},focus(){this.focused=true}});
+test('published snapshots group alternate hosts but preserve editions, and open device reports locally',async()=>{
+ const src=readFileSync(new URL('../arcade/games.mjs',import.meta.url),'utf8').replace('export async function','async function');
+ for(const [project,id,fps] of [['nxnative','0100F2C0115B6000','59.9 FPS'],['s2arm','01007EF00011E000','29.8 FPS']]){
+   const data=JSON.parse(readFileSync(new URL('../compat/'+project+'.json',import.meta.url),'utf8'));
+   const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,getElementById:()=>null},fetch:async()=>({ok:true,json:async()=>data})});
+   const drawer=element('div');await mount(drawer,project,true);
+   const [search,,list]=drawer.children;search.value=id;search.oninput();
+   assert.equal(list.children.length,1);
+   list.children[0].onclick();
+   const [back,,scope,runs]=drawer.children;
+   assert(scope.children.some(x=>x.tag==='p'));
+   assert(runs.children.some(x=>x.tag==='article'&&x.children.some(y=>y.textContent?.includes(fps))));
+   back.onclick(); assert.equal(drawer.children[0],search);assert.equal(list.children[0].focused,true);
+ }
+});
