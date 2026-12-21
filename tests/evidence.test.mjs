@@ -33,3 +33,8 @@ test('primary MNG evidence does not turn unknown interpolation into native FPS',
  const o=entries.find(x=>x.project==='macnativegames').game.observations[0];
  assert.equal(normalizeFPS(o).value,95);assert.equal(normalizeFPS(o).mode,'unspecified-output');assert.equal(o.testDate,null);assert.match(o.source.url,/737c3f2a345fce5345beec2d8ab363baf45a0f2e/);
 });
+
+test('59.94 is a 178-second capture average, not a full-run claim',()=>{
+ const source={url:'https://github.com/seedds/nxnative/issues/71#issuecomment-6378048939'};
+ assert.equal(normalizeFPS({fps:59.94,fpsMetric:'whole-run-average',source}).metric,'botw-178s-average');
+});

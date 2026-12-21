@@ -14,5 +14,11 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/catalog.mjs --check
-      - run: node --test tests/*.test.mjs scripts/issue-evidence/*.test.mjs
+      - shell: bash
+        run: node --test tests/*.test.mjs scripts/issue-evidence/*.test.mjs 2>&1 | tee /tmp/raa-evidence-test.log
       - run: sh scripts/browser-smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-test-receipt
+          path: /tmp/raa-evidence-test.log

@@ -158,7 +158,7 @@ try{
   await m4.waitFor(); assert.match(await m4.innerText(),/M4 Mac.*Interpolation not specified/s);
   await page.goto(base+'/?lang=en&view=games&project=nxnative&game='+encodeURIComponent(botw));
   const later=dialog.locator('.compat-report').filter({hasText:'59.94 FPS'}).first();
-  await later.waitFor(); assert.match(await later.innerText(),/whole-run average/);
+  await later.waitFor(); assert.match(await later.innerText(),/178-second capture average/);
   assert(await later.getByText('Retest of earlier report').isVisible());
   const earlier=dialog.locator('.compat-report').filter({hasText:'Historical report; see retest'}).first();
   await earlier.waitFor(); assert(!/59\.94 FPS/.test(await earlier.innerText()));

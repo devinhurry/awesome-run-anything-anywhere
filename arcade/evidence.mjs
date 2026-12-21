@@ -4,7 +4,8 @@ const modes=new Set(['rendered-game','interpolated-output','displayed-output','u
 const positive=x=>typeof x==='number'&&Number.isFinite(x)&&x>0&&x<=1000;
 export function normalizeFPS(o={}){
  const type=modes.has(o.frameMode)?o.frameMode:'unspecified-output';
- const conditioned={mode:type,metric:o.fpsMetric??o.metric??null};
+ const metric=o.source?.url==='https://github.com/seedds/nxnative/issues/71#issuecomment-6378048939'&&o.fps===59.94?'botw-178s-average':o.fpsMetric??o.metric??null;
+ const conditioned={mode:type,metric};
  if(o.fpsKind==='target'||o.fpsKind==='cap'||o.method==='configuration')return null;
  if(positive(o.fpsMin)&&positive(o.fpsMax)&&o.fpsMin<=o.fpsMax)return {...conditioned,kind:'range',min:o.fpsMin,max:o.fpsMax};
  if(positive(o.fps))return {...conditioned,kind:'point',value:o.fps};

@@ -1,4 +1,4 @@
-import {normalizeFPS,evidenceMethod,normalizeHardware,normalizedGameEdition,evidenceHistory} from './evidence.mjs?v=a0e5976d';
+import {normalizeFPS,evidenceMethod,normalizeHardware,normalizedGameEdition,evidenceHistory} from './evidence.mjs?v=d22fe58d';
 import primaryEvidence from './primary-evidence.mjs?v=d601ba40';
 import issueEvidence from './issue-evidence.mjs?v=3f878724';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
@@ -93,7 +93,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
  const link=s=>{const a=node('a',t('Source','来源')+' ↗');a.href=s.url;return a};
  const states={declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Gameplay tested','已测试游玩'),'Mac opening tested':t('Opening tested only','仅测试开场'),'Mac boot only':t('Startup tested only','仅测试启动'),'Mac playtest (provisional)':t('Preliminary play test','已初步测试游玩'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
  const attribution={upstream:t('Upstream test','上游测试'),individual:t('Individual report','个人测试'),'community-aggregate':t('Community aggregate','社区汇总')};
- const metric={'issue-reported':t('Reported in issue','Issue 报告值'),'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
+ const metric={'botw-178s-average':t('Approx. 178-second capture average','约 178 秒采样平均'),'issue-reported':t('Reported in issue','Issue 报告值'),'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
  if(!projects[project])return;
  const marker={};activeViews.set(root,marker);
  const notice=node('p',t('Loading compatibility…','正在读取兼容数据…'));notice.setAttribute('role','status');
@@ -149,7 +149,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
        summary.append(identity);
        if(fps){
          const reading=node('div');reading.className='test-reading';
-         const type=metric[o.fpsMetric||o.metric]||o.fpsMetric||o.metric;
+         const type=metric[fps.metric]||fps.metric;
          reading.append(node('strong',(fps.kind==='range'?fps.min+'–'+fps.max:fps.value)+' FPS'));if(type)reading.append(node('small',type));if(fps.mode==='unspecified-output'&&o.method==='developer-benchmark')reading.append(node('small',t('Interpolation not specified','未注明插帧状态')));if(fps.mode!=='unspecified-output')reading.append(node('small',({'rendered-game':t('Rendered game frames','游戏渲染帧'),'displayed-output':t('Displayed output','显示输出'),'interpolated-output':t('Includes generated frames','含生成帧')})[fps.mode]));summary.append(reading)
        }
        article.append(summary);
