@@ -79,3 +79,5 @@ Some official sites block automated requests. If a link is correct but the check
 ## Legal
 
 Do not contribute links to copyrighted content, firmware, BIOS files, decryption keys, or circumvention tools. This list documents execution routes, not content distribution.
+
+The directory ranks snapshots, never live browser requests. The score is 65 × min(1, ln(1+stars)/ln(10001)) + 35 × 2^(−UTC calendar days since the default-branch commit/90). Ties and unscored entries retain curated order; missing data scores nothing and follows scored entries. For editorial Experimental entries only, the public view can say Active when a stable published release falls within 90 UTC days, or at least three observed commits by linked accounts not identified as bots span two UTC dates in that window. Samples are bounded to 40 commits and 20 releases: incomplete evidence cannot promote a project. Commit author identities are not retained. Neither activity nor rank certifies maturity or compatibility.

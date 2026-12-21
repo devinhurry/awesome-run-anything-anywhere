@@ -5965,7 +5965,12 @@
       "darling": {
         "repo": "darlinghq/darling",
         "stars": 14072,
-        "lastCommit": "2026-12-21T11:05:31Z"
+        "lastCommit": "2026-12-21T11:05:31Z",
+        "activity90": {
+          "commits": 40,
+          "days": 2,
+          "stableRelease": null
+        }
       },
       "playcover": {
         "repo": "PlayCover/PlayCover",
@@ -5985,7 +5990,12 @@
       "linpad-os": {
         "repo": "fspecii/LinPad",
         "stars": 368,
-        "lastCommit": "2026-12-12T12:27:35Z"
+        "lastCommit": "2026-12-12T12:27:35Z",
+        "activity90": {
+          "commits": 40,
+          "days": 9,
+          "stableRelease": "2026-10-03T18:14:04Z"
+        }
       },
       "waydroid": {
         "repo": "waydroid/waydroid",
@@ -5995,7 +6005,12 @@
       "macapk": {
         "repo": "kksimp/Mac.apk",
         "stars": 4716,
-        "lastCommit": "2026-12-06T07:57:25Z"
+        "lastCommit": "2026-12-06T07:57:25Z",
+        "activity90": {
+          "commits": 31,
+          "days": 7,
+          "stableRelease": "2026-11-26T00:13:43Z"
+        }
       },
       "husk": {
         "repo": "Leviidev/Husk",
@@ -6005,7 +6020,12 @@
       "hydroid": {
         "repo": "ZiZc3/Hydroid",
         "stars": 54,
-        "lastCommit": "2026-11-26T02:47:47Z"
+        "lastCommit": "2026-11-26T02:47:47Z",
+        "activity90": {
+          "commits": 40,
+          "days": 4,
+          "stableRelease": "2026-11-08T15:41:45Z"
+        }
       },
       "libhybris": {
         "repo": "libhybris/libhybris",
@@ -6060,11 +6080,11 @@
       "angle": {
         "repo": "google/angle",
         "stars": 4146,
-        "lastCommit": "2026-12-21T08:49:13Z"
+        "lastCommit": "2026-12-21T11:26:49Z"
       },
       "qemu": {
         "repo": "qemu/qemu",
-        "stars": 14260,
+        "stars": 14261,
         "lastCommit": "2026-12-21T05:01:46Z"
       },
       "utm": {
@@ -6075,22 +6095,37 @@
       "henge": {
         "repo": "Leviidev/Henge",
         "stars": 3046,
-        "lastCommit": "2026-12-12T01:32:15Z"
+        "lastCommit": "2026-12-12T01:32:15Z",
+        "activity90": {
+          "commits": 40,
+          "days": 5,
+          "stableRelease": "2026-11-10T23:53:38Z"
+        }
       },
       "vphone-aio": {
         "repo": "34306/vphone-aio",
         "stars": 8529,
-        "lastCommit": "2026-08-27T09:22:49Z"
+        "lastCommit": "2026-08-27T09:22:49Z",
+        "activity90": {
+          "commits": 0,
+          "days": 0,
+          "stableRelease": null
+        }
       },
       "lima": {
         "repo": "lima-vm/lima",
         "stars": 22696,
-        "lastCommit": "2026-12-18T20:20:15Z"
+        "lastCommit": "2026-12-21T11:40:51Z"
       },
       "ps5-linux": {
         "repo": "ps5-linux/ps5-linux-loader",
         "stars": 687,
-        "lastCommit": "2026-11-28T13:40:21Z"
+        "lastCommit": "2026-11-28T13:40:21Z",
+        "activity90": {
+          "commits": 22,
+          "days": 14,
+          "stableRelease": null
+        }
       },
       "steamac": {
         "repo": "fxgl/steamac",
@@ -6100,7 +6135,12 @@
       "steamosforalioth": {
         "repo": "ShouChenICU/SteamOSforAlioth",
         "stars": 15,
-        "lastCommit": "2026-10-25T15:01:30Z"
+        "lastCommit": "2026-10-25T15:01:30Z",
+        "activity90": {
+          "commits": 0,
+          "days": 0,
+          "stableRelease": null
+        }
       },
       "v86": {
         "repo": "copy/v86",
@@ -6114,12 +6154,17 @@
       },
       "wasmdroid": {
         "repo": "Aditya1404Sal/wasmdroid",
-        "stars": 2266,
-        "lastCommit": "2026-12-21T06:32:20Z"
+        "stars": 2267,
+        "lastCommit": "2026-12-21T06:32:20Z",
+        "activity90": {
+          "commits": 40,
+          "days": 6,
+          "stableRelease": "2026-12-21T06:34:00Z"
+        }
       },
       "wxa-runner": {
         "repo": "open-wxa/wxa-runner",
-        "stars": 1243,
+        "stars": 1242,
         "lastCommit": "2026-11-16T05:09:58Z"
       },
       "wasmtime": {
@@ -6160,17 +6205,32 @@
       "kytyps5": {
         "repo": "KytyPS5/KytyPS5",
         "stars": 13157,
-        "lastCommit": "2026-12-04T00:48:50Z"
+        "lastCommit": "2026-12-04T00:48:50Z",
+        "activity90": {
+          "commits": 40,
+          "days": 3,
+          "stableRelease": "2026-12-04T01:23:55Z"
+        }
       },
       "sharpemu": {
         "repo": "sharpemu/sharpemu",
         "stars": 6768,
-        "lastCommit": "2026-12-20T11:46:18Z"
+        "lastCommit": "2026-12-20T11:46:18Z",
+        "activity90": {
+          "commits": 40,
+          "days": 12,
+          "stableRelease": "2026-12-20T11:54:07Z"
+        }
       },
       "vita3k": {
         "repo": "Vita3K/Vita3K",
         "stars": 6100,
-        "lastCommit": "2026-12-20T15:06:49Z"
+        "lastCommit": "2026-12-20T15:06:49Z",
+        "activity90": {
+          "commits": 40,
+          "days": 4,
+          "stableRelease": "2026-12-20T15:27:01Z"
+        }
       },
       "xemu": {
         "repo": "xemu-project/xemu",
@@ -6180,7 +6240,12 @@
       "xenia": {
         "repo": "xenia-project/xenia",
         "stars": 9906,
-        "lastCommit": "2026-02-18T19:40:20Z"
+        "lastCommit": "2026-02-18T19:40:20Z",
+        "activity90": {
+          "commits": 0,
+          "days": 0,
+          "stableRelease": null
+        }
       },
       "ppsspp": {
         "repo": "hrydgard/ppsspp",
@@ -6230,7 +6295,12 @@
       "ps5-retroarch": {
         "repo": "mihawk-99/PS5_RetroArch",
         "stars": 480,
-        "lastCommit": "2026-11-22T02:36:16Z"
+        "lastCommit": "2026-11-22T02:36:16Z",
+        "activity90": {
+          "commits": 40,
+          "days": 2,
+          "stableRelease": "2026-11-22T02:34:08Z"
+        }
       },
       "scummvm": {
         "repo": "scummvm/scummvm",
@@ -6244,18 +6314,33 @@
       },
       "oppo-pad-mini-macos": {
         "repo": "GuangYiDing/OPPO-Pad-Mini-macOS-Release",
-        "stars": 2046,
-        "lastCommit": "2026-12-21T10:58:07Z"
+        "stars": 2054,
+        "lastCommit": "2026-12-21T10:58:07Z",
+        "activity90": {
+          "commits": 24,
+          "days": 2,
+          "stableRelease": "2026-12-21T09:56:25Z"
+        }
       },
       "mina-recomp": {
         "repo": "HenryKun55/mina-recomp",
         "stars": 3,
-        "lastCommit": "2026-12-18T06:55:03Z"
+        "lastCommit": "2026-12-18T06:55:03Z",
+        "activity90": {
+          "commits": 40,
+          "days": 2,
+          "stableRelease": null
+        }
       },
       "bakugan-battle-brawlers-ios-recomp": {
         "repo": "Mauryln/Bakugan-Battle-Brawlers-iOS-recomp",
         "stars": 1,
-        "lastCommit": "2026-12-18T14:55:12Z"
+        "lastCommit": "2026-12-18T14:55:12Z",
+        "activity90": {
+          "commits": 40,
+          "days": 6,
+          "stableRelease": "2026-12-15T00:08:22Z"
+        }
       },
       "n64recomp": {
         "repo": "N64Recomp/N64Recomp",
@@ -6279,13 +6364,23 @@
       },
       "savagewindrecomp": {
         "repo": "Revivedx/SavageWindRecomp",
-        "stars": 6142,
-        "lastCommit": "2026-12-21T01:24:58Z"
+        "stars": 6141,
+        "lastCommit": "2026-12-21T01:24:58Z",
+        "activity90": {
+          "commits": 40,
+          "days": 8,
+          "stableRelease": null
+        }
       },
       "nxnative": {
         "repo": "seedds/nxnative",
         "stars": 17951,
-        "lastCommit": "2026-12-21T10:02:24Z"
+        "lastCommit": "2026-12-21T10:02:24Z",
+        "activity90": {
+          "commits": 40,
+          "days": 2,
+          "stableRelease": "2026-12-21T10:06:52Z"
+        }
       },
       "nx2apple": {
         "repo": "LNPANDY/NX2Apple",
@@ -6295,7 +6390,12 @@
       "s2arm": {
         "repo": "jhaizhou-ops/S2Arm",
         "stars": 5191,
-        "lastCommit": "2026-12-21T10:49:06Z"
+        "lastCommit": "2026-12-21T10:49:06Z",
+        "activity90": {
+          "commits": 23,
+          "days": 1,
+          "stableRelease": "2026-12-14T04:29:05Z"
+        }
       },
       "touchable": {
         "repo": "MZhao-ouo/Touchable",
@@ -6305,7 +6405,7 @@
       "macnativegames": {
         "repo": "ly05010419/MacNativeGames",
         "stars": 8785,
-        "lastCommit": "2026-12-21T11:21:58Z"
+        "lastCommit": "2026-12-21T11:27:50Z"
       }
     }
   }

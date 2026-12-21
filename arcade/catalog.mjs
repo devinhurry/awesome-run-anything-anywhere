@@ -72,7 +72,18 @@ export function hiddenByActivity(project,activity){
  return commit.toISOString().slice(0,10)<new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
 }
 
-export function visibleCatalog(c){
+export function rankScore(record,asOf){
+ const days=(Date.parse(asOf+'T00:00:00Z')-Date.parse(record?.lastCommit?.slice(0,10)+'T00:00:00Z'))/864e5;
+ if(!Number.isFinite(days)||days<0||!Number.isInteger(record?.stars)||record.stars<0)return null;
+ return 65*Math.min(1,Math.log1p(record.stars)/Math.log1p(10000))+35*2**(-days/90);
+}
+export function visibleCatalog(source){
+ const c={...source,projects:source.projects.map((p,i)=>{
+  const r=source.activity?.records?.[p.id],score=rankScore(r,source.activity?.asOf);
+  const e=r?.activity90,active=score!==null&&p.en.status==='Experimental'&&e&&(e.stableRelease||e.commits>=3&&e.days>=2);
+  const item=active?{...p,en:{...p.en,status:'Active'},zh:{...p.zh,status:'活跃'}}:p;
+  return {item,i,score};
+ }).sort((a,b)=>(b.score??-1)-(a.score??-1)||a.i-b.i).map(x=>x.item)};
  const hidden=c.projects.filter(p=>hiddenByActivity(p,c.activity));
  if(!hidden.length)return c;
  const ids=new Set(hidden.map(p=>p.id));

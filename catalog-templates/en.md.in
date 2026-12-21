@@ -1,6 +1,8 @@
 <!-- Generated from catalog.json. See CONTRIBUTING.md. -->
 # Awesome Run Anything Anywhere
 
+Within each category, projects with verified data are ranked by stars (65%, logarithmic up to 10,000) and latest default-branch commit (35%, 90-day half-life). Unscored projects follow. Active indicates development, not compatibility.
+
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Link check](https://github.com/devinhurry/awesome-run-anything-anywhere/actions/workflows/links.yml/badge.svg)](https://github.com/devinhurry/awesome-run-anything-anywhere/actions/workflows/links.yml)
 

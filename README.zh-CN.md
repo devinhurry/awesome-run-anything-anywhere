@@ -1,6 +1,8 @@
 <!-- Generated from catalog.json. See CONTRIBUTING.md. -->
 # Awesome Run Anything Anywhere
 
+同类项目按 GitHub 星数（65%，对数计分，满分 1 万星）和默认分支最近提交（35%，每 90 天减半）排序。资料不足的排在后面。「活跃」表示开发动态，不代表兼容程度。
+
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Link check](https://github.com/devinhurry/awesome-run-anything-anywhere/actions/workflows/links.yml/badge.svg)](https://github.com/devinhurry/awesome-run-anything-anywhere/actions/workflows/links.yml)
 
@@ -190,6 +192,46 @@
 
 ### 兼容层
 
+#### DroidDeck
+
+**路线：** Windows x86/x64 游戏与 Linux 应用 → Arm64 Android · **状态：** 活跃 · **类型：** Linux 运行时中的 ARM64 Proton 与 FEX
+
+DroidDeck 在 Android 本地运行 Valve 的 Steam 客户端及 Big Picture，通过 ARM64 Proton 运行 Windows 游戏，由 FEX 执行 x86 代码；其 Linux 运行时也支持桌面应用。需要 Android 9 或更高版本及受支持的 Adreno GPU（730 及更新型号，或 8xx）；Adreno 6xx 支持仍属实验性，Mali、Xclipse、PowerVR 与 Adreno 710 不受支持。无需 root，但兼容性和性能因设备而异，并需关闭 Android 的子进程限制。
+
+[源码](https://github.com/Droid-Deck/DroidDeck)
+
+#### Darling
+
+**路线：** macOS 应用 → Linux · **状态：** 活跃 · **类型：** Darwin/macOS 兼容层
+
+Darling 在 Linux 之上实现 macOS 的 Mach IPC、POSIX 与 Darwin 系统调用接口，并重新实现 Apple 框架。它使用类似 Wine prefix 的 DPREFIX。命令行工具是目前最可用的目标；GUI、AppKit 与 Metal-on-Vulkan 后端仍在开发中。它尚不支持 `.mpkg` 安装包，且 prefix 需要 overlayfs。
+
+[源码](https://github.com/darlinghq/darling)
+
+#### WSL
+
+**路线：** Linux x86/x64 与 arm64 → Windows 10/11 · **状态：** 成熟 · **类型：** 带系统集成的轻量虚拟机
+
+Windows Subsystem for Linux 在轻量虚拟机中运行真实 Linux 内核，并与 Windows 集成文件系统、网络与进程启动。WSLg 增加了 GUI 应用支持。它是在 Windows 上运行 Linux 工具链的默认方式，但不是完整桌面替代品，也不能让任意 Linux 内核模块或硬件直通工作。
+
+[源码](https://github.com/microsoft/WSL) · [文档](https://learn.microsoft.com/windows/wsl/)
+
+#### Waydroid
+
+**路线：** Android 应用 → Linux（Arm 与 x86） · **状态：** 活跃 · **类型：** 基于容器的 Android 运行时
+
+Waydroid 使用命名空间在 Linux 容器中启动完整 Android 系统镜像，共享宿主内核。它是 Linux 手机与桌面运行 Android 应用的常见路线。它需要支持 binder 的兼容内核，不附带 Google Play 服务；在 x86 上运行 Arm 应用通常需要 libhoudini 或 libndk 之类的原生桥接。
+
+[源码](https://github.com/waydroid/waydroid)
+
+#### Winlator
+
+**路线：** Windows x86/x64 应用 → Arm Android · **状态：** 活跃 · **类型：** 打包 Wine 与 Box86/Box64 的 Android 应用
+
+Winlator 将 Wine、Box86/Box64 与图形驱动打包成 Android 应用，用于运行 Windows 游戏与工具。它在 Snapdragon/Adreno 设备上效果最好，更适合较旧或较简单的游戏。需要预期散热限制、驱动相关错误、不支持内核反作弊，以及并不轻松的配置过程。
+
+[源码](https://github.com/brunodev85/winlator)
+
 #### Wine
 
 **路线：** Windows x86/x64 与 Windows 3.x/9x 软件 → Linux、macOS 及其他类 Unix 系统 · **状态：** 成熟 · **类型：** API 兼容层
@@ -206,97 +248,9 @@ Proton 将 Wine 与 DXVK、VKD3D-Proton、FAudio 及游戏专用补丁打包，�
 
 [源码](https://github.com/ValveSoftware/Proton)
 
-#### CrossOver
-
-**路线：** Windows 应用与游戏 → macOS（Intel 与 Apple silicon）及 Linux · **状态：** 专有 · **类型：** 商业 Wine 发行版
-
-CrossOver 是 CodeWeavers 提供支持的 Wine 版本，带有安装器、完善界面与针对应用的修复。在 Apple silicon 上，它通过 Rosetta 2 运行 x86 Windows 二进制，并可使用 Apple 的 D3DMetal 或基于 Vulkan 的图形路径。它是在 Mac 上运行许多 Windows 生产力应用最省心的方式，但属于付费软件，也无法解决反作弊或驱动级依赖。
-
-[官网](https://www.codeweavers.com/crossover)
-
-#### Boxedwine
-
-**路线：** 16/32 位 Windows 应用 → Windows、macOS、Linux 与 Web · **状态：** 活跃 · **类型：** CPU 模拟加 Wine
-
-Boxedwine 模拟 32 位 Linux 内核与 CPU，再在其中运行 32 位 Wine。它通过宿主库支持 OpenGL、Direct3D 与 Vulkan，并提供 Emscripten/Web 构建。它适合在现代 64 位系统上运行旧的 32 位 Windows 软件，但仅支持 32 位，且带有模拟开销；Web 构建没有 JIT，速度较慢。
-
-[源码](https://github.com/danoon2/Boxedwine)
-
-#### Winlator
-
-**路线：** Windows x86/x64 应用 → Arm Android · **状态：** 活跃 · **类型：** 打包 Wine 与 Box86/Box64 的 Android 应用
-
-Winlator 将 Wine、Box86/Box64 与图形驱动打包成 Android 应用，用于运行 Windows 游戏与工具。它在 Snapdragon/Adreno 设备上效果最好，更适合较旧或较简单的游戏。需要预期散热限制、驱动相关错误、不支持内核反作弊，以及并不轻松的配置过程。
-
-[源码](https://github.com/brunodev85/winlator)
-
-#### DroidDeck
-
-**路线：** Windows x86/x64 游戏与 Linux 应用 → Arm64 Android · **状态：** 活跃 · **类型：** Linux 运行时中的 ARM64 Proton 与 FEX
-
-DroidDeck 在 Android 本地运行 Valve 的 Steam 客户端及 Big Picture，通过 ARM64 Proton 运行 Windows 游戏，由 FEX 执行 x86 代码；其 Linux 运行时也支持桌面应用。需要 Android 9 或更高版本及受支持的 Adreno GPU（730 及更新型号，或 8xx）；Adreno 6xx 支持仍属实验性，Mali、Xclipse、PowerVR 与 Adreno 710 不受支持。无需 root，但兼容性和性能因设备而异，并需关闭 Android 的子进程限制。
-
-[源码](https://github.com/Droid-Deck/DroidDeck)
-
-#### Hangover
-
-**路线：** Windows x86/x64 应用 → Arm64 Linux · **状态：** 活跃 · **类型：** 使用 ARM64EC 与 FEX 的 Wine WoW64
-
-Hangover 使用 ARM64EC 与模拟器 DLL，在 Arm64 Wine 上运行 x86 与 x86-64 Windows 应用。只有应用代码被模拟；Windows 与 Unix 调用在模拟器之外原生执行。它也能运行原生 Arm64 Windows 二进制。仅支持 Arm64 Linux，DXVK 需要 Vulkan 1.3 驱动，且项目明确处于实验阶段。
-
-[源码](https://github.com/AndreRH/hangover)
-
-#### Darling
-
-**路线：** macOS 应用 → Linux · **状态：** 实验性 · **类型：** Darwin/macOS 兼容层
-
-Darling 在 Linux 之上实现 macOS 的 Mach IPC、POSIX 与 Darwin 系统调用接口，并重新实现 Apple 框架。它使用类似 Wine prefix 的 DPREFIX。命令行工具是目前最可用的目标；GUI、AppKit 与 Metal-on-Vulkan 后端仍在开发中。它尚不支持 `.mpkg` 安装包，且 prefix 需要 overlayfs。
-
-[源码](https://github.com/darlinghq/darling)
-
-#### PlayCover
-
-**路线：** iOS 应用与游戏 → Apple silicon 上的 macOS 12+ · **状态：** 活跃 · **类型：** 原生应用兼容封装
-
-PlayCover 将 iOS 应用放入模拟 iPad 环境的兼容封装中，让它们在 Apple silicon 上原生运行，并提供鼠标、键盘、手柄支持及自定义触控按键映射。它导入合法取得的已解密 IPA，不负责解密应用，也不启动完整 iOS 虚拟机。不支持 Intel Mac；应用兼容性、登录流程与游戏操作适配因作品而异。
-
-[源码](https://github.com/PlayCover/PlayCover) · [文档](https://docs.playcover.io/)
-
-#### touchHLE
-
-**路线：** 早期 iOS 应用（iPhone OS 2.x–4.0） → Windows、macOS、Android 与 Linux 构建 · **状态：** 活跃 · **类型：** 高级模拟器
-
-touchHLE 不模拟 iPhone 硬件。它取代 iOS 的位置，自行实现 Foundation、UIKit、OpenGL ES 与 OpenAL，由 Dynarmic 执行 32 位应用代码。它面向早期游戏而非现代应用。兼容性由社区数据库跟踪，但该时期的大多数应用仍无法运行，64 位 iOS 明确不在范围内。
-
-[源码](https://github.com/touchHLE/touchHLE) · [兼容性数据库](https://appdb.touchhle.org/)
-
-#### WSL
-
-**路线：** Linux x86/x64 与 arm64 → Windows 10/11 · **状态：** 成熟 · **类型：** 带系统集成的轻量虚拟机
-
-Windows Subsystem for Linux 在轻量虚拟机中运行真实 Linux 内核，并与 Windows 集成文件系统、网络与进程启动。WSLg 增加了 GUI 应用支持。它是在 Windows 上运行 Linux 工具链的默认方式，但不是完整桌面替代品，也不能让任意 Linux 内核模块或硬件直通工作。
-
-[源码](https://github.com/microsoft/WSL) · [文档](https://learn.microsoft.com/windows/wsl/)
-
-#### LinPad OS
-
-**路线：** Linux（Alpine）桌面应用 → M1 及更新款 iPad · **状态：** 实验性 · **类型：** 本地 Linux 环境
-
-LinPad OS 是面向 iPad 的预发布 Linux 桌面环境，基于 Alpine Linux。它以 iPad 应用的形式本地运行，提供平铺桌面、终端与 Alpine 软件包，可运行 VS Code、Firefox、Python、Node.js、Git 等桌面程序。它面向 iPadOS 17 或更高版本、M1 及更新款 iPad，需要用你自己的 Apple ID 侧载，并在快速模式下通过 StikDebug 启用 ARM64 JIT。它不支持 Docker、Steam 或 x86 游戏，也不会取代 iPadOS。
-
-[官网](https://linpados.com/) · [源码](https://github.com/fspecii/LinPad)
-
-#### Waydroid
-
-**路线：** Android 应用 → Linux（Arm 与 x86） · **状态：** 活跃 · **类型：** 基于容器的 Android 运行时
-
-Waydroid 使用命名空间在 Linux 容器中启动完整 Android 系统镜像，共享宿主内核。它是 Linux 手机与桌面运行 Android 应用的常见路线。它需要支持 binder 的兼容内核，不附带 Google Play 服务；在 x86 上运行 Arm 应用通常需要 libhoudini 或 libndk 之类的原生桥接。
-
-[源码](https://github.com/waydroid/waydroid)
-
 #### Mac.apk
 
-**路线：** Android 应用 → Apple silicon 上的 macOS 26.4+ · **状态：** 实验性 · **类型：** Android 应用环境
+**路线：** Android 应用 → Apple silicon 上的 macOS 26.4+ · **状态：** 活跃 · **类型：** Android 应用环境
 
 Mac.apk 直接在 macOS 上实现 Android 应用环境，而不是在模拟器或虚拟机中启动 Android。应用以普通 Mac 进程运行，使用 Mac 的 GPU，arm64 代码原生执行；旧式 32 位 ARM 原生库由重编译器处理。它需要 macOS 26.4 或更高版本与 Apple silicon；按其兼容性列表，71 款测试应用中 58 款可完整运行（2026 年 10 月）。它仍是 alpha 软件，且应用以你的 macOS 用户权限运行，没有手机式沙箱。
 
@@ -310,9 +264,57 @@ Husk 在 iOS 上运行 Android APK。其翻译层直接在 iPhone CPU 上执行�
 
 [源码](https://github.com/Leviidev/Husk)
 
+#### Hangover
+
+**路线：** Windows x86/x64 应用 → Arm64 Linux · **状态：** 活跃 · **类型：** 使用 ARM64EC 与 FEX 的 Wine WoW64
+
+Hangover 使用 ARM64EC 与模拟器 DLL，在 Arm64 Wine 上运行 x86 与 x86-64 Windows 应用。只有应用代码被模拟；Windows 与 Unix 调用在模拟器之外原生执行。它也能运行原生 Arm64 Windows 二进制。仅支持 Arm64 Linux，DXVK 需要 Vulkan 1.3 驱动，且项目明确处于实验阶段。
+
+[源码](https://github.com/AndreRH/hangover)
+
+#### PlayCover
+
+**路线：** iOS 应用与游戏 → Apple silicon 上的 macOS 12+ · **状态：** 活跃 · **类型：** 原生应用兼容封装
+
+PlayCover 将 iOS 应用放入模拟 iPad 环境的兼容封装中，让它们在 Apple silicon 上原生运行，并提供鼠标、键盘、手柄支持及自定义触控按键映射。它导入合法取得的已解密 IPA，不负责解密应用，也不启动完整 iOS 虚拟机。不支持 Intel Mac；应用兼容性、登录流程与游戏操作适配因作品而异。
+
+[源码](https://github.com/PlayCover/PlayCover) · [文档](https://docs.playcover.io/)
+
+#### Boxedwine
+
+**路线：** 16/32 位 Windows 应用 → Windows、macOS、Linux 与 Web · **状态：** 活跃 · **类型：** CPU 模拟加 Wine
+
+Boxedwine 模拟 32 位 Linux 内核与 CPU，再在其中运行 32 位 Wine。它通过宿主库支持 OpenGL、Direct3D 与 Vulkan，并提供 Emscripten/Web 构建。它适合在现代 64 位系统上运行旧的 32 位 Windows 软件，但仅支持 32 位，且带有模拟开销；Web 构建没有 JIT，速度较慢。
+
+[源码](https://github.com/danoon2/Boxedwine)
+
+#### touchHLE
+
+**路线：** 早期 iOS 应用（iPhone OS 2.x–4.0） → Windows、macOS、Android 与 Linux 构建 · **状态：** 活跃 · **类型：** 高级模拟器
+
+touchHLE 不模拟 iPhone 硬件。它取代 iOS 的位置，自行实现 Foundation、UIKit、OpenGL ES 与 OpenAL，由 Dynarmic 执行 32 位应用代码。它面向早期游戏而非现代应用。兼容性由社区数据库跟踪，但该时期的大多数应用仍无法运行，64 位 iOS 明确不在范围内。
+
+[源码](https://github.com/touchHLE/touchHLE) · [兼容性数据库](https://appdb.touchhle.org/)
+
+#### LinPad OS
+
+**路线：** Linux（Alpine）桌面应用 → M1 及更新款 iPad · **状态：** 活跃 · **类型：** 本地 Linux 环境
+
+LinPad OS 是面向 iPad 的预发布 Linux 桌面环境，基于 Alpine Linux。它以 iPad 应用的形式本地运行，提供平铺桌面、终端与 Alpine 软件包，可运行 VS Code、Firefox、Python、Node.js、Git 等桌面程序。它面向 iPadOS 17 或更高版本、M1 及更新款 iPad，需要用你自己的 Apple ID 侧载，并在快速模式下通过 StikDebug 启用 ARM64 JIT。它不支持 Docker、Steam 或 x86 游戏，也不会取代 iPadOS。
+
+[官网](https://linpados.com/) · [源码](https://github.com/fspecii/LinPad)
+
+#### redroid
+
+**路线：** Android → 使用 Docker、Podman 或 Kubernetes 的 Linux 宿主 · **状态：** 活跃 · **类型：** 多架构 Android 容器
+
+redroid 在 arm64 与 amd64 Linux 宿主上以容器方式运行 Android，支持 GPU 与可选的 x86 上 Arm 应用原生桥接。它面向云 Android 与远程设备工作负载。它不是桌面 Android 模拟器，不捆绑 Google Mobile Services，宿主内核必须提供所需的 Android 特性。
+
+[源码](https://github.com/remote-android/redroid-doc)
+
 #### Hydroid
 
-**路线：** Android 游戏（arm64）→ PS5（已破解） · **状态：** 实验性 · **类型：** Android API 兼容层与 ARM 到 x86-64 即时翻译
+**路线：** Android 游戏（arm64）→ PS5（已破解） · **状态：** 活跃 · **类型：** Android API 兼容层与 ARM 到 x86-64 即时翻译
 
 Hydroid 使用 Dynarmic 将游戏的 arm64 代码即时翻译为 x86-64，并实现所需的 Android C/Java 接口，以及图形、音频与输入服务。支持的游戏各自封装成 PS5 homebrew 应用，无需 Android 系统镜像。仅支持带 `lib/arm64-v8a` 的 APK；兼容性取决于逐游戏的引擎/API 适配和测试版本。需要能运行 homebrew 的 PS5，游戏文件由用户自行提供。
 
@@ -326,13 +328,13 @@ libhybris 让 glibc 系统加载并使用基于 bionic 的 Android 硬件适配�
 
 [源码](https://github.com/libhybris/libhybris)
 
-#### redroid
+#### CrossOver
 
-**路线：** Android → 使用 Docker、Podman 或 Kubernetes 的 Linux 宿主 · **状态：** 活跃 · **类型：** 多架构 Android 容器
+**路线：** Windows 应用与游戏 → macOS（Intel 与 Apple silicon）及 Linux · **状态：** 专有 · **类型：** 商业 Wine 发行版
 
-redroid 在 arm64 与 amd64 Linux 宿主上以容器方式运行 Android，支持 GPU 与可选的 x86 上 Arm 应用原生桥接。它面向云 Android 与远程设备工作负载。它不是桌面 Android 模拟器，不捆绑 Google Mobile Services，宿主内核必须提供所需的 Android 特性。
+CrossOver 是 CodeWeavers 提供支持的 Wine 版本，带有安装器、完善界面与针对应用的修复。在 Apple silicon 上，它通过 Rosetta 2 运行 x86 Windows 二进制，并可使用 Apple 的 D3DMetal 或基于 Vulkan 的图形路径。它是在 Mac 上运行许多 Windows 生产力应用最省心的方式，但属于付费软件，也无法解决反作弊或驱动级依赖。
 
-[源码](https://github.com/remote-android/redroid-doc)
+[官网](https://www.codeweavers.com/crossover)
 
 ### 二进制翻译与用户态模拟
 
@@ -343,6 +345,22 @@ redroid 在 arm64 与 amd64 Linux 宿主上以容器方式运行 Android，支�
 FEX 在 Arm64 Linux 上运行 32 位与 64 位 x86 Linux 程序，常与 Wine 或 Proton 搭配运行 Windows 游戏。它把图形等 API 调用转发给宿主库以减少开销。它需要 x86-64 根文件系统，以及 ARMv8.0-A 或更新、带 FEAT_FP 与 FEAT_CRC32 的硬件。性能与兼容性高度依赖应用本身，以及其依赖库被 thunk 的程度。
 
 [源码](https://github.com/FEX-Emu/FEX)
+
+#### blink
+
+**路线：** x86-64 Linux 二进制 → Linux、macOS 及其他 POSIX 宿主 · **状态：** 活跃 · **类型：** 极简用户态模拟器
+
+blink 是一个体积很小、带 JIT 与解释器的 x86-64-linux 用户态模拟器，设计为 `qemu-x86_64` 的更简单替代品。它可以运行 Linux 二进制，包括完整 chroot，并支持调试与跟踪。它实现的是 Linux ABI 而非完整系统硬件，部分 Linux API（例如 System V 消息队列）不受支持。
+
+[源码](https://github.com/jart/blink)
+
+#### iSH
+
+**路线：** x86 Linux 用户空间 → iOS 与 iPadOS · **状态：** 活跃 · **类型：** 带系统调用翻译的用户态 x86 模拟
+
+iSH 通过模拟 x86 并翻译 Linux 系统调用，在 iOS 上运行 Alpine Linux shell。它的解释器使用 threaded code 而非 JIT，因此可以上架 App Store。它适合 shell 工具与小型 Linux 实用程序，但仅支持 32 位 x86，无法使用 GPU 加速，重负载下很慢。
+
+[源码](https://github.com/ish-app/ish) · [App Store](https://apps.apple.com/app/ish-shell/id1436902243)
 
 #### Box64
 
@@ -376,22 +394,6 @@ Windows 11 on Arm 透明地模拟 x86 与 x64 用户态应用；近期版本中�
 
 [文档](https://learn.microsoft.com/windows/arm/apps-on-arm-x86-emulation)
 
-#### blink
-
-**路线：** x86-64 Linux 二进制 → Linux、macOS 及其他 POSIX 宿主 · **状态：** 活跃 · **类型：** 极简用户态模拟器
-
-blink 是一个体积很小、带 JIT 与解释器的 x86-64-linux 用户态模拟器，设计为 `qemu-x86_64` 的更简单替代品。它可以运行 Linux 二进制，包括完整 chroot，并支持调试与跟踪。它实现的是 Linux ABI 而非完整系统硬件，部分 Linux API（例如 System V 消息队列）不受支持。
-
-[源码](https://github.com/jart/blink)
-
-#### iSH
-
-**路线：** x86 Linux 用户空间 → iOS 与 iPadOS · **状态：** 活跃 · **类型：** 带系统调用翻译的用户态 x86 模拟
-
-iSH 通过模拟 x86 并翻译 Linux 系统调用，在 iOS 上运行 Alpine Linux shell。它的解释器使用 threaded code 而非 JIT，因此可以上架 App Store。它适合 shell 工具与小型 Linux 实用程序，但仅支持 32 位 x86，无法使用 GPU 加速，重负载下很慢。
-
-[源码](https://github.com/ish-app/ish) · [App Store](https://apps.apple.com/app/ish-shell/id1436902243)
-
 ### 图形 API 翻译
 
 #### DXVK
@@ -401,6 +403,14 @@ iSH 通过模拟 x86 并翻译 Linux 系统调用，在 iOS 上运行 Alpine Lin
 DXVK 将 Direct3D 8、9、10、11 翻译为 Vulkan，是 Proton 的核心组件。它支持状态缓存、图形管线库与 HUD，也能在 Windows 上使用。它需要较新的 Vulkan 驱动；Direct3D 12 需要 VKD3D-Proton。驱动错误与反作弊是常见阻碍。
 
 [源码](https://github.com/doitsujin/dxvk) · [驱动支持 Wiki](https://github.com/doitsujin/dxvk/wiki/Driver-support)
+
+#### ANGLE
+
+**路线：** OpenGL ES 2.0/3.0/3.1 → Vulkan、Direct3D 9/11、桌面 OpenGL、OpenGL ES、Metal 或 WebGPU · **状态：** 成熟 · **类型：** 图形 API 翻译层
+
+ANGLE 将 OpenGL ES 调用翻译为宿主图形 API。它是 Windows 上 Chrome 与 Firefox 的默认 WebGL 后端，也广泛用于浏览器、模拟器与应用。它实现的是 OpenGL ES，而不是完整桌面 OpenGL API，不同后端的特性支持也不同。
+
+[源码](https://github.com/google/angle)
 
 #### VKD3D-Proton
 
@@ -425,14 +435,6 @@ MoltenVK 在 Metal 上实现 Vulkan 1.4，并将 SPIR-V 着色器转换为 Metal
 KosmicKrisp 是 LunarG 基于 Mesa 的 Vulkan 驱动，目标后端是 Apple silicon 上的 Metal。它符合 Vulkan 1.4，随 LunarG Vulkan SDK 提供，是现代 Apple silicon 上运行 DXVK 与 VKD3D-Proton 的推荐 Vulkan 路径。它不支持 Intel Mac，需要 macOS 26+ 与 Metal 4，其 iOS 构建尚未在 Mesa 树中启用。
 
 [文档](https://docs.mesa3d.org/drivers/kosmickrisp.html) · [Vulkan SDK](https://vulkan.lunarg.com/)
-
-#### ANGLE
-
-**路线：** OpenGL ES 2.0/3.0/3.1 → Vulkan、Direct3D 9/11、桌面 OpenGL、OpenGL ES、Metal 或 WebGPU · **状态：** 成熟 · **类型：** 图形 API 翻译层
-
-ANGLE 将 OpenGL ES 调用翻译为宿主图形 API。它是 Windows 上 Chrome 与 Firefox 的默认 WebGL 后端，也广泛用于浏览器、模拟器与应用。它实现的是 OpenGL ES，而不是完整桌面 OpenGL API，不同后端的特性支持也不同。
-
-[源码](https://github.com/google/angle)
 
 #### Zink
 
@@ -460,6 +462,22 @@ QEMU 可以模拟完整机器，也可以为另一种架构运行 Linux 用户�
 
 [官网](https://www.qemu.org/) · [源码](https://github.com/qemu/qemu)
 
+#### Lima
+
+**路线：** Linux 虚拟机 → macOS、Linux 与 NetBSD 宿主 · **状态：** 活跃 · **类型：** Linux 虚拟机管理器
+
+Lima 启动带自动文件共享与端口转发的 Linux 虚拟机，理念类似 macOS 上的 WSL2。它支持 containerd、Docker、Podman 与 Kubernetes，底层使用 QEMU 或 Apple Virtualization 框架。它只支持 Linux Guest，且以命令行为主，因此不是运行 Windows 或 macOS Guest 的路线。
+
+[源码](https://github.com/lima-vm/lima) · [官网](https://lima-vm.io/)
+
+#### steamac
+
+**路线：** ARM64 SteamOS 与 Windows/Linux x86 游戏 → Apple silicon 上的 macOS 15+ · **状态：** 活跃 · **类型：** GPU 加速 SteamOS 虚拟机
+
+steamac（以 FX Steam Launcher 发布）通过 libkrun/Hypervisor.framework 虚拟机启动 Valve 的 ARM64 Steam Frame 镜像。Windows 游戏使用 Proton + FEX，Linux x86 游戏使用 FEX；GPU 加速经 Venus 与 virglrenderer，再由 MoltenVK 或 KosmicKrisp（macOS 26+）转换到 Metal。它支持 Steam 游戏模式、KDE 桌面、手柄与 CoreAudio 音频。它需要 Apple silicon 与约 150 GB 可用空间；DirectX 12 支持有限，首次着色器编译可能造成长时间卡顿，拒绝虚拟机的反作弊系统无法使用。应用在用户接受许可后从 Valve 下载 SteamOS；项目与 Valve 无隶属关系。
+
+[源码](https://github.com/fxgl/steamac) · [官网](https://fxgl.github.io/steamac/)
+
 #### UTM
 
 **路线：** Windows、Linux 及其他操作系统 → macOS、iOS、iPadOS 与 visionOS · **状态：** 活跃 · **类型：** QEMU 前端与虚拟机宿主
@@ -470,7 +488,7 @@ UTM 以原生应用封装 QEMU 与 Apple Virtualization 框架。它支持 30 �
 
 #### Henge
 
-**路线：** Arm64 macOS → A14 / M1 或更新芯片上的 iOS / iPadOS 17+ · **状态：** 实验性 · **类型：** 使用 Arm64-to-Arm64 JIT 的全系统模拟器
+**路线：** Arm64 macOS → A14 / M1 或更新芯片上的 iOS / iPadOS 17+ · **状态：** 活跃 · **类型：** 使用 Arm64-to-Arm64 JIT 的全系统模拟器
 
 Henge 使用自研 JIT、软件 MMU、设备模型和以 Metal 为后端的虚拟 GPU 启动完整 macOS Guest，而非基于 QEMU 或 Virtualization.framework。它从 Apple 下载恢复镜像并直接在设备上安装 macOS，无需 Mac。0.1 版本确认 Sequoia 15.6.1、Safari、Discord 及剪贴板/文件共享在 iPhone 17 Pro 上可用；iPad 支持尚未经过实机测试。它需要侧载、JIT 和约 43 GB 可用存储空间。Apple 账户登录会失败，图形兼容性有限，模拟运行也比真实 Mac 慢；安装器提供的更新 macOS 版本仍未测试。macOS 与启动 ROM 从 Apple 下载，不随 Henge 分发。
 
@@ -483,6 +501,22 @@ Henge 使用自研 JIT、软件 MMU、设备模型和以 Metal 为后端的虚�
 vphone-aio 自动解包、构建并启动预配置的 vphone-cli 环境，其中包含已越狱并安装 bootstrap 的 iOS 26.1 Guest，随后提供 SSH 与 VNC 连接。底层 vphone-cli 使用 Apple 的 Virtualization.framework 与 PCC 研究虚拟机；这是全系统研究路线，不保证任意 IPA 都能运行。随附配置需要 Xcode 及命令行依赖，要求关闭 SIP 与 AMFI 保护，并建议预留超过 128 GB 空间。作者建议使用当前的 vphone-cli 以获得更新与支持。本条目记录工具路线，使用随附系统镜像前应确认相应权利。
 
 [源码](https://github.com/34306/vphone-aio) · [上游 vphone-cli](https://github.com/Lakr233/vphone-cli)
+
+#### ps5-linux
+
+**路线：** Linux → 固件 3.00–13.60 的 PlayStation 5 Phat、Slim 与 Pro · **状态：** 活跃 · **类型：** Hypervisor 漏洞与 Linux 引导器
+
+ps5-linux 利用已修补的 hypervisor 漏洞，在 PS5 上启动自定义 Linux 镜像，把主机变成拥有八核十六线程并可访问 GPU 的 Linux PC。它支持 USB 与 M.2 安装，可运行 Steam 游戏与模拟器。它需要特定固件的已破解主机，不能降级，并会牺牲 PSN 访问。项目负责人在 2026 年离开了该社区，因此长期支持存在不确定性。
+
+[源码](https://github.com/ps5-linux/ps5-linux-loader)
+
+#### SteamOSforAlioth
+
+**路线：** SteamOS（ARM64）→ Redmi K40 / POCO F3（alioth，Snapdragon 870），替换 Android · **状态：** 实验性 · **类型：** 设备移植
+
+SteamOSforAlioth 在 2021 年的 Redmi K40 / POCO F3 上启动 Valve 的 ARM64 SteamOS，使用 Linux 7.2.8 主线内核、Mesa Turnip 驱动的 Adreno 650，并通过 FEX 与 Proton 11 ARM64 运行 x86 游戏。Game Mode、触摸、扬声器、Wi-Fi 与蓝牙、控制器、电池、充电与 USB-C 主机模式可用；麦克风、摄像头、NFC、FM 与红外不可用，Android 双启动不在范围内。安装会清空 userdata 分区并导致 Android 无法启动。项目不提供预构建镜像，必须使用自己手机的固件构建。它是单设备的个人移植，而非受支持的发行版。
+
+[源码](https://github.com/ShouChenICU/SteamOSforAlioth)
 
 #### VirtualBox
 
@@ -508,22 +542,6 @@ VMware Fusion Pro 在 Apple silicon 上运行 Arm Guest，在 Intel Mac 上运�
 
 [官网](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) · [Apple silicon 说明](https://knowledge.broadcom.com/external/article/315602)
 
-#### Lima
-
-**路线：** Linux 虚拟机 → macOS、Linux 与 NetBSD 宿主 · **状态：** 活跃 · **类型：** Linux 虚拟机管理器
-
-Lima 启动带自动文件共享与端口转发的 Linux 虚拟机，理念类似 macOS 上的 WSL2。它支持 containerd、Docker、Podman 与 Kubernetes，底层使用 QEMU 或 Apple Virtualization 框架。它只支持 Linux Guest，且以命令行为主，因此不是运行 Windows 或 macOS Guest 的路线。
-
-[源码](https://github.com/lima-vm/lima) · [官网](https://lima-vm.io/)
-
-#### ps5-linux
-
-**路线：** Linux → 固件 3.00–13.60 的 PlayStation 5 Phat、Slim 与 Pro · **状态：** 实验性 · **类型：** Hypervisor 漏洞与 Linux 引导器
-
-ps5-linux 利用已修补的 hypervisor 漏洞，在 PS5 上启动自定义 Linux 镜像，把主机变成拥有八核十六线程并可访问 GPU 的 Linux PC。它支持 USB 与 M.2 安装，可运行 Steam 游戏与模拟器。它需要特定固件的已破解主机，不能降级，并会牺牲 PSN 访问。项目负责人在 2026 年离开了该社区，因此长期支持存在不确定性。
-
-[源码](https://github.com/ps5-linux/ps5-linux-loader)
-
 #### SteamOS
 
 **路线：** SteamOS 作为 Windows/Linux 游戏与模拟器宿主；SteamOS 作为 x86 虚拟机 Guest · **状态：** 活跃 · **类型：** Linux 游戏操作系统
@@ -532,23 +550,15 @@ SteamOS 3 是 Valve 面向 Steam Deck、Steam Machine 以及 AMD 掌机与台式
 
 [官网](https://store.steampowered.com/steamos/) · [安装 FAQ](https://help.steampowered.com/en/faqs/view/65B4-2AA3-5F37-4227) · [SteamOS 3.9 说明](https://steamcommunity.com/games/1675200/announcements/detail/687519694976975288)
 
-#### steamac
-
-**路线：** ARM64 SteamOS 与 Windows/Linux x86 游戏 → Apple silicon 上的 macOS 15+ · **状态：** 活跃 · **类型：** GPU 加速 SteamOS 虚拟机
-
-steamac（以 FX Steam Launcher 发布）通过 libkrun/Hypervisor.framework 虚拟机启动 Valve 的 ARM64 Steam Frame 镜像。Windows 游戏使用 Proton + FEX，Linux x86 游戏使用 FEX；GPU 加速经 Venus 与 virglrenderer，再由 MoltenVK 或 KosmicKrisp（macOS 26+）转换到 Metal。它支持 Steam 游戏模式、KDE 桌面、手柄与 CoreAudio 音频。它需要 Apple silicon 与约 150 GB 可用空间；DirectX 12 支持有限，首次着色器编译可能造成长时间卡顿，拒绝虚拟机的反作弊系统无法使用。应用在用户接受许可后从 Valve 下载 SteamOS；项目与 Valve 无隶属关系。
-
-[源码](https://github.com/fxgl/steamac) · [官网](https://fxgl.github.io/steamac/)
-
-#### SteamOSforAlioth
-
-**路线：** SteamOS（ARM64）→ Redmi K40 / POCO F3（alioth，Snapdragon 870），替换 Android · **状态：** 实验性 · **类型：** 设备移植
-
-SteamOSforAlioth 在 2021 年的 Redmi K40 / POCO F3 上启动 Valve 的 ARM64 SteamOS，使用 Linux 7.2.8 主线内核、Mesa Turnip 驱动的 Adreno 650，并通过 FEX 与 Proton 11 ARM64 运行 x86 游戏。Game Mode、触摸、扬声器、Wi-Fi 与蓝牙、控制器、电池、充电与 USB-C 主机模式可用；麦克风、摄像头、NFC、FM 与红外不可用，Android 双启动不在范围内。安装会清空 userdata 分区并导致 Android 无法启动。项目不提供预构建镜像，必须使用自己手机的固件构建。它是单设备的个人移植，而非受支持的发行版。
-
-[源码](https://github.com/ShouChenICU/SteamOSforAlioth)
-
 ### 浏览器与 WebAssembly
+
+#### Wasmtime
+
+**路线：** WebAssembly 模块 → Windows、Linux 与 macOS；可嵌入应用 · **状态：** 成熟 · **类型：** WebAssembly 运行时
+
+Wasmtime 是 Bytecode Alliance 提供的高速、安全、符合标准的 WebAssembly 运行时。它支持 WASI，可在浏览器之外运行 Wasm 工作负载，或嵌入宿主应用。它运行的是 WebAssembly，而不是直接运行 x86 或操作系统二进制；你需要一个编译到 Wasm 的 Guest，或像 v86 这样编译到 Wasm 的运行时。
+
+[源码](https://github.com/bytecodealliance/wasmtime) · [官网](https://wasmtime.dev/)
 
 #### v86
 
@@ -557,6 +567,22 @@ SteamOSforAlioth 在 2021 年的 Redmi K40 / POCO F3 上启动 Valve 的 ARM64 S
 v86 在浏览器中模拟兼容 x86 的 CPU 与 PC 硬件。它可以启动 32 位 Linux 发行版、DOS、Windows 1.01 到 2000、Android-x86 及其他 x86 系统。它是完整的 PC 模拟器，而不是 Linux ABI 层。它不支持 64 位内核，性能一般，也没有 GPU 直通。
 
 [源码](https://github.com/copy/v86) · [演示](https://copy.sh/v86/)
+
+#### wasmdroid
+
+**路线：** Android 15、16、17 与 arm64 APK → Web 浏览器 · **状态：** 活跃 · **类型：** WebAssembly Linux 内核与 arm64 即时翻译
+
+wasmdroid 在本地浏览器标签页启动 LineageOS，可直接导入 APK。unkernel 将 Linux 内核编译为 WebAssembly，并将 arm64 用户态代码即时翻译为 WebAssembly；OpenGL ES 通过 virgl 转到 WebGL 2。首次启动前需下载约 400 MB，来宾系统使用约 2 GB 内存（不含浏览器开销）。仅支持 arm64 应用，项目目前不支持 iPhone 或 iPad。
+
+[源码](https://github.com/Aditya1404Sal/wasmdroid) · [官网](https://wasmdroid.dev/)
+
+#### wxa-runner
+
+**历史路线：** 微信小程序项目与编译产物 → Chrome · **状态：** 已下线 · **类型：** 使用微信官方基础库的浏览器运行时
+
+wxa-runner 曾在 Chrome 中运行微信小程序。维护者于 2026 年 11 月停止提供代码、文档和 npm 包。此条目仅作历史记录。
+
+[维护者下线公告](https://github.com/open-wxa/wxa-runner/blob/main/README.md)
 
 #### CheerpX
 
@@ -574,39 +600,7 @@ JSLinux 是 Fabrice Bellard 的浏览器内模拟系统合集。它包括支持 
 
 [官网](https://bellard.org/jslinux/)
 
-#### wasmdroid
-
-**路线：** Android 15、16、17 与 arm64 APK → Web 浏览器 · **状态：** 实验性 · **类型：** WebAssembly Linux 内核与 arm64 即时翻译
-
-wasmdroid 在本地浏览器标签页启动 LineageOS，可直接导入 APK。unkernel 将 Linux 内核编译为 WebAssembly，并将 arm64 用户态代码即时翻译为 WebAssembly；OpenGL ES 通过 virgl 转到 WebGL 2。首次启动前需下载约 400 MB，来宾系统使用约 2 GB 内存（不含浏览器开销）。仅支持 arm64 应用，项目目前不支持 iPhone 或 iPad。
-
-[源码](https://github.com/Aditya1404Sal/wasmdroid) · [官网](https://wasmdroid.dev/)
-
-#### wxa-runner
-
-**历史路线：** 微信小程序项目与编译产物 → Chrome · **状态：** 已下线 · **类型：** 使用微信官方基础库的浏览器运行时
-
-wxa-runner 曾在 Chrome 中运行微信小程序。维护者于 2026 年 11 月停止提供代码、文档和 npm 包。此条目仅作历史记录。
-
-[维护者下线公告](https://github.com/open-wxa/wxa-runner/blob/main/README.md)
-
-#### Wasmtime
-
-**路线：** WebAssembly 模块 → Windows、Linux 与 macOS；可嵌入应用 · **状态：** 成熟 · **类型：** WebAssembly 运行时
-
-Wasmtime 是 Bytecode Alliance 提供的高速、安全、符合标准的 WebAssembly 运行时。它支持 WASI，可在浏览器之外运行 Wasm 工作负载，或嵌入宿主应用。它运行的是 WebAssembly，而不是直接运行 x86 或操作系统二进制；你需要一个编译到 Wasm 的 Guest，或像 v86 这样编译到 Wasm 的运行时。
-
-[源码](https://github.com/bytecodealliance/wasmtime) · [官网](https://wasmtime.dev/)
-
 ### 游戏主机与电脑模拟器
-
-#### Dolphin
-
-**路线：** GameCube 与 Wii → Windows、Linux、macOS 与较新 Android · **状态：** 成熟 · **类型：** 主机模拟器
-
-Dolphin 模拟 GameCube 与 Wii，带有 x86-64 与 Arm64 JIT 重编译器，支持 Direct3D 11/12、OpenGL、Vulkan 与 Metal 后端。它是最成熟的主机模拟器之一，并提供更高分辨率、宽屏等增强。Android 性能高度依赖 GPU 驱动；没有官方 iOS 构建。
-
-[源码](https://github.com/dolphin-emu/dolphin) · [官网](https://dolphin-emu.org/)
 
 #### DuckStation
 
@@ -624,13 +618,21 @@ PCSX2 已有 20 多年开发历史，能以全速运行大多数 PS2 游戏，�
 
 [源码](https://github.com/PCSX2/pcsx2) · [官网](https://pcsx2.net/) · [兼容性](https://pcsx2.net/compat/)
 
-#### NetherSX2-classic
+#### PPSSPP
 
-**路线：** PlayStation 2 → Arm Android · **状态：** 活跃 · **类型：** Android 模拟器构建
+**路线：** PlayStation Portable → Windows、macOS、Linux、Android 与 iOS · **状态：** 成熟 · **类型：** 主机模拟器
 
-NetherSX2-classic 是 AetherSX2（本身基于 PCSX2）面向 Android 的社区延续。它修复 RetroAchievements 通知、更新游戏数据库与控制器支持、加入宽屏补丁，并重新签名 APK 以防 Play Store 更新覆盖。它需要 PS2 BIOS 与游戏转储。它属于补丁构建而非上游模拟器，兼容性取决于设备 GPU 与驱动。
+PPSSPP 是高级 PSP 模拟器，不需要 BIOS。它支持 Vulkan、OpenGL 与 Direct3D 11，并有官方 Arm64 Windows 构建。大多数作品兼容性良好，项目维护社区兼容性数据库。iOS 构建受 JIT 与 App Store 规则限制。
 
-[源码](https://github.com/Trixarian/NetherSX2-classic)
+[源码](https://github.com/hrydgard/ppsspp) · [官网](https://www.ppsspp.org/) · [兼容性](https://report.ppsspp.org/games)
+
+#### RetroArch
+
+**路线：** 多种经典主机与电脑 → Windows、Linux、macOS、Android、iOS、Switch、PS5 自制系统等 · **状态：** 成熟 · **类型：** libretro 前端
+
+RetroArch 是 libretro API 的主要前端，拥有 NES、SNES、GB/GBC/GBA、DS、N64、PlayStation、PS2、PSP、街机、DOS 等核心。它提供着色器、联机、倒带与统一的控制器界面。核心质量参差不齐，部分核心需要 BIOS/固件，iOS App Store 版本受 JIT 规则限制。PS5 移植是 alpha 自制项目。
+
+[源码](https://github.com/libretro/RetroArch) · [官网](https://www.retroarch.com/) · [核心](https://docs.libretro.com/)
 
 #### RPCS3
 
@@ -640,6 +642,14 @@ RPCS3 是领先的开源 PS3 模拟器，带有 PPU 与 SPU 重编译器以及 V
 
 [源码](https://github.com/RPCS3/rpcs3) · [官网](https://rpcs3.net/)
 
+#### Dolphin
+
+**路线：** GameCube 与 Wii → Windows、Linux、macOS 与较新 Android · **状态：** 成熟 · **类型：** 主机模拟器
+
+Dolphin 模拟 GameCube 与 Wii，带有 x86-64 与 Arm64 JIT 重编译器，支持 Direct3D 11/12、OpenGL、Vulkan 与 Metal 后端。它是最成熟的主机模拟器之一，并提供更高分辨率、宽屏等增强。Android 性能高度依赖 GPU 驱动；没有官方 iOS 构建。
+
+[源码](https://github.com/dolphin-emu/dolphin) · [官网](https://dolphin-emu.org/)
+
 #### shadPS4
 
 **路线：** PlayStation 4 → Windows、Linux 与 Apple silicon macOS · **状态：** 活跃 · **类型：** 主机模拟器
@@ -648,69 +658,13 @@ shadPS4 是一个用 C++ 编写的早期 PS4 模拟器。它执行 PS4 的 x86-6
 
 [源码](https://github.com/shadps4-emu/shadPS4) · [兼容性](https://github.com/shadps4-compatibility/shadps4-game-compatibility)
 
-#### KytyPS5
+#### Cemu
 
-**路线：** PlayStation 5 → Windows 与 Linux；macOS 通过 Rosetta 2 与 MoltenVK 实验性支持 · **状态：** 实验性 · **类型：** PS5 翻译层
+**路线：** Wii U → Windows、Linux 与 macOS（实验性） · **状态：** 活跃 · **类型：** 主机模拟器
 
-KytyPS5 是免费开源的 PS5 翻译层，源自 Kyty。它执行原生 PS5 代码并以 Vulkan 1.3 为目标，主要平台是 Windows 与 Linux。部分 2D 与 Unreal/Unity 作品可以进入菜单或游戏，但大多数作品运行不佳。macOS 构建为 x86-64，在 Apple silicon 上通过 Rosetta 2 运行。
+Cemu 模拟 Wii U，支持 Vulkan 与 OpenGL 渲染。原生 macOS 构建仍是实验性的，已知在 Apple silicon 上因 MoltenVK 与 Rosetta 存在性能问题。它需要合法转储的游戏文件与密钥，在线功能不是优先事项。
 
-[源码](https://github.com/KytyPS5/KytyPS5) · [官网](https://kytyps5.github.io/)
-
-#### SharpEmu
-
-**路线：** PlayStation 5 → Windows、Linux 与 macOS（x86-64，Apple silicon 上经 Rosetta 2） · **状态：** 实验性 · **类型：** PS5 模拟器
-
-SharpEmu 是一个用 C# 从零编写的实验性 PS5 模拟器。它可以加载 `eboot.bin`、执行原生 CPU 指令并部分处理 GPU 工作，Windows/Linux 使用 Vulkan，macOS 使用 MoltenVK。兼容性有限，项目重点在准确性与基础设施，而不是完成度高的游戏体验。
-
-[源码](https://github.com/sharpemu/sharpemu) · [兼容性](https://sharpemu.app/compatibility/)
-
-#### Vita3K
-
-**路线：** PlayStation Vita → Windows、Linux、macOS 与 Android · **状态：** 实验性 · **类型：** 主机模拟器
-
-Vita3K 是实验性 PS Vita 模拟器，可运行大多数自制程序与许多商业游戏。它支持 Windows、Linux、macOS 与 Android，并维护自制与商业兼容性列表。它需要 Vita 固件与合法获取的游戏转储。性能与兼容性因作品和 GPU 差异很大。
-
-[源码](https://github.com/Vita3K/Vita3K) · [官网](https://vita3k.org/)
-
-#### xemu
-
-**路线：** 初代 Xbox → Windows、Linux 与 macOS · **状态：** 活跃 · **类型：** 主机模拟器
-
-xemu 模拟初代 Xbox，包括其 NVIDIA GPU 与 Pentium III CPU。它需要 Xbox BIOS/MCPX 启动 ROM 与游戏转储，支持 Vulkan 与 OpenGL 渲染。它不能运行 Xbox 360 软件；后者应使用 Xenia 或基于 XenonRecomp 的移植。
-
-[源码](https://github.com/xemu-project/xemu) · [官网](https://xemu.app/)
-
-#### Xenia
-
-**路线：** Xbox 360 → Windows 与 Linux · **状态：** 实验性 · **类型：** 主机模拟器
-
-Xenia 是实验性 Xbox 360 模拟器，提供 Windows 与 Linux 构建。它可以运行不少零售游戏，并维护公开兼容性列表，但兼容性与性能差异很大。它需要合法获取的游戏转储，部分场景需要 Xbox 360 系统文件。它不能运行初代 Xbox 游戏；后者应使用 xemu。
-
-[源码](https://github.com/xenia-project/xenia) · [官网](https://xenia.jp/)
-
-#### PPSSPP
-
-**路线：** PlayStation Portable → Windows、macOS、Linux、Android 与 iOS · **状态：** 成熟 · **类型：** 主机模拟器
-
-PPSSPP 是高级 PSP 模拟器，不需要 BIOS。它支持 Vulkan、OpenGL 与 Direct3D 11，并有官方 Arm64 Windows 构建。大多数作品兼容性良好，项目维护社区兼容性数据库。iOS 构建受 JIT 与 App Store 规则限制。
-
-[源码](https://github.com/hrydgard/ppsspp) · [官网](https://www.ppsspp.org/) · [兼容性](https://report.ppsspp.org/games)
-
-#### Flycast
-
-**路线：** Sega Dreamcast、Naomi、Naomi 2 与 Atomiswave → Windows、Linux、macOS、Android、Switch 与 Xbox · **状态：** 活跃 · **类型：** 主机模拟器
-
-Flycast 是源自 reicast 的多平台 Dreamcast 与街机模拟器，支持 Dreamcast、Naomi、Naomi 2 与 Atomiswave，并按平台提供 Vulkan、OpenGL 或 Direct3D 后端。它可在 Windows、Linux、macOS、Android、Switch 与 Xbox 上运行。它需要游戏转储，部分街机作品还需要 BIOS 文件。
-
-[源码](https://github.com/flyinghead/flycast) · [构建](https://flyinghead.github.io/flycast-builds/)
-
-#### melonDS
-
-**路线：** Nintendo DS → Windows、Linux、macOS 与 Android · **状态：** 活跃 · **类型：** 主机模拟器
-
-melonDS 模拟 Nintendo DS 与 DSi，带有 OpenGL 渲染器，支持直接启动游戏或固件启动。固件启动需要从原版 DS 或 DS Lite 转储的 BIOS/固件；DSi 与 3DS 固件转储只适合直接启动。部分 DSi 特性与 Wi-Fi 行为仍不完整。
-
-[源码](https://github.com/melonDS-emu/melonDS) · [官网](https://melonds.kuribo64.net/)
+[源码](https://github.com/cemu-project/Cemu) · [官网](https://cemu.info/)
 
 #### Azahar
 
@@ -728,6 +682,38 @@ mGBA 是精确的 GBA 模拟器，也支持 GB 与 GBC 游戏。它提供联机�
 
 [源码](https://github.com/mgba-emu/mgba) · [官网](https://mgba.io/) · [下载](https://mgba.io/downloads.html)
 
+#### SharpEmu
+
+**路线：** PlayStation 5 → Windows、Linux 与 macOS（x86-64，Apple silicon 上经 Rosetta 2） · **状态：** 活跃 · **类型：** PS5 模拟器
+
+SharpEmu 是一个用 C# 从零编写的实验性 PS5 模拟器。它可以加载 `eboot.bin`、执行原生 CPU 指令并部分处理 GPU 工作，Windows/Linux 使用 Vulkan，macOS 使用 MoltenVK。兼容性有限，项目重点在准确性与基础设施，而不是完成度高的游戏体验。
+
+[源码](https://github.com/sharpemu/sharpemu) · [兼容性](https://sharpemu.app/compatibility/)
+
+#### Vita3K
+
+**路线：** PlayStation Vita → Windows、Linux、macOS 与 Android · **状态：** 活跃 · **类型：** 主机模拟器
+
+Vita3K 是实验性 PS Vita 模拟器，可运行大多数自制程序与许多商业游戏。它支持 Windows、Linux、macOS 与 Android，并维护自制与商业兼容性列表。它需要 Vita 固件与合法获取的游戏转储。性能与兼容性因作品和 GPU 差异很大。
+
+[源码](https://github.com/Vita3K/Vita3K) · [官网](https://vita3k.org/)
+
+#### KytyPS5
+
+**路线：** PlayStation 5 → Windows 与 Linux；macOS 通过 Rosetta 2 与 MoltenVK 实验性支持 · **状态：** 活跃 · **类型：** PS5 翻译层
+
+KytyPS5 是免费开源的 PS5 翻译层，源自 Kyty。它执行原生 PS5 代码并以 Vulkan 1.3 为目标，主要平台是 Windows 与 Linux。部分 2D 与 Unreal/Unity 作品可以进入菜单或游戏，但大多数作品运行不佳。macOS 构建为 x86-64，在 Apple silicon 上通过 Rosetta 2 运行。
+
+[源码](https://github.com/KytyPS5/KytyPS5) · [官网](https://kytyps5.github.io/)
+
+#### xemu
+
+**路线：** 初代 Xbox → Windows、Linux 与 macOS · **状态：** 活跃 · **类型：** 主机模拟器
+
+xemu 模拟初代 Xbox，包括其 NVIDIA GPU 与 Pentium III CPU。它需要 Xbox BIOS/MCPX 启动 ROM 与游戏转储，支持 Vulkan 与 OpenGL 渲染。它不能运行 Xbox 360 软件；后者应使用 Xenia 或基于 XenonRecomp 的移植。
+
+[源码](https://github.com/xemu-project/xemu) · [官网](https://xemu.app/)
+
 #### DOSBox-X
 
 **路线：** DOS、Windows 3.x/9x/ME 与 NEC PC-98 软件 → Windows、Linux 与 macOS · **状态：** 活跃 · **类型：** PC 模拟器
@@ -736,21 +722,21 @@ DOSBox-X 是 DOSBox 的分支，侧重精确模拟与可配置性。它运行 DO
 
 [源码](https://github.com/joncampbell123/dosbox-x) · [官网](https://dosbox-x.com/)
 
-#### Cemu
+#### melonDS
 
-**路线：** Wii U → Windows、Linux 与 macOS（实验性） · **状态：** 活跃 · **类型：** 主机模拟器
+**路线：** Nintendo DS → Windows、Linux、macOS 与 Android · **状态：** 活跃 · **类型：** 主机模拟器
 
-Cemu 模拟 Wii U，支持 Vulkan 与 OpenGL 渲染。原生 macOS 构建仍是实验性的，已知在 Apple silicon 上因 MoltenVK 与 Rosetta 存在性能问题。它需要合法转储的游戏文件与密钥，在线功能不是优先事项。
+melonDS 模拟 Nintendo DS 与 DSi，带有 OpenGL 渲染器，支持直接启动游戏或固件启动。固件启动需要从原版 DS 或 DS Lite 转储的 BIOS/固件；DSi 与 3DS 固件转储只适合直接启动。部分 DSi 特性与 Wi-Fi 行为仍不完整。
 
-[源码](https://github.com/cemu-project/Cemu) · [官网](https://cemu.info/)
+[源码](https://github.com/melonDS-emu/melonDS) · [官网](https://melonds.kuribo64.net/)
 
-#### RetroArch
+#### Flycast
 
-**路线：** 多种经典主机与电脑 → Windows、Linux、macOS、Android、iOS、Switch、PS5 自制系统等 · **状态：** 成熟 · **类型：** libretro 前端
+**路线：** Sega Dreamcast、Naomi、Naomi 2 与 Atomiswave → Windows、Linux、macOS、Android、Switch 与 Xbox · **状态：** 活跃 · **类型：** 主机模拟器
 
-RetroArch 是 libretro API 的主要前端，拥有 NES、SNES、GB/GBC/GBA、DS、N64、PlayStation、PS2、PSP、街机、DOS 等核心。它提供着色器、联机、倒带与统一的控制器界面。核心质量参差不齐，部分核心需要 BIOS/固件，iOS App Store 版本受 JIT 规则限制。PS5 移植是 alpha 自制项目。
+Flycast 是源自 reicast 的多平台 Dreamcast 与街机模拟器，支持 Dreamcast、Naomi、Naomi 2 与 Atomiswave，并按平台提供 Vulkan、OpenGL 或 Direct3D 后端。它可在 Windows、Linux、macOS、Android、Switch 与 Xbox 上运行。它需要游戏转储，部分街机作品还需要 BIOS 文件。
 
-[源码](https://github.com/libretro/RetroArch) · [官网](https://www.retroarch.com/) · [核心](https://docs.libretro.com/)
+[源码](https://github.com/flyinghead/flycast) · [构建](https://flyinghead.github.io/flycast-builds/)
 
 #### Delta
 
@@ -759,6 +745,30 @@ RetroArch 是 libretro API 的主要前端，拥有 NES、SNES、GB/GBC/GBA、DS
 Delta 是面向未越狱 iOS/iPadOS 的多系统模拟器，提供原生界面、控制器支持、即时存档、金手指、快进与 Delta Sync。它集成成熟核心：Nestopia、Snes9x、mupen64plus、Gambatte、visualboyadvance-m、melonDS 与 Genesis Plus GX（Genesis 支持为 beta）。它通过 AltStore 与部分地区的 App Store 分发。它需要你自己的游戏转储。
 
 [源码](https://github.com/rileytestut/Delta) · [官网](https://deltaemulator.com/) · [App Store](https://apps.apple.com/us/app/delta-game-emulator/id1048524688)
+
+#### PS5 RetroArch
+
+**路线：** GBA、DS、PS1、PS2、PSP 及其他经典系统 → 已破解 PlayStation 5 · **状态：** 活跃 · **类型：** 原生 RetroArch 自制应用
+
+PS5 RetroArch 是面向已破解 PS5 的原生 RetroArch 自制应用，带原生 Vulkan 渲染、十五个发布核心与本地 WebUI。核心列表包括用于 Game Boy/GBC/GBA 的 mGBA 与用于 PlayStation 2 的 LRPS2。它是 alpha 版本，需要破解及自己的内容/BIOS/固件，不能运行 PS5 游戏。
+
+[源码](https://github.com/mihawk-99/PS5_RetroArch) · [镜像](https://github.com/SocialMDev/ps5_retroarch)
+
+#### Xenia
+
+**路线：** Xbox 360 → Windows 与 Linux · **状态：** 实验性 · **类型：** 主机模拟器
+
+Xenia 是实验性 Xbox 360 模拟器，提供 Windows 与 Linux 构建。它可以运行不少零售游戏，并维护公开兼容性列表，但兼容性与性能差异很大。它需要合法获取的游戏转储，部分场景需要 Xbox 360 系统文件。它不能运行初代 Xbox 游戏；后者应使用 xemu。
+
+[源码](https://github.com/xenia-project/xenia) · [官网](https://xenia.jp/)
+
+#### NetherSX2-classic
+
+**路线：** PlayStation 2 → Arm Android · **状态：** 活跃 · **类型：** Android 模拟器构建
+
+NetherSX2-classic 是 AetherSX2（本身基于 PCSX2）面向 Android 的社区延续。它修复 RetroAchievements 通知、更新游戏数据库与控制器支持、加入宽屏补丁，并重新签名 APK 以防 Play Store 更新覆盖。它需要 PS2 BIOS 与游戏转储。它属于补丁构建而非上游模拟器，兼容性取决于设备 GPU 与驱动。
+
+[源码](https://github.com/Trixarian/NetherSX2-classic)
 
 #### Ryujinx
 
@@ -784,14 +794,6 @@ ProsperoEden 是 Eden 的非官方 PS5 移植，以原生 PS5 自制应用形式
 
 [源码](https://github.com/Swordpdf/ProsperoEden)
 
-#### PS5 RetroArch
-
-**路线：** GBA、DS、PS1、PS2、PSP 及其他经典系统 → 已破解 PlayStation 5 · **状态：** 实验性 · **类型：** 原生 RetroArch 自制应用
-
-PS5 RetroArch 是面向已破解 PS5 的原生 RetroArch 自制应用，带原生 Vulkan 渲染、十五个发布核心与本地 WebUI。核心列表包括用于 Game Boy/GBC/GBA 的 mGBA 与用于 PlayStation 2 的 LRPS2。它是 alpha 版本，需要破解及自己的内容/BIOS/固件，不能运行 PS5 游戏。
-
-[源码](https://github.com/mihawk-99/PS5_RetroArch) · [镜像](https://github.com/SocialMDev/ps5_retroarch)
-
 #### Lakka
 
 **路线：** RetroArch/Linux → Nintendo Switch 1（Switchroot L4T Lakka beta）、PC 与单板计算机 · **状态：** 活跃 · **类型：** 基于 RetroArch 的 Linux 发行版
@@ -802,14 +804,6 @@ Lakka 是围绕 RetroArch 构建的轻量 LibreELEC 发行版。在 Switch 1 上
 
 ### 游戏引擎重实现
 
-#### ScummVM
-
-**路线：** 经典冒险游戏与受支持的引擎 → Windows、macOS、Linux、Android、iOS 与主机 · **状态：** 成熟 · **类型：** 游戏引擎重实现
-
-ScummVM 重实现了数百款冒险游戏的引擎，包括 SCUMM、Sierra 及其他经典引擎，并运行原始游戏数据。它不是模拟器，也不包含游戏。兼容性按作品跟踪，只有受支持的游戏才能运行。
-
-[源码](https://github.com/scummvm/scummvm) · [官网](https://www.scummvm.org/) · [兼容性](https://www.scummvm.org/compatibility/)
-
 #### OpenMW
 
 **路线：** The Elder Scrolls III: Morrowind → Windows、macOS 与 Linux · **状态：** 成熟 · **类型：** 游戏引擎重实现
@@ -818,31 +812,71 @@ OpenMW 是 Morrowind 引擎的开源重实现。它加载原版游戏数据，�
 
 [源码](https://github.com/OpenMW/openmw) · [官网](https://openmw.org/)
 
+#### ScummVM
+
+**路线：** 经典冒险游戏与受支持的引擎 → Windows、macOS、Linux、Android、iOS 与主机 · **状态：** 成熟 · **类型：** 游戏引擎重实现
+
+ScummVM 重实现了数百款冒险游戏的引擎，包括 SCUMM、Sierra 及其他经典引擎，并运行原始游戏数据。它不是模拟器，也不包含游戏。兼容性按作品跟踪，只有受支持的游戏才能运行。
+
+[源码](https://github.com/scummvm/scummvm) · [官网](https://www.scummvm.org/) · [兼容性](https://www.scummvm.org/compatibility/)
+
 ### 静态重编译与原生移植
+
+#### nxnative
+
+**路线：** Nintendo Switch 1 游戏 → iPhone 与 iPad（原生执行，不是模拟） · **状态：** 活跃 · **类型：** 原生移植工具链
+
+nxnative 重写 Switch NSO 二进制、替代 Horizon OS，并将 NVN 图形翻译为 Metal，从 NSP 文件夹与 `prod.keys` 生成可侧载的 IPA。它需要 iOS/iPadOS 26 或更高，以及 A17 Pro 或 M1 及更新设备，因为游戏使用 BC 压缩纹理。仅支持少量作品，且不包含任何游戏数据。
+
+[源码](https://github.com/seedds/nxnative)
+
+#### NX2Apple
+
+**路线：** Nintendo Switch 1 游戏 → 在 macOS 上构建的原生 iPhone/iPad 应用 · **状态：** 活跃 · **类型：** 原生移植构建器（nxnative 分支）
+
+NX2Apple 是 nxnative 的 macOS GUI 分支：解包游戏转储、为 Apple silicon 重写游戏代码、把 NVN 着色器翻译为 Metal，并打包成 iOS 可安装的精简 IPA 与分片 RomFS 归档。它附带 48 个游戏配置及各自所需的更新版本；其中 3 个已在此分支端到端验证，另有约 20 个在上游报告可在 iPhone 上运行。它需要 Apple silicon Mac、Xcode，以及你自己的游戏文件、密钥与固件。它不是模拟器。
+
+[源码](https://github.com/LNPANDY/NX2Apple)
+
+#### MacNativeGames
+
+**路线：** The Legend of Zelda: Breath of the Wild、Tears of the Kingdom 与 Super Mario Odyssey（Switch）→ Apple silicon Mac 原生应用；Breath of the Wild 1.6 与 Tears of the Kingdom 还可 → iPhone/iPad · **状态：** 活跃 · **类型：** 原生移植构建器
+
+MacNativeGames 使用你自己的 Switch 游戏文件、密钥与固件构建原生应用。游戏的 ARM64 代码直接在 Apple silicon 上运行，Switch 系统服务由宿主响应，NVN 图形重建为 Metal。它支持 Breath of the Wild 1.6.0/1.9.0、Tears of the Kingdom 1.0.0/1.2.1/1.4.3，以及早期的 Super Mario Odyssey 移植。Mac 构建需要 macOS 26 或更高版本；Breath of the Wild 1.6 与 Tears of the Kingdom 的 iPhone/iPad 构建需要 iOS/iPadOS 26、iPhone 14 或更新设备，并生成未签名 IPA。它不是模拟器，也不包含游戏数据。
+
+[源码](https://github.com/ly05010419/MacNativeGames)
+
+#### SavageWindRecomp
+
+**路线：** The Legend of Zelda: Breath of the Wild（Switch 1.8.2）→ Windows 与 Linux 原生应用 · **状态：** 活跃 · **类型：** 静态重编译移植
+
+Savage Wind Recomp 是 Breath of the Wild（Switch 1.8.2）的进行中静态重编译项目，目标平台为 Windows/Linux 原生应用。它在本地从你自行提取的 ExeFS 与 RomFS 重编译游戏的 AArch64 代码，将 NVN 图形翻译为 Vulkan，并加入 60/120 fps、最高 4K 内部分辨率、FSR 1、键鼠与控制器等 PC 选项。目前开局与初始台地可玩，游戏其余部分尚未测试。它需要 Windows 10+（支持 AVX2）或 Linux x86-64、Vulkan 1.3、约 35 GB 可用空间，以及你自己的 1.8.2 游戏文件。项目声明其几乎全部代码、工具、逆向工程与文档均在人类指导、测试与审查下由 AI 编写；请将其视为 alpha 版本。
+
+[源码](https://github.com/Revivedx/SavageWindRecomp)
+
+#### S2Arm
+
+**路线：** Nintendo Switch 1 游戏（AArch64）→ Apple silicon Mac 与 iPhone/iPad 原生应用；Switch 2《时之笛》→ iPhone · **状态：** 活跃 · **类型：** 原生移植构建器与运行时
+
+S2Arm 在构建时将游戏代码重写为 ARM64，把图形直接翻译为 Metal，并提供原生系统服务，多个游戏共用一个应用。它面向 macOS 15+ 的 Apple silicon Mac，以及搭载 A14/M1 或更新芯片、运行 iOS/iPadOS 18+ 的 iPhone/iPad。Mac 启动器可本地构建并运行游戏；Windows 启动器用于构建 iPhone/iPad 游戏，但上游尚未端到端验证 Windows 到设备的签名安装流程。Android 与 HarmonyOS 已公布计划，但尚不可用。你需要自己合法获取的游戏文件与密钥；在 Mac 上构建 iOS 版本还需要 Xcode 与签名。它不支持 32 位游戏或需要 36 位地址空间的游戏，部分作品仍可能无法构建或启动。上游还报告 Switch 2 版《时之笛》在 iPhone 17 Pro Max 上运行；这只是特定游戏和设备的验证，不代表普遍支持 Switch 2 游戏。
+
+[源码](https://github.com/jhaizhou-ops/S2Arm) · [发行版](https://github.com/jhaizhou-ops/S2Arm/releases) · [验证依据](https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/validation/EVIDENCE.md)
+
+#### UnleashedRecomp
+
+**路线：** Sonic Unleashed（Xbox 360） → Windows 与 Linux · **状态：** 活跃 · **类型：** 静态重编译移植
+
+Unleashed Recompiled 是 Xbox 360 版 Sonic Unleashed 的非官方 PC 移植，使用 XenonRecomp 与 XenosRecomp 构建。它增加了高帧率、超宽屏、性能改进与 Mod。它需要美版或欧版游戏文件；日版不受支持，且 CPU 必须支持 AVX。
+
+[源码](https://github.com/hedge-dev/UnleashedRecomp)
 
 #### OPPO Pad Mini macOS
 
-**路线：** ARM64e macOS 27.3 → OPPO Pad Mini（OPD2515，骁龙 8 Gen 5） · **状态：** 实验性 · **类型：** 裸机系统移植
+**路线：** ARM64e macOS 27.3 → OPPO Pad Mini（OPD2515，骁龙 8 Gen 5） · **状态：** 活跃 · **类型：** 裸机系统移植
 
 项目用 UniXNU 引导和机型专用驱动在平板上直接启动 macOS，可与 Android 双启动。作者在真机展示了高刷新率 OLED、触控和手写笔。公开验证仅覆盖 OPD2515；部署需要解锁的引导程序与专用分区，项目启动包不包含完整 macOS。
 
 [项目](https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release)
-
-#### mina-recomp
-
-**路线：** 《Mina the Hollower》（macOS ARM64）→ PS Vita · **状态：** 实验性 · **类型：** 静态重编译与图形 API 翻译
-
-将游戏的 ARM64 可执行文件静态重编译为 C，用 vitaGL 把 Metal 调用映射到 OpenGL ES。作者展示过 PS Vita 真机运行。仅面向项目指定的 2026 年 10 月 Steam macOS 构建，需自备游戏并自行编译移植版。
-
-[源码](https://github.com/HenryKun55/mina-recomp)
-
-#### Bakugan: Battle Brawlers iOS Recomp
-
-**路线：** 《Bakugan: Battle Brawlers》（PS3）→ iPhone 和 iPad · **状态：** 实验性 · **类型：** PPU/SPU 静态重编译与 Metal 渲染
-
-将该游戏的 PS3 PPU 和 SPU 代码重编译为原生 ARM64，使用 Metal 渲染。实验版要求 iOS 或 iPadOS 17+、自行提取的欧版 PS3 游戏数据（BLES00758），以及具备所需权限的应用签名。仅支持这一款游戏。
-
-[源码](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp) · [v1.0.18 版本](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp/releases/tag/v1.0.18)
 
 #### N64Recomp
 
@@ -868,54 +902,6 @@ XenonRecomp 将 Xbox 360 PowerPC 可执行文件转换为可编译到现代平�
 
 [源码](https://github.com/hedge-dev/XenonRecomp)
 
-#### UnleashedRecomp
-
-**路线：** Sonic Unleashed（Xbox 360） → Windows 与 Linux · **状态：** 活跃 · **类型：** 静态重编译移植
-
-Unleashed Recompiled 是 Xbox 360 版 Sonic Unleashed 的非官方 PC 移植，使用 XenonRecomp 与 XenosRecomp 构建。它增加了高帧率、超宽屏、性能改进与 Mod。它需要美版或欧版游戏文件；日版不受支持，且 CPU 必须支持 AVX。
-
-[源码](https://github.com/hedge-dev/UnleashedRecomp)
-
-#### SavageWindRecomp
-
-**路线：** The Legend of Zelda: Breath of the Wild（Switch 1.8.2）→ Windows 与 Linux 原生应用 · **状态：** 实验性 · **类型：** 静态重编译移植
-
-Savage Wind Recomp 是 Breath of the Wild（Switch 1.8.2）的进行中静态重编译项目，目标平台为 Windows/Linux 原生应用。它在本地从你自行提取的 ExeFS 与 RomFS 重编译游戏的 AArch64 代码，将 NVN 图形翻译为 Vulkan，并加入 60/120 fps、最高 4K 内部分辨率、FSR 1、键鼠与控制器等 PC 选项。目前开局与初始台地可玩，游戏其余部分尚未测试。它需要 Windows 10+（支持 AVX2）或 Linux x86-64、Vulkan 1.3、约 35 GB 可用空间，以及你自己的 1.8.2 游戏文件。项目声明其几乎全部代码、工具、逆向工程与文档均在人类指导、测试与审查下由 AI 编写；请将其视为 alpha 版本。
-
-[源码](https://github.com/Revivedx/SavageWindRecomp)
-
-#### Hookshot
-
-**路线：** The Legend of Zelda: Ocarina of Time（Nintendo Switch 2 重制版）→ x86-64 上的 Windows 与 Linux（包括 SteamOS）原生应用 · **状态：** 实验性 · **类型：** 静态重编译移植
-
-Hookshot 在你的 PC 上将游戏的 ARM64 代码重编译为 C，重新实现主机系统服务，并将 NVN2 图形翻译为 Vulkan。它是单款游戏的原生移植，不是通用 Switch 2 模拟器。上游报告已在一台 Ryzen 5 7600X / RTX 4060 Ti PC 上验证科奇里森林的游戏过程、音频、输入与存档；海拉鲁平原及游戏其余部分，以及 AMD、Intel GPU 均尚未测试。它需要你自己的 v131072 更新版游戏（构建 `e0f3ccfa`）、64 位 Windows 10/11 或 glibc 2.35+ 的 x86-64 Linux、支持网格着色器的 Vulkan 1.3 GPU、至少 16 GB 内存，以及构建时约 60 GB 可用空间。项目提供 Windows 构建器与 Linux AppImage 构建工作流，不包含游戏数据、密钥或现成游戏可执行文件。
-
-[源码](https://github.com/NotRexed/Hookshot)
-
-#### nxnative
-
-**路线：** Nintendo Switch 1 游戏 → iPhone 与 iPad（原生执行，不是模拟） · **状态：** 实验性 · **类型：** 原生移植工具链
-
-nxnative 重写 Switch NSO 二进制、替代 Horizon OS，并将 NVN 图形翻译为 Metal，从 NSP 文件夹与 `prod.keys` 生成可侧载的 IPA。它需要 iOS/iPadOS 26 或更高，以及 A17 Pro 或 M1 及更新设备，因为游戏使用 BC 压缩纹理。仅支持少量作品，且不包含任何游戏数据。
-
-[源码](https://github.com/seedds/nxnative)
-
-#### NX2Apple
-
-**路线：** Nintendo Switch 1 游戏 → 在 macOS 上构建的原生 iPhone/iPad 应用 · **状态：** 活跃 · **类型：** 原生移植构建器（nxnative 分支）
-
-NX2Apple 是 nxnative 的 macOS GUI 分支：解包游戏转储、为 Apple silicon 重写游戏代码、把 NVN 着色器翻译为 Metal，并打包成 iOS 可安装的精简 IPA 与分片 RomFS 归档。它附带 48 个游戏配置及各自所需的更新版本；其中 3 个已在此分支端到端验证，另有约 20 个在上游报告可在 iPhone 上运行。它需要 Apple silicon Mac、Xcode，以及你自己的游戏文件、密钥与固件。它不是模拟器。
-
-[源码](https://github.com/LNPANDY/NX2Apple)
-
-#### S2Arm
-
-**路线：** Nintendo Switch 1 游戏（AArch64）→ Apple silicon Mac 与 iPhone/iPad 原生应用；Switch 2《时之笛》→ iPhone · **状态：** 实验性 · **类型：** 原生移植构建器与运行时
-
-S2Arm 在构建时将游戏代码重写为 ARM64，把图形直接翻译为 Metal，并提供原生系统服务，多个游戏共用一个应用。它面向 macOS 15+ 的 Apple silicon Mac，以及搭载 A14/M1 或更新芯片、运行 iOS/iPadOS 18+ 的 iPhone/iPad。Mac 启动器可本地构建并运行游戏；Windows 启动器用于构建 iPhone/iPad 游戏，但上游尚未端到端验证 Windows 到设备的签名安装流程。Android 与 HarmonyOS 已公布计划，但尚不可用。你需要自己合法获取的游戏文件与密钥；在 Mac 上构建 iOS 版本还需要 Xcode 与签名。它不支持 32 位游戏或需要 36 位地址空间的游戏，部分作品仍可能无法构建或启动。上游还报告 Switch 2 版《时之笛》在 iPhone 17 Pro Max 上运行；这只是特定游戏和设备的验证，不代表普遍支持 Switch 2 游戏。
-
-[源码](https://github.com/jhaizhou-ops/S2Arm) · [发行版](https://github.com/jhaizhou-ops/S2Arm/releases) · [验证依据](https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/validation/EVIDENCE.md)
-
 #### Touchable
 
 **路线：** 部分 Nintendo Switch 1 游戏 → 在 macOS 上构建的原生 iPhone/iPad 应用 · **状态：** 活跃 · **类型：** 原生 iOS 移植框架
@@ -924,13 +910,29 @@ Touchable 将特定 Switch 游戏适配为原生 iOS/iPadOS 应用，提供 Liqu
 
 [源码](https://github.com/MZhao-ouo/Touchable)
 
-#### MacNativeGames
+#### mina-recomp
 
-**路线：** The Legend of Zelda: Breath of the Wild、Tears of the Kingdom 与 Super Mario Odyssey（Switch）→ Apple silicon Mac 原生应用；Breath of the Wild 1.6 与 Tears of the Kingdom 还可 → iPhone/iPad · **状态：** 活跃 · **类型：** 原生移植构建器
+**路线：** 《Mina the Hollower》（macOS ARM64）→ PS Vita · **状态：** 活跃 · **类型：** 静态重编译与图形 API 翻译
 
-MacNativeGames 使用你自己的 Switch 游戏文件、密钥与固件构建原生应用。游戏的 ARM64 代码直接在 Apple silicon 上运行，Switch 系统服务由宿主响应，NVN 图形重建为 Metal。它支持 Breath of the Wild 1.6.0/1.9.0、Tears of the Kingdom 1.0.0/1.2.1/1.4.3，以及早期的 Super Mario Odyssey 移植。Mac 构建需要 macOS 26 或更高版本；Breath of the Wild 1.6 与 Tears of the Kingdom 的 iPhone/iPad 构建需要 iOS/iPadOS 26、iPhone 14 或更新设备，并生成未签名 IPA。它不是模拟器，也不包含游戏数据。
+将游戏的 ARM64 可执行文件静态重编译为 C，用 vitaGL 把 Metal 调用映射到 OpenGL ES。作者展示过 PS Vita 真机运行。仅面向项目指定的 2026 年 10 月 Steam macOS 构建，需自备游戏并自行编译移植版。
 
-[源码](https://github.com/ly05010419/MacNativeGames)
+[源码](https://github.com/HenryKun55/mina-recomp)
+
+#### Bakugan: Battle Brawlers iOS Recomp
+
+**路线：** 《Bakugan: Battle Brawlers》（PS3）→ iPhone 和 iPad · **状态：** 活跃 · **类型：** PPU/SPU 静态重编译与 Metal 渲染
+
+将该游戏的 PS3 PPU 和 SPU 代码重编译为原生 ARM64，使用 Metal 渲染。实验版要求 iOS 或 iPadOS 17+、自行提取的欧版 PS3 游戏数据（BLES00758），以及具备所需权限的应用签名。仅支持这一款游戏。
+
+[源码](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp) · [v1.0.18 版本](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp/releases/tag/v1.0.18)
+
+#### Hookshot
+
+**路线：** The Legend of Zelda: Ocarina of Time（Nintendo Switch 2 重制版）→ x86-64 上的 Windows 与 Linux（包括 SteamOS）原生应用 · **状态：** 实验性 · **类型：** 静态重编译移植
+
+Hookshot 在你的 PC 上将游戏的 ARM64 代码重编译为 C，重新实现主机系统服务，并将 NVN2 图形翻译为 Vulkan。它是单款游戏的原生移植，不是通用 Switch 2 模拟器。上游报告已在一台 Ryzen 5 7600X / RTX 4060 Ti PC 上验证科奇里森林的游戏过程、音频、输入与存档；海拉鲁平原及游戏其余部分，以及 AMD、Intel GPU 均尚未测试。它需要你自己的 v131072 更新版游戏（构建 `e0f3ccfa`）、64 位 Windows 10/11 或 glibc 2.35+ 的 x86-64 Linux、支持网格着色器的 Vulkan 1.3 GPU、至少 16 GB 内存，以及构建时约 60 GB 可用空间。项目提供 Windows 构建器与 Linux AppImage 构建工作流，不包含游戏数据、密钥或现成游戏可执行文件。
+
+[源码](https://github.com/NotRexed/Hookshot)
 
 ## 法律与实践说明
 
