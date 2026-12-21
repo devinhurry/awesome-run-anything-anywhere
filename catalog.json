@@ -2133,7 +2133,7 @@
         "status": "Active",
         "type": "Native port builder (nxnative fork)",
         "paragraphs": [
-          "NX2Apple adds a graphical Mac builder and launcher to nxnative. Its compatibility list documents actual Mac gameplay, including Switch 1 Hades II and the opening and first save of Tears of the Kingdom – Nintendo Switch 2 Edition. An available profile does not imply gameplay was tested; phone and tablet results are recorded separately.",
+          "NX2Apple adds a graphical Mac builder and launcher to nxnative. Its compatibility list documents actual Mac gameplay, including Switch 1 Hades II and the opening and first save of Tears of the Kingdom – Nintendo Switch 2 Edition. An available profile does not imply gameplay was tested; phone and tablet results are recorded separately. The Switch 2 Donkey Kong Bananza was also played on iPhone and iPad; Fire Emblem Fortune’s Weave has an iPhone report.",
           "[Source](https://github.com/LNPANDY/NX2Apple) · [Game compatibility](https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md)"
         ]
       },
@@ -2143,7 +2143,7 @@
         "status": "活跃",
         "type": "原生移植构建器（nxnative 分支）",
         "paragraphs": [
-          "NX2Apple 为 nxnative 提供 Mac 图形构建器和启动器。兼容表记录了实际 Mac 游玩，包括 Switch 初代《黑帝斯 II》，以及 Switch 2 版《王国之泪》的开场与首次存档。有配置不等于实测可玩，手机和平板结果单独记录。",
+          "NX2Apple 为 nxnative 提供 Mac 图形构建器和启动器。兼容表记录了实际 Mac 游玩，包括 Switch 初代《黑帝斯 II》，以及 Switch 2 版《王国之泪》的开场与首次存档。有配置不等于实测可玩，手机和平板结果单独记录。 Switch 2《咚奇刚 蕉力全开》另有 iPhone 和 iPad 游玩记录；《火焰之纹章 万紫千红》有 iPhone 记录。",
           "[源码](https://github.com/LNPANDY/NX2Apple) · [游戏兼容表](https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md)"
         ]
       }
@@ -2201,22 +2201,22 @@
       "category": 7,
       "en": {
         "name": "MacNativeGames",
-        "route": "Selected Nintendo Switch 1 games and Switch 2 Ocarina of Time → Apple silicon Mac; Breath of the Wild 1.6 and Tears of the Kingdom → iPhone/iPad",
+        "route": "Selected Nintendo Switch 1 games and Switch 2 games → Apple silicon Mac; Breath of the Wild 1.6 and Tears of the Kingdom → iPhone/iPad",
         "status": "Active",
         "type": "Native port builder",
         "paragraphs": [
-          "MacNativeGames provides native Apple silicon builds for Breath of the Wild 1.6.0/1.9.0, Tears of the Kingdom 1.0.0/1.2.1/1.4.3, and an early Super Mario Odyssey port. The Switch 2 Ocarina of Time port reached Kokiri Forest and village with save reload on an M4 Mac; no full playthrough was reported. Its Mac builds target macOS 26 or later.",
-          "[Source](https://github.com/ly05010419/MacNativeGames) · [Ocarina of Time on Mac](https://github.com/ly05010419/MacNativeGames/blob/main/games/oot/README.md)"
+          "MacNativeGames provides native Apple silicon builds for Breath of the Wild 1.6.0/1.9.0, Tears of the Kingdom 1.0.0/1.2.1/1.4.3, and an early Super Mario Odyssey port. The Switch 2 Ocarina of Time port reached Kokiri Forest and village with save reload on an M4 Mac; no full playthrough was reported. Its Mac builds target macOS 26 or later. Other experimental Switch 2 Mac runs include early Donkey Kong Bananza gameplay and the opening of Pokémon Pokopia.",
+          "[Source](https://github.com/ly05010419/MacNativeGames) · [Ocarina of Time on Mac](https://github.com/ly05010419/MacNativeGames/blob/main/games/oot/README.md) · [Experimental Switch 2 tests](https://github.com/ly05010419/MacNativeGames/blob/main/README.md#switch-2-games-experimental)"
         ]
       },
       "zh": {
         "name": "MacNativeGames",
-        "route": "部分 Nintendo Switch 1 游戏与 Switch 2《时之笛》→ Apple 芯片 Mac；《旷野之息》1.6 和《王国之泪》→ iPhone/iPad",
+        "route": "部分 Nintendo Switch 1 游戏与 Switch 2 游戏→ Apple 芯片 Mac；《旷野之息》1.6 和《王国之泪》→ iPhone/iPad",
         "status": "活跃",
         "type": "原生移植构建器",
         "paragraphs": [
-          "MacNativeGames 支持在 Apple 芯片 Mac 上原生运行《旷野之息》1.6.0/1.9.0、《王国之泪》1.0.0/1.2.1/1.4.3，以及早期移植的《超级马力欧 奥德赛》。Switch 2《时之笛》在 M4 Mac 上测到科奇里森林和村庄并确认存档可读，尚未验证通关。Mac 构建面向 macOS 26 或更新版本。",
-          "[源码](https://github.com/ly05010419/MacNativeGames) · [《时之笛》Mac 实测](https://github.com/ly05010419/MacNativeGames/blob/main/games/oot/README.md)"
+          "MacNativeGames 支持在 Apple 芯片 Mac 上原生运行《旷野之息》1.6.0/1.9.0、《王国之泪》1.0.0/1.2.1/1.4.3，以及早期移植的《超级马力欧 奥德赛》。Switch 2《时之笛》在 M4 Mac 上测到科奇里森林和村庄并确认存档可读，尚未验证通关。Mac 构建面向 macOS 26 或更新版本。 另有 Switch 2《咚奇刚 蕉力全开》初期游玩和《宝可梦 Pokopia》开场等 Mac 实验记录。",
+          "[源码](https://github.com/ly05010419/MacNativeGames) · [《时之笛》Mac 实测](https://github.com/ly05010419/MacNativeGames/blob/main/games/oot/README.md) · [Switch 2 实验记录](https://github.com/ly05010419/MacNativeGames/blob/main/README.md#switch-2-games-experimental)"
         ]
       }
     }
@@ -3475,11 +3475,12 @@
             "zh": "iPhone"
           },
           "description": {
-            "en": "*{1} (Ocarina of Time native port)*",
-            "zh": "*{1}（时之笛原生移植）*"
+            "en": "*{1} (Ocarina of Time)*, *{2} (selected titles)*",
+            "zh": "*{1}（时之笛）*、*{2}（部分作品）*"
           },
           "projects": [
-            "s2arm"
+            "s2arm",
+            "nx2apple"
           ]
         },
         {
@@ -3488,13 +3489,26 @@
             "zh": "macOS"
           },
           "description": {
-            "en": "{1}, {2}, *{3} (Ocarina of Time)*",
-            "zh": "{1}、{2}、*{3}（时之笛）*"
+            "en": "{1}, {2}, *{3} (selected experimental titles)*",
+            "zh": "{1}、{2}、*{3}（部分作品，实验性）*"
           },
           "projects": [
             "nxnative",
             "nx2apple",
             "macnativegames"
+          ]
+        },
+        {
+          "label": {
+            "en": "iPad",
+            "zh": "iPad"
+          },
+          "description": {
+            "en": "*{1} (Donkey Kong Bananza)*",
+            "zh": "*{1}（咚奇刚 蕉力全开）*"
+          },
+          "projects": [
+            "nx2apple"
           ]
         }
       ]
@@ -4699,8 +4713,8 @@
             "zh": "Switch 2"
           },
           "description": {
-            "en": "{1}, {2}, *{3} (Ocarina of Time)*",
-            "zh": "{1}、{2}、*{3}（时之笛）*"
+            "en": "{1}, {2}, *{3} (selected experimental titles)*",
+            "zh": "{1}、{2}、*{3}（部分作品，实验性）*"
           },
           "projects": [
             "nxnative",
@@ -4807,11 +4821,12 @@
             "zh": "Switch 2"
           },
           "description": {
-            "en": "*{1} (Ocarina of Time, iPhone)*",
-            "zh": "*{1}（时之笛，iPhone）*"
+            "en": "*{1} (Ocarina of Time, iPhone)*, *{2} (selected iPhone/iPad reports)*",
+            "zh": "*{1}（时之笛，iPhone）*、*{2}（部分 iPhone/iPad 实测）*"
           },
           "projects": [
-            "s2arm"
+            "s2arm",
+            "nx2apple"
           ]
         },
         {
@@ -5434,8 +5449,8 @@
             "*Hookshot (Ocarina of Time)*",
             "*Hookshot (Ocarina of Time)*",
             "*Hookshot (Ocarina of Time)*",
-            "nxnative, NX2Apple, *MacNativeGames (Ocarina of Time)*",
-            "*S2Arm (Ocarina of Time, iPhone)*",
+            "nxnative, NX2Apple, *MacNativeGames (selected experimental titles)*",
+            "*S2Arm (Ocarina of Time, iPhone)*, *NX2Apple (selected iPhone/iPad reports)*",
             "—",
             "—"
           ],
@@ -5718,8 +5733,8 @@
             "*Hookshot（时之笛）*",
             "*Hookshot（时之笛）*",
             "*Hookshot（时之笛）*",
-            "nxnative、NX2Apple、*MacNativeGames（时之笛）*",
-            "*S2Arm（时之笛，iPhone）*",
+            "nxnative、NX2Apple、*MacNativeGames（部分作品，实验性）*",
+            "*S2Arm（时之笛，iPhone）*、*NX2Apple（部分 iPhone/iPad 实测）*",
             "—",
             "—"
           ],

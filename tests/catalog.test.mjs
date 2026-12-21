@@ -8,7 +8,7 @@ for(const lang of ['en','zh'])test(lang+' catalog preserves scoped routes',()=>{
  assert(data.length>=91); assert(ways.size>=25);
  for(const hosts of ways.values())for(const ids of hosts.values())for(const id of ids)assert(rows.has(id),'broken '+id);
  assert.deepEqual(new Set(ways.get('Switch 1').get('iPhone / iPad')),new Set(['nxnative','nx2apple','touchable','macnativegames','s2arm']));
- assert.deepEqual(ways.get('Switch 2').get('iPhone'),['s2arm']);
+ assert.deepEqual(ways.get('Switch 2').get('iPhone'),['s2arm','nx2apple']); assert.deepEqual(ways.get('Switch 2').get('iPad'),['nx2apple']);
  assert.match(c.guests.find(g=>g.label.en==='Switch 2').groups.find(g=>g.label.en==='iPhone').description[lang],/Ocarina of Time|时之笛/);
  assert(!ways.has(lang==='zh'?'微信小程序':'WeChat Mini Programs'));
  assert(rows.has('wxa-runner'));

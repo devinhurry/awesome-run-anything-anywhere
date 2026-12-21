@@ -87,8 +87,9 @@ Compound platform labels and title/device restrictions retain their documented m
 | Switch 1 | PS5 | [ProsperoEden](README.md#prosperoeden) |
 | Switch 1 | SteamOS | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden) |
 | Switch 2 | Windows / Linux / SteamOS | *[Hookshot](README.md#hookshot) (Ocarina of Time native port)* |
-| Switch 2 | iPhone | *[S2Arm](README.md#s2arm) (Ocarina of Time native port)* |
-| Switch 2 | macOS | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (Ocarina of Time)* |
+| Switch 2 | iPhone | *[S2Arm](README.md#s2arm) (Ocarina of Time)*, *[NX2Apple](README.md#nx2apple) (selected titles)* |
+| Switch 2 | macOS | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (selected experimental titles)* |
+| Switch 2 | iPad | *[NX2Apple](README.md#nx2apple) (Donkey Kong Bananza)* |
 | PS1 / PS2 | Windows / Linux / macOS | [DuckStation](README.md#duckstation), [PCSX2](README.md#pcsx2), [RetroArch](README.md#retroarch) |
 | PS1 / PS2 | iOS / Switch (PS1) | [RetroArch](README.md#retroarch) |
 | PS1 / PS2 | Android | [NetherSX2-classic](README.md#nethersx2-classic), [RetroArch](README.md#retroarch) (PS1) |
@@ -134,7 +135,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | macOS | Android | [Mac.apk](README.md#macapk), [UTM](README.md#utm) |
 | macOS | Wii U | [Cemu](README.md#cemu) (experimental) |
 | macOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
-| macOS | Switch 2 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (Ocarina of Time)* |
+| macOS | Switch 2 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (selected experimental titles)* |
 | Android | Windows x86/x64 | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck) |
 | Android | Linux x86/x64 | [DroidDeck](README.md#droiddeck) |
 | Android | Linux arm64 | [DroidDeck](README.md#droiddeck) |
@@ -218,7 +219,8 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows / Linux | Xbox / Xbox 360 | [Xenia](README.md#xenia) |
 | iPhone / iPad | Switch 1 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [Touchable](README.md#touchable), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
 | Windows / Linux / SteamOS | Switch 2 | *[Hookshot](README.md#hookshot) (Ocarina of Time native port)* |
-| iPhone | Switch 2 | *[S2Arm](README.md#s2arm) (Ocarina of Time native port)* |
+| iPhone | Switch 2 | *[S2Arm](README.md#s2arm) (Ocarina of Time)*, *[NX2Apple](README.md#nx2apple) (selected titles)* |
+| iPad | Switch 2 | *[NX2Apple](README.md#nx2apple) (Donkey Kong Bananza)* |
 | iOS / Switch (PS1) | PS1 / PS2 | [RetroArch](README.md#retroarch) |
 | iOS / iPadOS (one title) | PS3 | *[Bakugan Recomp](README.md#bakugan-battle-brawlers-ios-recomp)* |
 | iOS / iPadOS (experimental) | PS4 | *[Husk](README.md#husk)* |
