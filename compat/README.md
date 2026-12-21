@@ -5,7 +5,6 @@ Run `node scripts/compat/scrape.mjs nxnative` or `node scripts/compat/scrape.mjs
 - nxnative: the upstream profile index is not proof that every game plays. Mac opening/boot/provisional/playtest scopes are shown separately. Frame-rate settings are not device results. A deliberately narrow extractor reads the documented Switch 1 Tears of the Kingdom benchmark and preserves its exact conditions. The linked cross-project community site is not used as nxnative evidence.
 - S2Arm: upstream site profiles are matched by program ID and host to the official device table. An unmatched ID stays unnamed. No device model, FPS, dates or playthrough completion are inferred.
 - `testDate: null` means a test date was not provided. No fetch date, publication date or issue creation timestamp stands in for it. Project snapshots and individual observations each carry attribution.
-- No Issues are imported or published automatically. A future reviewed importer should accept an explicit project and title ID, game/app builds, exact device, test scene, metric and explicit test date; reject missing identity or mixed projects before publication.
 
 ### Nintendo Switch game icon links
 
@@ -18,3 +17,11 @@ and report counts without writing. Omit `--dry-run` to refresh the local snapsho
 after every source passes, then review the Git diff as one batch before committing.
 A fetch, schema, or unexpected row-loss error writes nothing. The command does not
 set game test dates or publish the resulting files.
+
+### GitHub Issues evidence
+
+`Collect upstream issue evidence` reads public Issues for nxnative, S2Arm and NX2Apple daily and on demand. It uses the official API, `state=all` with a 15-minute updated-since overlap and bounded pagination. A successful run saves sanitized state as a cache for the next run and as a 30-day artifact. A failed run leaves the last-success watermark intact. If the cache expires, the next run scans a seven-day window and always re-fetches each approved issue directly. No attachments, raw text, account IDs or post requests are copied or made.
+
+Use `node scripts/issue-evidence/sync.mjs --dry-run` for a no-write API check or `node --test scripts/issue-evidence/*.test.mjs` for offline tests. `candidates` contains source URLs, state and update metadata only. A queue item is not a run or measured FPS claim. Each approved evidence rule binds to the issue's reviewed title/body fingerprint and stores only checked facts. Edits/deletion remove the entry from the next candidate snapshot and add it to `invalid`; reopen/close updates issue metadata without changing gameplay classification. To publish a removal or an approved change, run `node scripts/issue-evidence/sync.mjs --emit-reviewed`, then `node scripts/catalog.mjs` and review the diff. The workflow never commits, posts, or updates Pages. The site reflects the last reviewed snapshot, not live issue state. Records preserve exact title ID and project; missing test dates stay null, and issue timestamps are not substituted.
+
+Public discussions are not traversed. A specifically reviewed comment can be pinned by its issue number and comment ID, linked directly, and revalidated each run. A different comment under the same issue does not inherit the review.
