@@ -151,7 +151,8 @@ test('Game facets count route-specific titles and sort by stated device reports 
  const other=[make('B Older','O','iPhone',report(null))];
  const ids=[{id:'s2arm',name:'S2Arm'},{id:'nxnative',name:'nxnative'}];
  let counts={},opened=[];
- const draw=vm.runInNewContext('let generation=0,gameLimit=20,lastGameFilter="",src="Switch 2",dst="iPhone";'+shelf+';drawGameShelf',{
+ const evidence=readFileSync(new URL('../arcade/evidence.mjs',import.meta.url),'utf8').replaceAll('export ','')+app.match(/^function measuredGameplay[^\n]+/m)[0]+app.match(/^function gameplayEvidence[^\n]+/m)[0];
+ const draw=vm.runInNewContext('let generation=0,gameLimit=20,lastGameFilter="",src="Switch 2",dst="iPhone";'+evidence+';'+shelf+';drawGameShelf',{
    $,hasGameProject:()=>true,searchQuery:s=>s,matchesSearch:()=>true,hydrateGameIcon:()=>{},data:ids,filters:[],lang:'en',zh:false,t:a=>a,projectFilters:()=>true,ways:new Map([['Switch 2',new Map([['iPhone',[]],['macOS',[]]])]]),
    renderHostCounts:f=>{if(f)counts={iPhone:f('iPhone'),macOS:f('macOS')}},
    el:(tag,cls,textContent)=>Object.assign(element(tag),{textContent}),loadGames:async id=>id==='s2arm'?p:other,loadGameIcons:async()=>({}),

@@ -235,3 +235,10 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 @supports(grid-template-rows:subgrid){
  .results #cards:not(.game-store) > article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-self:stretch}
 }
+.game-comparison{padding:1rem 0;min-width:0}.game-comparison h3,.game-comparison h4{margin:0 0 .4rem}.game-comparison h4{font-size:.82rem}.game-comparison-list{display:grid;gap:.8rem}.comparison-row{display:flex;justify-content:space-between;gap:.7rem;align-items:baseline;flex-wrap:wrap;border-block-start:1px solid var(--drawer-line);padding:.35rem 0}.comparison-row>*{min-width:0;overflow-wrap:anywhere}.game-comparison :focus-visible{outline:2px solid currentColor;outline-offset:2px}.game-evidence-count{white-space:normal}
+@media(max-width:420px){.comparison-row{display:grid;gap:0}.detail-game-records .test-overview{flex-wrap:wrap}.detail-game-records .test-device{min-width:0;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.game-comparison *,.detail-project-tabs *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.game-comparison-list.detail-project-tabs{display:grid;border:0;padding:0;background:transparent}
+.comparison-row [role=tab]{border:1px solid transparent;border-radius:.4rem;background:transparent;color:inherit;padding:.3rem .55rem;font:inherit;font-weight:650;text-align:start}
+.comparison-row [role=tab][aria-selected=true]{border-color:currentColor;background:#f2e5d7}
+.comparison-jump{display:none}@media(max-width:600px){.comparison-jump{display:inline-block;font:inherit;margin-top:.6rem;padding:.35rem .6rem}}
