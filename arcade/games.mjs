@@ -1,6 +1,7 @@
+import issueEvidence from './issue-evidence.mjs?v=3f878724';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
-const projects={nxnative:'nxnative',s2arm:'S2Arm',nx2apple:'NX2Apple'};
+const projects={nxnative:'nxnative',s2arm:'S2Arm',nx2apple:'NX2Apple',macnativegames:'MacNativeGames'};
 const snapshots=new Map(),activeViews=new WeakMap();
 let gameIcons;
 export function loadGameIcons(){
@@ -65,12 +66,22 @@ export function matchGameRoute(row,src,dst){
  const acceptedHosts={macOS:['macOS'],iPhone:['iPhone'],'iPhone / iPad':['iPhone','iPad','iPadOS'],iPad:['iPad','iPadOS'],Android:['Android'],HarmonyOS:['HarmonyOS']}[dst];
  return !dst||Boolean(row.hostPlatform&&(acceptedHosts?.includes(row.hostPlatform)??row.hostPlatform===dst));
 }
+export function mergeIssueGames(rows,evidence,project){
+ return [...rows,...evidence.filter(x=>x.project===project).map(({game})=>{
+   if(game.edition!==null||!game.sourceId||!game.sourcePlatform)return game;
+   const alias=game.sourcePlatform.replace(/^Nintendo /,'');
+   const exact=rows.filter(x=>gameIdentity(x).titleId===game.sourceId&&x.sourcePlatform===game.sourcePlatform);
+   const editions=new Set(exact.map(x=>x.edition??null));
+   return editions.size===1&&editions.has(alias)?{...game,edition:alias}:game;
+ })];
+}
 export async function loadGames(project){
  if(!Object.hasOwn(projects,project))throw Error('unsupported project');
  if(!snapshots.has(project))snapshots.set(project,(async()=>{
-   const r=await fetch('./compat/'+project+'.json');if(!r.ok)throw Error(r.status);
+   if(project==='macnativegames')return issueEvidence.filter(x=>x.project===project).map(x=>gameIdentity(x.game));
+ const r=await fetch('./compat/'+project+'.json');if(!r.ok)throw Error(r.status);
    const data=await r.json();if(data.version!==1||data.project!==project||!Array.isArray(data.games))throw Error('invalid snapshot');
-   return data.games.map(gameIdentity);
+   return mergeIssueGames(data.games,issueEvidence,project).map(gameIdentity);
  })().catch(error=>{snapshots.delete(project);throw error}));
  return snapshots.get(project);
 }
@@ -79,7 +90,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
  const link=s=>{const a=node('a',t('Source','来源')+' ↗');a.href=s.url;return a};
  const states={declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Gameplay tested','已测试游玩'),'Mac opening tested':t('Opening tested only','仅测试开场'),'Mac boot only':t('Startup tested only','仅测试启动'),'Mac playtest (provisional)':t('Preliminary play test','已初步测试游玩'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
  const attribution={upstream:t('Upstream test','上游测试'),individual:t('Individual report','个人测试'),'community-aggregate':t('Community aggregate','社区汇总')};
- const metric={'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
+ const metric={'issue-reported':t('Reported in issue','Issue 报告值'),'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
  if(!projects[project])return;
  const marker={};activeViews.set(root,marker);
  const notice=node('p',t('Loading compatibility…','正在读取兼容数据…'));notice.setAttribute('role','status');
@@ -132,10 +143,10 @@ export async function mountGames(root,project,zh,selected='',options={}){
        const identity=node('div');identity.className='test-device';
        identity.append(node('h5',deviceDisplayName(o.device)),node('p',[o.testDate||t('Test date not stated','测试日期未注明'),o.os,o.build||t('Test build not stated','测试版本未注明')].filter(Boolean).join(' · ')));
        summary.append(identity);
-       if(o.fps!==null){
+       if(o.fps!==null||Number.isFinite(o.fpsMin)&&Number.isFinite(o.fpsMax)){
          const reading=node('div');reading.className='test-reading';
          const type=metric[o.fpsMetric||o.metric]||o.fpsMetric||o.metric;
-         reading.append(node('strong',o.fps+' FPS'));if(type)reading.append(node('small',type));summary.append(reading)
+         reading.append(node('strong',(o.fps!==null?o.fps:o.fpsMin+'–'+o.fpsMax)+' FPS'));if(type)reading.append(node('small',type));summary.append(reading)
        }
        article.append(summary);
        const scene=reportScene(o.conditions);

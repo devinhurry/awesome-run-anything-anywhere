@@ -1,6 +1,6 @@
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 import {restoreTrigger,activateTab,wireTablist} from './keyboard.mjs?v=40b6edf0';
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=ca6804bc';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=b444b796';
 import {projectMark} from './project-mark.mjs?v=da40f890';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=fa620bc4';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -111,7 +111,7 @@ function openProject(p,selected=''){
    const scope=el('div','project-scope detail-scope');scope.append(el('h3','',t('Scope','适用范围')),el('p','',p.route));intro.append(scope);
  }
  content.replaceChildren(intro);
- if(['nxnative','s2arm','nx2apple'].includes(p.id)){
+ if(['nxnative','s2arm','nx2apple','macnativegames'].includes(p.id)){
    const section=el('section','project-section'),game=el('div','compat-library');
    section.append(el('h3','',t('Compatible games','兼容游戏')),game);content.append(section);
    mountGames(game,p.id,zh,selected,{onGame:row=>openRelatedGame(row,p)});
@@ -162,7 +162,7 @@ async function drawGameShelf(){
  const sort=$('game-sort').value,measured=$('game-tested').checked,term=searchQuery(query);
  const context=JSON.stringify([src,dst,query,sort,measured,...filters.map(k=>$(k).value)]);
  if(lastGameFilter!==context){lastGameFilter=context;gameLimit=20}
- const eligible=data.filter(p=>['nxnative','s2arm','nx2apple'].includes(p.id)&&projectFilters(p));
+ const eligible=data.filter(p=>['nxnative','s2arm','nx2apple','macnativegames'].includes(p.id)&&projectFilters(p));
  renderHostCounts();$('count').textContent='';$('notice').textContent=t('Loading game records…','正在读取游戏记录…');
  const iconTask=eligible.length?loadGameIcons():Promise.resolve({});
  const loaded=await Promise.allSettled(eligible.map(async p=>[p,await loadGames(p.id)]));
@@ -219,7 +219,7 @@ async function drawGameShelf(){
 
 async function openRelatedGame(row,project){
  const own={row,project,id:gameKey(row)},key=exactGameKey(row),token=++relatedRequest;
- const others=key?data.filter(p=>p.id!==project.id&&['nxnative','s2arm','nx2apple'].includes(p.id)):[];
+ const others=key?data.filter(p=>p.id!==project.id&&['nxnative','s2arm','nx2apple','macnativegames'].includes(p.id)):[];
  const matches=await Promise.allSettled(others.map(async p=>{
    const found=(await loadGames(p.id)).find(item=>exactGameKey(item)===key);
    return found?{row:found,project:p,id:gameKey(found)}:null
@@ -268,7 +268,7 @@ async function restoreLocation(){
    if(!row){openProject(project);return}
    const exact=exactGameKey(row),entries=[{row,project,id:game}];
    if(exact){
-     const others=await Promise.allSettled(data.filter(p=>p.id!==project.id&&['s2arm','nxnative','nx2apple'].includes(p.id)).map(async p=>{
+     const others=await Promise.allSettled(data.filter(p=>p.id!==project.id&&['s2arm','nxnative','nx2apple','macnativegames'].includes(p.id)).map(async p=>{
        const found=(await loadGames(p.id)).find(r=>exactGameKey(r)===exact);return found&&{row:found,project:p,id:gameKey(found)};
      }));
      for(const result of others)if(result.status==='fulfilled'&&result.value)entries.push(result.value)
