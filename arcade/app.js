@@ -1,4 +1,5 @@
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon} from './games.mjs?v=5ab57f7e';
+import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon} from './games.mjs?v=40ee6233';
 import {projectMark} from './project-mark.mjs?v=794c3e2a';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=88520cc1';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -16,9 +17,9 @@ const shapes=[
 '<path d="M21 23h84v47H21z M33 36h59 M33 46h59 M33 56h35 M29 70v8 M98 70v8"/>',
 '<path d="m15 54 28-31v16h26v18H43v16z m97-28L84 4v14H61v16h23v16z"/>'];
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
-let catalog,data=[],ways=new Map(),src='',dst='';function draw(){if(view==='games'){$('cards').classList.add('game-store');drawGameShelf();return}$('cards').classList.remove('game-store');generation++;const q=$('query').value.trim().toLowerCase();const active=ways.get(src),ids=active?new Set(dst?(active.get(dst)||[]):[...active.values()].flat()):null;const result=data.filter(p=>(!ids||ids.has(p.id))&&(!q||[p.name,p.route,p.category,p.status,p.type,p.host,p.guest].join(' ').toLowerCase().includes(q))&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));$('count').textContent=t(result.length+' projects',result.length+' 个项目');$('notice').textContent=result.length?'':t('Nothing on this shelf. Try another device or clear your filters.','没有符合条件的项目，换个设备或清除筛选试试。');$('cards').replaceChildren(...result.map(card))}
+let catalog,data=[],ways=new Map(),src='',dst='';function draw(){if(view==='games'){$('cards').classList.add('game-store');drawGameShelf();return}$('cards').classList.remove('game-store');generation++;const q=searchQuery($('query').value);const active=ways.get(src),ids=active?new Set(dst?(active.get(dst)||[]):[...active.values()].flat()):null;const result=data.filter(p=>(!ids||ids.has(p.id))&&matchesSearch(q,[p.name,p.route,p.category,p.status,p.type,p.host,p.guest,p.searchLabels])&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));$('count').textContent=t(result.length+' projects',result.length+' 个项目');$('notice').textContent=result.length?'':t('Nothing on this shelf. Try another device or clear your filters.','没有符合条件的项目，换个设备或清除筛选试试。');$('cards').replaceChildren(...result.map(card))}
 function card(p){const a=el('article'),art=el('button','art'),tags=el('div','tags'),d=el('details'),hash=[...p.name].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,1),colors=palettes[(hash+p.index)%8];art.type='button';art.onclick=()=>openProject(p);art.style.setProperty('--bg',colors[0]);art.style.setProperty('--ink',colors[1]);art.append(projectMark(slug(p.name),p.name));art.append(el('small','',String(p.index+1).padStart(3,'0')+' / RAA'),el('strong','',p.name));tags.append(el('b','',p.status),el('span','',p.category));d.append(el('summary','',t('Notes & sources','简介与来源')),el('p','',p.body.join(' ')));for(const s of p.links){const l=el('a','',s.label+' ↗');l.href=s.url;d.append(l)}a.append(art,tags,el('p','route',p.route),d);return a}
-async function start(){const r=await fetch('./catalog.json?v=a80a95d4');if(!r.ok)throw Error(r.status);({data,ways}=library(catalog=visibleCatalog(await r.json()),zh?'zh':'en'));if(!data.length)throw Error('Empty catalog');data.forEach((x,i)=>x.index=i);
+async function start(){const r=await fetch('./catalog.json?v=a80a95d4');if(!r.ok)throw Error(r.status);({data,ways}=library(catalog=visibleCatalog(await r.json()),zh?'zh':'en'));if(!data.length)throw Error('Empty catalog');data.forEach((x,i)=>{x.index=i;const p=catalog.projects[i];x.searchLabels=[p.en.name,p.zh.name,p.en.route,p.zh.route,catalog.categories[p.category].en,catalog.categories[p.category].zh]});
 for(const k of filters){const opts=[...new Set(data.flatMap(x=>k==='cat'?x.category:x[k]))].sort((a,b)=>a.localeCompare(b,lang));$(k).add(new Option(t('All','全部'),''));for(const v of opts)$(k).add(new Option(v,v));$(k).onchange=draw}
 $('filters').onsubmit=e=>e.preventDefault();$('query').oninput=draw;$('clear').onclick=()=>{$('filters').reset();src='';dst='';journey()};[src,dst]=localizeRoute(catalog,loc.searchParams.get('from'),loc.searchParams.get('to'),zh?'zh':'en');journey()}
 start().catch(()=>{$('notice').textContent=t('Could not load the catalog. ','目录加载失败。');let l=el('a','',t('Open the original list ↗','打开原始清单 ↗'));l.href=repo+'/blob/main/'+file;$('notice').append(l)});
@@ -111,6 +112,7 @@ for(const [id,label] of [['view-projects',t('Projects','项目')],['view-games',
 }
 async function drawGameShelf(){
  const token=++generation,query=$('query').value.trim().toLowerCase();
+ const term=searchQuery(query);
  const context=JSON.stringify([src,dst,query,...filters.map(k=>$(k).value)]);
  if(lastGameFilter!==context){lastGameFilter=context;gameLimit=20}
  const eligible=data.filter(p=>['nxnative','s2arm'].includes(p.id)&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));
@@ -125,7 +127,7 @@ async function drawGameShelf(){
       const exact=exactGameKey(row);
       if(exact){if(!availableForKey.has(exact))availableForKey.set(exact,new Map());const known=availableForKey.get(exact);if(!known.has(project.id))known.set(project.id,{project,row,id:gameKey(row)});}
       if(!matchGameRoute(row,src,dst))continue;
-      if(query&&![row.title,row.titleZh,row.sourceId,row.hostPlatform,project.name,...row.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])].join(' ').toLowerCase().includes(query))continue;
+      if(!matchesSearch(term,[row.title,row.titleZh,row.hostPlatform,project.name,row.titleIds,...row.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])],row.titleIds))continue;
       const id=gameKey(row);if(seen.has(id))continue;
       seen.add(id);const canonical=exactGameKey(row)||JSON.stringify([project.id,id]);if(!groups.has(canonical))groups.set(canonical,[]);groups.get(canonical).push({project,row,id});
    }

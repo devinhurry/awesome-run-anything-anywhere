@@ -1,3 +1,4 @@
+import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
 const projects={nxnative:'nxnative',s2arm:'S2Arm'};
 const snapshots=new Map(),activeViews=new WeakMap();
@@ -134,7 +135,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
      else {root.replaceChildren(back,hero,compat,feed);back.focus()}
    }
    function draw(){
-     const q=find.value.trim().toLowerCase(),matches=[...groups.values()].filter(rows=>rows.some(x=>[x.title,x.titleZh,x.titleIds.join(' '),x.sourceId,x.hostPlatform,...x.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])].join(' ').toLowerCase().includes(q)));
+     const q=searchQuery(find.value),matches=[...groups.values()].filter(rows=>rows.some(x=>matchesSearch(q,[x.title,x.titleZh,x.titleIds,x.hostPlatform,...x.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])],x.titleIds)));
      count.textContent=matches.length+t(' titles / editions',' 个游戏／版本');
      list.replaceChildren(...matches.slice(0,limit).map(rows=>{
        const row=rows[0],b=node('button'),labels=node('span'),mark=node('span'),go=node('span','›');
