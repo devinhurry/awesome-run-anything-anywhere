@@ -26,7 +26,7 @@ function journey(){
  for(const [k,v] of [['from',src],['to',dst]])if(v)loc.searchParams.set(k,v);else loc.searchParams.delete(k);if(loc.href!==location.href)history.pushState(null,'',loc);
  $('ask').textContent=t('Browse by original platform','按原平台浏览');$('where').textContent=src?t('Available on','可运行的平台'):'';
  for(const id of ['platforms','machines'])$(id).replaceChildren();const keys=[...ways.keys()],featured=[/Switch 1/i,/Xbox.*360/i,/PS3.*PS4/i,/Nintendo 64/i,/Windows.*x86/i,/GameCube/i,/Wii U/i,/PlayStation Vita/i,/Nintendo DS/i,/Nintendo 3DS/i,/Dreamcast/i,/PS1.*PS2/i,/Switch 2/i,/GB.*GBA/i,/PS5/i,/DOS/i].map(rx=>keys.find(k=>rx.test(k))).filter(Boolean);
- function chip(parent,label,selected,press,i){const b=el('button','',label);b.type='button';b.style.setProperty('--accent',palettes[i%8][0]);if(parent==='platforms'){b.style.setProperty('--ink',palettes[i%8][1]);const mark=el('i','');mark.setAttribute('aria-hidden','true');mark.append(platformMark(label));b.append(mark)}b.setAttribute('aria-pressed',String(selected));b.onclick=press;$(parent).append(b)}
+ function chip(parent,label,selected,press,i){const b=el('button','',label);b.type='button';b.style.setProperty('--accent',palettes[i%8][0]);if(parent==='platforms'){b.style.setProperty('--ink',palettes[i%8][1]);const mark=el('i','');mark.setAttribute('aria-hidden','true');mark.append(platformMark(label));b.append(mark)}else if(parent==='machines'){const mark=el('i','hostIcon');mark.setAttribute('aria-hidden','true');mark.append(platformMark(label));b.prepend(mark)}b.setAttribute('aria-pressed',String(selected));const tick=el('span','selectedMark','✓');tick.setAttribute('aria-hidden','true');b.append(tick);b.onclick=press;$(parent).append(b)}
  for(const [i,k] of [...featured,...keys.filter(k=>!featured.includes(k))].entries()){chip('platforms',k,k===src,()=>{src=k;dst='';journey()},i)}
  if(src){const group=ways.get(src);chip('machines',t('All listed hosts','所有可用平台'),!dst,()=>{dst='';journey()},0);for(const [k,ids] of group){const n=data.filter(x=>ids.includes(x.id)).length;if(n)chip('machines',k+' · '+n,k===dst,()=>{dst=k;journey()},0)}}
  draw()
@@ -38,6 +38,7 @@ function platformMark(s){
  [/PS3.*PS4/i,['playstation3','playstation4']], [/PS1.*PS2/i,['playstation','playstation2']], [/PS5/i,['playstation5']], [/Vita/i,['playstationvita']], [/Dreamcast/i,['sega']], [/SteamOS/i,['steamdeck']], [/Linux/i,['linux']], [/Android/i,['android']], [/macOS|iOS/i,['apple']], [/Browser|浏览器|WebAssembly/i,['html5']]];
  const found=marks.find(([re])=>re.test(s));
  const span=el('span','logoUnit');
+ if(/iPhone|iPad/i.test(s)){span.innerHTML='<svg width="16" height="16" viewBox="0 0 20 20"><rect x="6" y="1" width="8" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 15h2" stroke="currentColor"/></svg>';return span}
  if(found){for(const id of found[1]){const img=el('img','');img.src='./arcade/marks/'+id+'.svg';img.alt='';img.width=26;img.height=26;span.append(img)}return span}
  const code=[[/Switch\s*2/i,'SW·2'],[/Switch/i,'SW'],[/Xbox/i,'XBOX'],[/Windows/i,'WIN'],[/GameCube/i,'GC / Wii'],[/Wii U/i,'Wii U'],[/Nintendo DS/i,'DS'],[/Nintendo 3DS/i,'3DS'],[/Nintendo 64/i,'N64'],[/GBA/i,'GB / GBA'],[/DOS/i,'DOS'],[/WeChat|微信/i,'WX']].find(([rx])=>rx.test(s));
  span.textContent=code?code[1]:s.split(/\s+/)[0].slice(0,8);return span

@@ -6,3 +6,5 @@
 @media(max-width:355px){.results #cards{grid-template-columns:1fr}}
 
 .market #platforms i{opacity:1;width:auto;height:auto;left:7px;right:auto;top:5px;font:900 13px/1 ui-monospace,monospace;letter-spacing:-.04em}.logoUnit{display:flex;gap:5px;align-items:center;min-height:18px}.logoUnit img{width:18px;height:18px;object-fit:contain}.market #platforms button{min-height:59px;padding-top:27px}.market #platforms button[aria-pressed=true] .logoUnit img{filter:invert(1)}@media(max-width:700px){.market #platforms{grid-template-rows:repeat(2,auto)}}
+
+#journey .selectedMark,#machines .selectedMark{display:none}#journey button[aria-pressed=true] .selectedMark,#machines button[aria-pressed=true] .selectedMark{display:inline-block;font-weight:900;margin-left:5px}#machines button{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:4px 9px}#machines .hostIcon{font:800 10px ui-monospace,monospace;font-style:normal}#machines .hostIcon img{width:15px;height:15px}#machines button[aria-pressed=true]{background:#222820;color:#fff;border-color:#222820}#machines button[aria-pressed=true] img{filter:invert(1)}
