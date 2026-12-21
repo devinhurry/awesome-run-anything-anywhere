@@ -1,0 +1,220 @@
+<!-- Generated from catalog.json. -->
+# 项目路线矩阵
+
+合写的平台及单作、机型限制按来源保留；未列出不代表不支持。
+
+## 按原平台
+
+| 原平台 | 可运行的平台 | 项目与适用范围 |
+| --- | --- | --- |
+| Windows x86/x64 | Windows | 原生；Arm 上使用 [Windows on Arm 模拟](README.zh-CN.md#windows-on-arm-x86x64-模拟) |
+| Windows x86/x64 | Linux | [Wine](README.zh-CN.md#wine)、[Proton](README.zh-CN.md#proton)、[CrossOver](README.zh-CN.md#crossover)、[Hangover](README.zh-CN.md#hangover)、[FEX](README.zh-CN.md#fex)、[Box64](README.zh-CN.md#box64) |
+| Windows x86/x64 | macOS | [CrossOver](README.zh-CN.md#crossover)、[Wine](README.zh-CN.md#wine)、[Game Porting Toolkit](README.zh-CN.md#game-porting-toolkit)、[Rosetta 2](README.zh-CN.md#rosetta-2)、[Parallels Desktop](README.zh-CN.md#parallels-desktop)、[VMware Fusion](README.zh-CN.md#vmware-fusion)、[UTM](README.zh-CN.md#utm)、[steamac](README.zh-CN.md#steamac)（Proton + FEX） |
+| Windows x86/x64 | Android | [Winlator](README.zh-CN.md#winlator)、[Boxedwine](README.zh-CN.md#boxedwine)、[DroidDeck](README.zh-CN.md#droiddeck) |
+| Windows x86/x64 | 浏览器 | [v86](README.zh-CN.md#v86)、[CheerpX](README.zh-CN.md#cheerpx)、[JSLinux](README.zh-CN.md#jslinux) |
+| Windows x86/x64 | SteamOS | [Proton](README.zh-CN.md#proton)、[Wine](README.zh-CN.md#wine) |
+| Linux x86/x64 | Windows | [WSL](README.zh-CN.md#wsl)、[VirtualBox](README.zh-CN.md#virtualbox) |
+| Linux x86/x64 | macOS | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)、[steamac](README.zh-CN.md#steamac)（游戏经 FEX） |
+| Linux x86/x64 | iOS | [iSH](README.zh-CN.md#ish)、[UTM](README.zh-CN.md#utm) |
+| Linux x86/x64 | Android | [DroidDeck](README.zh-CN.md#droiddeck) |
+| Linux x86/x64 | 浏览器 | [v86](README.zh-CN.md#v86)、[JSLinux](README.zh-CN.md#jslinux)、[CheerpX](README.zh-CN.md#cheerpx) |
+| Linux x86/x64 | Switch | [Lakka](README.zh-CN.md#lakka) |
+| Linux x86/x64 | PS5 | [ps5-linux](README.zh-CN.md#ps5-linux) |
+| Linux x86/x64 | SteamOS | 原生 |
+| Linux arm64 | Windows | [WSL](README.zh-CN.md#wsl) |
+| Linux arm64 | macOS | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[steamac](README.zh-CN.md#steamac)（SteamOS） |
+| Linux arm64 | iOS | [UTM](README.zh-CN.md#utm)、[LinPad OS](README.zh-CN.md#linpad-os) |
+| Linux arm64 | Android | [DroidDeck](README.zh-CN.md#droiddeck) |
+| Linux arm64 | Switch | [Lakka](README.zh-CN.md#lakka) |
+| Linux arm64 | PS5 | [ps5-linux](README.zh-CN.md#ps5-linux) |
+| Linux arm64 | SteamOS | — |
+| SteamOS | Windows | *[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)* |
+| SteamOS | Linux | *[QEMU](README.zh-CN.md#qemu)* |
+| SteamOS | SteamOS | 原生 |
+| SteamOS | macOS | [steamac](README.zh-CN.md#steamac)（ARM64）、*[UTM](README.zh-CN.md#utm)、[QEMU](README.zh-CN.md#qemu)* |
+| SteamOS | Android（alioth） | *[SteamOSforAlioth](README.zh-CN.md#steamosforalioth)* |
+| macOS | macOS | 原生；Intel 应用经 [Rosetta 2](README.zh-CN.md#rosetta-2) |
+| macOS | Linux | [Darling](README.zh-CN.md#darling) |
+| macOS | iOS / iPadOS | *[Henge](README.zh-CN.md#henge)（完整 macOS Guest）* |
+| macOS | SteamOS | — |
+| macOS | PS Vita（自制软件，仅单作） | *[mina-recomp](README.zh-CN.md#mina-recomp)* |
+| macOS | OPPO Pad Mini (OPD2515) | *[OPPO Pad Mini macOS](README.zh-CN.md#oppo-pad-mini-macos)* |
+| iOS 应用（早期） | Windows / macOS / Android / Linux | [touchHLE](README.zh-CN.md#touchhle) |
+| iOS 应用（早期） | iOS | 原生（仅旧应用） |
+| iOS 应用（早期） | SteamOS | — |
+| iOS 应用（现代） | macOS（Apple silicon） | [PlayCover](README.zh-CN.md#playcover) |
+| iOS 应用（现代） | iOS / iPadOS | 原生 |
+| iOS 系统（虚拟 iPhone） | macOS（Apple silicon） | *[vphone-aio](README.zh-CN.md#vphone-aio)* |
+| Android | Linux | [Waydroid](README.zh-CN.md#waydroid)、[redroid](README.zh-CN.md#redroid)、[libhybris](README.zh-CN.md#libhybris) |
+| Android | macOS | [Mac.apk](README.zh-CN.md#macapk)、[UTM](README.zh-CN.md#utm) |
+| Android | iOS / iPadOS | [Husk](README.zh-CN.md#husk) |
+| Android | Switch | Switchroot Android（无独立条目） |
+| Android | PS5 | *[Hydroid](README.zh-CN.md#hydroid)（arm64 游戏）* |
+| Android | SteamOS | *[Waydroid](README.zh-CN.md#waydroid)（通过 Distrobox）* |
+| Android | 浏览器 | *[wasmdroid](README.zh-CN.md#wasmdroid)* |
+| DOS / Windows 3.x–9x | Windows / Linux / macOS | [DOSBox-X](README.zh-CN.md#dosbox-x) |
+| DOS / Windows 3.x–9x | 浏览器 | [v86](README.zh-CN.md#v86)、[JSLinux](README.zh-CN.md#jslinux) |
+| DOS / Windows 3.x–9x | SteamOS | [DOSBox-X](README.zh-CN.md#dosbox-x) |
+| GB / GBC / GBA | Windows / Linux / macOS | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
+| GB / GBC / GBA | Android | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
+| GB / GBC / GBA | iOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
+| GB / GBC / GBA | Switch | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
+| GB / GBC / GBA | PS5 | [PS5 RetroArch](README.zh-CN.md#ps5-retroarch) |
+| GB / GBC / GBA | SteamOS | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
+| Nintendo DS | Windows / Linux / macOS | [melonDS](README.zh-CN.md#melonds)、[RetroArch](README.zh-CN.md#retroarch) |
+| Nintendo DS | Android | [melonDS](README.zh-CN.md#melonds)、[RetroArch](README.zh-CN.md#retroarch) |
+| Nintendo DS | iOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
+| Nintendo DS | Switch | [RetroArch](README.zh-CN.md#retroarch) |
+| Nintendo DS | SteamOS | [melonDS](README.zh-CN.md#melonds)、[RetroArch](README.zh-CN.md#retroarch) |
+| Nintendo 3DS | Windows / Linux / macOS / Android | [Azahar](README.zh-CN.md#azahar) |
+| Nintendo 3DS | SteamOS | [Azahar](README.zh-CN.md#azahar) |
+| Nintendo 64 | Windows / Linux / macOS | [RetroArch](README.zh-CN.md#retroarch) |
+| Nintendo 64 | Android | [RetroArch](README.zh-CN.md#retroarch) |
+| Nintendo 64 | iOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
+| Nintendo 64 | Switch | [RetroArch](README.zh-CN.md#retroarch) |
+| Nintendo 64 | Windows / Linux / macOS（原生移植） | [N64Recomp](README.zh-CN.md#n64recomp)、[Zelda64Recomp](README.zh-CN.md#zelda64recomp) |
+| Nintendo 64 | SteamOS | [RetroArch](README.zh-CN.md#retroarch)、[Zelda64Recomp](README.zh-CN.md#zelda64recomp) |
+| GameCube / Wii | Windows / Linux / macOS | [Dolphin](README.zh-CN.md#dolphin) |
+| GameCube / Wii | Android | [Dolphin](README.zh-CN.md#dolphin) |
+| GameCube / Wii | SteamOS | [Dolphin](README.zh-CN.md#dolphin) |
+| Wii U | Windows / Linux | [Cemu](README.zh-CN.md#cemu) |
+| Wii U | macOS | [Cemu](README.zh-CN.md#cemu)（实验性） |
+| Wii U | SteamOS | [Cemu](README.zh-CN.md#cemu) |
+| Switch 1 | Windows / Linux | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、*[SavageWindRecomp](README.zh-CN.md#savagewindrecomp)（BOTW）* |
+| Switch 1 | macOS | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
+| Switch 1 | Android | [Eden](README.zh-CN.md#eden) |
+| Switch 1 | iPhone / iPad | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[Touchable](README.zh-CN.md#touchable)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
+| Switch 1 | PS5 | [ProsperoEden](README.zh-CN.md#prosperoeden) |
+| Switch 1 | SteamOS | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden) |
+| Switch 2 | Windows / Linux / SteamOS | *[Hookshot](README.zh-CN.md#hookshot)（时之笛原生移植）* |
+| Switch 2 | iPhone | *[S2Arm](README.zh-CN.md#s2arm)（时之笛原生移植）* |
+| PS1 / PS2 | Windows / Linux / macOS | [DuckStation](README.zh-CN.md#duckstation)、[PCSX2](README.zh-CN.md#pcsx2)、[RetroArch](README.zh-CN.md#retroarch) |
+| PS1 / PS2 | iOS / Switch（PS1） | [RetroArch](README.zh-CN.md#retroarch) |
+| PS1 / PS2 | Android | [NetherSX2-classic](README.zh-CN.md#nethersx2-classic)、[RetroArch](README.zh-CN.md#retroarch)（PS1） |
+| PS1 / PS2 | PS5 | [PS5 RetroArch](README.zh-CN.md#ps5-retroarch) |
+| PS1 / PS2 | SteamOS | [DuckStation](README.zh-CN.md#duckstation)、[PCSX2](README.zh-CN.md#pcsx2)、[RetroArch](README.zh-CN.md#retroarch) |
+| PS3 / PS4 | Windows / Linux / macOS | [RPCS3](README.zh-CN.md#rpcs3)、[shadPS4](README.zh-CN.md#shadps4) |
+| PS3 / PS4 | iOS / iPadOS（PS4） | *[Husk](README.zh-CN.md#husk)* |
+| PS3 / PS4 | iOS / iPadOS（PS3，仅单作） | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
+| PS3 / PS4 | SteamOS | [RPCS3](README.zh-CN.md#rpcs3)、[shadPS4](README.zh-CN.md#shadps4) |
+| PS5 | Windows / Linux / macOS | [KytyPS5](README.zh-CN.md#kytyps5)、[SharpEmu](README.zh-CN.md#sharpemu)（实验性） |
+| PS5 | SteamOS | *[KytyPS5](README.zh-CN.md#kytyps5)、[SharpEmu](README.zh-CN.md#sharpemu)* |
+| PlayStation Vita | Windows / Linux / macOS / Android | [Vita3K](README.zh-CN.md#vita3k) |
+| PlayStation Vita | SteamOS | [Vita3K](README.zh-CN.md#vita3k) |
+| Sega Dreamcast | Windows / Linux / macOS / Android / Switch / Xbox | [Flycast](README.zh-CN.md#flycast) |
+| Sega Dreamcast | SteamOS | [Flycast](README.zh-CN.md#flycast) |
+| Xbox / Xbox 360 | Windows / Linux / macOS | [xemu](README.zh-CN.md#xemu) |
+| Xbox / Xbox 360 | Windows / Linux | [Xenia](README.zh-CN.md#xenia) |
+| Xbox / Xbox 360 | Windows / Linux（原生移植） | [XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
+| Xbox / Xbox 360 | SteamOS | [xemu](README.zh-CN.md#xemu)、[Xenia](README.zh-CN.md#xenia)、[XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
+| WebAssembly | Windows / Linux / macOS | [Wasmtime](README.zh-CN.md#wasmtime) |
+| WebAssembly | 浏览器 | 原生 |
+| WebAssembly | SteamOS | [Wasmtime](README.zh-CN.md#wasmtime) |
+
+## 按目标平台
+
+| 可运行的平台 | 原平台 | 项目与适用范围 |
+| --- | --- | --- |
+| Windows | Windows x86/x64 | 原生；Arm 上使用 [Windows on Arm 模拟](README.zh-CN.md#windows-on-arm-x86x64-模拟) |
+| Windows | Linux x86/x64 | [WSL](README.zh-CN.md#wsl)、[VirtualBox](README.zh-CN.md#virtualbox) |
+| Windows | Linux arm64 | [WSL](README.zh-CN.md#wsl) |
+| Windows | SteamOS | *[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)* |
+| Linux | Windows x86/x64 | [Wine](README.zh-CN.md#wine)、[Proton](README.zh-CN.md#proton)、[CrossOver](README.zh-CN.md#crossover)、[Hangover](README.zh-CN.md#hangover)、[FEX](README.zh-CN.md#fex)、[Box64](README.zh-CN.md#box64) |
+| Linux | SteamOS | *[QEMU](README.zh-CN.md#qemu)* |
+| Linux | macOS | [Darling](README.zh-CN.md#darling) |
+| Linux | Android | [Waydroid](README.zh-CN.md#waydroid)、[redroid](README.zh-CN.md#redroid)、[libhybris](README.zh-CN.md#libhybris) |
+| macOS | Windows x86/x64 | [CrossOver](README.zh-CN.md#crossover)、[Wine](README.zh-CN.md#wine)、[Game Porting Toolkit](README.zh-CN.md#game-porting-toolkit)、[Rosetta 2](README.zh-CN.md#rosetta-2)、[Parallels Desktop](README.zh-CN.md#parallels-desktop)、[VMware Fusion](README.zh-CN.md#vmware-fusion)、[UTM](README.zh-CN.md#utm)、[steamac](README.zh-CN.md#steamac)（Proton + FEX） |
+| macOS | Linux x86/x64 | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)、[steamac](README.zh-CN.md#steamac)（游戏经 FEX） |
+| macOS | Linux arm64 | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[steamac](README.zh-CN.md#steamac)（SteamOS） |
+| macOS | SteamOS | [steamac](README.zh-CN.md#steamac)（ARM64）、*[UTM](README.zh-CN.md#utm)、[QEMU](README.zh-CN.md#qemu)* |
+| macOS | macOS | 原生；Intel 应用经 [Rosetta 2](README.zh-CN.md#rosetta-2) |
+| macOS | Android | [Mac.apk](README.zh-CN.md#macapk)、[UTM](README.zh-CN.md#utm) |
+| macOS | Wii U | [Cemu](README.zh-CN.md#cemu)（实验性） |
+| macOS | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
+| Android | Windows x86/x64 | [Winlator](README.zh-CN.md#winlator)、[Boxedwine](README.zh-CN.md#boxedwine)、[DroidDeck](README.zh-CN.md#droiddeck) |
+| Android | Linux x86/x64 | [DroidDeck](README.zh-CN.md#droiddeck) |
+| Android | Linux arm64 | [DroidDeck](README.zh-CN.md#droiddeck) |
+| Android | GB / GBC / GBA | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
+| Android | Nintendo DS | [melonDS](README.zh-CN.md#melonds)、[RetroArch](README.zh-CN.md#retroarch) |
+| Android | Nintendo 64 | [RetroArch](README.zh-CN.md#retroarch) |
+| Android | GameCube / Wii | [Dolphin](README.zh-CN.md#dolphin) |
+| Android | Switch 1 | [Eden](README.zh-CN.md#eden) |
+| Android | PS1 / PS2 | [NetherSX2-classic](README.zh-CN.md#nethersx2-classic)、[RetroArch](README.zh-CN.md#retroarch)（PS1） |
+| 浏览器 | Windows x86/x64 | [v86](README.zh-CN.md#v86)、[CheerpX](README.zh-CN.md#cheerpx)、[JSLinux](README.zh-CN.md#jslinux) |
+| 浏览器 | Linux x86/x64 | [v86](README.zh-CN.md#v86)、[JSLinux](README.zh-CN.md#jslinux)、[CheerpX](README.zh-CN.md#cheerpx) |
+| 浏览器 | Android | *[wasmdroid](README.zh-CN.md#wasmdroid)* |
+| 浏览器 | DOS / Windows 3.x–9x | [v86](README.zh-CN.md#v86)、[JSLinux](README.zh-CN.md#jslinux) |
+| 浏览器 | WebAssembly | 原生 |
+| SteamOS | Windows x86/x64 | [Proton](README.zh-CN.md#proton)、[Wine](README.zh-CN.md#wine) |
+| SteamOS | Linux x86/x64 | 原生 |
+| SteamOS | Linux arm64 | — |
+| SteamOS | SteamOS | 原生 |
+| SteamOS | macOS | — |
+| SteamOS | iOS 应用（早期） | — |
+| SteamOS | Android | *[Waydroid](README.zh-CN.md#waydroid)（通过 Distrobox）* |
+| SteamOS | DOS / Windows 3.x–9x | [DOSBox-X](README.zh-CN.md#dosbox-x) |
+| SteamOS | GB / GBC / GBA | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
+| SteamOS | Nintendo DS | [melonDS](README.zh-CN.md#melonds)、[RetroArch](README.zh-CN.md#retroarch) |
+| SteamOS | Nintendo 3DS | [Azahar](README.zh-CN.md#azahar) |
+| SteamOS | Nintendo 64 | [RetroArch](README.zh-CN.md#retroarch)、[Zelda64Recomp](README.zh-CN.md#zelda64recomp) |
+| SteamOS | GameCube / Wii | [Dolphin](README.zh-CN.md#dolphin) |
+| SteamOS | Wii U | [Cemu](README.zh-CN.md#cemu) |
+| SteamOS | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden) |
+| SteamOS | PS1 / PS2 | [DuckStation](README.zh-CN.md#duckstation)、[PCSX2](README.zh-CN.md#pcsx2)、[RetroArch](README.zh-CN.md#retroarch) |
+| SteamOS | PS3 / PS4 | [RPCS3](README.zh-CN.md#rpcs3)、[shadPS4](README.zh-CN.md#shadps4) |
+| SteamOS | PS5 | *[KytyPS5](README.zh-CN.md#kytyps5)、[SharpEmu](README.zh-CN.md#sharpemu)* |
+| SteamOS | PlayStation Vita | [Vita3K](README.zh-CN.md#vita3k) |
+| SteamOS | Sega Dreamcast | [Flycast](README.zh-CN.md#flycast) |
+| SteamOS | Xbox / Xbox 360 | [xemu](README.zh-CN.md#xemu)、[Xenia](README.zh-CN.md#xenia)、[XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
+| SteamOS | WebAssembly | [Wasmtime](README.zh-CN.md#wasmtime) |
+| iOS | Linux x86/x64 | [iSH](README.zh-CN.md#ish)、[UTM](README.zh-CN.md#utm) |
+| iOS | Linux arm64 | [UTM](README.zh-CN.md#utm)、[LinPad OS](README.zh-CN.md#linpad-os) |
+| iOS | iOS 应用（早期） | 原生（仅旧应用） |
+| iOS | GB / GBC / GBA | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
+| iOS | Nintendo DS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
+| iOS | Nintendo 64 | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta) |
+| Switch | Linux x86/x64 | [Lakka](README.zh-CN.md#lakka) |
+| Switch | Linux arm64 | [Lakka](README.zh-CN.md#lakka) |
+| Switch | Android | Switchroot Android（无独立条目） |
+| Switch | GB / GBC / GBA | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
+| Switch | Nintendo DS | [RetroArch](README.zh-CN.md#retroarch) |
+| Switch | Nintendo 64 | [RetroArch](README.zh-CN.md#retroarch) |
+| PS5 | Linux x86/x64 | [ps5-linux](README.zh-CN.md#ps5-linux) |
+| PS5 | Linux arm64 | [ps5-linux](README.zh-CN.md#ps5-linux) |
+| PS5 | Android | *[Hydroid](README.zh-CN.md#hydroid)（arm64 游戏）* |
+| PS5 | GB / GBC / GBA | [PS5 RetroArch](README.zh-CN.md#ps5-retroarch) |
+| PS5 | Switch 1 | [ProsperoEden](README.zh-CN.md#prosperoeden) |
+| PS5 | PS1 / PS2 | [PS5 RetroArch](README.zh-CN.md#ps5-retroarch) |
+| Android（alioth） | SteamOS | *[SteamOSforAlioth](README.zh-CN.md#steamosforalioth)* |
+| iOS / iPadOS | macOS | *[Henge](README.zh-CN.md#henge)（完整 macOS Guest）* |
+| iOS / iPadOS | iOS 应用（现代） | 原生 |
+| iOS / iPadOS | Android | [Husk](README.zh-CN.md#husk) |
+| PS Vita（自制软件，仅单作） | macOS | *[mina-recomp](README.zh-CN.md#mina-recomp)* |
+| OPPO Pad Mini (OPD2515) | macOS | *[OPPO Pad Mini macOS](README.zh-CN.md#oppo-pad-mini-macos)* |
+| Windows / macOS / Android / Linux | iOS 应用（早期） | [touchHLE](README.zh-CN.md#touchhle) |
+| macOS（Apple silicon） | iOS 应用（现代） | [PlayCover](README.zh-CN.md#playcover) |
+| macOS（Apple silicon） | iOS 系统（虚拟 iPhone） | *[vphone-aio](README.zh-CN.md#vphone-aio)* |
+| Windows / Linux / macOS | DOS / Windows 3.x–9x | [DOSBox-X](README.zh-CN.md#dosbox-x) |
+| Windows / Linux / macOS | GB / GBC / GBA | [mGBA](README.zh-CN.md#mgba)、[RetroArch](README.zh-CN.md#retroarch) |
+| Windows / Linux / macOS | Nintendo DS | [melonDS](README.zh-CN.md#melonds)、[RetroArch](README.zh-CN.md#retroarch) |
+| Windows / Linux / macOS | Nintendo 64 | [RetroArch](README.zh-CN.md#retroarch) |
+| Windows / Linux / macOS | GameCube / Wii | [Dolphin](README.zh-CN.md#dolphin) |
+| Windows / Linux / macOS | PS1 / PS2 | [DuckStation](README.zh-CN.md#duckstation)、[PCSX2](README.zh-CN.md#pcsx2)、[RetroArch](README.zh-CN.md#retroarch) |
+| Windows / Linux / macOS | PS3 / PS4 | [RPCS3](README.zh-CN.md#rpcs3)、[shadPS4](README.zh-CN.md#shadps4) |
+| Windows / Linux / macOS | PS5 | [KytyPS5](README.zh-CN.md#kytyps5)、[SharpEmu](README.zh-CN.md#sharpemu)（实验性） |
+| Windows / Linux / macOS | Xbox / Xbox 360 | [xemu](README.zh-CN.md#xemu) |
+| Windows / Linux / macOS | WebAssembly | [Wasmtime](README.zh-CN.md#wasmtime) |
+| Windows / Linux / macOS / Android | Nintendo 3DS | [Azahar](README.zh-CN.md#azahar) |
+| Windows / Linux / macOS / Android | PlayStation Vita | [Vita3K](README.zh-CN.md#vita3k) |
+| Windows / Linux / macOS（原生移植） | Nintendo 64 | [N64Recomp](README.zh-CN.md#n64recomp)、[Zelda64Recomp](README.zh-CN.md#zelda64recomp) |
+| Windows / Linux | Wii U | [Cemu](README.zh-CN.md#cemu) |
+| Windows / Linux | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、*[SavageWindRecomp](README.zh-CN.md#savagewindrecomp)（BOTW）* |
+| Windows / Linux | Xbox / Xbox 360 | [Xenia](README.zh-CN.md#xenia) |
+| iPhone / iPad | Switch 1 | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[Touchable](README.zh-CN.md#touchable)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
+| Windows / Linux / SteamOS | Switch 2 | *[Hookshot](README.zh-CN.md#hookshot)（时之笛原生移植）* |
+| iPhone | Switch 2 | *[S2Arm](README.zh-CN.md#s2arm)（时之笛原生移植）* |
+| iOS / Switch（PS1） | PS1 / PS2 | [RetroArch](README.zh-CN.md#retroarch) |
+| iOS / iPadOS（PS4） | PS3 / PS4 | *[Husk](README.zh-CN.md#husk)* |
+| iOS / iPadOS（PS3，仅单作） | PS3 / PS4 | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
+| Windows / Linux / macOS / Android / Switch / Xbox | Sega Dreamcast | [Flycast](README.zh-CN.md#flycast) |
+| Windows / Linux（原生移植） | Xbox / Xbox 360 | [XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |

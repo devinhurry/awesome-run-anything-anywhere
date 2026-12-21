@@ -1,3 +1,4 @@
+<!-- Generated from catalog.json. See CONTRIBUTING.md. -->
 # Awesome Run Anything Anywhere
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
@@ -66,6 +67,8 @@ The route is written as **guest → host**. A route can combine tools; for examp
 
 ## Guest → host matrix
 
+[Full source and destination matrix](MATRIX.md). The compact tables below provide curated examples and platform-specific notes.
+
 ### Desktop, mobile, and browser hosts
 
 A name means a practical route exists. *Italic* means the route is experimental or limited. `—` means no established route in this list.
@@ -110,20 +113,20 @@ A name means a practical route exists. *Italic* means the route is experimental 
 These routes require homebrew, a jailbreak, or both. They are not supported by the platform vendors.
 
 | Guest | Switch 1 (homebrew) | PS5 (jailbroken)  | PS Vita (homebrew) |
-| --- | --- | ---  | --- |
+| --- | --- | --- | --- |
 | macOS ARM64 games | — | — | *mina-recomp (Mina the Hollower only)* |
-| GBA / GBC / GB | mGBA, RetroArch | PS5 RetroArch (mGBA core)  | — |
-| Nintendo DS | RetroArch (core-dependent) | —  | — |
-| Nintendo 3DS | — | —  | — |
-| Nintendo 64 | RetroArch (core-dependent) | —  | — |
-| Sega Dreamcast | Flycast | —  | — |
-| Switch 1 | Native | *ProsperoEden*  | — |
-| PS1 / PS2 | RetroArch (PS1) | PS5 RetroArch (LRPS2)  | — |
-| PlayStation Vita | — | —  | — |
-| PSP | RetroArch (core-dependent) | RetroArch (core-dependent)  | — |
-| Linux | Switchroot L4T Linux, Lakka | ps5-linux  | — |
-| Windows | *Box64 + Wine via Switchroot Linux* | *Steam/Proton via ps5-linux*  | — |
-| Android | Switchroot Android | *Hydroid (arm64 games)*  | — |
+| GBA / GBC / GB | mGBA, RetroArch | PS5 RetroArch (mGBA core) | — |
+| Nintendo DS | RetroArch (core-dependent) | — | — |
+| Nintendo 3DS | — | — | — |
+| Nintendo 64 | RetroArch (core-dependent) | — | — |
+| Sega Dreamcast | Flycast | — | — |
+| Switch 1 | Native | *ProsperoEden* | — |
+| PS1 / PS2 | RetroArch (PS1) | PS5 RetroArch (LRPS2) | — |
+| PlayStation Vita | — | — | — |
+| PSP | RetroArch (core-dependent) | RetroArch (core-dependent) | — |
+| Linux | Switchroot L4T Linux, Lakka | ps5-linux | — |
+| Windows | *Box64 + Wine via Switchroot Linux* | *Steam/Proton via ps5-linux* | — |
+| Android | Switchroot Android | *Hydroid (arm64 games)* | — |
 
 ## By guest
 
@@ -159,6 +162,8 @@ Start from the software you want to run. Each host is followed by the projects t
 | WebAssembly | **Windows / Linux / macOS:** [Wasmtime](#wasmtime)<br>**Browser:** native<br>**SteamOS:** [Wasmtime](#wasmtime) |
 
 ## By host
+
+[Full reverse index, generated from every documented route](MATRIX.md#by-destination). The following highlights use broader device families where explicitly documented.
 
 Start from the machine you have. Each guest is followed by the projects that provide that route; the [technology routes](#technology-routes) below contain the full entries.
 
@@ -871,7 +876,6 @@ Unleashed Recompiled is an unofficial PC port of the Xbox 360 version of Sonic U
 
 [Source](https://github.com/hedge-dev/UnleashedRecomp)
 
-
 #### SavageWindRecomp
 
 **Route:** The Legend of Zelda: Breath of the Wild (Switch 1.8.2) → native Windows and Linux · **Status:** Experimental · **Type:** Static recompilation port
@@ -945,9 +949,9 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before
 In short:
 
 - One project per pull request, with a primary source and a concrete guest → host route.
-- Add the entry to the right category and update the matrix if the route is new.
+- Add the entry to the right category and document its supported routes once in the catalog.
 - State the status and the main limitation; do not describe an experimental project as mature.
-- Update both `README.md` and `README.zh-CN.md`.
+- Edit `catalog.json`, then run `node scripts/catalog.mjs` to regenerate both READMEs.
 - Do not add piracy tools, ROM/firmware links, or anti-cheat bypasses.
 - Run the link checker or confirm that the new links resolve.
 

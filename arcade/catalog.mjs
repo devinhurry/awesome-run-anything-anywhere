@@ -1,33 +1,56 @@
+// Shared by GitHub Pages and the dependency-free documentation generator.
 export function slug(s){return s.toLowerCase().replace(/[^\p{L}\p{N} _-]/gu,'').replace(/ /g,'-')}
-export function parse(md){
- const rows=[],facets={guest:new Map(),host:new Map()}; let mode='',category='',entry;
- for(const line of md.split(/\r?\n/)){
-  if(/^## /.test(line)){mode=({'By guest':'guest','按 Guest 分类':'guest','By host':'host','按 Host 分类':'host','Technology routes':'items','技术路线':'items'})[line.slice(3).trim()]||'';entry=null;continue}
-  if(mode==='guest'||mode==='host'){const cells=line.split('|');if(cells.length<4)continue;for(const m of cells.slice(2).join('|').matchAll(/\]\(#([^)]+)\)/g)){const id=m[1];if(!facets[mode].has(id))facets[mode].set(id,new Set());facets[mode].get(id).add(cells[1].trim())}continue}
-  if(mode!=='items')continue;
-  if(line.startsWith('### ')){category=line.slice(4).trim();entry=null;continue}
-  if(line.startsWith('#### ')){const name=line.slice(5).trim();entry={id:slug(name),name,category,route:'',status:'',type:'',body:[],links:[]};rows.push(entry);continue}
-  if(!entry||!line.trim())continue;
-  if(line.startsWith('**')&&line.includes(' · **')){[entry.route,entry.status,entry.type]=line.split(' · **').map(x=>x.replace(/^\*{0,2}[^:*：]+[:：]\*\*\s*/,'').trim());continue}
-  for(const m of line.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)){if(!entry.links.some(l=>l.url===m[2]))entry.links.push({label:m[1],url:m[2]})}
-  if(!line.startsWith('[')&&line!=='---')entry.body.push(line.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*|__|\x60/g,''))
+export function library(c,lang){
+ const byId=new Map(c.projects.map(p=>[p.id,p])), localized=id=>slug(byId.get(id)[lang].name);
+ const facets=(rows,id)=>rows.filter(row=>row.groups.some(g=>g.projects.includes(id))).map(row=>row.label[lang]);
+ const data=c.projects.map(p=>{
+   const {name,route,status,type,paragraphs}=p[lang],body=[],links=[];
+   for(const line of paragraphs.join('\n').split('\n').filter(Boolean)){
+     for(const m of line.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g))if(!links.some(l=>l.url===m[2]))links.push({label:m[1],url:m[2]});
+     if(!line.startsWith('[')&&line!=='---')body.push(line.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*|__|\x60/g,''));
+   }
+   return {id:localized(p.id),name,route,status,type,body,links,category:c.categories[p.category][lang],guest:facets(c.guests,p.id),host:facets(c.hostIndex,p.id)};
+ });
+ const ways=new Map();
+ for(const row of c.guests){
+   const group=new Map();
+   for(const g of row.groups){const k=g.label[lang];if(!k||!g.projects.length)continue;
+     group.set(k,[...new Set([...(group.get(k)||[]),...g.projects.map(localized)])]);}
+   if(group.size)ways.set(row.label[lang],group);
  }
- for(const r of rows)for(const k of ['guest','host'])r[k]=[...(facets[k].get(r.id)||[])];
- return rows
+ return {data,ways};
 }
-export function routes(md){
- let active=false;const index=new Map();
- for(const line of md.split(/\r?\n/)){
- if(line.startsWith('## ')){active=['By guest','按 Guest 分类'].includes(line.slice(3).trim());continue}
- if(!active||!line.startsWith('|'))continue;
- const cells=line.split('|'),guest=cells[1]?.trim();if(!guest)continue;
- const groups=new Map();
- for(const part of (cells[2]||'').split(/<br\s*\/?>/i)){
- const m=part.trim().match(/^\*\*([^*]+)\*\*\s*[:：]?\s*(.*)/);if(!m)continue;
- const host=m[1].replace(/[:：]$/,'').trim();
- const entries=[...m[2].matchAll(/\[([^\]]+)\]\(#([^)]+)\)/g)].map(x=>x[2]);if(!entries.length)continue;
- groups.set(host,[...new Set([...(groups.get(host)||[]),...entries])]);
+function description(c,g,l,prefix=''){
+ const byId=new Map(c.projects.map(p=>[p.id,p[l]])),seen=new Set();
+ function link(i,label){const id=g.projects[i],p=byId.get(id);if(!p)throw Error('Unknown project: '+id);seen.add(i);return '['+(label||p.name)+']('+prefix+'#'+slug(p.name)+')'}
+ const prose=(g.description?.[l]||'').replace(/\{(\d+)(?:\|([^}]+))?\}/g,(_,i,label)=>link(Number(i)-1,label));
+ const extra=g.projects.flatMap((_,i)=>seen.has(i)?[]:[link(i)]);
+ return [prose,...extra].filter(Boolean).join(l==='zh'?'、':', ');
+}
+export function indexRows(c,rows,l){
+ return rows.map(row=>'| '+row.label[l]+' | '+row.groups.map(g=>(g.label[l]?'**'+g.label[l]+(l==='zh'?'：':':')+'** ':'')+description(c,g,l)).join('<br>')+' |').join('\n');
+}
+// Preserve destination group wording: never expand a compound label or multiply facets.
+export function routeMatrix(c,l){
+ const zh=l==='zh',readme=zh?'README.zh-CN.md':'README.md',byTarget=new Map(),forward=[];
+ for(const source of c.guests)for(const g of source.groups){
+   const to=g.label[l];if(!to)continue; // withdrawn entry is not a current route
+   const from=source.label[l],note=description(c,g,l,readme);
+   forward.push([from,to,note]);
+   if(!byTarget.has(to))byTarget.set(to,[]);
+   byTarget.get(to).push([to,from,note]);
  }
- if(groups.size)index.set(guest,groups)
- }return index
+ const table=(head,rows)=>[head,['---','---','---'],...rows].map(row=>'| '+row.join(' | ')+' |').join('\n');
+ const from=zh?'原平台':'Source',to=zh?'可运行的平台':'Destination',scope=zh?'项目与适用范围':'Projects and scope';
+ return '<!-- Generated from catalog.json. -->\n# '+(zh?'项目路线矩阵':'Project route matrix')+'\n\n'+(zh?'合写的平台及单作、机型限制按来源保留；未列出不代表不支持。':'Compound platform labels and title/device restrictions retain their documented meaning. Absence is not proof of incompatibility.')+'\n\n## '+(zh?'按原平台':'By source')+'\n\n'+table([from,to,scope],forward)+'\n\n## '+(zh?'按目标平台':'By destination')+'\n\n'+table([to,from,scope],[...byTarget.values()].flat())+'\n';
+}
+export function render(c,template,l){
+ const labels=l==='zh'?['路线：','状态：','类型：']:['Route:','Status:','Type:'];
+ const sections=c.categories.map((cat,i)=>['### '+cat[l],...c.projects.filter(p=>p.category===i).map(p=>{const {name,route,status,type,paragraphs}=p[l];return ['#### '+name,[route,status,type].map((v,k)=>'**'+(k===0&&p.historical?(l==='zh'?'历史路线：':'Historical route:'):labels[k])+'** '+v).join(' · '),...paragraphs].join('\n\n')})].join('\n\n')).join('\n\n');
+ return template.replace(/\{\{(projects|guests|hosts|matrix\d+)\}\}/g,(_,key)=>{
+   if(key==='projects')return sections;
+   if(key==='guests'||key==='hosts')return indexRows(c,key==='guests'?c.guests:c.hostIndex,l);
+   const {columns,rows}=c.overview[Number(key.slice(6))][l];
+   return [columns,columns.map(()=>'---'),...rows].map(row=>'| '+row.join(' | ')+' |').join('\n');
+ });
 }

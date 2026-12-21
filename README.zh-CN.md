@@ -1,3 +1,4 @@
+<!-- Generated from catalog.json. See CONTRIBUTING.md. -->
 # Awesome Run Anything Anywhere
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
@@ -66,6 +67,8 @@
 
 ## Guest → Host 矩阵
 
+[完整路线矩阵及反向索引](MATRIX.zh-CN.md)。下方速查表保留典型组合和特定机型说明。
+
 ### 桌面、移动与浏览器宿主
 
 出现项目名表示存在实用路线。*斜体* 表示实验性或受限路线。`—` 表示本列表中没有成熟路线。
@@ -110,20 +113,20 @@
 这些路线需要自制系统、破解，或两者兼有；平台厂商不支持它们。
 
 | Guest | Switch 1（自制系统） | PS5（已破解）  | PS Vita（自制软件） |
-| --- | --- | ---  | --- |
+| --- | --- | --- | --- |
 | macOS ARM64 游戏 | — | — | *mina-recomp（仅《Mina the Hollower》）* |
-| GBA / GBC / GB | mGBA、RetroArch | PS5 RetroArch（mGBA 核心）  | — |
-| Nintendo DS | RetroArch（取决于核心） | —  | — |
-| Nintendo 3DS | — | —  | — |
-| Nintendo 64 | RetroArch（取决于核心） | —  | — |
-| Sega Dreamcast | Flycast | —  | — |
-| Switch 1 | 原生 | *ProsperoEden*  | — |
-| PS1 / PS2 | RetroArch（PS1） | PS5 RetroArch（LRPS2）  | — |
-| PlayStation Vita | — | —  | — |
-| PSP | RetroArch（取决于核心） | RetroArch（取决于核心）  | — |
-| Linux | Switchroot L4T Linux、Lakka | ps5-linux  | — |
-| Windows | *通过 Switchroot Linux 使用 Box64 + Wine* | *通过 ps5-linux 使用 Steam/Proton*  | — |
-| Android | Switchroot Android | *Hydroid（arm64 游戏）*  | — |
+| GBA / GBC / GB | mGBA、RetroArch | PS5 RetroArch（mGBA 核心） | — |
+| Nintendo DS | RetroArch（取决于核心） | — | — |
+| Nintendo 3DS | — | — | — |
+| Nintendo 64 | RetroArch（取决于核心） | — | — |
+| Sega Dreamcast | Flycast | — | — |
+| Switch 1 | 原生 | *ProsperoEden* | — |
+| PS1 / PS2 | RetroArch（PS1） | PS5 RetroArch（LRPS2） | — |
+| PlayStation Vita | — | — | — |
+| PSP | RetroArch（取决于核心） | RetroArch（取决于核心） | — |
+| Linux | Switchroot L4T Linux、Lakka | ps5-linux | — |
+| Windows | *通过 Switchroot Linux 使用 Box64 + Wine* | *通过 ps5-linux 使用 Steam/Proton* | — |
+| Android | Switchroot Android | *Hydroid（arm64 游戏）* | — |
 
 ## 按 Guest 分类
 
@@ -159,6 +162,8 @@
 | WebAssembly | **Windows / Linux / macOS：** [Wasmtime](#wasmtime)<br>**浏览器：** 原生<br>**SteamOS：** [Wasmtime](#wasmtime) |
 
 ## 按 Host 分类
+
+[按目标平台查看全部明确路线](MATRIX.zh-CN.md#按目标平台)。以下补充索引保留原资料中的设备分类与限制。
 
 从你手头的机器出发。每个 Guest 后面列出提供该路线的项目；下方的[技术路线](#技术路线)包含完整条目。
 
@@ -871,7 +876,6 @@ Unleashed Recompiled 是 Xbox 360 版 Sonic Unleashed 的非官方 PC 移植，�
 
 [源码](https://github.com/hedge-dev/UnleashedRecomp)
 
-
 #### SavageWindRecomp
 
 **路线：** The Legend of Zelda: Breath of the Wild（Switch 1.8.2）→ Windows 与 Linux 原生应用 · **状态：** 实验性 · **类型：** 静态重编译移植
@@ -945,9 +949,9 @@ MacNativeGames 使用你自己的 Switch 游戏文件、密钥与固件构建原
 简要要求：
 
 - 每个 Pull Request 只处理一个项目，附带一手来源与具体的 Guest → Host 路线。
-- 将条目加入正确分类；如果是新路线，同时更新矩阵。
+- 将条目加入正确分类，并在目录中记录有依据的路线。
 - 说明状态与主要限制；不要把实验性项目描述为成熟项目。
-- 同时更新 `README.md` 与 `README.zh-CN.md`。
+- 修改 `catalog.json` 后运行 `node scripts/catalog.mjs`，生成中英文 README。
 - 不要添加盗版工具、ROM/固件链接或反作弊绕过。
 - 运行链接检查，或确认新链接可以访问。
 

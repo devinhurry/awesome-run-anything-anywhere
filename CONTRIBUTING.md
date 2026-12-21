@@ -25,21 +25,10 @@ Projects may be experimental, archived, or commercial. Label them accurately.
 ## Adding a project
 
 1. Pick the right category. If a project spans categories, choose the primary mechanism.
-2. Add the entry in the same format as the existing entries:
-
-```markdown
-### Project name
-
-**Route:** Guest → Host · **Status:** Mature/Active/Experimental/Legacy/Proprietary · **Type:** short mechanism
-
-One short paragraph explaining what it does, what it enables, and the main limitation. Mention the CPU/API translation combination when it is not obvious.
-
-[Website](https://example.com/) · [Source](https://github.com/)
-```
-
-3. Update the **guest → host matrix** and the **By guest** / **By host** indexes if the project adds a new route.
-4. Update both `README.md` and `README.zh-CN.md`. Keep the two files synchronized.
-5. Add the entry to the correct position, not just the end of the section.
+2. Edit `catalog.json`. Add **one** record in `projects` with a stable ID, category index, both languages, and primary-source links. Use the appropriate position in project order. Names become GitHub heading anchors.
+3. Add only verified routes in `guests`. Each group is one observed source × destination combination; references in `projects` point at project IDs. Descriptions may reference a project by a one-based placeholder such as `{1}` or `{1|short label}` to attach a qualification. Unmentioned IDs are linked automatically in both languages. A blank destination is explanatory history and does not offer a runnable route. Never multiply independent source and destination lists.
+4. The compact `overview` matrices and `hostIndex` are separately curated summaries, sometimes at a different granularity; preserve qualifiers, native routes and explicitly unavailable combinations. Do not duplicate ordinary additions there. The complete `MATRIX*.md` (forward and reverse), README guest listing, and Pages path selector all derive automatically from `guests`. Edit an editorial note only when its existing, narrower claim needs correction. Generic wording outside the catalog lives in `catalog-templates/`.
+5. Run `node scripts/catalog.mjs`, then `node scripts/catalog.mjs --check` and `node --test tests/catalog.test.mjs`. Commit the catalog and generated READMEs together. Pages reads the same JSON directly; do not edit a generated README by hand.
 6. Run a link check (see below).
 
 ## Status labels
