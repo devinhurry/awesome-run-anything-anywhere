@@ -1,4 +1,4 @@
-import {mountGames} from './games.mjs?v=6e7a4c43';
+import {mountGames} from './games.mjs?v=146d81b7';
 import {library,slug,localizeRoute} from './catalog.mjs?v=c2052472';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
 const lang=loc.searchParams.get('lang')||(navigator.language.startsWith('zh')?'zh':'en'),zh=lang==='zh',t=(a,b)=>zh?b:a,file=zh?'README.zh-CN.md':'README.md',filters=['guest','host','cat','status'];document.documentElement.lang=zh?'zh-CN':'en';

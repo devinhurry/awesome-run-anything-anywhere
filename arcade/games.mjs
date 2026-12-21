@@ -4,6 +4,7 @@ export async function mountGames(root,project,zh){
  const t=(en,cn)=>zh?cn:en;
  const link=s=>{const a=node('a',t('Source','来源')+' ↗');a.href=s.url;return a};
  const states={declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Mac gameplay tested','Mac 游玩已验'),'Mac opening tested':t('Mac opening tested','仅验 Mac 开场'),'Mac boot only':t('Mac boot only','仅验 Mac 启动'),'Mac playtest (provisional)':t('Provisional Mac playtest','Mac 初步游玩测试'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
+ const attribution={upstream:t('Upstream test','上游测试'),individual:t('Individual report','个人测试'),'community-aggregate':t('Community aggregate','社区汇总')};
  const metric={'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
  if(!projects[project])return;
  const notice=node('p',t('Loading compatibility…','正在读取兼容数据…'));notice.setAttribute('role','status');
@@ -35,10 +36,10 @@ export async function mountGames(root,project,zh){
      for(const item of games)for(const o of item.observations){
        runs++;
        const article=node('article');article.className='compat-report';
-       article.append(node('h5',[o.device,item.hostPlatform].filter(Boolean).join(' · ')),node('p',[o.testDate||t('Test date not stated','测试日期未注明'),o.os,o.build||item.build].filter(Boolean).join(' · ')));
+       article.append(node('h5',[o.device,item.hostPlatform].filter(Boolean).join(' · ')),node('p',[o.testDate||t('Test date not stated','测试日期未注明'),o.os,o.build||t('Test build not stated','测试版本未注明')].filter(Boolean).join(' · ')));
        article.append(node('strong',o.fps===null?t('FPS not recorded','未记录帧率'):o.fps+' FPS · '+(metric[o.fpsMetric||o.metric]||o.fpsMetric||o.metric)));
        if(o.conditions)article.append(node('p',o.conditions));
-       article.append(node('small',o.source.scope==='upstream'?t('Upstream test · ','上游测试 · '):t('Individual test · ','单次测试 · ')),link(o.source));
+       article.append(node('small',(attribution[o.source.scope]||t('Source','来源'))+' · '),link(o.source));
        feed.append(article);
      }
      if(!runs)feed.append(node('p',t('No device-specific test reports yet.','暂无可核实的设备实测记录。')));

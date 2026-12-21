@@ -15,6 +15,11 @@ test('published snapshots group alternate hosts but preserve editions, and open 
    const [back,,scope,runs]=drawer.children;
    assert(scope.children.some(x=>x.tag==='p'));
    assert(runs.children.some(x=>x.tag==='article'&&x.children.some(y=>y.textContent?.includes(fps))));
+   if(project==='nxnative'){
+     const reportText=runs.children.filter(x=>x.tag==='article').flatMap(x=>x.children.map(y=>y.textContent));
+     assert(reportText.some(s=>s.includes('测试版本未注明')));
+     assert(!reportText.some(s=>s.includes('1.4.3')));
+   }
    back.onclick(); assert.equal(drawer.children[0],search);assert.equal(list.children[0].focused,true);
  }
 });
