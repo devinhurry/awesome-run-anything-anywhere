@@ -30,6 +30,9 @@ function runRows(tsv){
  return rows
 }
 
+// The S2Arm TSV records a program ID. This independent exact-ID profile identifies the title only, not S2Arm runtime compatibility.
+const verifiedIdentity={"040074A01BF12000":{"title":"Donkey Kong Bananza","titleZh":"咚奇刚 蕉力全开","edition":"Switch 2","sourcePlatform":"Nintendo Switch 2","identitySource":"https://github.com/seedds/nxnative/blob/main/dm/games/040074A01BF12000/README.md"}};
+
 export async function scrape({getText}){
  const [html,tsv]=await Promise.all([getText(profilesURL),getText(runsURL)]);
  const profiles=profileRows(html),runs=runRows(tsv),used=new Set(),out=[];
@@ -45,6 +48,9 @@ export async function scrape({getText}){
     observations:observed.map(({id,platform,...r})=>r)});
   }
  }
- for(const {id,platform,...r} of runs.filter(x=>!used.has(x)))out.push({title:id,edition:null,sourceId:id,sourcePlatform:null,hostPlatform:platform,compatibility:'observed-gameplay',source:{url:r.source.url,scope:'upstream'},notes:'Official evidence lists program ID only; game/edition not independently identified.',observations:[r]});
+ for(const {id,platform,...r} of runs.filter(x=>!used.has(x))){
+  const identity=verifiedIdentity[id];
+  out.push({title:id,edition:null,sourcePlatform:null,...identity,sourceId:id,hostPlatform:platform,compatibility:'observed-gameplay',source:{url:r.source.url,scope:'upstream'},notes:identity?'Reached gameplay in the reported S2Arm session; not a full-playthrough claim.':'Official evidence lists program ID only; game/edition not independently identified.',observations:[r]});
+ }
  return out
 }

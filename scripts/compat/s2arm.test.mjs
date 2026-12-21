@@ -14,3 +14,13 @@ test('device scope and edition remain independent; unknown FPS and identity stay
 test('source breakage fails instead of erasing results',async()=>{
  await assert.rejects(scrape({getText:async u=>u===profilesURL?'changed page':documents.get(u)}),/profile markup/);
 });
+test('independently sourced Bananza title identity does not extend S2Arm runtime evidence',async()=>{
+ const rows=await scrape({getText:async u=>u===runsURL?documents.get(u)+'\n040074A01BF12000\tiPhone\tiPhone18,2\t-\t0.7.3 开发版\t2026-12-07\t18.3\t截图：游玩画面':documents.get(u)});
+ const games=rows.filter(row=>row.sourceId==='040074A01BF12000');
+ assert.equal(games.length,1);
+ const [game]=games,[o]=game.observations;
+ assert.deepEqual([game.title,game.sourcePlatform,game.hostPlatform,o.fps,o.testDate],[ 'Donkey Kong Bananza','Nintendo Switch 2','iPhone',18.3,'2026-12-07']);
+ assert.equal(game.identitySource,'https://github.com/seedds/nxnative/blob/main/dm/games/040074A01BF12000/README.md');
+ assert.equal(game.source.url,o.source.url);
+ assert.match(o.source.url,/jhaizhou-ops\/S2Arm/);
+});

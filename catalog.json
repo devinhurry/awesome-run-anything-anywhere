@@ -2153,21 +2153,21 @@
       "category": 7,
       "en": {
         "name": "S2Arm",
-        "route": "Nintendo Switch 1 games (AArch64) → native Apple silicon Mac and iPhone/iPad; Switch 2 Ocarina of Time → iPhone",
+        "route": "Nintendo Switch 1 games (AArch64) → native Apple silicon Mac and iPhone/iPad; Switch 2 Ocarina of Time and Donkey Kong Bananza → iPhone",
         "status": "Experimental",
         "type": "Native port builder and runtime",
         "paragraphs": [
-          "S2Arm rewrites game code to ARM64 ahead of time, translates graphics directly to Metal, and supplies native system services, with multiple games in one app. It targets Apple silicon Macs on macOS 15+ and A14/M1-or-newer iPhones/iPads on iOS/iPadOS 18+. The Mac launcher builds and plays locally; the Windows launcher builds for iPhone/iPad, but upstream has not verified Windows-to-device installation end to end. Android and HarmonyOS are announced but not yet available. You need your own legally obtained games and keys; Mac-to-iOS builds also require Xcode and signing. It does not support 32-bit games or games requiring a 36-bit address space, and some titles still fail to build or start. Upstream also reports the Switch 2 edition of Ocarina of Time running on an iPhone 17 Pro Max; this is limited title/device evidence, not general Switch 2 compatibility.",
+          "S2Arm rewrites game code to ARM64 ahead of time, translates graphics directly to Metal, and supplies native system services, with multiple games in one app. It targets Apple silicon Macs on macOS 15+ and A14/M1-or-newer iPhones/iPads on iOS/iPadOS 18+. The Mac launcher builds and plays locally; the Windows launcher builds for iPhone/iPad, but upstream has not verified Windows-to-device installation end to end. Android and HarmonyOS are announced but not yet available. You need your own legally obtained games and keys; Mac-to-iOS builds also require Xcode and signing. It does not support 32-bit games or games requiring a 36-bit address space, and some titles still fail to build or start. Upstream also reports the Switch 2 edition of Ocarina of Time and Donkey Kong Bananza reaching gameplay on an iPhone 17 Pro Max; this is limited title/device evidence, not general Switch 2 compatibility.",
           "[Source](https://github.com/jhaizhou-ops/S2Arm) · [Releases](https://github.com/jhaizhou-ops/S2Arm/releases) · [Validation evidence](https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/validation/EVIDENCE.md)"
         ]
       },
       "zh": {
         "name": "S2Arm",
-        "route": "Nintendo Switch 1 游戏（AArch64）→ Apple silicon Mac 与 iPhone/iPad 原生应用；Switch 2《时之笛》→ iPhone",
+        "route": "Nintendo Switch 1 游戏（AArch64）→ Apple silicon Mac 与 iPhone/iPad 原生应用；Switch 2《时之笛》与《咚奇刚 蕉力全开》→ iPhone",
         "status": "实验性",
         "type": "原生移植构建器与运行时",
         "paragraphs": [
-          "S2Arm 在构建时将游戏代码重写为 ARM64，把图形直接翻译为 Metal，并提供原生系统服务，多个游戏共用一个应用。它面向 macOS 15+ 的 Apple silicon Mac，以及搭载 A14/M1 或更新芯片、运行 iOS/iPadOS 18+ 的 iPhone/iPad。Mac 启动器可本地构建并运行游戏；Windows 启动器用于构建 iPhone/iPad 游戏，但上游尚未端到端验证 Windows 到设备的签名安装流程。Android 与 HarmonyOS 已公布计划，但尚不可用。你需要自己合法获取的游戏文件与密钥；在 Mac 上构建 iOS 版本还需要 Xcode 与签名。它不支持 32 位游戏或需要 36 位地址空间的游戏，部分作品仍可能无法构建或启动。上游还报告 Switch 2 版《时之笛》在 iPhone 17 Pro Max 上运行；这只是特定游戏和设备的验证，不代表普遍支持 Switch 2 游戏。",
+          "S2Arm 在构建时将游戏代码重写为 ARM64，把图形直接翻译为 Metal，并提供原生系统服务，多个游戏共用一个应用。它面向 macOS 15+ 的 Apple silicon Mac，以及搭载 A14/M1 或更新芯片、运行 iOS/iPadOS 18+ 的 iPhone/iPad。Mac 启动器可本地构建并运行游戏；Windows 启动器用于构建 iPhone/iPad 游戏，但上游尚未端到端验证 Windows 到设备的签名安装流程。Android 与 HarmonyOS 已公布计划，但尚不可用。你需要自己合法获取的游戏文件与密钥；在 Mac 上构建 iOS 版本还需要 Xcode 与签名。它不支持 32 位游戏或需要 36 位地址空间的游戏，部分作品仍可能无法构建或启动。上游还报告 Switch 2 版《时之笛》与《咚奇刚 蕉力全开》在 iPhone 17 Pro Max 上进入游玩画面；这只是特定游戏和设备的验证，不代表普遍支持 Switch 2 游戏。",
           "[源码](https://github.com/jhaizhou-ops/S2Arm) · [发行版](https://github.com/jhaizhou-ops/S2Arm/releases) · [验证依据](https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/validation/EVIDENCE.md)"
         ]
       }
@@ -3475,8 +3475,8 @@
             "zh": "iPhone"
           },
           "description": {
-            "en": "*{1} (Ocarina of Time)*, *{2} (selected titles)*",
-            "zh": "*{1}（时之笛）*、*{2}（部分作品）*"
+            "en": "*{1} (Ocarina of Time and Donkey Kong Bananza)*, *{2} (selected titles)*",
+            "zh": "*{1}（时之笛、咚奇刚 蕉力全开）*、*{2}（部分作品）*"
           },
           "projects": [
             "s2arm",
@@ -4821,8 +4821,8 @@
             "zh": "Switch 2"
           },
           "description": {
-            "en": "*{1} (Ocarina of Time, iPhone)*, *{2} (selected iPhone/iPad reports)*",
-            "zh": "*{1}（时之笛，iPhone）*、*{2}（部分 iPhone/iPad 实测）*"
+            "en": "*{1} (Ocarina of Time and Donkey Kong Bananza, iPhone)*, *{2} (selected iPhone/iPad reports)*",
+            "zh": "*{1}（时之笛、咚奇刚 蕉力全开，iPhone）*、*{2}（部分 iPhone/iPad 实测）*"
           },
           "projects": [
             "s2arm",
@@ -5450,7 +5450,7 @@
             "*Hookshot (Ocarina of Time)*",
             "*Hookshot (Ocarina of Time)*",
             "nxnative, NX2Apple, *MacNativeGames (selected experimental titles)*",
-            "*S2Arm (Ocarina of Time, iPhone)*, *NX2Apple (selected iPhone/iPad reports)*",
+            "*S2Arm (Ocarina of Time and Donkey Kong Bananza, iPhone)*, *NX2Apple (selected iPhone/iPad reports)*",
             "—",
             "—"
           ],
@@ -5734,7 +5734,7 @@
             "*Hookshot（时之笛）*",
             "*Hookshot（时之笛）*",
             "nxnative、NX2Apple、*MacNativeGames（部分作品，实验性）*",
-            "*S2Arm（时之笛，iPhone）*、*NX2Apple（部分 iPhone/iPad 实测）*",
+            "*S2Arm（时之笛、咚奇刚 蕉力全开，iPhone）*、*NX2Apple（部分 iPhone/iPad 实测）*",
             "—",
             "—"
           ],
