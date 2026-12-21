@@ -1,35 +1,93 @@
-const q=new URLSearchParams(location.search),project=q.get('project'),zh=q.get('lang')==='zh';
-const t=(en,cn)=>zh?cn:en, el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text}), $=id=>document.getElementById(id);
-document.documentElement.lang=zh?'zh-CN':'en';
-$('back').href='./?lang='+(zh?'zh':'en');
-$('title').textContent=t('Game compatibility','兼容游戏')+' · '+({nxnative:'nxnative',s2arm:'S2Arm'}[project]||'RAA');
-$('scope').textContent=t('Listing, startup and gameplay are separate claims. FPS applies only to the cited device and conditions.','列出、启动和进入游玩是不同的验证范围。帧率只适用于所列设备与测试条件。');
-$('filter').placeholder=t('Search games and device IDs','搜索游戏或设备型号');
-const status={declared:t('Declared only','仅有官方声明'),untested:t('Untested','未验'), 'observed-gameplay':t('Gameplay observed','已验证进入游玩'),'Mac gameplay tested':t('Mac gameplay tested','Mac 游玩已验'),'Mac opening tested':t('Mac opening tested','仅验 Mac 开场'),'Mac boot only':t('Mac boot only','仅验 Mac 启动'),'Mac playtest (provisional)':t('Provisional Mac playtest','Mac 初步游玩测试'),'Profile listed; see source for test scope':t('Profile only; see source','有游戏配置，测试范围见来源')};
-function sourceLink(source){
- const a=el('a',t('Source','来源')+' ↗');a.href=source.url;return a
+const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
+const projects={nxnative:'nxnative',s2arm:'S2Arm'};
+const snapshots=new Map();
+export function gameIdentity(row){
+ const candidates=Array.isArray(row.titleIds)?row.titleIds:String(row.sourceId||'').split(',');
+ const titleIds=[...new Set(candidates.map(x=>String(x).trim().toUpperCase()).filter(x=>/^[0-9A-F]{16}$/.test(x)))];
+ return {...row,titleId:titleIds.length===1?titleIds[0]:null,titleIds};
 }
-try{
- if(!['nxnative','s2arm'].includes(project))throw Error('unknown project');
- const r=await fetch('./compat/'+project+'.json');if(!r.ok)throw Error('snapshot');
- const snapshot=await r.json();if(snapshot.version!==1||snapshot.project!==project)throw Error('schema');
- let limit=20;
- function show(){
-   const query=$('filter').value.trim().toLowerCase();
-   const rows=snapshot.games.filter(g=>[g.title,g.titleZh,g.sourceId,g.sourcePlatform,g.hostPlatform,...g.observations.map(o=>o.device)].join(' ').toLowerCase().includes(query));
-   $('result').textContent=rows.length+t(' profile/platform rows',' 条游戏／平台记录');
-   $('games').replaceChildren(...rows.slice(0,limit).map(g=>{
-      const d=el('details',''),title=(zh&&g.titleZh)||g.title;
-      d.append(el('summary',title+' · '+(g.sourcePlatform||t('Unknown source','原平台未注明'))+' → '+(g.hostPlatform||t('Unspecified host','宿主未注明'))+' · '+(status[g.compatibility]||g.compatibility)));
-      d.append(el('p',[g.edition,g.sourceId,g.build,g.notes].filter(Boolean).join(' · ')),sourceLink(g.source));
-      if(g.frameRatePatch)d.append(el('p',t('Frame-rate setting (not measured): ','帧率设置（非实测）：')+g.frameRatePatch));
-      for(const o of g.observations){
-        const p=el('p',[o.device, o.fps===null?t('FPS not recorded','未记录帧率'):o.fps+' FPS ('+(o.fpsMetric||o.metric)+')',o.testDate||t('Test date unknown','测试日期未注明'),o.os,o.build,o.conditions].filter(Boolean).join(' · ')+' ');
-        p.append(sourceLink(o.source));d.append(p)
-      }
-      return d
-   }));
-   if(rows.length>limit){const more=el('button',t('Show 20 more','再显示 20 条'));more.onclick=()=>{limit+=20;show()};$('games').append(more)}
- }
- $('filter').oninput=()=>{limit=20;show()};show();
-}catch{$('result').textContent=t('No verified snapshot available.','没有可用的已核验快照。')}
+export function exactGameKey(row){
+ const r=gameIdentity(row);
+ const edition=['Switch','Switch 2',null,undefined].includes(r.edition)?null:r.edition;
+ return r.titleId&&r.sourcePlatform?JSON.stringify([r.sourcePlatform,r.titleId,edition]):null;
+}
+export function gameKey(row){return JSON.stringify([row.sourceId||row.source.url,row.edition,row.sourcePlatform])}
+export function matchGameRoute(row,src,dst){
+ const expectedSource={"Switch 1":"Nintendo Switch","Switch 2":"Nintendo Switch 2"}[src];
+ if(src&&row.sourcePlatform!==expectedSource)return false;
+ const acceptedHosts={macOS:['macOS'],iPhone:['iPhone'],'iPhone / iPad':['iPhone','iPad'],Android:['Android'],HarmonyOS:['HarmonyOS']}[dst];
+ return !dst||Boolean(acceptedHosts?.includes(row.hostPlatform));
+}
+export async function loadGames(project){
+ if(!Object.hasOwn(projects,project))throw Error('unsupported project');
+ if(!snapshots.has(project))snapshots.set(project,(async()=>{
+   const r=await fetch('./compat/'+project+'.json');if(!r.ok)throw Error(r.status);
+   const data=await r.json();if(data.version!==1||data.project!==project||!Array.isArray(data.games))throw Error('invalid snapshot');
+   return data.games.map(gameIdentity);
+ })().catch(error=>{snapshots.delete(project);throw error}));
+ return snapshots.get(project);
+}
+export async function mountGames(root,project,zh,selected=''){
+ const t=(en,cn)=>zh?cn:en;
+ const link=s=>{const a=node('a',t('Source','来源')+' ↗');a.href=s.url;return a};
+ const states={declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Mac gameplay tested','Mac 游玩已验'),'Mac opening tested':t('Mac opening tested','仅验 Mac 开场'),'Mac boot only':t('Mac boot only','仅验 Mac 启动'),'Mac playtest (provisional)':t('Provisional Mac playtest','Mac 初步游玩测试'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
+ const attribution={upstream:t('Upstream test','上游测试'),individual:t('Individual report','个人测试'),'community-aggregate':t('Community aggregate','社区汇总')};
+ const metric={'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
+ if(!projects[project])return;
+ const notice=node('p',t('Loading compatibility…','正在读取兼容数据…'));notice.setAttribute('role','status');
+ root.replaceChildren(notice);
+ try{
+   const rows=await loadGames(project);
+   const groups=new Map();
+   for(const g of rows){
+     const key=gameKey(g);
+     if(!groups.has(key))groups.set(key,[]);groups.get(key).push(g)
+   }
+   const find=node('input');find.type='search';find.placeholder=t('Search games or devices','搜索游戏、程序 ID 或设备');find.setAttribute('aria-label',find.placeholder);
+   const list=node('div'), count=node('p');count.setAttribute('role','status');
+   let limit=20;
+   const name=g=>(zh&&g.titleZh)||g.title;
+   const overview=g=>[name(g),g.edition,g.sourcePlatform].filter(Boolean).join(' · ');
+   function reports(games,backButton){
+     const g=games[0], heading=node('h3',overview(g)), back=node('button',t('← All games','← 返回游戏列表'));
+     back.type='button';back.onclick=()=>{if(backButton){root.replaceChildren(find,count,list);backButton.focus()}else{showList();find.focus()}};
+     const compat=node('section');compat.className='compat-reports';compat.append(node('h4',t('Compatibility and builds','各平台兼容状态')));
+     for(const item of games){
+        const line=node('p',[(item.hostPlatform||t('Host unspecified','宿主未注明')),states[item.compatibility]||item.compatibility,item.build,item.titleIds.join(', ')||item.sourceId,item.notes].filter(Boolean).join(' · ')+' ');
+        line.append(link(item.source));compat.append(line);
+        if(item.frameRatePatch)compat.append(node('p',t('Frame-rate setting, not a measurement: ','帧率设置，非实测：')+item.frameRatePatch));
+     }
+     const feed=node('section');feed.className='compat-reports';feed.append(node('h4',t('Device test reports','设备实测记录')));
+     let runs=0;
+     for(const item of games)for(const o of item.observations){
+       runs++;
+       const article=node('article');article.className='compat-report';
+       article.append(node('h5',[o.device,item.hostPlatform].filter(Boolean).join(' · ')),node('p',[o.testDate||t('Test date not stated','测试日期未注明'),o.os,o.build||t('Test build not stated','测试版本未注明')].filter(Boolean).join(' · ')));
+       article.append(node('strong',o.fps===null?t('FPS not recorded','未记录帧率'):o.fps+' FPS · '+(metric[o.fpsMetric||o.metric]||o.fpsMetric||o.metric)));
+       if(o.conditions)article.append(node('p',o.conditions));
+       article.append(node('small',(attribution[o.source.scope]||t('Source','来源'))+' · '),link(o.source));
+       feed.append(article);
+     }
+     if(!runs)feed.append(node('p',t('No device-specific test reports yet.','暂无可核实的设备实测记录。')));
+     root.replaceChildren(back,heading,compat,feed);back.focus();
+   }
+   function draw(){
+     const q=find.value.trim().toLowerCase(),matches=[...groups.values()].filter(rows=>rows.some(x=>[x.title,x.titleZh,x.titleIds.join(' '),x.sourceId,x.hostPlatform,...x.observations.map(o=>o.device)].join(' ').toLowerCase().includes(q)));
+     count.textContent=matches.length+t(' titles / editions',' 个游戏／版本');
+     list.replaceChildren(...matches.slice(0,limit).map(rows=>{
+       const b=node('button',overview(rows[0])+' ›');b.className='compat-game';b.type='button';b.onclick=()=>reports(rows,b);return b
+     }));
+     if(matches.length>limit){const b=node('button',t('Show 20 more','再显示 20 个'));b.type='button';b.onclick=()=>{limit+=20;draw()};list.append(b)}
+   }
+   function showList(){root.replaceChildren(find,count,list);draw()}
+   find.oninput=()=>{limit=20;draw()};if(groups.has(selected))reports(groups.get(selected));else showList();
+ }catch{notice.textContent=t('Could not load compatibility.','无法加载兼容资料。')}
+}
+const standalone=document.getElementById('games');
+if(standalone){
+ const q=new URLSearchParams(location.search),project=q.get('project'),zh=q.get('lang')==='zh';
+ document.documentElement.lang=zh?'zh-CN':'en';
+ document.getElementById('title').textContent=(zh?'兼容游戏':'Game compatibility')+' · '+(projects[project]||'RAA');
+ document.getElementById('back').href='./?lang='+(zh?'zh':'en');
+ if(projects[project])mountGames(standalone,project,zh);
+}

@@ -12,3 +12,25 @@
 .logoUnit img[src*="nintendo_"],.logoUnit img[src*="sega_dreamcast"]{width:32px;object-fit:contain}.logoUnit{gap:4px}
 
 .projectMark{position:absolute;right:8%;top:8%;width:36%;height:60%;object-fit:contain;display:grid;place-items:center;line-height:1;font-weight:900;letter-spacing:-.08em;font-size:clamp(23px,4vw,48px)}.projectMark:where(span){border:2px solid currentColor;border-radius:12px;opacity:.74}.projectMark:where(img){image-rendering:auto;filter:drop-shadow(0 2px 4px #0004)}@media(max-width:560px){.projectMark{font-size:24px;right:7%;width:33%;height:48%}}
+
+article button.art{width:100%;cursor:pointer;text-align:left;font-family:inherit}
+article button.art:focus-visible,#project-close:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#project-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(680px,94vw);max-width:none;height:100dvh;max-height:100dvh;border:0;border-left:1px solid #8e8183;border-radius:12px 0 0 12px;padding:clamp(.9rem,3vw,1.8rem);background:#fff8f5;color:#261b23;overflow:auto;overscroll-behavior:contain}
+#project-dialog[open]{animation:project-enter .2s ease-out}
+@keyframes project-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){#project-dialog[open]{animation:none}}
+#project-dialog::backdrop{background:#1e1524aa}
+#project-dialog header{width:auto;height:auto;margin:0 0 1rem;border:0;display:flex;align-items:start;justify-content:space-between;gap:1rem}
+#project-dialog header h2{margin:0}
+#project-dialog button{font:inherit}
+ .compat-game{display:block;width:100%;padding:.75rem;margin:.45rem 0;text-align:left;border:1px solid #cabbc0;border-radius:.4rem;background:#fff;color:#261b23;cursor:pointer}
+.compat-report{padding:.75rem;margin:.65rem 0;border:1px solid #cabbc0;border-radius:.5rem;background:#fff}
+.compat-report h5{margin:0;font-size:1rem}
+.compat-report p{margin:.4rem 0}
+.compat-library input{width:100%;padding:.5rem;font:inherit}
+
+.shelf-tabs{display:flex;gap:.35rem;flex-wrap:wrap}
+.shelf-tabs button[aria-pressed=true]{background:#261b23;color:#fff8f5}
+.game-shelf-card{padding:1rem;align-self:start}
+.game-shelf-card p{margin:.3rem 0;font-size:.88em}
+@media(max-width:640px){.shelf{flex-wrap:wrap;gap:.65rem}.shelf #count{font-size:1.05rem}}
