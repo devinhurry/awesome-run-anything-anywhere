@@ -136,3 +136,5 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 .compat-runtime .compat-platform-row strong{font-size:.92rem}
 .compat-runtime .compat-platform-row a{white-space:nowrap}
 .compat-runtime + .compat-reports{margin-top:1rem}
+
+#shelf-views [role=tab]:focus-visible,#project-dialog button:focus-visible,#project-dialog a:focus-visible{outline:3px solid #b63521;outline-offset:3px}#shelf-views [role=tab]:focus-visible{position:relative;z-index:1}
