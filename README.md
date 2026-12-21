@@ -145,7 +145,7 @@ Start from the software you want to run. Each host is followed by the projects t
 | iOS apps (early) | **Windows / macOS / Android / Linux:** [touchHLE](#touchhle)<br>**iOS:** native (old apps only)<br>**SteamOS:** — |
 | iOS apps (modern) | **macOS (Apple silicon):** [PlayCover](#playcover)<br>**iOS / iPadOS:** native |
 | iOS system (virtual iPhone) | **macOS (Apple silicon):** *[vphone-aio](#vphone-aio)* |
-| Android | **Linux:** [Waydroid](#waydroid), [redroid](#redroid), [libhybris](#libhybris)<br>**macOS:** [Mac.apk](#macapk), [UTM](#utm)<br>**iOS / iPadOS:** [Husk](#husk)<br>**Switch:** Switchroot Android (no separate entry)<br>**PS5:** *[Hydroid](#hydroid) (arm64 games)*<br>**SteamOS:** *[Waydroid](#waydroid) via Distrobox*<br>**Browser:** *[wasmdroid](#wasmdroid)* |
+| Android | **Linux:** [Waydroid](#waydroid), [redroid](#redroid), [libhybris](#libhybris), *[apksim](#apksim) (headless Docker UI tests)*<br>**macOS:** [Mac.apk](#macapk), [UTM](#utm), *[apksim](#apksim) (Apple silicon)*<br>**iOS / iPadOS:** [Husk](#husk)<br>**Switch:** Switchroot Android (no separate entry)<br>**PS5:** *[Hydroid](#hydroid) (arm64 games)*<br>**SteamOS:** *[Waydroid](#waydroid) via Distrobox*<br>**Browser:** *[wasmdroid](#wasmdroid)* |
 | WeChat Mini Programs | No current route listed; [wxa-runner](#wxa-runner) was withdrawn. |
 | DOS / Windows 3.x–9x | **Windows / Linux / macOS:** [DOSBox-X](#dosbox-x)<br>**Browser:** [v86](#v86), [JSLinux](#jslinux)<br>**SteamOS:** [DOSBox-X](#dosbox-x) |
 | GB / GBC / GBA | **Windows / Linux / macOS:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**Android:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**iOS:** [RetroArch](#retroarch), [Delta](#delta)<br>**Switch:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**PS5:** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS:** [mGBA](#mgba), [RetroArch](#retroarch) |
@@ -273,6 +273,14 @@ Husk runs Android APKs on iOS. Its translation layer executes the game's 64-bit 
 Mac.apk implements the Android application environment directly on macOS instead of booting Android in an emulator or virtual machine. Apps launch as ordinary Mac processes, use the Mac GPU, and run arm64 code natively; a recompiler handles older 32-bit ARM native libraries. It requires macOS 26.4 or later and Apple silicon, and its compatibility list reports 58 fully playable apps out of 71 tested (October 2026). It is alpha software, and apps run with your macOS user permissions rather than a phone-style sandbox.
 
 [Source](https://github.com/kksimp/Mac.apk) · [Compatibility](https://github.com/kksimp/Mac.apk/blob/main/COMPATIBILITY.md)
+
+#### apksim
+
+**Route:** Android APKs → Apple silicon macOS (interactive apps); Linux x86_64 / arm64 (headless Docker UI tests) · **Status:** Active · **Type:** Android compatibility layer and test runner
+
+apksim runs compatible APKs as a single process, with interactive windows on Apple silicon Macs. Its Linux Docker path runs headless Android UI tests on x86_64 and arm64 without KVM. The runtime has no Google Play Services; Flutter is not currently supported, and native libraries must match the host ABI. The upstream compatibility dashboard tracks launches of selected public APKs on Linux arm64 only.
+
+[Source](https://github.com/aglose/apksim) · [Linux and Docker](https://apksim.dev/latest/linux-and-docker/) · [Linux arm64 launch results](https://apksim.dev/compatibility/)
 
 #### Proton
 

@@ -90,6 +90,13 @@ try{
   const disclosure=dialog.locator('.test-context summary').first();await disclosure.waitFor();
   await disclosure.click();assert(await dialog.locator('.test-context[open]').first().isVisible());
   assert(await dialog.locator('.test-source a').first().isVisible());
+  await page.goto(base+'/?lang=zh&from=Android&to=macOS&q=APKSIM');
+  await page.locator('#cards .art').filter({hasText:'apksim'}).click();
+  await dialog.waitFor({state:'visible'});
+  assert.equal(await page.locator('#project-title').innerText(),'apksim');
+  assert.match(await dialog.locator('.detail-facts').innerText(),/Android/);
+  assert.match(await dialog.locator('.detail-scope').innerText(),/Apple 芯片 Mac/);
+  assert.equal(await dialog.locator('.detail-sources a').first().getAttribute('href'),'https://github.com/aglose/apksim');
   assert.deepEqual(errors,[]);
   await page.close();
   console.log(width+'px: macOS route, project drawer, exact Switch 2 game and evidence');

@@ -45,8 +45,8 @@ Compound platform labels and title/device restrictions retain their documented m
 | iOS apps (modern) | macOS (Apple silicon) | [PlayCover](README.md#playcover) |
 | iOS apps (modern) | iOS / iPadOS | native |
 | iOS system (virtual iPhone) | macOS (Apple silicon) | *[vphone-aio](README.md#vphone-aio)* |
-| Android | Linux | [Waydroid](README.md#waydroid), [redroid](README.md#redroid), [libhybris](README.md#libhybris) |
-| Android | macOS | [Mac.apk](README.md#macapk), [UTM](README.md#utm) |
+| Android | Linux | [Waydroid](README.md#waydroid), [redroid](README.md#redroid), [libhybris](README.md#libhybris), *[apksim](README.md#apksim) (headless Docker UI tests)* |
+| Android | macOS | [Mac.apk](README.md#macapk), [UTM](README.md#utm), *[apksim](README.md#apksim) (Apple silicon)* |
 | Android | iOS / iPadOS | [Husk](README.md#husk) |
 | Android | Switch | Switchroot Android (no separate entry) |
 | Android | PS5 | *[Hydroid](README.md#hydroid) (arm64 games)* |
@@ -126,13 +126,13 @@ Compound platform labels and title/device restrictions retain their documented m
 | Linux | Windows x86/x64 | [Wine](README.md#wine), [Proton](README.md#proton), [CrossOver](README.md#crossover), [Hangover](README.md#hangover), [FEX](README.md#fex), [Box64](README.md#box64) |
 | Linux | SteamOS | *[QEMU](README.md#qemu)* |
 | Linux | macOS | [Darling](README.md#darling) |
-| Linux | Android | [Waydroid](README.md#waydroid), [redroid](README.md#redroid), [libhybris](README.md#libhybris) |
+| Linux | Android | [Waydroid](README.md#waydroid), [redroid](README.md#redroid), [libhybris](README.md#libhybris), *[apksim](README.md#apksim) (headless Docker UI tests)* |
 | macOS | Windows x86/x64 | [CrossOver](README.md#crossover), [Wine](README.md#wine), [Game Porting Toolkit](README.md#game-porting-toolkit), [Rosetta 2](README.md#rosetta-2), [Parallels Desktop](README.md#parallels-desktop), [VMware Fusion](README.md#vmware-fusion), [UTM](README.md#utm), [steamac](README.md#steamac) (Proton + FEX) |
 | macOS | Linux x86/x64 | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu), [steamac](README.md#steamac) (games via FEX) |
 | macOS | Linux arm64 | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [steamac](README.md#steamac) (SteamOS) |
 | macOS | SteamOS | [steamac](README.md#steamac) (ARM64), *[UTM](README.md#utm), [QEMU](README.md#qemu)* |
 | macOS | macOS | native; Intel apps via [Rosetta 2](README.md#rosetta-2) |
-| macOS | Android | [Mac.apk](README.md#macapk), [UTM](README.md#utm) |
+| macOS | Android | [Mac.apk](README.md#macapk), [UTM](README.md#utm), *[apksim](README.md#apksim) (Apple silicon)* |
 | macOS | Wii U | [Cemu](README.md#cemu) (experimental) |
 | macOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
 | macOS | Switch 2 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (selected experimental titles)* |

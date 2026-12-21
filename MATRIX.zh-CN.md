@@ -45,8 +45,8 @@
 | iOS 应用（现代） | macOS（Apple silicon） | [PlayCover](README.zh-CN.md#playcover) |
 | iOS 应用（现代） | iOS / iPadOS | 原生 |
 | iOS 系统（虚拟 iPhone） | macOS（Apple silicon） | *[vphone-aio](README.zh-CN.md#vphone-aio)* |
-| Android | Linux | [Waydroid](README.zh-CN.md#waydroid)、[redroid](README.zh-CN.md#redroid)、[libhybris](README.zh-CN.md#libhybris) |
-| Android | macOS | [Mac.apk](README.zh-CN.md#macapk)、[UTM](README.zh-CN.md#utm) |
+| Android | Linux | [Waydroid](README.zh-CN.md#waydroid)、[redroid](README.zh-CN.md#redroid)、[libhybris](README.zh-CN.md#libhybris)、*[apksim](README.zh-CN.md#apksim)（Docker 无界面 UI 测试）* |
+| Android | macOS | [Mac.apk](README.zh-CN.md#macapk)、[UTM](README.zh-CN.md#utm)、*[apksim](README.zh-CN.md#apksim)（Apple 芯片）* |
 | Android | iOS / iPadOS | [Husk](README.zh-CN.md#husk) |
 | Android | Switch | Switchroot Android（无独立条目） |
 | Android | PS5 | *[Hydroid](README.zh-CN.md#hydroid)（arm64 游戏）* |
@@ -126,13 +126,13 @@
 | Linux | Windows x86/x64 | [Wine](README.zh-CN.md#wine)、[Proton](README.zh-CN.md#proton)、[CrossOver](README.zh-CN.md#crossover)、[Hangover](README.zh-CN.md#hangover)、[FEX](README.zh-CN.md#fex)、[Box64](README.zh-CN.md#box64) |
 | Linux | SteamOS | *[QEMU](README.zh-CN.md#qemu)* |
 | Linux | macOS | [Darling](README.zh-CN.md#darling) |
-| Linux | Android | [Waydroid](README.zh-CN.md#waydroid)、[redroid](README.zh-CN.md#redroid)、[libhybris](README.zh-CN.md#libhybris) |
+| Linux | Android | [Waydroid](README.zh-CN.md#waydroid)、[redroid](README.zh-CN.md#redroid)、[libhybris](README.zh-CN.md#libhybris)、*[apksim](README.zh-CN.md#apksim)（Docker 无界面 UI 测试）* |
 | macOS | Windows x86/x64 | [CrossOver](README.zh-CN.md#crossover)、[Wine](README.zh-CN.md#wine)、[Game Porting Toolkit](README.zh-CN.md#game-porting-toolkit)、[Rosetta 2](README.zh-CN.md#rosetta-2)、[Parallels Desktop](README.zh-CN.md#parallels-desktop)、[VMware Fusion](README.zh-CN.md#vmware-fusion)、[UTM](README.zh-CN.md#utm)、[steamac](README.zh-CN.md#steamac)（Proton + FEX） |
 | macOS | Linux x86/x64 | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)、[steamac](README.zh-CN.md#steamac)（游戏经 FEX） |
 | macOS | Linux arm64 | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[steamac](README.zh-CN.md#steamac)（SteamOS） |
 | macOS | SteamOS | [steamac](README.zh-CN.md#steamac)（ARM64）、*[UTM](README.zh-CN.md#utm)、[QEMU](README.zh-CN.md#qemu)* |
 | macOS | macOS | 原生；Intel 应用经 [Rosetta 2](README.zh-CN.md#rosetta-2) |
-| macOS | Android | [Mac.apk](README.zh-CN.md#macapk)、[UTM](README.zh-CN.md#utm) |
+| macOS | Android | [Mac.apk](README.zh-CN.md#macapk)、[UTM](README.zh-CN.md#utm)、*[apksim](README.zh-CN.md#apksim)（Apple 芯片）* |
 | macOS | Wii U | [Cemu](README.zh-CN.md#cemu)（实验性） |
 | macOS | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
 | macOS | Switch 2 | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、*[MacNativeGames](README.zh-CN.md#macnativegames)（部分作品，实验性）* |

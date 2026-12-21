@@ -145,7 +145,7 @@
 | iOS 应用（早期） | **Windows / macOS / Android / Linux：** [touchHLE](#touchhle)<br>**iOS：** 原生（仅旧应用）<br>**SteamOS：** — |
 | iOS 应用（现代） | **macOS（Apple silicon）：** [PlayCover](#playcover)<br>**iOS / iPadOS：** 原生 |
 | iOS 系统（虚拟 iPhone） | **macOS（Apple silicon）：** *[vphone-aio](#vphone-aio)* |
-| Android | **Linux：** [Waydroid](#waydroid)、[redroid](#redroid)、[libhybris](#libhybris)<br>**macOS：** [Mac.apk](#macapk)、[UTM](#utm)<br>**iOS / iPadOS：** [Husk](#husk)<br>**Switch：** Switchroot Android（无独立条目）<br>**PS5：** *[Hydroid](#hydroid)（arm64 游戏）*<br>**SteamOS：** *[Waydroid](#waydroid)（通过 Distrobox）*<br>**浏览器：** *[wasmdroid](#wasmdroid)* |
+| Android | **Linux：** [Waydroid](#waydroid)、[redroid](#redroid)、[libhybris](#libhybris)、*[apksim](#apksim)（Docker 无界面 UI 测试）*<br>**macOS：** [Mac.apk](#macapk)、[UTM](#utm)、*[apksim](#apksim)（Apple 芯片）*<br>**iOS / iPadOS：** [Husk](#husk)<br>**Switch：** Switchroot Android（无独立条目）<br>**PS5：** *[Hydroid](#hydroid)（arm64 游戏）*<br>**SteamOS：** *[Waydroid](#waydroid)（通过 Distrobox）*<br>**浏览器：** *[wasmdroid](#wasmdroid)* |
 | 微信小程序 | 无当前可用路线；[wxa-runner](#wxa-runner) 已下线。 |
 | DOS / Windows 3.x–9x | **Windows / Linux / macOS：** [DOSBox-X](#dosbox-x)<br>**浏览器：** [v86](#v86)、[JSLinux](#jslinux)<br>**SteamOS：** [DOSBox-X](#dosbox-x) |
 | GB / GBC / GBA | **Windows / Linux / macOS：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**Android：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**iOS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Switch：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**PS5：** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS：** [mGBA](#mgba)、[RetroArch](#retroarch) |
@@ -273,6 +273,14 @@ Husk 在 iOS 上运行 Android APK。其翻译层直接在 iPhone CPU 上执行�
 Mac.apk 直接在 macOS 上实现 Android 应用环境，而不是在模拟器或虚拟机中启动 Android。应用以普通 Mac 进程运行，使用 Mac 的 GPU，arm64 代码原生执行；旧式 32 位 ARM 原生库由重编译器处理。它需要 macOS 26.4 或更高版本与 Apple silicon；按其兼容性列表，71 款测试应用中 58 款可完整运行（2026 年 10 月）。它仍是 alpha 软件，且应用以你的 macOS 用户权限运行，没有手机式沙箱。
 
 [源码](https://github.com/kksimp/Mac.apk) · [兼容性](https://github.com/kksimp/Mac.apk/blob/main/COMPATIBILITY.md)
+
+#### apksim
+
+**路线：** Android APK → Apple 芯片 Mac（交互窗口）；Linux x86_64 / arm64（Docker 无界面 UI 测试） · **状态：** 活跃 · **类型：** Android 兼容层与测试运行器
+
+apksim 用单个进程运行兼容的 APK，在 Apple 芯片 Mac 上可打开交互窗口。Linux 路线用于在 x86_64 和 arm64 上通过 Docker 运行无界面的 Android UI 测试，不需要 KVM。运行环境不含 Google Play 服务，暂不支持 Flutter，原生库须匹配宿主的 ABI。上游兼容看板只记录部分公开 APK 在 Linux arm64 上的启动结果。
+
+[源码](https://github.com/aglose/apksim) · [Linux 与 Docker](https://apksim.dev/latest/linux-and-docker/) · [Linux arm64 启动结果](https://apksim.dev/compatibility/)
 
 #### Proton
 

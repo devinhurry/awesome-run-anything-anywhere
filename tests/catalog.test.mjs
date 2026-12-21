@@ -38,3 +38,14 @@ test('translated source and host retain the same project IDs and accept old labe
    assert.deepEqual(localizeRoute(c,source,host,'en'),[from,to]);
  }
 });
+
+test('apksim records the Mac interactive and Linux CI routes only',()=>{
+ for(const lang of ['en','zh']){
+   const {data,ways}=library(c,lang),android=ways.get('Android');
+   const p=data.find(x=>x.id==='apksim');
+   assert(p.links.some(x=>x.url==='https://github.com/aglose/apksim'));
+   assert.deepEqual([...android].filter(([,ids])=>ids.includes(p.id)).map(([host])=>host),['Linux','macOS']);
+   assert.match(p.route,lang==='zh'?/Docker 无界面 UI 测试/:/headless Docker UI tests/);
+   assert.match(p.route,lang==='zh'?/Apple 芯片 Mac/:/Apple silicon macOS/);
+ }
+});

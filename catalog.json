@@ -372,6 +372,30 @@
       }
     },
     {
+      "id": "apksim",
+      "category": 0,
+      "en": {
+        "name": "apksim",
+        "route": "Android APKs → Apple silicon macOS (interactive apps); Linux x86_64 / arm64 (headless Docker UI tests)",
+        "status": "Active",
+        "type": "Android compatibility layer and test runner",
+        "paragraphs": [
+          "apksim runs compatible APKs as a single process, with interactive windows on Apple silicon Macs. Its Linux Docker path runs headless Android UI tests on x86_64 and arm64 without KVM. The runtime has no Google Play Services; Flutter is not currently supported, and native libraries must match the host ABI. The upstream compatibility dashboard tracks launches of selected public APKs on Linux arm64 only.",
+          "[Source](https://github.com/aglose/apksim) · [Linux and Docker](https://apksim.dev/latest/linux-and-docker/) · [Linux arm64 launch results](https://apksim.dev/compatibility/)"
+        ]
+      },
+      "zh": {
+        "name": "apksim",
+        "route": "Android APK → Apple 芯片 Mac（交互窗口）；Linux x86_64 / arm64（Docker 无界面 UI 测试）",
+        "status": "活跃",
+        "type": "Android 兼容层与测试运行器",
+        "paragraphs": [
+          "apksim 用单个进程运行兼容的 APK，在 Apple 芯片 Mac 上可打开交互窗口。Linux 路线用于在 x86_64 和 arm64 上通过 Docker 运行无界面的 Android UI 测试，不需要 KVM。运行环境不含 Google Play 服务，暂不支持 Flutter，原生库须匹配宿主的 ABI。上游兼容看板只记录部分公开 APK 在 Linux arm64 上的启动结果。",
+          "[源码](https://github.com/aglose/apksim) · [Linux 与 Docker](https://apksim.dev/latest/linux-and-docker/) · [Linux arm64 启动结果](https://apksim.dev/compatibility/)"
+        ]
+      }
+    },
+    {
       "id": "husk",
       "category": 0,
       "en": {
@@ -2810,13 +2834,14 @@
             "zh": "Linux"
           },
           "description": {
-            "en": "{1}, {2}, {3}",
-            "zh": "{1}、{2}、{3}"
+            "en": "{1}, {2}, {3}, *{4} (headless Docker UI tests)*",
+            "zh": "{1}、{2}、{3}、*{4}（Docker 无界面 UI 测试）*"
           },
           "projects": [
             "waydroid",
             "redroid",
-            "libhybris"
+            "libhybris",
+            "apksim"
           ]
         },
         {
@@ -2825,12 +2850,13 @@
             "zh": "macOS"
           },
           "description": {
-            "en": "{1}, {2}",
-            "zh": "{1}、{2}"
+            "en": "{1}, {2}, *{3} (Apple silicon)*",
+            "zh": "{1}、{2}、*{3}（Apple 芯片）*"
           },
           "projects": [
             "macapk",
-            "utm"
+            "utm",
+            "apksim"
           ]
         },
         {
@@ -6112,6 +6138,11 @@
           "days": 7,
           "stableRelease": "2026-11-26T00:13:43Z"
         }
+      },
+      "apksim": {
+        "repo": "aglose/apksim",
+        "stars": 682,
+        "lastCommit": "2026-12-21T07:45:34Z"
       },
       "husk": {
         "repo": "Leviidev/Husk",
