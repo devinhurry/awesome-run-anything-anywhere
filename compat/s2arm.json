@@ -1,0 +1,3929 @@
+{
+  "version": 1,
+  "project": "s2arm",
+  "games": [
+    {
+      "title": "Animal Crossing: New Horizons",
+      "titleZh": "集合啦！动物森友会",
+      "edition": "Switch",
+      "sourceId": "01006F8002326000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/animal-crossing-new-horizons",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "titleZh": "塞尔达传说 王国之泪",
+      "edition": "Switch",
+      "sourceId": "0100F2C0115B6000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-legend-of-zelda-tears-of-the-kingdom",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "titleZh": "塞尔达传说 王国之泪",
+      "edition": "Switch",
+      "sourceId": "0100F2C0115B6000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-legend-of-zelda-tears-of-the-kingdom",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-10",
+          "fps": 30,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L24",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "titleZh": "塞尔达传说 王国之泪",
+      "edition": "Switch",
+      "sourceId": "0100F2C0115B6000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "Android",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-legend-of-zelda-tears-of-the-kingdom",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "titleZh": "塞尔达传说 王国之泪",
+      "edition": "Switch",
+      "sourceId": "0100F2C0115B6000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "iPhone",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-legend-of-zelda-tears-of-the-kingdom",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Super Mario Odyssey",
+      "titleZh": "超级马力欧 奥德赛",
+      "edition": "Switch",
+      "sourceId": "0100000000010000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-mario-odyssey",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Super Mario Odyssey",
+      "titleZh": "超级马力欧 奥德赛",
+      "edition": "Switch",
+      "sourceId": "0100000000010000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-mario-odyssey",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-06",
+          "fps": 60,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L9",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Mario Kart 8 Deluxe",
+      "titleZh": "马力欧卡丁车8 豪华版",
+      "edition": "Switch",
+      "sourceId": "0100152000022000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/mario-kart-8-deluxe",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Hollow Knight: Silksong",
+      "titleZh": "空洞骑士：丝之歌",
+      "edition": "Switch",
+      "sourceId": "010013C00E930000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/hollow-knight-silksong",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Hollow Knight: Silksong",
+      "titleZh": "空洞骑士：丝之歌",
+      "edition": "Switch",
+      "sourceId": "010013C00E930000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/hollow-knight-silksong",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-06",
+          "fps": 60,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L13",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "The Legend of Zelda: Breath of the Wild",
+      "titleZh": "塞尔达传说 旷野之息",
+      "edition": "Switch",
+      "sourceId": "01007EF00011E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-legend-of-zelda-breath-of-the-wild",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Legend of Zelda: Breath of the Wild",
+      "titleZh": "塞尔达传说 旷野之息",
+      "edition": "Switch",
+      "sourceId": "01007EF00011E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "iPhone",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-legend-of-zelda-breath-of-the-wild",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "iPhone18,2",
+          "os": null,
+          "build": "0.7.3 开发版",
+          "testDate": "2026-12-07",
+          "fps": 29.8,
+          "fpsMetric": "whole-run-average",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L4",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Metroid Dread",
+      "titleZh": "密特罗德 生存恐惧",
+      "edition": "Switch",
+      "sourceId": "010093801237C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/metroid-dread",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Cuphead",
+      "titleZh": "茶杯头",
+      "edition": "Switch",
+      "sourceId": "0100A5C00D162000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/cuphead",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "1-2-Switch",
+      "titleZh": "1-2-Switch",
+      "edition": "Switch",
+      "sourceId": "01000320000CC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/1-2-switch",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "13 Sentinels: Aegis Rim",
+      "titleZh": "十三机兵防卫圈",
+      "edition": "Switch",
+      "sourceId": "01003FC01670C000,01008D7016438000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/13-sentinels-aegis-rim",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Absolum",
+      "titleZh": "Absolum",
+      "edition": "Switch",
+      "sourceId": "0100A83022A22000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/absolum",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Ace Attorney Investigations Collection",
+      "titleZh": "Ace Attorney Investigations Collection",
+      "edition": "Switch",
+      "sourceId": "010005501E68C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ace-attorney-investigations-collection",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "AI: THE SOMNIUM FILES",
+      "titleZh": "AI: THE SOMNIUM FILES",
+      "edition": "Switch",
+      "sourceId": "010089B00D09C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ai-the-somnium-files",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "AI: THE SOMNIUM FILES - nirvanA Initiative",
+      "titleZh": "AI: THE SOMNIUM FILES - nirvanA Initiative",
+      "edition": "Switch",
+      "sourceId": "0100713016CCC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ai-the-somnium-files-nirvana-initiative",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "ANIMAL WELL",
+      "titleZh": "ANIMAL WELL",
+      "edition": "Switch",
+      "sourceId": "010020D01AD24000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/animal-well",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "ARMS",
+      "titleZh": "ARMS",
+      "edition": "Switch",
+      "sourceId": "01009B500007C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/arms",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "ASSASSIN’S CREED THE EZIO COLLECTION",
+      "titleZh": "ASSASSIN’S CREED THE EZIO COLLECTION",
+      "edition": "Switch",
+      "sourceId": "0100670014482000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/assassins-creed-the-ezio-collection",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "ASTLIBRA Gaiden: The Cave of Phantom Mist",
+      "titleZh": "ASTLIBRA Gaiden: The Cave of Phantom Mist",
+      "edition": "Switch",
+      "sourceId": "010052A01E9C0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/astlibra-gaiden-the-cave-of-phantom-mist",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Bayonetta 3",
+      "titleZh": "Bayonetta 3",
+      "edition": "Switch",
+      "sourceId": "01004A4010FEA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/bayonetta-3",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Big Brain Academy: Brain vs. Brain",
+      "titleZh": "Big Brain Academy: Brain vs. Brain",
+      "edition": "Switch",
+      "sourceId": "0100620012D6E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/big-brain-academy-brain-vs-brain",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "BioShock Infinite: The Complete Edition",
+      "titleZh": "BioShock Infinite: The Complete Edition",
+      "edition": "Switch",
+      "sourceId": "0100D560102C8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/bioshock-infinite-the-complete-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "BioShock Remastered",
+      "titleZh": "BioShock Remastered",
+      "edition": "Switch",
+      "sourceId": "0100AD10102B2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/bioshock-remastered",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Bloodstained: Ritual of the Night",
+      "titleZh": "Bloodstained: Ritual of the Night",
+      "edition": "Switch",
+      "sourceId": "0100BF500207C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/bloodstained-ritual-of-the-night",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Borderlands 3 Ultimate Edition",
+      "titleZh": "Borderlands 3 Ultimate Edition",
+      "edition": "Switch",
+      "sourceId": "01009970122E4000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/borderlands-3-ultimate-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Brain Memory Training Academy",
+      "titleZh": "Brain Memory Training Academy",
+      "edition": "Switch",
+      "sourceId": "0100F5D01DA3A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/brain-memory-training-academy",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Bubble Bobble 4 Friends: The Baron is Back!",
+      "titleZh": "Bubble Bobble 4 Friends: The Baron is Back!",
+      "edition": "Switch",
+      "sourceId": "010010900F7B4000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/bubble-bobble-4-friends-the-baron-is-back",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Captain Toad: Treasure Tracker",
+      "titleZh": "前进！奇诺比奥队长",
+      "edition": "Switch",
+      "sourceId": "01009BF0072D4000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/captain-toad-treasure-tracker",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Captain Tsubasa: Rise of New Champions",
+      "titleZh": "足球小将 新秀崛起",
+      "edition": "Switch",
+      "sourceId": "010090B00CA4E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/captain-tsubasa-rise-of-new-champions",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Cat Quest II",
+      "titleZh": "Cat Quest II",
+      "edition": "Switch",
+      "sourceId": "01008BE00E968000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/cat-quest-ii",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Cat Quest II",
+      "titleZh": "Cat Quest II",
+      "edition": "Switch",
+      "sourceId": "01008BE00E968000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/cat-quest-ii",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": 60,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L18",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Catastronauts",
+      "titleZh": "Catastronauts",
+      "edition": "Switch",
+      "sourceId": "0100DF3009730000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/catastronauts",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Catherine: Full Body",
+      "titleZh": "Catherine: Full Body",
+      "edition": "Switch",
+      "sourceId": "0100BF00112C0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/catherine-full-body",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Celeste",
+      "titleZh": "蔚蓝",
+      "edition": "Switch",
+      "sourceId": "01002B30028F6000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/celeste",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Chippy&Noppo",
+      "titleZh": "Chippy&Noppo",
+      "edition": "Switch",
+      "sourceId": "010009601968E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/chippy-and-noppo",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Chippy&Noppo",
+      "titleZh": "Chippy&Noppo",
+      "edition": "Switch",
+      "sourceId": "010009601968E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/chippy-and-noppo",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": 16.7,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L12",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Contra: Operation Galuga",
+      "titleZh": "Contra: Operation Galuga",
+      "edition": "Switch",
+      "sourceId": "0100CF401A98E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/contra-operation-galuga",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Danganronpa V3: Killing Harmony Anniversary Edition",
+      "titleZh": "新弹丸论破V3 大家的自相残杀新学期 周年版",
+      "edition": "Switch",
+      "sourceId": "01001AB0140F2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/danganronpa-v3-killing-harmony-anniversary-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "DARK SOULS: REMASTERED",
+      "titleZh": "DARK SOULS: REMASTERED",
+      "edition": "Switch",
+      "sourceId": "01004AB00A260000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dark-souls-remastered",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "DAVE THE DIVER",
+      "titleZh": "DAVE THE DIVER",
+      "edition": "Switch",
+      "sourceId": "010097F018538000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dave-the-diver",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "DAVE THE DIVER",
+      "titleZh": "DAVE THE DIVER",
+      "edition": "Switch",
+      "sourceId": "010097F018538000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dave-the-diver",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": 30,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L21",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles",
+      "titleZh": "Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles",
+      "edition": "Switch",
+      "sourceId": "0100309016E7A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/demon-slayer-kimetsu-no-yaiba-the-hinokami-chronicles",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Devil May Cry 3 Special Edition",
+      "titleZh": "Devil May Cry 3 Special Edition",
+      "edition": "Switch",
+      "sourceId": "01007B600D5BC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/devil-may-cry-3-special-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Diablo III: Eternal Collection",
+      "titleZh": "暗黑破坏神 III",
+      "edition": "Switch",
+      "sourceId": "01001B300B9BE000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/diablo-iii-eternal-collection",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Digimon Story Cyber Sleuth: Complete Edition",
+      "titleZh": "Digimon Story Cyber Sleuth: Complete Edition",
+      "edition": "Switch",
+      "sourceId": "010014E00DB56000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/digimon-story-cyber-sleuth-complete-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Digimon Story Time Stranger",
+      "titleZh": "Digimon Story Time Stranger",
+      "edition": "Switch",
+      "sourceId": "010062E01FE0C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/digimon-story-time-stranger",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Disgaea 5 Complete",
+      "titleZh": "魔界战记5 完全版",
+      "edition": "Switch",
+      "sourceId": "0100E5F0000C0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/disgaea-5-complete",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Disgaea 6: Defiance of Destiny",
+      "titleZh": "魔界战记6",
+      "edition": "Switch",
+      "sourceId": "0100912013E2C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/disgaea-6-defiance-of-destiny",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Don't Starve: Nintendo Switch Edition",
+      "titleZh": "Don't Starve: Nintendo Switch Edition",
+      "edition": "Switch",
+      "sourceId": "0100751007ADA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dont-starve-nintendo-switch-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Donkey Kong Country: Tropical Freeze",
+      "titleZh": "Donkey Kong Country: Tropical Freeze",
+      "edition": "Switch",
+      "sourceId": "0100C1F0051B6000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/donkey-kong-country-tropical-freeze",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "DOOM Eternal",
+      "titleZh": "DOOM Eternal",
+      "edition": "Switch",
+      "sourceId": "0100B1A00D8CE000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/doom-eternal",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Doraemon Story of Seasons: Friends of the Great Kingdom",
+      "titleZh": "哆啦A梦 牧场物语 自然王国与和乐家人",
+      "edition": "Switch",
+      "sourceId": "0100F5E0177AC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/doraemon-story-of-seasons-friends-of-the-great-kingdom",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Double Dragon 4",
+      "titleZh": "Double Dragon 4",
+      "edition": "Switch",
+      "sourceId": "010001B005E5C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/double-dragon-4",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Dr Kawashima's Brain Training for Nintendo Switch",
+      "titleZh": "脑锻炼 Nintendo Switch",
+      "edition": "Switch",
+      "sourceId": "010062200D392000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dr-kawashimas-brain-training-for-nintendo-switch",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "DRAGON BALL FighterZ",
+      "titleZh": "DRAGON BALL FighterZ",
+      "edition": "Switch",
+      "sourceId": "0100A250097F0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dragon-ball-fighterz",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Dragon Ball Z: Kakarot + A New Power Awakens Set",
+      "titleZh": "龙珠Z 卡卡罗特 新觉醒篇",
+      "edition": "Switch",
+      "sourceId": "0100FD70134FA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dragon-ball-z-kakarot-plus-a-new-power-awakens-set",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "DRAGON BALL: Sparking! ZERO",
+      "titleZh": "DRAGON BALL: Sparking! ZERO",
+      "edition": "Switch",
+      "sourceId": "010035F022078000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dragon-ball-sparking-zero",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "DRAGON QUEST VII Reimagined",
+      "titleZh": "DRAGON QUEST VII Reimagined",
+      "edition": "Switch",
+      "sourceId": "0100A9D01C446000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dragon-quest-vii-reimagined",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Dragon Quest X: Rise of the Five Tribes Offline",
+      "titleZh": "勇者斗恶龙X 觉醒的五种族 离线版",
+      "edition": "Switch",
+      "sourceId": "0100E2E0152E4000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dragon-quest-x-rise-of-the-five-tribes-offline",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "DRAGON QUEST XI S: Echoes of an Elusive Age – Definitive Edition",
+      "titleZh": "DRAGON QUEST XI S: Echoes of an Elusive Age – Definitive Edition",
+      "edition": "Switch",
+      "sourceId": "01006C300E9F0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dragon-quest-xi-s-echoes-of-an-elusive-age-definitive-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Dying Light: Definitive Edition",
+      "titleZh": "Dying Light: Definitive Edition",
+      "edition": "Switch",
+      "sourceId": "01008C8012920000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/dying-light-definitive-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "EA SPORTS FC 26",
+      "titleZh": "EA SPORTS FC 26",
+      "edition": "Switch",
+      "sourceId": "01004FF021942000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ea-sports-fc-26",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "F.I.S.T.: Forged In Shadow Torch",
+      "titleZh": "F.I.S.T.: Forged In Shadow Torch",
+      "edition": "Switch",
+      "sourceId": "01009F8017F48000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/f-i-s-t-forged-in-shadow-torch",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "FAIRY TAIL",
+      "titleZh": "FAIRY TAIL",
+      "edition": "Switch",
+      "sourceId": "0100F3100EFCC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/fairy-tail",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Final Fantasy Resonance",
+      "titleZh": "最终幻想 Resonance",
+      "edition": "Switch",
+      "sourceId": "0100606026F12000,0100B8A026F14000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/final-fantasy-resonance",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "FINAL FANTASY TACTICS - The Ivalice Chronicles",
+      "titleZh": "FINAL FANTASY TACTICS - The Ivalice Chronicles",
+      "edition": "Switch",
+      "sourceId": "010038B015560000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/final-fantasy-tactics-the-ivalice-chronicles",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "FINAL FANTASY VII",
+      "titleZh": "FINAL FANTASY VII",
+      "edition": "Switch",
+      "sourceId": "0100A5B00BDC6000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/final-fantasy-vii",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Fire Emblem Engage",
+      "titleZh": "Fire Emblem Engage",
+      "edition": "Switch",
+      "sourceId": "0100A6301214E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/fire-emblem-engage",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Fire Emblem: Three Houses",
+      "titleZh": "Fire Emblem: Three Houses",
+      "edition": "Switch",
+      "sourceId": "010055D009F78000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/fire-emblem-three-houses",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Fitness Boxing",
+      "titleZh": "健身拳击",
+      "edition": "Switch",
+      "sourceId": "0100807008868000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/fitness-boxing",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Fitness Boxing 3: Your Personal Trainer",
+      "titleZh": "健身拳击3 你的私人教练",
+      "edition": "Switch",
+      "sourceId": "0100AC101BFA2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/fitness-boxing-3-your-personal-trainer",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Ghosts 'n Goblins Resurrection",
+      "titleZh": "Ghosts 'n Goblins Resurrection",
+      "edition": "Switch",
+      "sourceId": "0100D6200F2BA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ghosts-n-goblins-resurrection",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Goat Simulator",
+      "titleZh": "模拟山羊",
+      "edition": "Switch",
+      "sourceId": "",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: unsupported · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/goat-simulator",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Goat Simulator 3",
+      "titleZh": "Goat Simulator 3",
+      "edition": "Switch",
+      "sourceId": "01001CC01B2D4000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/goat-simulator-3",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Grand Theft Auto III – The Definitive Edition",
+      "titleZh": "Grand Theft Auto III – The Definitive Edition",
+      "edition": "Switch",
+      "sourceId": "0100C3C012718000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/grand-theft-auto-iii-the-definitive-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "GRID Autosport",
+      "titleZh": "GRID Autosport",
+      "edition": "Switch",
+      "sourceId": "0100DC800A602000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/grid-autosport",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Gundam Breaker 4",
+      "titleZh": "高达破坏者4",
+      "edition": "Switch",
+      "sourceId": "010093E01CEFE000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/gundam-breaker-4",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Guns, Gore and Cannoli 2",
+      "titleZh": "Guns, Gore and Cannoli 2",
+      "edition": "Switch",
+      "sourceId": "01006D4003BCE000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/guns-gore-and-cannoli-2",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Hades",
+      "titleZh": "哈迪斯",
+      "edition": "Switch",
+      "sourceId": "0100535012974000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/hades",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Hades II",
+      "titleZh": "哈迪斯 II",
+      "edition": "Switch",
+      "sourceId": "0100A00019DE0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/hades-ii",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Hades II",
+      "titleZh": "哈迪斯 II",
+      "edition": "Switch",
+      "sourceId": "0100A00019DE0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/hades-ii",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": 60,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L22",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hades II",
+      "titleZh": "哈迪斯 II",
+      "edition": "Switch",
+      "sourceId": "0100A00019DE0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "Android",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/hades-ii",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Hogwarts Legacy",
+      "titleZh": "Hogwarts Legacy",
+      "edition": "Switch",
+      "sourceId": "0100F7E00C70E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/hogwarts-legacy",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Hollow Knight",
+      "titleZh": "空洞骑士",
+      "edition": "Switch",
+      "sourceId": "0100633007D48000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/hollow-knight",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Home Sheep Home: Farmageddon Party Edition",
+      "titleZh": "Home Sheep Home: Farmageddon Party Edition",
+      "edition": "Switch",
+      "sourceId": "010076000F6B8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/home-sheep-home-farmageddon-party-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Human: Fall Flat",
+      "titleZh": "Human: Fall Flat",
+      "edition": "Switch",
+      "sourceId": "01000CA004DCA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/human-fall-flat",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Hyrule Warriors: Age of Calamity",
+      "titleZh": "Hyrule Warriors: Age of Calamity",
+      "edition": "Switch",
+      "sourceId": "01002B00111A2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "Android",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: documented · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/hyrule-warriors-age-of-calamity",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "vivo V2454A",
+          "os": "安卓 16",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": null,
+          "fpsMetric": null,
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L8",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "It Takes Two",
+      "titleZh": "双人成行",
+      "edition": "Switch",
+      "sourceId": "010092A0172E4000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/it-takes-two",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "JDM Racing",
+      "titleZh": "JDM Racing",
+      "edition": "Switch",
+      "sourceId": "010002D00EDD0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/jdm-racing",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "JDM Racing",
+      "titleZh": "JDM Racing",
+      "edition": "Switch",
+      "sourceId": "010002D00EDD0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/jdm-racing",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": 60,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L10",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "JoJo's Bizarre Adventure: All-Star Battle R",
+      "titleZh": "JOJO的奇妙冒险 群星之战 重制版",
+      "edition": "Switch",
+      "sourceId": "010098A0128C6000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/jojos-bizarre-adventure-all-star-battle-r",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "JUMP FORCE Deluxe Edition",
+      "titleZh": "JUMP FORCE Deluxe Edition",
+      "edition": "Switch",
+      "sourceId": "01008CD01187E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/jump-force-deluxe-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Just Dance 2021",
+      "titleZh": "Just Dance 2021",
+      "edition": "Switch",
+      "sourceId": "0100BF9011B52000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/just-dance-2021",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Kamen Rider Climax Scramble",
+      "titleZh": "假面骑士 巅峰乱斗",
+      "edition": "Switch",
+      "sourceId": "0100BDC00A664000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/kamen-rider-climax-scramble",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Kirby and the Forgotten Land",
+      "titleZh": "Kirby and the Forgotten Land",
+      "edition": "Switch",
+      "sourceId": "01004D300C5AE000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/kirby-and-the-forgotten-land",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Kirby Star Allies",
+      "titleZh": "Kirby Star Allies",
+      "edition": "Switch",
+      "sourceId": "01007E3006DDA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/kirby-star-allies",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Kirby Star Allies",
+      "titleZh": "Kirby Star Allies",
+      "edition": "Switch",
+      "sourceId": "01007E3006DDA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/kirby-star-allies",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": 30,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L17",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kirby Star Allies",
+      "titleZh": "Kirby Star Allies",
+      "edition": "Switch",
+      "sourceId": "01007E3006DDA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "Android",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/kirby-star-allies",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "vivo V2454A",
+          "os": "安卓 16",
+          "build": "开发版",
+          "testDate": "2026-12-08",
+          "fps": null,
+          "fpsMetric": null,
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L7",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "L.A. Noire",
+      "titleZh": "黑色洛城",
+      "edition": "Switch",
+      "sourceId": "0100830004222000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/l-a-noire",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "LEGO Horizon Adventures",
+      "titleZh": "LEGO Horizon Adventures",
+      "edition": "Switch",
+      "sourceId": "010073C01AF34000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/lego-horizon-adventures",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Let's Get Fit",
+      "titleZh": "Let's Get Fit",
+      "edition": "Switch",
+      "sourceId": "0100082015108000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/lets-get-fit",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Little Nightmares III",
+      "titleZh": "Little Nightmares III",
+      "edition": "Switch",
+      "sourceId": "010066101A55A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/little-nightmares-iii",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Lost Castle",
+      "titleZh": "Lost Castle",
+      "edition": "Switch",
+      "sourceId": "0100581007068000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/lost-castle",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Lost Castle",
+      "titleZh": "Lost Castle",
+      "edition": "Switch",
+      "sourceId": "0100581007068000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/lost-castle",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-06",
+          "fps": 60,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L16",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Luigi's Mansion 3",
+      "titleZh": "路易吉洋馆3",
+      "edition": "Switch",
+      "sourceId": "0100DCA0064A6000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/luigis-mansion-3",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Mario & Sonic at the Olympic Games Tokyo 2020",
+      "titleZh": "马力欧与索尼克在东京2020奥运会",
+      "edition": "Switch",
+      "sourceId": "010002C00C270000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/mario-and-sonic-at-the-olympic-games-tokyo-2020",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Mario + Rabbids Sparks of Hope",
+      "titleZh": "马力欧＋疯狂兔子 星耀之愿",
+      "edition": "Switch",
+      "sourceId": "0100FC60185AE000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/mario-plus-rabbids-sparks-of-hope",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Mario Party Superstars",
+      "titleZh": "Mario Party Superstars",
+      "edition": "Switch",
+      "sourceId": "01006FE013472000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/mario-party-superstars",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Mario Tennis Aces",
+      "titleZh": "Mario Tennis Aces",
+      "edition": "Switch",
+      "sourceId": "0100BDE00862A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/mario-tennis-aces",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "METAL MAX Xeno Reborn",
+      "titleZh": "METAL MAX Xeno Reborn",
+      "edition": "Switch",
+      "sourceId": "0100900012F22000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/metal-max-xeno-reborn",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Metro: Last Light Redux",
+      "titleZh": "Metro: Last Light Redux",
+      "edition": "Switch",
+      "sourceId": "0100F0400E850000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/metro-last-light-redux",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Metroid Prime 4: Beyond",
+      "titleZh": "Metroid Prime 4: Beyond",
+      "edition": "Switch",
+      "sourceId": "010019A01E2F2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/metroid-prime-4-beyond",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Metroid Prime Remastered",
+      "titleZh": "Metroid Prime Remastered",
+      "edition": "Switch",
+      "sourceId": "010012101468C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/metroid-prime-remastered",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Minecraft",
+      "titleZh": "Minecraft",
+      "edition": "Switch",
+      "sourceId": "0100D71004694000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/minecraft",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Minecraft Dungeons",
+      "titleZh": "Minecraft Dungeons",
+      "edition": "Switch",
+      "sourceId": "01006C100EC08000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/minecraft-dungeons",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Minecraft: Story Mode",
+      "titleZh": "Minecraft：故事模式",
+      "edition": "Switch",
+      "sourceId": "",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: unsupported · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/minecraft-story-mode",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Monster Hunter Rise",
+      "titleZh": "怪物猎人 崛起",
+      "edition": "Switch",
+      "sourceId": "0100559011740000,0100B04011742000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/monster-hunter-rise",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Monster Hunter Rise",
+      "titleZh": "怪物猎人 崛起",
+      "edition": "Switch",
+      "sourceId": "0100559011740000,0100B04011742000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "iPhone",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/monster-hunter-rise",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Monster Hunter XX (Nintendo Switch Ver.)",
+      "titleZh": "怪物猎人 XX",
+      "edition": "Switch",
+      "sourceId": "",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: unsupported · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/monster-hunter-xx",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Monster Train 2",
+      "titleZh": "Monster Train 2",
+      "edition": "Switch",
+      "sourceId": "010051701FB46000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/monster-train-2",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Mortal Kombat 11",
+      "titleZh": "Mortal Kombat 11",
+      "edition": "Switch",
+      "sourceId": "0100F2200C984000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/mortal-kombat-11",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Moving Out",
+      "titleZh": "Moving Out",
+      "edition": "Switch",
+      "sourceId": "0100C4C00E73E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/moving-out",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Naruto X Boruto: Ultimate Ninja Storm Connections",
+      "titleZh": "火影忍者 终极风暴 羁绊",
+      "edition": "Switch",
+      "sourceId": "0100D010190A8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/naruto-x-boruto-ultimate-ninja-storm-connections",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Need for Speed Hot Pursuit Remastered",
+      "titleZh": "Need for Speed Hot Pursuit Remastered",
+      "edition": "Switch",
+      "sourceId": "010029B0118E8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/need-for-speed-hot-pursuit-remastered",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "New Super Mario Bros. U Deluxe",
+      "titleZh": "新超级马力欧兄弟U 豪华版",
+      "edition": "Switch",
+      "sourceId": "",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: unsupported · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/new-super-mario-bros-u-deluxe",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Ni no Kuni: Wrath of the White Witch",
+      "titleZh": "二之国 白色圣灰的女王",
+      "edition": "Switch",
+      "sourceId": "",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: unsupported · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ni-no-kuni-wrath-of-the-white-witch",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "NieR:Automata The End of YoRHa Edition",
+      "titleZh": "NieR:Automata The End of YoRHa Edition",
+      "edition": "Switch",
+      "sourceId": "0100B8E016F76000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/nier-automata-the-end-of-yorha-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "NINJA GAIDEN: Master Collection",
+      "titleZh": "NINJA GAIDEN: Master Collection",
+      "edition": "Switch",
+      "sourceId": "01002AF014F4C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ninja-gaiden-master-collection",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Nintendo Switch Sports",
+      "titleZh": "Nintendo Switch Sports",
+      "edition": "Switch",
+      "sourceId": "0100D2F00D5C0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/nintendo-switch-sports",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "No Man's Sky",
+      "titleZh": "No Man's Sky",
+      "edition": "Switch",
+      "sourceId": "0100853015E86000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/no-mans-sky",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Octopath Traveler",
+      "titleZh": "Octopath Traveler",
+      "edition": "Switch",
+      "sourceId": "010057D006492000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/octopath-traveler",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Octopath Traveler",
+      "titleZh": "Octopath Traveler",
+      "edition": "Switch",
+      "sourceId": "010057D006492000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/octopath-traveler",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "OCTOPATH TRAVELER 0",
+      "titleZh": "OCTOPATH TRAVELER 0",
+      "edition": "Switch",
+      "sourceId": "01005270232F2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/octopath-traveler-0",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Olympic Games Tokyo 2020: The Official Video Game",
+      "titleZh": "2020东京奥运 官方授权游戏",
+      "edition": "Switch",
+      "sourceId": "01004CE00AAE2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/olympic-games-tokyo-2020-the-official-video-game",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "One Piece: Pirate Warriors 4",
+      "titleZh": "海贼无双4",
+      "edition": "Switch",
+      "sourceId": "010089C00DA6A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/one-piece-pirate-warriors-4",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Ori and the Blind Forest: Definitive Edition",
+      "titleZh": "Ori and the Blind Forest: Definitive Edition",
+      "edition": "Switch",
+      "sourceId": "010061D00DB74000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ori-and-the-blind-forest-definitive-edition",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Ori and the Will of the Wisps",
+      "titleZh": "Ori and the Will of the Wisps",
+      "edition": "Switch",
+      "sourceId": "01008DD013200000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ori-and-the-will-of-the-wisps",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Outlast 2",
+      "titleZh": "Outlast 2",
+      "edition": "Switch",
+      "sourceId": "0100DE70085E8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/outlast-2",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Overcooked! 2",
+      "titleZh": "Overcooked! 2",
+      "edition": "Switch",
+      "sourceId": "01006FD0080B2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/overcooked-2",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Overcooked! All You Can Eat",
+      "titleZh": "Overcooked! All You Can Eat",
+      "edition": "Switch",
+      "sourceId": "0100F28011892000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/overcooked-all-you-can-eat",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Paper Mario: The Thousand-Year Door",
+      "titleZh": "Paper Mario: The Thousand-Year Door",
+      "edition": "Switch",
+      "sourceId": "0100ECD018EBE000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/paper-mario-the-thousand-year-door",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Party Hard",
+      "titleZh": "Party Hard",
+      "edition": "Switch",
+      "sourceId": "010076E009C5E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/party-hard",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Patrick's Parabox",
+      "titleZh": "Patrick's Parabox",
+      "edition": "Switch",
+      "sourceId": "0100E44016C22000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/patricks-parabox",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Persona 5 Royal",
+      "titleZh": "女神异闻录5 皇家版",
+      "edition": "Switch",
+      "sourceId": "01004B10157F2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/persona-5-royal",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Persona 5 Royal",
+      "titleZh": "女神异闻录5 皇家版",
+      "edition": "Switch",
+      "sourceId": "01004B10157F2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "iPhone",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/persona-5-royal",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Persona 5 Strikers",
+      "titleZh": "女神异闻录5 乱战：魅影攻手",
+      "edition": "Switch",
+      "sourceId": "01001C400E9D8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/persona-5-strikers",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Pikmin 4",
+      "titleZh": "Pikmin 4",
+      "edition": "Switch",
+      "sourceId": "0100B7C00933A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/pikmin-4",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Plants vs. Zombies: Replanted",
+      "titleZh": "Plants vs. Zombies: Replanted",
+      "edition": "Switch",
+      "sourceId": "01008C50239BE000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/plants-vs-zombies-replanted",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Pokémon Legends: Z-A",
+      "titleZh": "Pokémon Legends: Z-A",
+      "edition": "Switch",
+      "sourceId": "0100F43008C44000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/pokemon-legends-z-a",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "POPUCOM",
+      "titleZh": "POPUCOM",
+      "edition": "Switch",
+      "sourceId": "0100C8D01F9FA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/popucom",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Rabbids: Party of Legends",
+      "titleZh": "Rabbids: Party of Legends",
+      "edition": "Switch",
+      "sourceId": "01008970149B0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/rabbids-party-of-legends",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Raging Loop",
+      "titleZh": "Raging Loop",
+      "edition": "Switch",
+      "sourceId": "010020400E1C2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/raging-loop",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Raiden V: Director's Cut",
+      "titleZh": "雷电V 导演剪辑版",
+      "edition": "Switch",
+      "sourceId": "010008C00C12E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/raiden-v-directors-cut",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Red Dead Redemption",
+      "titleZh": "Red Dead Redemption",
+      "edition": "Switch",
+      "sourceId": "01007820196A6000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/red-dead-redemption",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Rhythm Heaven Groove",
+      "titleZh": "Rhythm Heaven Groove",
+      "edition": "Switch",
+      "sourceId": "0100D9F01D474000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/rhythm-heaven-groove",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "RichMan 11",
+      "titleZh": "RichMan 11",
+      "edition": "Switch",
+      "sourceId": "0100ACB0187C0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/richman-11",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "RingFit Adventure",
+      "titleZh": "RingFit Adventure",
+      "edition": "Switch",
+      "sourceId": "01002FF008C24000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ringfit-adventure",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "River City Girls",
+      "titleZh": "热血硬派国夫君外传 热血少女",
+      "edition": "Switch",
+      "sourceId": "010051F00E256000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/river-city-girls",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Romancing SaGa 3",
+      "titleZh": "Romancing SaGa 3",
+      "edition": "Switch",
+      "sourceId": "0100D0400D27A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/romancing-saga-3",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Rune Factory 5",
+      "titleZh": "符文工厂5",
+      "edition": "Switch",
+      "sourceId": "01007B4014086000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/rune-factory-5",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Saints Row IV: Re-Elected",
+      "titleZh": "Saints Row IV: Re-Elected",
+      "edition": "Switch",
+      "sourceId": "01008D100D43E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/saints-row-iv-re-elected",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "SAMURAI SPIRITS",
+      "titleZh": "SAMURAI SPIRITS",
+      "edition": "Switch",
+      "sourceId": "01008FC00D964000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/samurai-spirits",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "SAMURAI SPIRITS",
+      "titleZh": "SAMURAI SPIRITS",
+      "edition": "Switch",
+      "sourceId": "01008FC00D964000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/samurai-spirits",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": 59.6,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L19",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Samurai Warriors 5",
+      "titleZh": "战国无双5",
+      "edition": "Switch",
+      "sourceId": "010089A0117D4000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/samurai-warriors-5",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Sayonara Wild Hearts",
+      "titleZh": "Sayonara Wild Hearts",
+      "edition": "Switch",
+      "sourceId": "010010A00A95E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/sayonara-wild-hearts",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Servonauts",
+      "titleZh": "Servonauts",
+      "edition": "Switch",
+      "sourceId": "0100A59020CFE000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/servonauts",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Shakes on a Plane",
+      "titleZh": "Shakes on a Plane",
+      "edition": "Switch",
+      "sourceId": "01008DA012EC0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/shakes-on-a-plane",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Sid Meier’s Civilization VI",
+      "titleZh": "Sid Meier’s Civilization VI",
+      "edition": "Switch",
+      "sourceId": "010044500C182000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/sid-meiers-civilization-vi",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Slay the Spire",
+      "titleZh": "Slay the Spire",
+      "edition": "Switch",
+      "sourceId": "010026300BA4A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/slay-the-spire",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Sniper Elite 4",
+      "titleZh": "Sniper Elite 4",
+      "edition": "Switch",
+      "sourceId": "010007B010FCC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/sniper-elite-4",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Sniper Elite 4",
+      "titleZh": "Sniper Elite 4",
+      "edition": "Switch",
+      "sourceId": "010007B010FCC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/sniper-elite-4",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": 30,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L11",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Snipperclips – Cut it out, together!",
+      "titleZh": "Snipperclips – Cut it out, together!",
+      "edition": "Switch",
+      "sourceId": "0100704000B3A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/snipperclips-cut-it-out-together",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "SNOW BROS. SPECIAL",
+      "titleZh": "SNOW BROS. SPECIAL",
+      "edition": "Switch",
+      "sourceId": "0100BFA01787C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/snow-bros-special",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "SONIC X SHADOW GENERATIONS",
+      "titleZh": "SONIC X SHADOW GENERATIONS",
+      "edition": "Switch",
+      "sourceId": "01005EA01C0FC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/sonic-x-shadow-generations",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "SONIC X SHADOW GENERATIONS",
+      "titleZh": "SONIC X SHADOW GENERATIONS",
+      "edition": "Switch",
+      "sourceId": "01005EA01C0FC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "Android",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/sonic-x-shadow-generations",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "South Park: The Stick of Truth",
+      "titleZh": "South Park: The Stick of Truth",
+      "edition": "Switch",
+      "sourceId": "010095300B6A4000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/south-park-the-stick-of-truth",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "South Park: The Stick of Truth",
+      "titleZh": "South Park: The Stick of Truth",
+      "edition": "Switch",
+      "sourceId": "010095300B6A4000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/south-park-the-stick-of-truth",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": 29.9,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L20",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Splatoon 3",
+      "titleZh": "Splatoon 3",
+      "edition": "Switch",
+      "sourceId": "0100C2500FC20000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/splatoon-3",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Stardew Valley",
+      "titleZh": "星露谷物语",
+      "edition": "Switch",
+      "sourceId": "0100E65002BB8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/stardew-valley",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "STEINS;GATE RE:BOOT",
+      "titleZh": "STEINS;GATE RE:BOOT",
+      "edition": "Switch",
+      "sourceId": "01008BC024FDE000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/steins-gate-re-boot",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Story of Seasons: Friends of Mineral Town",
+      "titleZh": "牧场物语 重聚矿石镇",
+      "edition": "Switch",
+      "sourceId": "0100C2D00EBD4000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/story-of-seasons-friends-of-mineral-town",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Street Fighter 30th Anniversary Collection",
+      "titleZh": "Street Fighter 30th Anniversary Collection",
+      "edition": "Switch",
+      "sourceId": "0100024008310000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/street-fighter-30th-anniversary-collection",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Streets of Rage 4",
+      "titleZh": "怒之铁拳4",
+      "edition": "Switch",
+      "sourceId": "010045E0112D0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/streets-of-rage-4",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Suikoden I&II HD Remaster Gate Rune and Dunan Unification Wars",
+      "titleZh": "Suikoden I&II HD Remaster Gate Rune and Dunan Unification Wars",
+      "edition": "Switch",
+      "sourceId": "01004BD017080000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/suikoden-i-and-ii-hd-remaster-gate-rune-and-dunan-unification-wars",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "SUPER BOMBERMAN R 2",
+      "titleZh": "SUPER BOMBERMAN R 2",
+      "edition": "Switch",
+      "sourceId": "0100B87017D94000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-bomberman-r-2",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Super Mario 3D World + Bowser's Fury",
+      "titleZh": "Super Mario 3D World + Bowser's Fury",
+      "edition": "Switch",
+      "sourceId": "010028600EBDA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-mario-3d-world-plus-bowsers-fury",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Super Mario Bros. Wonder",
+      "titleZh": "超级马力欧兄弟 惊奇",
+      "edition": "Switch",
+      "sourceId": "010015100B514000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-mario-bros-wonder",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Super Mario Bros. Wonder",
+      "titleZh": "超级马力欧兄弟 惊奇",
+      "edition": "Switch",
+      "sourceId": "010015100B514000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "iPhone",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-mario-bros-wonder",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Super Mario Bros. Wonder",
+      "titleZh": "超级马力欧兄弟 惊奇",
+      "edition": "Switch",
+      "sourceId": "010015100B514000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-mario-bros-wonder",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-05",
+          "fps": 40.3,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L14",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Super Mario Galaxy",
+      "titleZh": "超级马力欧银河",
+      "edition": "Switch",
+      "sourceId": "010099C022B96000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-mario-galaxy",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Super Mario Galaxy 2",
+      "titleZh": "超级马力欧银河2",
+      "edition": "Switch",
+      "sourceId": "0100FD8022DAA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-mario-galaxy-2",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Super Mario Party",
+      "titleZh": "Super Mario Party",
+      "edition": "Switch",
+      "sourceId": "010036B0034E4000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-mario-party",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Super Mario Party Jamboree",
+      "titleZh": "Super Mario Party Jamboree",
+      "edition": "Switch",
+      "sourceId": "0100965017338000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-mario-party-jamboree",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Super Robot Wars X",
+      "titleZh": "超级机器人大战X",
+      "edition": "Switch",
+      "sourceId": "010026800E304000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-robot-wars-x",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Super Smash Bros. Ultimate",
+      "titleZh": "Super Smash Bros. Ultimate",
+      "edition": "Switch",
+      "sourceId": "01006A800016E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/super-smash-bros-ultimate",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Tactics Ogre: Reborn",
+      "titleZh": "Tactics Ogre: Reborn",
+      "edition": "Switch",
+      "sourceId": "0100E12013C1A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/tactics-ogre-reborn",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Taiko no Tatsujin: Drum 'n' Fun!",
+      "titleZh": "太鼓之达人 Nintendo Switch版",
+      "edition": "Switch",
+      "sourceId": "0100D9A005ED6000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/taiko-no-tatsujin-drum-n-fun",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Taiko no Tatsujin: Rhythmic Adventure Pack",
+      "titleZh": "太鼓之达人 咚咔！二合一大冒险",
+      "edition": "Switch",
+      "sourceId": "0100383012646000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/taiko-no-tatsujin-rhythmic-adventure-pack",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Terraria",
+      "titleZh": "泰拉瑞亚",
+      "edition": "Switch",
+      "sourceId": "010024B00F9D0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/terraria",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Binding of Isaac: Afterbirth+",
+      "titleZh": "The Binding of Isaac: Afterbirth+",
+      "edition": "Switch",
+      "sourceId": "010021C000B6A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-binding-of-isaac-afterbirth-plus",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Caligula Effect 2",
+      "titleZh": "卡里古拉2",
+      "edition": "Switch",
+      "sourceId": "0100FE3014AB0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-caligula-effect-2",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Elder Scrolls V: Skyrim",
+      "titleZh": "The Elder Scrolls V: Skyrim",
+      "edition": "Switch",
+      "sourceId": "01000A10041EA000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-elder-scrolls-v-skyrim",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Great Ace Attorney Chronicles",
+      "titleZh": "The Great Ace Attorney Chronicles",
+      "edition": "Switch",
+      "sourceId": "010036E00FB20000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-great-ace-attorney-chronicles",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "THE KING OF FIGHTERS XIII GLOBAL MATCH",
+      "titleZh": "THE KING OF FIGHTERS XIII GLOBAL MATCH",
+      "edition": "Switch",
+      "sourceId": "0100DC701A388000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-king-of-fighters-xiii-global-match",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Legend of Zelda: Echoes of Wisdom",
+      "titleZh": "The Legend of Zelda: Echoes of Wisdom",
+      "edition": "Switch",
+      "sourceId": "01008CF01BAAC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-legend-of-zelda-echoes-of-wisdom",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Legend of Zelda: Echoes of Wisdom",
+      "titleZh": "The Legend of Zelda: Echoes of Wisdom",
+      "edition": "Switch",
+      "sourceId": "01008CF01BAAC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "iPhone",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-legend-of-zelda-echoes-of-wisdom",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "iPhone18,2",
+          "os": null,
+          "build": "0.7.4 开发版",
+          "testDate": "2026-12-10",
+          "fps": 60,
+          "fpsMetric": "whole-run-average",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L5",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "The Legend of Zelda: Link's Awakening",
+      "titleZh": "The Legend of Zelda: Link's Awakening",
+      "edition": "Switch",
+      "sourceId": "01006BB00C6F0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-legend-of-zelda-links-awakening",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Legend of Zelda: Link's Awakening",
+      "titleZh": "The Legend of Zelda: Link's Awakening",
+      "edition": "Switch",
+      "sourceId": "01006BB00C6F0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "iPhone",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-legend-of-zelda-links-awakening",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "titleZh": "塞尔达传说 时之笛",
+      "edition": "Switch 2",
+      "sourceId": "",
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "iPhone",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ocarina-of-time-switch-2",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Legend of Zelda: Skyward Sword HD",
+      "titleZh": "The Legend of Zelda: Skyward Sword HD",
+      "edition": "Switch",
+      "sourceId": "01002DA013484000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-legend-of-zelda-skyward-sword-hd",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Smurfs – Dreams",
+      "titleZh": "The Smurfs – Dreams",
+      "edition": "Switch",
+      "sourceId": "01008E401E6D0000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-smurfs-dreams",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Stretchers",
+      "titleZh": "The Stretchers",
+      "edition": "Switch",
+      "sourceId": "0100AA400A238000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-stretchers",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "The Witcher 3: Wild Hunt",
+      "titleZh": "巫师3：狂猎",
+      "edition": "Switch",
+      "sourceId": "010019C00E9CC000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/the-witcher-3-wild-hunt",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Tomodachi Life: Living the Dream",
+      "titleZh": "Tomodachi Life: Living the Dream",
+      "edition": "Switch",
+      "sourceId": "010051F0207B2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/tomodachi-life-living-the-dream",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Tools Up!",
+      "titleZh": "Tools Up!",
+      "edition": "Switch",
+      "sourceId": "010093F00E818000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/tools-up",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Torchlight III",
+      "titleZh": "Torchlight III",
+      "edition": "Switch",
+      "sourceId": "010075400DDB8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/torchlight-iii",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Trine 5: A Clockwork Conspiracy",
+      "titleZh": "Trine 5: A Clockwork Conspiracy",
+      "edition": "Switch",
+      "sourceId": "0100E2701A888000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/trine-5-a-clockwork-conspiracy",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Two Point Hospital",
+      "titleZh": "Two Point Hospital",
+      "edition": "Switch",
+      "sourceId": "010031200E044000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/two-point-hospital",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Two Point Hospital",
+      "titleZh": "Two Point Hospital",
+      "edition": "Switch",
+      "sourceId": "010031200E044000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: issues · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/two-point-hospital",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": 30,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L15",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Uncharted Waters IV with Power-Up Kit HD Version",
+      "titleZh": "大航海时代IV 威力加强版 HD",
+      "edition": "Switch",
+      "sourceId": "0100F0E0136BE000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/uncharted-waters-iv-with-power-up-kit-hd-version",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Unicorn Overlord",
+      "titleZh": "Unicorn Overlord",
+      "edition": "Switch",
+      "sourceId": "010069401ADB8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": null,
+      "compatibility": "declared",
+      "notes": "Upstream profile status: documented · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/unicorn-overlord",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Valiant Hearts: The Great War",
+      "titleZh": "Valiant Hearts: The Great War",
+      "edition": "Switch",
+      "sourceId": "010099700B01A000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/valiant-hearts-the-great-war",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Valkyria Chronicles 4",
+      "titleZh": "战场女武神4",
+      "edition": "Switch",
+      "sourceId": "0100C11009378000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/valkyria-chronicles-4",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Very Very Valet",
+      "titleZh": "Very Very Valet",
+      "edition": "Switch",
+      "sourceId": "0100379013A62000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/very-very-valet",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Warhammer 40,000: Mechanicus",
+      "titleZh": "Warhammer 40,000: Mechanicus",
+      "edition": "Switch",
+      "sourceId": "0100C6000EEA8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/warhammer-40-000-mechanicus",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "WarioWare: Move It!",
+      "titleZh": "WarioWare: Move It!",
+      "edition": "Switch",
+      "sourceId": "010045B018EC2000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/warioware-move-it",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "WARRIORS: Abyss",
+      "titleZh": "WARRIORS: Abyss",
+      "edition": "Switch",
+      "sourceId": "01005AE0209A8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/warriors-abyss",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "World War Z",
+      "titleZh": "World War Z",
+      "edition": "Switch",
+      "sourceId": "010099F013898000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: issues · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/world-war-z",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Xenoblade Chronicles 3",
+      "titleZh": "异度神剑3",
+      "edition": "Switch",
+      "sourceId": "010074F013262000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/xenoblade-chronicles-3",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Xenoblade Chronicles 3",
+      "titleZh": "异度神剑3",
+      "edition": "Switch",
+      "sourceId": "010074F013262000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/xenoblade-chronicles-3",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Xuan Yuan Sword 7",
+      "titleZh": "Xuan Yuan Sword 7",
+      "edition": "Switch",
+      "sourceId": "010029F01BA3E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/xuan-yuan-sword-7",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Xuan Yuan Sword 7",
+      "titleZh": "Xuan Yuan Sword 7",
+      "edition": "Switch",
+      "sourceId": "010029F01BA3E000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/xuan-yuan-sword-7",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Yo-kai Watch 4: Bokura wa Onaji Sora o Miageteiru",
+      "titleZh": "妖怪手表4 我们仰望着同一片天空",
+      "edition": "Switch",
+      "sourceId": "010086C00AF7C000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/yo-kai-watch-4-bokura-wa-onaji-sora-o-miageteiru",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Ys X: Nordics",
+      "titleZh": "伊苏X 北境历险",
+      "edition": "Switch",
+      "sourceId": "0100A0C01BED8000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/ys-x-nordics",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Zumba Burn It Up!",
+      "titleZh": "Zumba Burn It Up!",
+      "edition": "Switch",
+      "sourceId": "0100C1700CD94000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "declared",
+      "notes": "Upstream profile status: runtime · No directly matched device session on this platform.",
+      "source": {
+        "url": "https://s2arm.com/en/games/zumba-burn-it-up",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "title": "Zumba Burn It Up!",
+      "titleZh": "Zumba Burn It Up!",
+      "edition": "Switch",
+      "sourceId": "0100C1700CD94000",
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "HarmonyOS",
+      "compatibility": "observed-gameplay",
+      "notes": "Upstream profile status: runtime · Reached gameplay in reported session; not a full-playthrough claim.",
+      "source": {
+        "url": "https://s2arm.com/en/games/zumba-burn-it-up",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "MateBook HPR-W72",
+          "os": "HarmonyOS",
+          "build": "开发版",
+          "testDate": "2026-12-07",
+          "fps": 57.5,
+          "fpsMetric": "gameplay-median",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L23",
+            "scope": "individual"
+          }
+        }
+      ]
+    },
+    {
+      "title": "040074A01BF12000",
+      "edition": null,
+      "sourceId": "040074A01BF12000",
+      "sourcePlatform": null,
+      "hostPlatform": "iPhone",
+      "compatibility": "observed-gameplay",
+      "source": {
+        "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L6",
+        "scope": "upstream"
+      },
+      "notes": "Official evidence lists program ID only; game/edition not independently identified.",
+      "observations": [
+        {
+          "device": "iPhone18,2",
+          "os": null,
+          "build": "0.7.3 开发版",
+          "testDate": "2026-12-07",
+          "fps": 18.3,
+          "fpsMetric": "whole-run-average",
+          "conditions": "截图：游玩画面",
+          "source": {
+            "url": "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/名单_真机验证.tsv#L6",
+            "scope": "individual"
+          }
+        }
+      ]
+    }
+  ]
+}

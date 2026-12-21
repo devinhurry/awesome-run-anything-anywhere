@@ -17,9 +17,9 @@ export function validate(rows){
  assert(Array.isArray(rows)&&rows.length,'no game rows');
  const seen=new Set();
  for(const row of rows){
-   assert(text(row.title)&&text(row.platform)&&text(row.compatibility),'missing title/platform/status');
+   assert(text(row.title)&&(row.sourcePlatform===null||text(row.sourcePlatform))&&(row.hostPlatform===null||text(row.hostPlatform))&&text(row.compatibility),'missing title/platform/status');
    assert(row.edition===null||text(row.edition),'invalid edition');source(row.source);
-   const key=JSON.stringify([row.sourceId||row.source.url,row.edition,row.platform,row.hostPlatform??row.host??null]);
+   const key=JSON.stringify([row.sourceId||row.source.url,row.edition,row.sourcePlatform,row.hostPlatform]);
    assert(!seen.has(key),'duplicate game/platform: '+key);seen.add(key);
    assert(Array.isArray(row.observations),'invalid observations');
    for(const o of row.observations){

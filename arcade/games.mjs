@@ -16,11 +16,11 @@ try{
  let limit=20;
  function show(){
    const query=$('filter').value.trim().toLowerCase();
-   const rows=snapshot.games.filter(g=>[g.title,g.titleZh,g.sourceId,g.platform,...g.observations.map(o=>o.device)].join(' ').toLowerCase().includes(query));
+   const rows=snapshot.games.filter(g=>[g.title,g.titleZh,g.sourceId,g.sourcePlatform,g.hostPlatform,...g.observations.map(o=>o.device)].join(' ').toLowerCase().includes(query));
    $('result').textContent=rows.length+t(' profile/platform rows',' 条游戏／平台记录');
    $('games').replaceChildren(...rows.slice(0,limit).map(g=>{
       const d=el('details',''),title=(zh&&g.titleZh)||g.title;
-      d.append(el('summary',title+' · '+g.platform+' · '+(status[g.compatibility]||g.compatibility)));
+      d.append(el('summary',title+' · '+(g.sourcePlatform||t('Unknown source','原平台未注明'))+' → '+(g.hostPlatform||t('Unspecified host','宿主未注明'))+' · '+(status[g.compatibility]||g.compatibility)));
       d.append(el('p',[g.edition,g.sourceId,g.build,g.notes].filter(Boolean).join(' · ')),sourceLink(g.source));
       if(g.frameRatePatch)d.append(el('p',t('Frame-rate setting (not measured): ','帧率设置（非实测）：')+g.frameRatePatch));
       for(const o of g.observations){

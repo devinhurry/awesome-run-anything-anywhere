@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {scrape} from './nxnative.mjs';
 import {validate} from './scrape.mjs';
 const source={url:'https://example.com',scope:'upstream'};
-const row={title:'One',edition:null,platform:'Switch',compatibility:'listed',source,observations:[]};
+const row={title:'One',edition:null,sourcePlatform:'Switch',hostPlatform:'macOS',compatibility:'listed',source,observations:[]};
 test('malformed or empty source fails closed',async()=>{
  await assert.rejects(scrape({getText:async()=>'<html>404</html>'}),/layout changed/);
  assert.throws(()=>validate([]),/no game rows/);

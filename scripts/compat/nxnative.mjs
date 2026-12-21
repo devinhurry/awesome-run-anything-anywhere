@@ -16,7 +16,7 @@ export async function scrape({getText}){
    const [,title,id,,build,patch]=match, remark=verified.get(id);
    const scope=/Mac boot only/i.test(build)?'Mac boot only':/Mac opening verified/i.test(build)||/opening|intro|character setup/i.test(remark||'')?'Mac opening tested':/provisional Mac profile/i.test(build)?'Mac playtest (provisional)':verified.has(id)?'Mac gameplay tested':'Profile listed; see source for test scope';
    const frameRatePatch=patch==='—'?null:patch.replace(/<!--.*?-->\s*/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
-   result.push({sourceId:id,title,edition:/Nintendo Switch 2 Edition/i.test(title)?'Nintendo Switch 2 Edition':null,platform:/^04/.test(id)?'Nintendo Switch 2':'Nintendo Switch',build,compatibility:scope,notes:remark??null,frameRatePatch,source:{url:repo+'dm/games/'+id+'/README.md',scope:'upstream'},observations:[]});
+   result.push({sourceId:id,title,edition:/Nintendo Switch 2 Edition/i.test(title)?'Nintendo Switch 2 Edition':null,sourcePlatform:/^04/.test(id)?'Nintendo Switch 2':'Nintendo Switch',hostPlatform:scope.startsWith('Mac')||id===game?'macOS':null,build,compatibility:scope,notes:remark??null,frameRatePatch,source:{url:repo+'dm/games/'+id+'/README.md',scope:'upstream'},observations:[]});
  }
  if(!result.length)throw Error('nxnative: empty profile list');
  const sample=result.find(r=>r.sourceId===game);

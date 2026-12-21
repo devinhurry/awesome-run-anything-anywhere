@@ -38,12 +38,12 @@ export async function scrape({getText}){
   for(const platform of (platforms.length?platforms:[null])){
    const observed=matching.filter(r=>r.platform===platform);
    for(const r of observed)used.add(r);
-   out.push({title:p.title,titleZh:p.titleZh,edition:p.edition,sourceId:p.ids.join(','),platform:platform||'Unspecified',
+   out.push({title:p.title,titleZh:p.titleZh,edition:p.edition,sourceId:p.ids.join(','),sourcePlatform:'Nintendo '+p.edition,hostPlatform:platform,
     compatibility:observed.length?'observed-gameplay':p.status==='untested'?'untested':'declared',
     notes:'Upstream profile status: '+p.status+(observed.length?' · Reached gameplay in reported session; not a full-playthrough claim.':' · No directly matched device session on this platform.'),source:{url:profilesURL+'/'+p.slug,scope:'upstream'},
     observations:observed.map(({id,platform,...r})=>r)});
   }
  }
- for(const {id,platform,...r} of runs.filter(x=>!used.has(x)))out.push({title:id,edition:null,sourceId:id,platform,compatibility:'observed-gameplay',source:{url:r.source.url,scope:'upstream'},notes:'Official evidence lists program ID only; game/edition not independently identified.',observations:[r]});
+ for(const {id,platform,...r} of runs.filter(x=>!used.has(x)))out.push({title:id,edition:null,sourceId:id,sourcePlatform:null,hostPlatform:platform,compatibility:'observed-gameplay',source:{url:r.source.url,scope:'upstream'},notes:'Official evidence lists program ID only; game/edition not independently identified.',observations:[r]});
  return out
 }
