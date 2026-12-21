@@ -111,6 +111,23 @@ try{
   await page.goto(base+'/?lang=zh&project=apksim');
   await dialog.locator('#project-mark span.projectMark').waitFor();
   assert.equal(await dialog.locator('#project-mark span.projectMark').innerText(),'AP');
+
+  const botw=JSON.stringify(['01007EF00011E000',null,'Nintendo Switch']);
+  await page.goto(base+'/?lang=en&view=games&project=nxnative&game='+encodeURIComponent(botw));
+  await dialog.waitFor({state:'visible'});
+  const m1=dialog.locator('.compat-report').filter({hasText:'59.94 FPS'}).first();
+  await m1.waitFor();
+  assert.match(await m1.innerText(),/M1 Pro/);
+  assert((await m1.getByRole('link').count())>=1);
+  const m2=dialog.locator('.compat-report').filter({hasText:'93.3 FPS'}).first();
+  await m2.waitFor();
+  assert.match(await m2.innerText(),/M2 Max/);
+  await page.goto(base+'/?lang=en&view=games&project=macnativegames&game='+encodeURIComponent(botw));
+  await dialog.waitFor({state:'visible'});
+  const mng=dialog.locator('.compat-report').filter({hasText:'39 FPS'}).first();
+  await mng.waitFor();
+  assert.match(await mng.innerText(),/M1 Pro/);
+  assert.equal(await dialog.locator('.compat-report').filter({hasText:'59.94 FPS'}).count(),0);
   assert.deepEqual(errors,[]);
   await page.close();
   console.log(width+'px: macOS route, project drawer, exact Switch 2 game and evidence');
