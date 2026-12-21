@@ -57,6 +57,10 @@ export function render(c,template,l){
 
 export function localizeRoute(c,from,to,lang){
  const labels=p=>[p[lang],p[lang==='zh'?'en':'zh']];
+ // Old mobile route labels identify one source; the old desktop links do not.
+ const oldPS=/^iOS \/ iPadOS[ (（]+(PS[34])(?:[ ,，)）]|$)/.exec(to??'');
+ const legacyPS=from==='PS3 / PS4'&&oldPS;
+ if(legacyPS){from=oldPS[1];to=c.guests.find(r=>r.label.en===from)?.groups.find(g=>g.label.en.startsWith('iOS / iPadOS'))?.label[lang];}
  const row=from&&c.guests.find(r=>labels(r.label).includes(from));
  if(!row)return ['', ''];
  const host=to&&row.groups.find(g=>g.projects.length&&labels(g.label).includes(to));

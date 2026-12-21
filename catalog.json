@@ -3579,8 +3579,8 @@
     },
     {
       "label": {
-        "en": "PS3 / PS4",
-        "zh": "PS3 / PS4"
+        "en": "PS3",
+        "zh": "PS3"
       },
       "groups": [
         {
@@ -3589,31 +3589,17 @@
             "zh": "Windows / Linux / macOS"
           },
           "description": {
-            "en": "{1}, {2}",
-            "zh": "{1}、{2}"
+            "en": "{1}",
+            "zh": "{1}"
           },
           "projects": [
-            "rpcs3",
-            "shadps4"
+            "rpcs3"
           ]
         },
         {
           "label": {
-            "en": "iOS / iPadOS (PS4)",
-            "zh": "iOS / iPadOS（PS4）"
-          },
-          "description": {
-            "en": "*{1}*",
-            "zh": "*{1}*"
-          },
-          "projects": [
-            "husk"
-          ]
-        },
-        {
-          "label": {
-            "en": "iOS / iPadOS (PS3, one title)",
-            "zh": "iOS / iPadOS（PS3，仅单作）"
+            "en": "iOS / iPadOS (one title)",
+            "zh": "iOS / iPadOS（仅单作）"
           },
           "description": {
             "en": "*{1|Bakugan Recomp}*",
@@ -3629,11 +3615,57 @@
             "zh": "SteamOS"
           },
           "description": {
-            "en": "{1}, {2}",
-            "zh": "{1}、{2}"
+            "en": "{1}",
+            "zh": "{1}"
           },
           "projects": [
-            "rpcs3",
+            "rpcs3"
+          ]
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "PS4",
+        "zh": "PS4"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "Windows / Linux / macOS",
+            "zh": "Windows / Linux / macOS"
+          },
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          },
+          "projects": [
+            "shadps4"
+          ]
+        },
+        {
+          "label": {
+            "en": "iOS / iPadOS (experimental)",
+            "zh": "iOS / iPadOS（实验性）"
+          },
+          "description": {
+            "en": "*{1}*",
+            "zh": "*{1}*"
+          },
+          "projects": [
+            "husk"
+          ]
+        },
+        {
+          "label": {
+            "en": "SteamOS",
+            "zh": "SteamOS"
+          },
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          },
+          "projects": [
             "shadps4"
           ]
         }
@@ -5418,12 +5450,22 @@
             "—"
           ],
           [
-            "PS3 / PS4",
-            "RPCS3, shadPS4",
-            "RPCS3, shadPS4",
-            "RPCS3, shadPS4",
-            "RPCS3, shadPS4",
-            "*Husk (PS4)*, *Bakugan Recomp (PS3, one title)*",
+            "PS3",
+            "RPCS3",
+            "RPCS3",
+            "RPCS3",
+            "RPCS3",
+            "*Bakugan Recomp (one title)*",
+            "—",
+            "—"
+          ],
+          [
+            "PS4",
+            "shadPS4",
+            "shadPS4",
+            "shadPS4",
+            "shadPS4",
+            "*Husk (experimental)*",
             "—",
             "—"
           ],
@@ -5692,12 +5734,22 @@
             "—"
           ],
           [
-            "PS3 / PS4",
-            "RPCS3、shadPS4",
-            "RPCS3、shadPS4",
-            "RPCS3、shadPS4",
-            "RPCS3、shadPS4",
-            "*Husk（PS4）*、*Bakugan Recomp（PS3，仅单作）*",
+            "PS3",
+            "RPCS3",
+            "RPCS3",
+            "RPCS3",
+            "RPCS3",
+            "*Bakugan Recomp（仅单作）*",
+            "—",
+            "—"
+          ],
+          [
+            "PS4",
+            "shadPS4",
+            "shadPS4",
+            "shadPS4",
+            "shadPS4",
+            "*Husk（实验性）*",
             "—",
             "—"
           ],

@@ -97,7 +97,8 @@
 | Switch 1 | Ryujinx、Eden、*SavageWindRecomp（BOTW）* | Ryujinx、Eden、*SavageWindRecomp（BOTW）* | Ryujinx、Eden | Ryujinx、Eden、nxnative、NX2Apple、MacNativeGames、*S2Arm* | *nxnative、NX2Apple、S2Arm、Touchable、MacNativeGames* | Eden | — |
 | Switch 2 | *Hookshot（时之笛）* | *Hookshot（时之笛）* | *Hookshot（时之笛）* | nxnative、NX2Apple、*MacNativeGames（时之笛）* | *S2Arm（时之笛，iPhone）* | — | — |
 | PS1 / PS2 | DuckStation、PCSX2、RetroArch | DuckStation、PCSX2、RetroArch | DuckStation、PCSX2、RetroArch | DuckStation、PCSX2、RetroArch | RetroArch（PS1） | NetherSX2、RetroArch（PS1） | — |
-| PS3 / PS4 | RPCS3、shadPS4 | RPCS3、shadPS4 | RPCS3、shadPS4 | RPCS3、shadPS4 | *Husk（PS4）*、*Bakugan Recomp（PS3，仅单作）* | — | — |
+| PS3 | RPCS3 | RPCS3 | RPCS3 | RPCS3 | *Bakugan Recomp（仅单作）* | — | — |
+| PS4 | shadPS4 | shadPS4 | shadPS4 | shadPS4 | *Husk（实验性）* | — | — |
 | PS5 | *KytyPS5、SharpEmu* | *KytyPS5、SharpEmu* | *KytyPS5、SharpEmu* | *KytyPS5、SharpEmu* | — | — | — |
 | PlayStation Vita | Vita3K | Vita3K | Vita3K | Vita3K | — | Vita3K | — |
 | Sega Dreamcast | Flycast | Flycast | Flycast | Flycast | — | Flycast | — |
@@ -156,7 +157,8 @@
 | Switch 1 | **Windows / Linux：** [Ryujinx](#ryujinx)、[Eden](#eden)、*[SavageWindRecomp](#savagewindrecomp)（BOTW）*<br>**macOS：** [Ryujinx](#ryujinx)、[Eden](#eden)、[nxnative](#nxnative)、[NX2Apple](#nx2apple)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**Android：** [Eden](#eden)<br>**iPhone / iPad：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**PS5：** [ProsperoEden](#prosperoeden)<br>**SteamOS：** [Ryujinx](#ryujinx)、[Eden](#eden) |
 | Switch 2 | **Windows / Linux / SteamOS：** *[Hookshot](#hookshot)（时之笛原生移植）*<br>**iPhone：** *[S2Arm](#s2arm)（时之笛原生移植）*<br>**macOS：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（时之笛）* |
 | PS1 / PS2 | **Windows / Linux / macOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / Switch（PS1）：** [RetroArch](#retroarch)<br>**Android：** [NetherSX2-classic](#nethersx2-classic)、[RetroArch](#retroarch)（PS1）<br>**PS5：** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch) |
-| PS3 / PS4 | **Windows / Linux / macOS：** [RPCS3](#rpcs3)、[shadPS4](#shadps4)<br>**iOS / iPadOS（PS4）：** *[Husk](#husk)*<br>**iOS / iPadOS（PS3，仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS：** [RPCS3](#rpcs3)、[shadPS4](#shadps4) |
+| PS3 | **Windows / Linux / macOS：** [RPCS3](#rpcs3)<br>**iOS / iPadOS（仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS：** [RPCS3](#rpcs3) |
+| PS4 | **Windows / Linux / macOS：** [shadPS4](#shadps4)<br>**iOS / iPadOS（实验性）：** *[Husk](#husk)*<br>**SteamOS：** [shadPS4](#shadps4) |
 | PS5 | **Windows / Linux / macOS：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)（实验性）<br>**SteamOS：** *[KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)* |
 | PlayStation Vita | **Windows / Linux / macOS / Android：** [Vita3K](#vita3k)<br>**SteamOS：** [Vita3K](#vita3k) |
 | Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox：** [Flycast](#flycast)<br>**SteamOS：** [Flycast](#flycast) |

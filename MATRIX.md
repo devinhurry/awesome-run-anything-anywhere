@@ -94,10 +94,12 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS1 / PS2 | Android | [NetherSX2-classic](README.md#nethersx2-classic), [RetroArch](README.md#retroarch) (PS1) |
 | PS1 / PS2 | PS5 | [PS5 RetroArch](README.md#ps5-retroarch) |
 | PS1 / PS2 | SteamOS | [DuckStation](README.md#duckstation), [PCSX2](README.md#pcsx2), [RetroArch](README.md#retroarch) |
-| PS3 / PS4 | Windows / Linux / macOS | [RPCS3](README.md#rpcs3), [shadPS4](README.md#shadps4) |
-| PS3 / PS4 | iOS / iPadOS (PS4) | *[Husk](README.md#husk)* |
-| PS3 / PS4 | iOS / iPadOS (PS3, one title) | *[Bakugan Recomp](README.md#bakugan-battle-brawlers-ios-recomp)* |
-| PS3 / PS4 | SteamOS | [RPCS3](README.md#rpcs3), [shadPS4](README.md#shadps4) |
+| PS3 | Windows / Linux / macOS | [RPCS3](README.md#rpcs3) |
+| PS3 | iOS / iPadOS (one title) | *[Bakugan Recomp](README.md#bakugan-battle-brawlers-ios-recomp)* |
+| PS3 | SteamOS | [RPCS3](README.md#rpcs3) |
+| PS4 | Windows / Linux / macOS | [shadPS4](README.md#shadps4) |
+| PS4 | iOS / iPadOS (experimental) | *[Husk](README.md#husk)* |
+| PS4 | SteamOS | [shadPS4](README.md#shadps4) |
 | PS5 | Windows / Linux / macOS | [KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu) (experimental) |
 | PS5 | SteamOS | *[KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu)* |
 | PlayStation Vita | Windows / Linux / macOS / Android | [Vita3K](README.md#vita3k) |
@@ -163,7 +165,8 @@ Compound platform labels and title/device restrictions retain their documented m
 | SteamOS | Wii U | [Cemu](README.md#cemu) |
 | SteamOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden) |
 | SteamOS | PS1 / PS2 | [DuckStation](README.md#duckstation), [PCSX2](README.md#pcsx2), [RetroArch](README.md#retroarch) |
-| SteamOS | PS3 / PS4 | [RPCS3](README.md#rpcs3), [shadPS4](README.md#shadps4) |
+| SteamOS | PS3 | [RPCS3](README.md#rpcs3) |
+| SteamOS | PS4 | [shadPS4](README.md#shadps4) |
 | SteamOS | PS5 | *[KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu)* |
 | SteamOS | PlayStation Vita | [Vita3K](README.md#vita3k) |
 | SteamOS | Sega Dreamcast | [Flycast](README.md#flycast) |
@@ -202,7 +205,8 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows / Linux / macOS | Nintendo 64 | [RetroArch](README.md#retroarch) |
 | Windows / Linux / macOS | GameCube / Wii | [Dolphin](README.md#dolphin) |
 | Windows / Linux / macOS | PS1 / PS2 | [DuckStation](README.md#duckstation), [PCSX2](README.md#pcsx2), [RetroArch](README.md#retroarch) |
-| Windows / Linux / macOS | PS3 / PS4 | [RPCS3](README.md#rpcs3), [shadPS4](README.md#shadps4) |
+| Windows / Linux / macOS | PS3 | [RPCS3](README.md#rpcs3) |
+| Windows / Linux / macOS | PS4 | [shadPS4](README.md#shadps4) |
 | Windows / Linux / macOS | PS5 | [KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu) (experimental) |
 | Windows / Linux / macOS | Xbox / Xbox 360 | [xemu](README.md#xemu) |
 | Windows / Linux / macOS | WebAssembly | [Wasmtime](README.md#wasmtime) |
@@ -216,7 +220,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows / Linux / SteamOS | Switch 2 | *[Hookshot](README.md#hookshot) (Ocarina of Time native port)* |
 | iPhone | Switch 2 | *[S2Arm](README.md#s2arm) (Ocarina of Time native port)* |
 | iOS / Switch (PS1) | PS1 / PS2 | [RetroArch](README.md#retroarch) |
-| iOS / iPadOS (PS4) | PS3 / PS4 | *[Husk](README.md#husk)* |
-| iOS / iPadOS (PS3, one title) | PS3 / PS4 | *[Bakugan Recomp](README.md#bakugan-battle-brawlers-ios-recomp)* |
+| iOS / iPadOS (one title) | PS3 | *[Bakugan Recomp](README.md#bakugan-battle-brawlers-ios-recomp)* |
+| iOS / iPadOS (experimental) | PS4 | *[Husk](README.md#husk)* |
 | Windows / Linux / macOS / Android / Switch / Xbox | Sega Dreamcast | [Flycast](README.md#flycast) |
 | Windows / Linux (native ports) | Xbox / Xbox 360 | [XenonRecomp](README.md#xenonrecomp), [UnleashedRecomp](README.md#unleashedrecomp) |

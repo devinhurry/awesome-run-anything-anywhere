@@ -94,10 +94,12 @@
 | PS1 / PS2 | Android | [NetherSX2-classic](README.zh-CN.md#nethersx2-classic)、[RetroArch](README.zh-CN.md#retroarch)（PS1） |
 | PS1 / PS2 | PS5 | [PS5 RetroArch](README.zh-CN.md#ps5-retroarch) |
 | PS1 / PS2 | SteamOS | [DuckStation](README.zh-CN.md#duckstation)、[PCSX2](README.zh-CN.md#pcsx2)、[RetroArch](README.zh-CN.md#retroarch) |
-| PS3 / PS4 | Windows / Linux / macOS | [RPCS3](README.zh-CN.md#rpcs3)、[shadPS4](README.zh-CN.md#shadps4) |
-| PS3 / PS4 | iOS / iPadOS（PS4） | *[Husk](README.zh-CN.md#husk)* |
-| PS3 / PS4 | iOS / iPadOS（PS3，仅单作） | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
-| PS3 / PS4 | SteamOS | [RPCS3](README.zh-CN.md#rpcs3)、[shadPS4](README.zh-CN.md#shadps4) |
+| PS3 | Windows / Linux / macOS | [RPCS3](README.zh-CN.md#rpcs3) |
+| PS3 | iOS / iPadOS（仅单作） | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
+| PS3 | SteamOS | [RPCS3](README.zh-CN.md#rpcs3) |
+| PS4 | Windows / Linux / macOS | [shadPS4](README.zh-CN.md#shadps4) |
+| PS4 | iOS / iPadOS（实验性） | *[Husk](README.zh-CN.md#husk)* |
+| PS4 | SteamOS | [shadPS4](README.zh-CN.md#shadps4) |
 | PS5 | Windows / Linux / macOS | [KytyPS5](README.zh-CN.md#kytyps5)、[SharpEmu](README.zh-CN.md#sharpemu)（实验性） |
 | PS5 | SteamOS | *[KytyPS5](README.zh-CN.md#kytyps5)、[SharpEmu](README.zh-CN.md#sharpemu)* |
 | PlayStation Vita | Windows / Linux / macOS / Android | [Vita3K](README.zh-CN.md#vita3k) |
@@ -163,7 +165,8 @@
 | SteamOS | Wii U | [Cemu](README.zh-CN.md#cemu) |
 | SteamOS | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden) |
 | SteamOS | PS1 / PS2 | [DuckStation](README.zh-CN.md#duckstation)、[PCSX2](README.zh-CN.md#pcsx2)、[RetroArch](README.zh-CN.md#retroarch) |
-| SteamOS | PS3 / PS4 | [RPCS3](README.zh-CN.md#rpcs3)、[shadPS4](README.zh-CN.md#shadps4) |
+| SteamOS | PS3 | [RPCS3](README.zh-CN.md#rpcs3) |
+| SteamOS | PS4 | [shadPS4](README.zh-CN.md#shadps4) |
 | SteamOS | PS5 | *[KytyPS5](README.zh-CN.md#kytyps5)、[SharpEmu](README.zh-CN.md#sharpemu)* |
 | SteamOS | PlayStation Vita | [Vita3K](README.zh-CN.md#vita3k) |
 | SteamOS | Sega Dreamcast | [Flycast](README.zh-CN.md#flycast) |
@@ -202,7 +205,8 @@
 | Windows / Linux / macOS | Nintendo 64 | [RetroArch](README.zh-CN.md#retroarch) |
 | Windows / Linux / macOS | GameCube / Wii | [Dolphin](README.zh-CN.md#dolphin) |
 | Windows / Linux / macOS | PS1 / PS2 | [DuckStation](README.zh-CN.md#duckstation)、[PCSX2](README.zh-CN.md#pcsx2)、[RetroArch](README.zh-CN.md#retroarch) |
-| Windows / Linux / macOS | PS3 / PS4 | [RPCS3](README.zh-CN.md#rpcs3)、[shadPS4](README.zh-CN.md#shadps4) |
+| Windows / Linux / macOS | PS3 | [RPCS3](README.zh-CN.md#rpcs3) |
+| Windows / Linux / macOS | PS4 | [shadPS4](README.zh-CN.md#shadps4) |
 | Windows / Linux / macOS | PS5 | [KytyPS5](README.zh-CN.md#kytyps5)、[SharpEmu](README.zh-CN.md#sharpemu)（实验性） |
 | Windows / Linux / macOS | Xbox / Xbox 360 | [xemu](README.zh-CN.md#xemu) |
 | Windows / Linux / macOS | WebAssembly | [Wasmtime](README.zh-CN.md#wasmtime) |
@@ -216,7 +220,7 @@
 | Windows / Linux / SteamOS | Switch 2 | *[Hookshot](README.zh-CN.md#hookshot)（时之笛原生移植）* |
 | iPhone | Switch 2 | *[S2Arm](README.zh-CN.md#s2arm)（时之笛原生移植）* |
 | iOS / Switch（PS1） | PS1 / PS2 | [RetroArch](README.zh-CN.md#retroarch) |
-| iOS / iPadOS（PS4） | PS3 / PS4 | *[Husk](README.zh-CN.md#husk)* |
-| iOS / iPadOS（PS3，仅单作） | PS3 / PS4 | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
+| iOS / iPadOS（仅单作） | PS3 | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
+| iOS / iPadOS（实验性） | PS4 | *[Husk](README.zh-CN.md#husk)* |
 | Windows / Linux / macOS / Android / Switch / Xbox | Sega Dreamcast | [Flycast](README.zh-CN.md#flycast) |
 | Windows / Linux（原生移植） | Xbox / Xbox 360 | [XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
