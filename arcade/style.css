@@ -26,3 +26,9 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 .compat-report h5{margin:0;font-size:1rem}
 .compat-report p{margin:.4rem 0}
 .compat-library input{width:100%;padding:.5rem;font:inherit}
+
+.shelf-tabs{display:flex;gap:.35rem;flex-wrap:wrap}
+.shelf-tabs button[aria-pressed=true]{background:#261b23;color:#fff8f5}
+.game-shelf-card{padding:1rem;align-self:start}
+.game-shelf-card p{margin:.3rem 0;font-size:.88em}
+@media(max-width:640px){.shelf{flex-wrap:wrap;gap:.65rem}.shelf #count{font-size:1.05rem}}

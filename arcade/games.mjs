@@ -1,6 +1,33 @@
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
 const projects={nxnative:'nxnative',s2arm:'S2Arm'};
-export async function mountGames(root,project,zh){
+const snapshots=new Map();
+export function gameIdentity(row){
+ const candidates=Array.isArray(row.titleIds)?row.titleIds:String(row.sourceId||'').split(',');
+ const titleIds=[...new Set(candidates.map(x=>String(x).trim().toUpperCase()).filter(x=>/^[0-9A-F]{16}$/.test(x)))];
+ return {...row,titleId:titleIds.length===1?titleIds[0]:null,titleIds};
+}
+export function exactGameKey(row){
+ const r=gameIdentity(row);
+ const edition=['Switch','Switch 2',null,undefined].includes(r.edition)?null:r.edition;
+ return r.titleId&&r.sourcePlatform?JSON.stringify([r.sourcePlatform,r.titleId,edition]):null;
+}
+export function gameKey(row){return JSON.stringify([row.sourceId||row.source.url,row.edition,row.sourcePlatform])}
+export function matchGameRoute(row,src,dst){
+ const expectedSource={"Switch 1":"Nintendo Switch","Switch 2":"Nintendo Switch 2"}[src];
+ if(src&&row.sourcePlatform!==expectedSource)return false;
+ const acceptedHosts={macOS:['macOS'],iPhone:['iPhone'],'iPhone / iPad':['iPhone','iPad'],Android:['Android'],HarmonyOS:['HarmonyOS']}[dst];
+ return !dst||Boolean(acceptedHosts?.includes(row.hostPlatform));
+}
+export async function loadGames(project){
+ if(!Object.hasOwn(projects,project))throw Error('unsupported project');
+ if(!snapshots.has(project))snapshots.set(project,(async()=>{
+   const r=await fetch('./compat/'+project+'.json');if(!r.ok)throw Error(r.status);
+   const data=await r.json();if(data.version!==1||data.project!==project||!Array.isArray(data.games))throw Error('invalid snapshot');
+   return data.games.map(gameIdentity);
+ })().catch(error=>{snapshots.delete(project);throw error}));
+ return snapshots.get(project);
+}
+export async function mountGames(root,project,zh,selected=''){
  const t=(en,cn)=>zh?cn:en;
  const link=s=>{const a=node('a',t('Source','来源')+' ↗');a.href=s.url;return a};
  const states={declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Mac gameplay tested','Mac 游玩已验'),'Mac opening tested':t('Mac opening tested','仅验 Mac 开场'),'Mac boot only':t('Mac boot only','仅验 Mac 启动'),'Mac playtest (provisional)':t('Provisional Mac playtest','Mac 初步游玩测试'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
@@ -10,11 +37,10 @@ export async function mountGames(root,project,zh){
  const notice=node('p',t('Loading compatibility…','正在读取兼容数据…'));notice.setAttribute('role','status');
  root.replaceChildren(notice);
  try{
-   const r=await fetch('./compat/'+project+'.json');if(!r.ok)throw Error(r.status);
-   const data=await r.json();if(data.version!==1||data.project!==project)throw Error('invalid snapshot');
+   const rows=await loadGames(project);
    const groups=new Map();
-   for(const g of data.games){
-     const key=JSON.stringify([g.sourceId||g.source.url,g.edition,g.sourcePlatform]);
+   for(const g of rows){
+     const key=gameKey(g);
      if(!groups.has(key))groups.set(key,[]);groups.get(key).push(g)
    }
    const find=node('input');find.type='search';find.placeholder=t('Search games or devices','搜索游戏、程序 ID 或设备');find.setAttribute('aria-label',find.placeholder);
@@ -24,10 +50,10 @@ export async function mountGames(root,project,zh){
    const overview=g=>[name(g),g.edition,g.sourcePlatform].filter(Boolean).join(' · ');
    function reports(games,backButton){
      const g=games[0], heading=node('h3',overview(g)), back=node('button',t('← All games','← 返回游戏列表'));
-     back.type='button';back.onclick=()=>{root.replaceChildren(find,count,list);backButton.focus();};
+     back.type='button';back.onclick=()=>{if(backButton){root.replaceChildren(find,count,list);backButton.focus()}else{showList();find.focus()}};
      const compat=node('section');compat.className='compat-reports';compat.append(node('h4',t('Compatibility and builds','各平台兼容状态')));
      for(const item of games){
-        const line=node('p',[(item.hostPlatform||t('Host unspecified','宿主未注明')),states[item.compatibility]||item.compatibility,item.build,item.sourceId,item.notes].filter(Boolean).join(' · ')+' ');
+        const line=node('p',[(item.hostPlatform||t('Host unspecified','宿主未注明')),states[item.compatibility]||item.compatibility,item.build,item.titleIds.join(', ')||item.sourceId,item.notes].filter(Boolean).join(' · ')+' ');
         line.append(link(item.source));compat.append(line);
         if(item.frameRatePatch)compat.append(node('p',t('Frame-rate setting, not a measurement: ','帧率设置，非实测：')+item.frameRatePatch));
      }
@@ -46,7 +72,7 @@ export async function mountGames(root,project,zh){
      root.replaceChildren(back,heading,compat,feed);back.focus();
    }
    function draw(){
-     const q=find.value.trim().toLowerCase(),matches=[...groups.values()].filter(rows=>rows.some(x=>[x.title,x.titleZh,x.sourceId,x.hostPlatform,...x.observations.map(o=>o.device)].join(' ').toLowerCase().includes(q)));
+     const q=find.value.trim().toLowerCase(),matches=[...groups.values()].filter(rows=>rows.some(x=>[x.title,x.titleZh,x.titleIds.join(' '),x.sourceId,x.hostPlatform,...x.observations.map(o=>o.device)].join(' ').toLowerCase().includes(q)));
      count.textContent=matches.length+t(' titles / editions',' 个游戏／版本');
      list.replaceChildren(...matches.slice(0,limit).map(rows=>{
        const b=node('button',overview(rows[0])+' ›');b.className='compat-game';b.type='button';b.onclick=()=>reports(rows,b);return b
@@ -54,7 +80,7 @@ export async function mountGames(root,project,zh){
      if(matches.length>limit){const b=node('button',t('Show 20 more','再显示 20 个'));b.type='button';b.onclick=()=>{limit+=20;draw()};list.append(b)}
    }
    function showList(){root.replaceChildren(find,count,list);draw()}
-   find.oninput=()=>{limit=20;draw()};showList();
+   find.oninput=()=>{limit=20;draw()};if(groups.has(selected))reports(groups.get(selected));else showList();
  }catch{notice.textContent=t('Could not load compatibility.','无法加载兼容资料。')}
 }
 const standalone=document.getElementById('games');
