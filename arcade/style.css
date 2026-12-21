@@ -201,3 +201,8 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 
 .detail-facts .route-cell:only-child{grid-column:1/-1}
 #project-dialog #project-mark .projectMark{width:76%;height:76%}
+
+/* Official storefront artwork keeps its original frame inside square slots. */
+#project-dialog[data-detail="game"] #project-mark .compat-game-artwork{object-fit:contain;background:#f7ecd6}
+
+.logoUnit-composite .legacy-mark{font:inherit}.hostIcon .logoUnit-composite{gap:3px}#machines .hostIcon .logoUnit-composite img{width:12px;height:12px}

@@ -273,6 +273,10 @@
           "touchHLE 不模拟 iPhone 硬件。它取代 iOS 的位置，自行实现 Foundation、UIKit、OpenGL ES 与 OpenAL，由 Dynarmic 执行 32 位应用代码。它面向早期游戏而非现代应用。兼容性由社区数据库跟踪，但该时期的大多数应用仍无法运行，64 位 iOS 明确不在范围内。",
           "[源码](https://github.com/touchHLE/touchHLE) · [兼容性数据库](https://appdb.touchhle.org/)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/touchHLE/touchHLE/ca1de89c578e79746f33c1332e28efd106c334ba/res/icon.png",
+        "source": "https://github.com/touchHLE/touchHLE/blob/ca1de89c578e79746f33c1332e28efd106c334ba/res/icon.png"
       }
     },
     {
@@ -393,6 +397,10 @@
           "apksim 用单个进程运行兼容的 APK，在 Apple 芯片 Mac 上可打开交互窗口。Linux 路线用于在 x86_64 和 arm64 上通过 Docker 运行无界面的 Android UI 测试，不需要 KVM。运行环境不含 Google Play 服务，暂不支持 Flutter，原生库须匹配宿主的 ABI。上游兼容看板只记录部分公开 APK 在 Linux arm64 上的启动结果。",
           "[源码](https://github.com/aglose/apksim) · [Linux 与 Docker](https://apksim.dev/latest/linux-and-docker/) · [Linux arm64 启动结果](https://apksim.dev/compatibility/)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/aglose/apksim/ecef6887e70aec5956236e31c6fa78b61a5208f5/website/assets/logo.svg",
+        "source": "https://github.com/aglose/apksim/blob/ecef6887e70aec5956236e31c6fa78b61a5208f5/website/assets/logo.svg"
       }
     },
     {
@@ -537,6 +545,10 @@
           "Box64 在非 x86 的 64 位小端宿主上翻译 x86-64 Linux 程序，并包装 libc、SDL、OpenGL、Vulkan 等原生库。其 DynaRec 通常比纯解释快 5–10 倍。它支持 Wine64 与 Proton；32 位 Windows 组件需要 Box86 或 Box32。在低端 Arm 或 RISC-V 板卡上，Unity 游戏与需要 OpenGL 3+ 的作品仍可能很困难。",
           "[源码](https://github.com/ptitSeb/box64) · [兼容性列表](https://box86.org/app/)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/ptitSeb/box64/909383569757d3fcac67df4b38ee9888f08ef5bf/docs/img/Box64Icon.png",
+        "source": "https://github.com/ptitSeb/box64/blob/909383569757d3fcac67df4b38ee9888f08ef5bf/docs/img/Box64Icon.png"
       }
     },
     {
@@ -849,6 +861,10 @@
           "QEMU 可以模拟完整机器，也可以为另一种架构运行 Linux 用户态二进制。配合 KVM、HVF 或其他 hypervisor 时，同架构 Guest 可接近原生速度；没有加速时使用 TCG 动态翻译。全系统性能与设备模拟差异很大，用户态 QEMU 只覆盖 Linux ABI。",
           "[官网](https://www.qemu.org/) · [源码](https://github.com/qemu/qemu)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/qemu/qemu/efd08ac5564fe63c1ad0a0362dcd3633e6261e0b/ui/icons/qemu_128x128.png",
+        "source": "https://github.com/qemu/qemu/blob/efd08ac5564fe63c1ad0a0362dcd3633e6261e0b/ui/icons/qemu_128x128.png"
       }
     },
     {
@@ -1306,6 +1322,10 @@
           "DuckStation 是注重准确性、速度与现代前端的 PS1 模拟器。它带有面向 x86-64、Arm 与 RISC-V 的 CPU 重编译器，支持 Direct3D 11/12、OpenGL、Vulkan 与 Metal 硬件渲染，以及分辨率提升、PGXP 与即时存档。它需要 PS1 或 PS2 BIOS 镜像。它不能运行 PS2 游戏；后者应使用 PCSX2 或 NetherSX2。",
           "[源码](https://github.com/stenzek/duckstation)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/stenzek/duckstation/7b84426ce0bf2cfa6e1ec5c31a001082cac8d640/scripts/appimage/org.duckstation.DuckStation.png",
+        "source": "https://github.com/stenzek/duckstation/blob/7b84426ce0bf2cfa6e1ec5c31a001082cac8d640/scripts/appimage/org.duckstation.DuckStation.png"
       }
     },
     {
@@ -1330,6 +1350,10 @@
           "PCSX2 已有 20 多年开发历史，能以全速运行大多数 PS2 游戏，兼容性数据库测试了 2,500 多款作品。它需要 PS2 BIOS 转储，并提供 Vulkan、Direct3D 12 与 OpenGL 后端。通常需要逐游戏设置；安装前请查看当前 macOS 要求。",
           "[源码](https://github.com/PCSX2/pcsx2) · [官网](https://pcsx2.net/) · [兼容性](https://pcsx2.net/compat/)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/PCSX2/pcsx2/681a43dd91d09dbea7c8c924a8330331d22509ac/pcsx2-qt/resources/icons/AppIcon64.png",
+        "source": "https://github.com/PCSX2/pcsx2/blob/681a43dd91d09dbea7c8c924a8330331d22509ac/pcsx2-qt/resources/icons/AppIcon64.png"
       }
     },
     {
@@ -1378,6 +1402,10 @@
           "RPCS3 是领先的开源 PS3 模拟器，带有 PPU 与 SPU 重编译器以及 Vulkan 渲染器。它对 CPU 要求较高，兼容性因作品而异，但兼容性列表非常庞大。它需要 PS3 固件与合法获取的游戏转储。",
           "[源码](https://github.com/RPCS3/rpcs3) · [官网](https://rpcs3.net/)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/RPCS3/rpcs3/291ceaf049480e54ccd23936c05811ef90934062/rpcs3/rpcs3.svg",
+        "source": "https://github.com/RPCS3/rpcs3/blob/291ceaf049480e54ccd23936c05811ef90934062/rpcs3/rpcs3.svg"
       }
     },
     {
@@ -1474,6 +1502,10 @@
           "Vita3K 是实验性 PS Vita 模拟器，可运行大多数自制程序与许多商业游戏。它支持 Windows、Linux、macOS 与 Android，并维护自制与商业兼容性列表。它需要 Vita 固件与合法获取的游戏转储。性能与兼容性因作品和 GPU 差异很大。",
           "[源码](https://github.com/Vita3K/Vita3K) · [官网](https://vita3k.org/)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/Vita3K/Vita3K/187b09edef29b162c7d169c7aa3f30a197e218a0/vita3k/org.vita3k.vita3k.svg",
+        "source": "https://github.com/Vita3K/Vita3K/blob/187b09edef29b162c7d169c7aa3f30a197e218a0/vita3k/org.vita3k.vita3k.svg"
       }
     },
     {
@@ -1498,6 +1530,10 @@
           "xemu 模拟初代 Xbox，包括其 NVIDIA GPU 与 Pentium III CPU。它需要 Xbox BIOS/MCPX 启动 ROM 与游戏转储，支持 Vulkan 与 OpenGL 渲染。它不能运行 Xbox 360 软件；后者应使用 Xenia 或基于 XenonRecomp 的移植。",
           "[源码](https://github.com/xemu-project/xemu) · [官网](https://xemu.app/)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/xemu-project/xemu/ed6d2262827e7725e4471f71c29119361b3a96c4/ui/icons/xemu.svg",
+        "source": "https://github.com/xemu-project/xemu/blob/ed6d2262827e7725e4471f71c29119361b3a96c4/ui/icons/xemu.svg"
       }
     },
     {
@@ -1522,6 +1558,10 @@
           "Xenia 是实验性 Xbox 360 模拟器，提供 Windows 与 Linux 构建。它可以运行不少零售游戏，并维护公开兼容性列表，但兼容性与性能差异很大。它需要合法获取的游戏转储，部分场景需要 Xbox 360 系统文件。它不能运行初代 Xbox 游戏；后者应使用 xemu。",
           "[源码](https://github.com/xenia-project/xenia) · [官网](https://xenia.jp/)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/xenia-project/xenia/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/assets/icon/icon.ico",
+        "source": "https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/assets/icon/icon.ico"
       }
     },
     {
@@ -1690,6 +1730,10 @@
           "Cemu 模拟 Wii U，支持 Vulkan 与 OpenGL 渲染。原生 macOS 构建仍是实验性的，已知在 Apple silicon 上因 MoltenVK 与 Rosetta 存在性能问题。它需要合法转储的游戏文件与密钥，在线功能不是优先事项。",
           "[源码](https://github.com/cemu-project/Cemu) · [官网](https://cemu.info/)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/cemu-project/Cemu/cf79c58637cdac3b136f975d8141a925cd706095/dist/linux/info.cemu.Cemu.png",
+        "source": "https://github.com/cemu-project/Cemu/blob/cf79c58637cdac3b136f975d8141a925cd706095/dist/linux/info.cemu.Cemu.png"
       }
     },
     {
@@ -1906,6 +1950,10 @@
           "OpenMW 是 Morrowind 引擎的开源重实现。它加载原版游戏数据，增加改进的图形与界面，并支持 Mod，但由于 OpenMW 的脚本编译器比原版更严格，Mod 兼容性并不完美。它需要合法的 Morrowind 安装，且不支持 32 位平台。",
           "[源码](https://github.com/OpenMW/openmw) · [官网](https://openmw.org/)"
         ]
+      },
+      "icon": {
+        "url": "https://raw.githubusercontent.com/OpenMW/openmw/b06fe4b53c43c8dd6bc7eb07fefeff059522f583/files/launcher/images/openmw.png",
+        "source": "https://github.com/OpenMW/openmw/blob/b06fe4b53c43c8dd6bc7eb07fefeff059522f583/files/launcher/images/openmw.png"
       }
     },
     {

@@ -18,3 +18,5 @@ and report counts without writing. Omit `--dry-run` to refresh the local snapsho
 after every source passes, then review the Git diff as one batch before committing.
 A fetch, schema, or unexpected row-loss error writes nothing. The command does not
 set game test dates or publish the resulting files.
+
+For exact Switch 2 IDs absent from the icon metadata, `game-art-sources.json` explicitly attributes a few official Nintendo storefront images. These are artwork, not the game’s embedded icon. The generated link index prefers an exact icon when available; there are no image binary files in this directory.

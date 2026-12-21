@@ -2547,6 +2547,12 @@
       "platform": "Nintendo Switch 2",
       "url": "https://img-eshop.cdn.nintendo.net/i/da523e5edda2c5886b781697e2b92deb0013c819d70306caf368c2bb6d836527.jpg"
     },
+    "0400380020056000": {
+      "platform": "Nintendo Switch 2",
+      "kind": "storefront-artwork",
+      "url": "https://assets.nintendo.com/image/upload/ar_16%3A9%2Cc_lpad%2Cw_1240/b_white/f_auto/q_auto/store/software/switch2/70010000122824/29d63661f66af886c71ed4bd32b701c73b2e88745856e95e6c38302f548cea81",
+      "source": "https://www.nintendo.com/us/store/products/splatoon-raiders-switch-2/"
+    },
     "040041E0212AE000": {
       "platform": "Nintendo Switch 2",
       "url": "https://img-eshop.cdn.nintendo.net/i/63ba0f12aee6a5d18c45cd9ea61f249ad55f172fa60a9484c13395b3cf1a20f4.jpg"
@@ -2563,6 +2569,18 @@
       "platform": "Nintendo Switch 2",
       "url": "https://img-eshop.cdn.nintendo.net/i/4e338d7047c3cbdac2d8c8d2c20e7b89eec166be24530b65879287d2f84d547f.jpg"
     },
+    "040077201BE50000": {
+      "platform": "Nintendo Switch 2",
+      "kind": "storefront-artwork",
+      "url": "https://assets.nintendo.com/image/upload/ar_16%3A9%2Cb_auto%3Aborder%2Cc_lpad/b_white/f_auto/q_auto/dpr_2.0/store/software/switch2/70010000103775/61c47511e5fc392c271d6f4736fa0575e2aed19c30e6fe73b50906cadb9b2996",
+      "source": "https://www.nintendo.com/us/store/products/kirby-air-riders-switch-2/"
+    },
+    "04007EF01F8AE000": {
+      "platform": "Nintendo Switch 2",
+      "kind": "storefront-artwork",
+      "url": "https://assets.nintendo.com/image/upload/ar_16%3A9%2Cb_auto%3Aborder%2Cc_lpad/b_white/f_auto/q_auto/dpr_2.0/store/software/switch2/70010000126929/1fb53e61dee987ed817afb1ba5380f730dc1eae2f194d7cba8ada00b530d1db6",
+      "source": "https://www.nintendo.com/us/store/products/fire-emblem-fortunes-weave-switch-2/"
+    },
     "04009570209F8000": {
       "platform": "Nintendo Switch 2",
       "url": "https://img-eshop.cdn.nintendo.net/i/9764093ce7ad09af9432aba161e96e4f3ff5a9b1fd1b75154d82012e7ac188c2.jpg"
@@ -2575,9 +2593,21 @@
       "platform": "Nintendo Switch 2",
       "url": "https://img-eshop.cdn.nintendo.net/i/f881a2ef02b5e87cd52bdbc9713ac2b72c78dba9a6a050ba78389b846993ab2a.jpg"
     },
+    "0400D4201C6EA000": {
+      "platform": "Nintendo Switch 2",
+      "kind": "storefront-artwork",
+      "url": "https://assets.nintendo.com/image/upload/ar_16%3A9%2Cb_auto%3Aborder%2Cc_lpad/b_white/f_auto/q_auto/dpr_2.0/store/software/switch2/70010000105869/86a26a6d9a870eee16d0ff1b5591f055d63dee475fe688c42c46fcd96a199805",
+      "source": "https://www.nintendo.com/us/store/products/mario-tennis-fever-switch-2/"
+    },
     "0400DDB020648000": {
       "platform": "Nintendo Switch 2",
       "url": "https://img-eshop.cdn.nintendo.net/i/9ed62009d3ddfe6e3c020fb1273374200052bb18c1880385ae2e5966223f93fe.jpg"
+    },
+    "0400E88025B1A000": {
+      "platform": "Nintendo Switch 2",
+      "kind": "storefront-artwork",
+      "url": "https://assets.nintendo.com/image/upload/ar_16%3A9%2Cb_auto%3Aborder%2Cc_lpad/b_white/f_auto/q_auto/dpr_2.0/store/software/switch2/70010000123167/53252d090153a002caa2cd44e8d16cd5d8e138a71fdee7c2b11533cc4eea0780",
+      "source": "https://www.nintendo.com/us/store/products/star-fox-switch-2/"
     }
   }
 }

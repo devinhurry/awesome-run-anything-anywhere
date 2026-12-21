@@ -3,6 +3,7 @@
 import argparse, json, pathlib, re, tempfile, os, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'compat/game-icons.json'
+ART_SOURCES = ROOT / 'compat/game-art-sources.json'
 REV = 'cfe3d78e5b61e4a260ff808fcffa8c0838126b3d'
 FEED = 'https://raw.githubusercontent.com/Marxally/switchicons/' + REV + '/data.json'
 METADATA = 'https://github.com/Marxally/switchicons/blob/' + REV + '/data.json'
@@ -10,6 +11,8 @@ CAP = 4_500_000
 TITLE = re.compile(r'[0-9A-F]{16}')
 HASH = re.compile(r'[0-9a-f]{64}')
 ICON = re.compile(r'https://img-eshop\.cdn\.nintendo\.net/i/[0-9a-f]{64}\.jpg')
+ART = re.compile(r'https://assets[.]nintendo[.]com/image/upload/ar_16%3A9%2C(?:b_auto%3Aborder%2Cc_lpad|c_lpad%2Cw_1240)/b_white/f_auto/q_auto(?:/dpr_2[.]0)?/store/software/switch2/[0-9]{14}/[0-9a-f]{64}')
+STORE_PAGE = re.compile(r'https://www[.]nintendo[.]com/us/store/products/[a-z0-9-]+-switch-2/')
 CONSOLES = {'Nintendo Switch', 'Nintendo Switch 2'}
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -48,11 +51,21 @@ def collect(data, wanted):
         entries[title] = {'platform':wanted[title],'url':value}
     return {k:entries[k] for k in sorted(entries) if k not in ambiguous}
 
-def check(data,wanted):
+def check_storefront(wanted):
+    art = json.loads(ART_SOURCES.read_text())
+    if not isinstance(art,dict): raise ValueError('expected reviewed storefront links')
+    for key,item in art.items():
+        if (not isinstance(item,dict) or not TITLE.fullmatch(key) or wanted.get(key)!='Nintendo Switch 2'
+            or item.get('platform')!='Nintendo Switch 2' or item.get('kind')!='storefront-artwork'
+            or not ART.fullmatch(item.get('url','')) or not STORE_PAGE.fullmatch(item.get('source',''))):
+            raise ValueError('stale or unsafe storefront artwork: '+key)
+    return art
+
+def check(data,wanted,art=None):
     if data.get('version')!=1 or data.get('region')!='US' or data.get('metadata')!=METADATA or not isinstance(data.get('icons'),dict):
         raise ValueError('invalid link index header')
     for key,value in data['icons'].items():
-        if value.get('platform') != wanted.get(key) or key not in wanted or not ICON.fullmatch(value.get('url','')):
+        if value.get('platform') != wanted.get(key) or key not in wanted or not (ICON.fullmatch(value.get('url','')) or value==(art or {}).get(key)):
             raise ValueError('stale or unsafe game icon: '+key)
     return data
 
@@ -60,16 +73,18 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--refresh',action='store_true',help='fetch only small public metadata, never images')
     args = p.parse_args()
-    wanted = keys([g for project in ('s2arm','nxnative') for g in json.loads((ROOT/'compat'/f'{project}.json').read_text())['games']])
+    wanted = keys([g for project in ('s2arm','nxnative','nx2apple') for g in json.loads((ROOT/'compat'/f'{project}.json').read_text())['games']])
+    art = check_storefront(wanted)
     if not args.refresh:
-        data = check(json.loads(MANIFEST.read_text()),wanted)
+        data = check(json.loads(MANIFEST.read_text()),wanted,art)
     else:
         with urllib.request.build_opener(NoRedirect()).open(FEED,timeout=15) as response:
             raw = response.read(CAP+1)
         if len(raw)>CAP: raise ValueError('metadata size cap exceeded')
         icons = collect(json.loads(raw),wanted)
         if not icons: raise ValueError('no exact IDs matched; keeping existing index')
-        data = check({'version':1,'region':'US','metadata':METADATA,'icons':icons},wanted)
+        icons = dict(sorted((art | icons).items()))
+        data = check({'version':1,'region':'US','metadata':METADATA,'icons':icons},wanted,art)
         if MANIFEST.exists():
             prior = json.loads(MANIFEST.read_text()).get('icons',{})
             eligible = set(prior).intersection(wanted)
@@ -85,7 +100,8 @@ def main():
     for platform in sorted(CONSOLES):
         total = list(wanted.values()).count(platform)
         matched = sum(v['platform']==platform for v in data['icons'].values())
-        print(f'{platform}: {matched}/{total} exact IDs with icon URL')
+        covers = sum(v['platform']==platform and v.get('kind')=='storefront-artwork' for v in data['icons'].values())
+        print(f'{platform}: {matched}/{total} exact IDs with image URL ({covers} storefront artworks)')
 
 if __name__=='__main__':
     main()

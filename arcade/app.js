@@ -1,8 +1,8 @@
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 import {restoreTrigger,activateTab,wireTablist} from './keyboard.mjs?v=40b6edf0';
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=bf621b59';
-import {projectMark} from './project-mark.mjs?v=794c3e2a';
-import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=77b691a8';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=ca6804bc';
+import {projectMark} from './project-mark.mjs?v=da40f890';
+import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=fa620bc4';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
 const lang=loc.searchParams.get('lang')||(navigator.language.startsWith('zh')?'zh':'en'),zh=lang==='zh',t=(a,b)=>zh?b:a,file=zh?'README.zh-CN.md':'README.md',filters=['guest','host','cat','status'];document.documentElement.lang=zh?'zh-CN':'en';
 const words={title:t('Cross-platform arcade','跨平台游戏市集'),ey:t('RAA COLLECTION / FIELD GUIDE','RAA 收藏架 / 跨平台项目'),deck:t('Console games, PC classics and the projects that carry them across platforms.','从主机游戏到 PC 经典，收集让它们跨平台运行的项目。'),find:t('Search the shelves','搜索项目'),guestLabel:t('What to run','想运行什么'),hostLabel:t('Your device','你的设备'),categoryLabel:t('Collection','项目分类'),statusLabel:t('Status','项目状态'),clear:t('Reset','清除筛选'),lang:t('中文','English')};
@@ -20,8 +20,8 @@ const shapes=[
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
 let catalog,data=[],ways=new Map(),src='',dst='';function draw(){if(view==='games'){$('cards').classList.add('game-store');drawGameShelf();return}$('cards').classList.remove('game-store');generation++;const q=searchQuery($('query').value);const active=ways.get(src),ids=active?new Set(dst?(active.get(dst)||[]):[...active.values()].flat()):null;const eligible=data.filter(p=>matchesSearch(q,[p.name,p.route,p.category,p.status,p.type,p.host,p.guest,p.searchLabels])&&projectFilters(p));const result=eligible.filter(p=>!ids||ids.has(p.id));renderHostCounts((host,routeIds)=>eligible.filter(p=>routeIds.includes(p.id)).length);$('count').textContent=t(result.length+' projects',result.length+' 个项目');$('notice').textContent=result.length?'':t('Nothing on this shelf. Try another device or clear your filters.','没有符合条件的项目，换个设备或清除筛选试试。');$('cards').replaceChildren(...result.map(card))}
 function projectFilters(p){return filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value)))}
-function card(p){const a=el('article'),art=el('button','art'),tags=el('div','tags'),d=el('details'),hash=[...p.name].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,1),colors=palettes[(hash+p.index)%8];art.type='button';art.onclick=()=>navigateDetail({project:p.id},()=>openProject(p));art.style.setProperty('--bg',colors[0]);art.style.setProperty('--ink',colors[1]);art.append(projectMark(slug(p.name),p.name));art.append(el('small','',String(p.index+1).padStart(3,'0')+' / RAA'),el('strong','',p.name));tags.append(el('b','',p.status),el('span','',p.category));d.append(el('summary','',t('Notes & sources','简介与来源')),el('p','',p.body.join(' ')));for(const s of p.links){const l=el('a','',s.label+' ↗');l.href=s.url;d.append(l)}a.append(art,tags,el('p','route',p.route),d);return a}
-async function start(){const r=await fetch('./catalog.json?v=9e772ca0');if(!r.ok)throw Error(r.status);({data,ways}=library(catalog=visibleCatalog(await r.json()),zh?'zh':'en'));if(!data.length)throw Error('Empty catalog');const originals=new Map(catalog.projects.map(p=>[p.id,p]));data.forEach((x,i)=>{x.index=i;const p=originals.get(x.sourceId);x.searchLabels=[p.en.name,p.zh.name,p.en.route,p.zh.route,catalog.categories[p.category].en,catalog.categories[p.category].zh]});
+function card(p){const a=el('article'),art=el('button','art'),tags=el('div','tags'),d=el('details'),hash=[...p.name].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,1),colors=palettes[(hash+p.index)%8];art.type='button';art.onclick=()=>navigateDetail({project:p.id},()=>openProject(p));art.style.setProperty('--bg',colors[0]);art.style.setProperty('--ink',colors[1]);art.append(projectMark(p.sourceId||slug(p.name),p.name,p.icon));art.append(el('small','',String(p.index+1).padStart(3,'0')+' / RAA'),el('strong','',p.name));tags.append(el('b','',p.status),el('span','',p.category));d.append(el('summary','',t('Notes & sources','简介与来源')),el('p','',p.body.join(' ')));for(const s of p.links){const l=el('a','',s.label+' ↗');l.href=s.url;d.append(l)}a.append(art,tags,el('p','route',p.route),d);return a}
+async function start(){const r=await fetch('./catalog.json?v=e27e33f0');if(!r.ok)throw Error(r.status);({data,ways}=library(catalog=visibleCatalog(await r.json()),zh?'zh':'en'));if(!data.length)throw Error('Empty catalog');const originals=new Map(catalog.projects.map(p=>[p.id,p]));data.forEach((x,i)=>{x.index=i;const p=originals.get(x.sourceId);x.searchLabels=[p.en.name,p.zh.name,p.en.route,p.zh.route,catalog.categories[p.category].en,catalog.categories[p.category].zh]});
 for(const k of filters){const opts=[...new Set(data.flatMap(x=>k==='cat'?x.category:x[k]))].sort((a,b)=>a.localeCompare(b,lang));$(k).add(new Option(t('All','全部'),''));for(const v of opts)$(k).add(new Option(v,v));$(k).onchange=()=>{saveShelf();draw()}}
 $('filters').onsubmit=e=>e.preventDefault();$('query').oninput=()=>{saveShelf();draw()};$('clear').onclick=()=>{$('filters').reset();$('game-sort').value='title';$('game-tested').checked=false;src='';dst='';journey()};restoreLocation()}
 start().catch(()=>{$('notice').textContent=t('Could not load the catalog. ','目录加载失败。');let l=el('a','',t('Open the original list ↗','打开原始清单 ↗'));l.href=repo+'/blob/main/'+file;$('notice').append(l)});
@@ -53,6 +53,17 @@ function platformMark(s){
  [/\bPS3\b/i,['playstation3']], [/\bPS4\b/i,['playstation4']], [/PS1.*PS2/i,['playstation','playstation2']], [/PS5/i,['playstation5']], [/Vita/i,['playstationvita']], [/SteamOS/i,['steamdeck']], [/Linux/i,['linux']], [/Android/i,['android']], [/macOS|iOS/i,['apple']], [/Browser|浏览器|WebAssembly/i,['html5']]];
  const found=marks.find(([re])=>re.test(s));
  const span=el('span','logoUnit');
+ // Keep each documented host in a compound label. Plain DOS is not a Windows mark.
+ const families=[[/^Windows\b/i,'windows'],[/^Linux\b/i,'linux'],[/^macOS\b/i,'apple'],[/^Android\b/i,'android'],[/^SteamOS\b/i,'steamdeck'],[/^Switch\b/i,'nintendoswitch'],[/^Xbox\b/i,'xbox'],[/^iOS\b/i,'apple'],[/^DOS\b/i,'DOS']];
+ const parts=[...new Set(s.split(' / ').flatMap(label=>families.find(([pattern])=>pattern.test(label))?.slice(1)||[]))];
+ if(parts.length>1){
+   span.className+=' logoUnit-composite';
+   for(const id of parts){
+     if(id==='DOS'){span.append(el('small','legacy-mark',id));continue}
+     const img=el('img','');img.src='./arcade/marks/'+id+'.svg';img.alt='';img.width=16;img.height=16;span.append(img)
+   }
+   return span
+ }
  if(/iPhone|iPad/i.test(s)){span.innerHTML='<svg width="16" height="16" viewBox="0 0 20 20"><rect x="6" y="1" width="8" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 15h2" stroke="currentColor"/></svg>';return span}
  if(found){for(const id of found[1]){const img=el('img','');img.src='./arcade/marks/'+id+'.svg';img.alt='';img.width=26;img.height=26;span.append(img)}return span}
  const code=[[/Switch\s*2/i,'SW·2'],[/Switch/i,'SW'],[/Xbox/i,'XBOX'],[/Windows/i,'WIN'],[/GameCube/i,'GC / Wii'],[/Wii U/i,'Wii U'],[/Nintendo DS/i,'DS'],[/Nintendo 3DS/i,'3DS'],[/Nintendo 64/i,'N64'],[/GBA/i,'GB / GBA'],[/DOS/i,'DOS'],[/WeChat|微信/i,'WX']].find(([rx])=>rx.test(s));
@@ -62,7 +73,7 @@ function platformMark(s){
 function openProject(p,selected=''){
  const modal=$('project-dialog'),content=$('project-content');rememberDialogTrigger(modal);
  modal.dataset.detail='project';$('project-title').textContent=p.name;$('detail-caption').textContent=[...new Set([p.category,p.status])].join(' · ');
- $('project-mark').replaceChildren(projectMark(slug(p.name),p.name));
+ $('project-mark').replaceChildren(projectMark(p.sourceId||slug(p.name),p.name,p.icon));
  const intro=el('section','project-overview detail-project-intro');
  const route=el('dl','project-route detail-facts');
  const labelPlatform=label=>({'Switch 1':'Nintendo Switch','Switch 2':'Nintendo Switch 2'})[label]||label;

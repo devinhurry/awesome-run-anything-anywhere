@@ -5,14 +5,16 @@ const snapshots=new Map(),activeViews=new WeakMap();
 let gameIcons;
 export function loadGameIcons(){
  if(!gameIcons)gameIcons=(async()=>{
-   try{const r=await fetch('./compat/game-icons.json?v=973c9fb6');if(!r.ok)return {};const d=await r.json();return d.version===1&&d.region==='US'&&d.icons&&typeof d.icons==='object'?d.icons:{}}catch{return {}}
+   try{const r=await fetch('./compat/game-icons.json?v=69ef96d7');if(!r.ok)return {};const d=await r.json();return d.version===1&&d.region==='US'&&d.icons&&typeof d.icons==='object'?d.icons:{}}catch{return {}}
  })();
  return gameIcons
 }
 export function withGameIcon(element,row,icons){
  const id=row.titleId;if(!/^[0-9A-F]{16}$/.test(id||'')||!Object.hasOwn(icons,id))return element;
- const icon=icons[id];if(icon?.platform!==row.sourcePlatform||!/^https:\/\/img-eshop\.cdn\.nintendo\.net\/i\/[0-9a-f]{64}\.jpg$/.test(icon.url||''))return element;
- const img=node('img');img.className='compat-game-icon';img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.width=42;img.height=42;
+ const icon=icons[id];if(icon?.platform!==row.sourcePlatform)return element;
+ const artwork=icon.kind==='storefront-artwork'&&icon.platform==='Nintendo Switch 2'&&/^https:\/\/assets\.nintendo\.com\/image\/upload\/ar_16%3A9%2C(?:b_auto%3Aborder%2Cc_lpad|c_lpad%2Cw_1240)\/b_white\/f_auto\/q_auto(?:\/dpr_2\.0)?\/store\/software\/switch2\/[0-9]{14}\/[0-9a-f]{64}$/.test(icon.url||'');
+ if(!artwork&&!/^https:\/\/img-eshop\.cdn\.nintendo\.net\/i\/[0-9a-f]{64}\.jpg$/.test(icon.url||''))return element;
+ const img=node('img');img.className=artwork?'compat-game-icon compat-game-artwork':'compat-game-icon';img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.width=42;img.height=42;
  img.addEventListener('error',()=>img.remove(),{once:true});img.src=icon.url;element.prepend(img);return element
 }
 

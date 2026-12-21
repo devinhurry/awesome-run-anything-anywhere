@@ -97,6 +97,20 @@ try{
   assert.match(await dialog.locator('.detail-facts').innerText(),/Android/);
   assert.match(await dialog.locator('.detail-scope').innerText(),/Apple 芯片 Mac/);
   assert.equal(await dialog.locator('.detail-sources a').first().getAttribute('href'),'https://github.com/aglose/apksim');
+  const logoRoutes='https://raw.githubusercontent.com/aglose/apksim/**/website/assets/logo.svg';
+  await page.route(logoRoutes,r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><path d="M0 0h1v1H0z"/></svg>'}));
+  for(const language of ['zh','en']){
+   await page.goto(base+'/?lang='+language+'&project=apksim');
+   await dialog.waitFor({state:'visible'});
+   await page.waitForFunction(()=>document.querySelector('#project-mark img')?.naturalWidth>0);
+   const projectLogo=dialog.locator('#project-mark img');
+   assert.match(await projectLogo.getAttribute('src'),/^https:\/\/raw\.githubusercontent\.com\/aglose\/apksim\//);
+   assert.equal(await projectLogo.getAttribute('referrerpolicy'),'no-referrer');
+  }
+  await page.unroute(logoRoutes);
+  await page.goto(base+'/?lang=zh&project=apksim');
+  await dialog.locator('#project-mark span.projectMark').waitFor();
+  assert.equal(await dialog.locator('#project-mark span.projectMark').innerText(),'AP');
   assert.deepEqual(errors,[]);
   await page.close();
   console.log(width+'px: macOS route, project drawer, exact Switch 2 game and evidence');

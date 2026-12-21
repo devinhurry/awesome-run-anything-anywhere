@@ -31,6 +31,8 @@ Projects may be experimental, archived, or commercial. Label them accurately.
 5. Run `node scripts/catalog.mjs`, then `node scripts/catalog.mjs --check` and `node --test tests/catalog.test.mjs`. Commit the catalog and generated READMEs together. Pages reads the same JSON directly; do not edit a generated README by hand.
 6. Run a link check (see below).
 
+Optional project artwork goes in the existing catalog record as an `icon` object with `url` and `source`. Use a small, official project-provided PNG/SVG/ICO at an immutable GitHub source commit; avoid partner logos and large artwork. The site lazily displays the link without a referrer and falls back to initials if it fails. Do not add new image bytes to the repository merely to fill a missing mark.
+
 ## Catalog visibility
 
 Run `node scripts/activity.mjs && node scripts/catalog.mjs` to refresh using GitHub CLI authentication. The retained source lists all projects. The site, both READMEs and route matrices omit a project only if its official public source has **under 50 stars** and its latest default-branch commit is **older than one calendar year** (UTC day, as of the recorded refresh). An exact anniversary or 50 stars stays visible. Non-GitHub sources, ambiguous links and unavailable repositories stay visible. An API outage aborts without replacing the snapshot. Review the data and generated changes before committing.

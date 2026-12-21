@@ -163,3 +163,20 @@ test('Game facets count route-specific titles and sort by stated device reports 
  $('cards').children[0].children[0].onclick();assert.deepEqual(Array.from(opened,x=>x.project.id).sort(),['nxnative','s2arm']);
  $('game-tested').checked=false;$('game-sort').value='title';await draw();assert.deepEqual(names(),['Alpha','B Older','Z Newer']);assert.deepEqual(counts,{iPhone:3,macOS:1});
 });
+
+test('reviewed Nintendo storefront artwork preserves source console and error fallback',()=>{
+ const target=element('div'), id='040077201BE50000';
+ const data=JSON.parse(readFileSync(new URL('../compat/game-icons.json',import.meta.url),'utf8'));
+ const row={titleId:id,sourcePlatform:'Nintendo Switch 2'};
+ const make=tag=>Object.assign(element(tag),{events:{},addEventListener(k,f){this.events[k]=f},remove(){this.removed=true}});
+ const install=vm.runInNewContext(src+';withGameIcon',{document:{getElementById:()=>null,createElement:make}});
+ install(target,row,data.icons);
+ const image=target.children[0];assert.equal(image.src,data.icons[id].url);
+ assert.equal(data.icons[id].kind,'storefront-artwork');
+ assert.match(image.className,/compat-game-artwork/);assert.equal(image.loading,'lazy');
+ image.events.error();assert.equal(image.removed,true);
+ const wrong=element('div');install(wrong,{...row,sourcePlatform:'Nintendo Switch'},data.icons);
+ assert.equal(wrong.children.length,0);
+ const spoof=element('div');install(spoof,row,{[id]:{...data.icons[id],url:data.icons[id].url.replace('assets.nintendo.com','assets.nintendo.com.example.org')}});
+ assert.equal(spoof.children.length,0);
+});
