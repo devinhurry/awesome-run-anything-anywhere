@@ -1,0 +1,25 @@
+name: Exact evidence integration verification
+on:
+  push:
+    branches: [feature/raa-evidence-wrap-runner]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/catalog.mjs --check
+      - shell: bash
+        run: node --test tests/*.test.mjs scripts/issue-evidence/*.test.mjs 2>&1 | tee /tmp/raa-evidence-node.log
+      - shell: bash
+        run: sh scripts/browser-smoke.sh 2>&1 | tee /tmp/raa-evidence-browser.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-test-receipts
+          path: /tmp/raa-evidence-*.log
