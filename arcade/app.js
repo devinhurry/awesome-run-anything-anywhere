@@ -1,0 +1,33 @@
+import {parse,slug,routes} from './catalog.mjs';
+const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
+const lang=loc.searchParams.get('lang')||(navigator.language.startsWith('zh')?'zh':'en'),zh=lang==='zh',t=(a,b)=>zh?b:a,file=zh?'README.zh-CN.md':'README.md',filters=['guest','host','cat','status'];document.documentElement.lang=zh?'zh-CN':'en';
+const words={title:t('Cross-platform arcade','跨平台游戏市集'),ey:t('RAA COLLECTION / FIELD GUIDE','RAA 收藏架 / 跨平台项目'),deck:t('Console games, PC classics and the projects that carry them across platforms.','从主机游戏到 PC 经典，收集让它们跨平台运行的项目。'),find:t('Search the shelves','搜索项目'),guestLabel:t('What to run','想运行什么'),hostLabel:t('Your device','你的设备'),categoryLabel:t('Collection','项目分类'),statusLabel:t('Status','项目状态'),clear:t('Reset','清除筛选'),lang:t('中文','English')};
+for(const [id,v] of Object.entries(words))$(id).textContent=v;$('query').placeholder=t('Game, system or project…','游戏、系统或项目名…');$('lang').onclick=()=>{loc.searchParams.set('lang',zh?'en':'zh');location.href=loc};
+const palettes=[['#f37849','#291c39'],['#b4aae5','#212356'],['#8ccabd','#153e36'],['#edbd47','#34322b'],['#f1a4ab','#4c193a'],['#9bb9e4','#1b354e'],['#b6c66b','#223622'],['#e8ba94','#493229']];
+const shapes=[
+'<path d="M34 6h78v63H34z M44 16h58v40H44z M63 69h19v8H63z M47 82h52"/>',
+'<path d="m13 27 52-21 51 21-51 21z m0 16 52 21 51-21 M13 60l52 21 51-21"/>',
+'<circle cx="76" cy="44" r="32"/><ellipse cx="76" cy="44" rx="13" ry="32"/><path d="M45 37h63 M45 52h63"/>',
+'<path d="M30 19h68l15 44q0 16-14 12L84 60H47L31 76q-14 4-15-10z M37 39v15 M30 46h15"/><circle cx="89" cy="37" r="4"/><circle cx="99" cy="47" r="4"/>',
+'<path d="M28 4h75v80H28z M38 14h55v34H38z M46 64v12 M40 70h12"/><circle cx="83" cy="63" r="4"/>',
+'<path d="m71 4 40 22v38L70 86 28 64V26z M28 26l42 23 41-23 M70 49v36"/>',
+'<path d="M21 23h84v47H21z M33 36h59 M33 46h59 M33 56h35 M29 70v8 M98 70v8"/>',
+'<path d="m15 54 28-31v16h26v18H43v16z m97-28L84 4v14H61v16h23v16z"/>'];
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n}
+let data=[],ways=new Map(),src='',dst='';function draw(){const q=$('query').value.trim().toLowerCase();const active=ways.get(src),ids=active?new Set(dst?(active.get(dst)||[]):[...active.values()].flat()):null;const result=data.filter(p=>(!ids||ids.has(p.id))&&(!q||[p.name,p.route,p.category,p.status,p.type,p.host,p.guest].join(' ').toLowerCase().includes(q))&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));$('count').textContent=t(result.length+' projects',result.length+' 个项目');$('notice').textContent=result.length?'':t('Nothing on this shelf. Try another device or clear your filters.','没有符合条件的项目，换个设备或清除筛选试试。');$('cards').replaceChildren(...result.map(card))}
+function card(p){const a=el('article'),art=el('a','art'),tags=el('div','tags'),d=el('details'),hash=[...p.name].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,1),colors=palettes[(hash+p.index)%8];art.href=repo+'/blob/main/'+file+'#'+slug(p.name);art.style.setProperty('--bg',colors[0]);art.style.setProperty('--ink',colors[1]);art.innerHTML='<svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="currentColor" stroke-width="3" fill="none">'+shapes[(hash>>>6)%8]+'</g></svg>';art.append(el('small','',String(p.index+1).padStart(3,'0')+' / RAA'),el('strong','',p.name));tags.append(el('b','',p.status),el('span','',p.category));d.append(el('summary','',t('Notes & sources','简介与来源')),el('p','',p.body.join(' ')));for(const s of p.links){const l=el('a','',s.label+' ↗');l.href=s.url;d.append(l)}a.append(art,tags,el('p','route',p.route),d);return a}
+async function start(){const r=await fetch('./'+file);if(!r.ok)throw Error(r.status);const md=await r.text();data=parse(md);ways=routes(md);if(!data.length)throw Error('Empty catalog');data.forEach((x,i)=>x.index=i);
+for(const k of filters){const opts=[...new Set(data.flatMap(x=>k==='cat'?x.category:x[k]))].sort((a,b)=>a.localeCompare(b,lang));$(k).add(new Option(t('All','全部'),''));for(const v of opts)$(k).add(new Option(v,v));$(k).onchange=draw}
+$('filters').onsubmit=e=>e.preventDefault();$('query').oninput=draw;$('clear').onclick=()=>{$('filters').reset();src='';dst='';journey()};src=loc.searchParams.get('from')||'';dst=loc.searchParams.get('to')||'';journey()}
+start().catch(()=>{$('notice').textContent=t('Could not load the catalog. ','目录加载失败。');let l=el('a','',t('Open the original list ↗','打开原始清单 ↗'));l.href=repo+'/blob/main/'+file;$('notice').append(l)});
+
+function journey(){
+ if(!ways.has(src)){src='';dst=''}else if(!ways.get(src).has(dst))dst='';
+ for(const [k,v] of [['from',src],['to',dst]])if(v)loc.searchParams.set(k,v);else loc.searchParams.delete(k);history.replaceState(null,'',loc);
+ $('ask').textContent=t('Browse by original platform','按原平台浏览');$('more').firstElementChild.textContent=t('More guest platforms','更多游戏平台与系统');$('where').textContent=src?t('Available on','可运行的平台'):'';
+ for(const id of ['platforms','others','machines'])$(id).replaceChildren();const keys=[...ways.keys()],featured=[/Switch 1/i,/Xbox.*360/i,/PS3.*PS4/i,/Nintendo 64/i,/Windows.*x86/i,/GameCube/i,/Wii U/i,/PlayStation Vita/i,/Nintendo DS/i,/Nintendo 3DS/i,/Dreamcast/i,/PS1.*PS2/i,/Switch 2/i,/GB.*GBA/i,/PS5/i,/DOS/i].map(rx=>keys.find(k=>rx.test(k))).filter(Boolean);
+ function chip(parent,label,selected,press,i){const b=el('button','',label);b.type='button';b.style.setProperty('--accent',palettes[i%8][0]);if(parent==='platforms'){b.style.setProperty('--ink',palettes[i%8][1]);const mark=el('i','');mark.setAttribute('aria-hidden','true');mark.innerHTML='<svg viewBox="0 0 120 90"><g fill="none" stroke="currentColor" stroke-width="4">'+shapes[[3,3,7,5,0,5,4,4,4,4,6,7,3,4,0,6][i%16]]+'</g></svg>';b.append(mark)}b.setAttribute('aria-pressed',String(selected));b.onclick=press;$(parent).append(b)}
+ for(const [i,k] of [...featured,...keys.filter(k=>!featured.includes(k))].entries()){chip(featured.includes(k)?'platforms':'others',k,k===src,()=>{src=k;dst='';journey()},i)}
+ if(src){const group=ways.get(src);chip('machines',t('All listed hosts','所有可用平台'),!dst,()=>{dst='';journey()},0);for(const [k,ids] of group){const n=data.filter(x=>ids.includes(x.id)).length;if(n)chip('machines',k+' · '+n,k===dst,()=>{dst=k;journey()},0)}}
+ draw()
+}
