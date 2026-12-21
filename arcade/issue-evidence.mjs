@@ -1,5 +1,5 @@
 // Generated from explicitly reviewed GitHub issue facts; do not hand edit.
-default [
+export default [
   {
     "id": "LNPANDY/NX2Apple#1875",
     "issueState": "open",
@@ -32,6 +32,44 @@ default [
           "conditions": "Reported stable during >15 min; 1920×1080 docked, frame generation and upscaling off; provisional profile",
           "source": {
             "url": "https://github.com/LNPANDY/NX2Apple/issues/1875",
+            "scope": "individual"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "ly05010419/MacNativeGames#2346",
+    "issueState": "open",
+    "issueUpdatedAt": "2026-11-26T17:11:20Z",
+    "commentUpdatedAt": null,
+    "project": "macnativegames",
+    "game": {
+      "sourceId": "01007EF00011E000",
+      "title": "The Legend of Zelda: Breath of the Wild",
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "macOS",
+      "compatibility": "observed-gameplay",
+      "build": "1.9.0 (v1114112)",
+      "source": {
+        "url": "https://github.com/ly05010419/MacNativeGames/issues/2346",
+        "scope": "individual"
+      },
+      "notes": "Individual GitHub issue report; not a general compatibility or full-playthrough verdict.",
+      "observations": [
+        {
+          "device": "MacBook Pro 16-inch (M1 Pro, 16 GB)",
+          "os": "macOS 27.2.1",
+          "build": "7d5e7fb",
+          "testDate": null,
+          "fps": 39,
+          "fpsMin": null,
+          "fpsMax": null,
+          "fpsMetric": "issue-reported",
+          "conditions": "Approximate, native 4K gameplay; visual artifacts in dialogue gaps reported separately",
+          "source": {
+            "url": "https://github.com/ly05010419/MacNativeGames/issues/2346",
             "scope": "individual"
           }
         }

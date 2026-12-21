@@ -1,7 +1,7 @@
-import issueEvidence from './issue-evidence.mjs?v=20b0a74f';
+import issueEvidence from './issue-evidence.mjs?v=3f878724';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
-const projects={nxnative:'nxnative',s2arm:'S2Arm',nx2apple:'NX2Apple'};
+const projects={nxnative:'nxnative',s2arm:'S2Arm',nx2apple:'NX2Apple',macnativegames:'MacNativeGames'};
 const snapshots=new Map(),activeViews=new WeakMap();
 let gameIcons;
 export function loadGameIcons(){
@@ -67,7 +67,8 @@ export function matchGameRoute(row,src,dst){
 export async function loadGames(project){
  if(!Object.hasOwn(projects,project))throw Error('unsupported project');
  if(!snapshots.has(project))snapshots.set(project,(async()=>{
-   const r=await fetch('./compat/'+project+'.json');if(!r.ok)throw Error(r.status);
+   if(project==='macnativegames')return issueEvidence.filter(x=>x.project===project).map(x=>gameIdentity(x.game));
+ const r=await fetch('./compat/'+project+'.json');if(!r.ok)throw Error(r.status);
    const data=await r.json();if(data.version!==1||data.project!==project||!Array.isArray(data.games))throw Error('invalid snapshot');
    return [...data.games,...issueEvidence.filter(x=>x.project===project).map(x=>x.game)].map(gameIdentity);
  })().catch(error=>{snapshots.delete(project);throw error}));

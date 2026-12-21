@@ -174,5 +174,26 @@
       }
     ],
     "fingerprint": "2c8187e3884d5916e8dfdbd1e36621c8bea6e030e2f822084feca8eb077fffbe"
+  },
+  {
+    "repo": "ly05010419/MacNativeGames",
+    "number": 2346,
+    "project": "macnativegames",
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "sourceId": "01007EF00011E000",
+    "sourcePlatform": "Nintendo Switch",
+    "hostPlatform": "macOS",
+    "compatibility": "observed-gameplay",
+    "build": "1.9.0 (v1114112)",
+    "device": "MacBook Pro 16-inch (M1 Pro, 16 GB)",
+    "os": "macOS 27.2.1",
+    "projectBuild": "7d5e7fb",
+    "observed": [
+      {
+        "fps": 39,
+        "conditions": "Approximate, native 4K gameplay; visual artifacts in dialogue gaps reported separately"
+      }
+    ],
+    "fingerprint": "b9032cc261c73f2214516fe66187ad78df993cab19ca52030762da477486bc92"
   }
 ]

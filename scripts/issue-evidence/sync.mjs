@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile,rename,mkdir,unlink} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-export const repositories=['seedds/nxnative','jhaizhou-ops/S2Arm','LNPANDY/NX2Apple'];
+export const repositories=['seedds/nxnative','jhaizhou-ops/S2Arm','LNPANDY/NX2Apple','ly05010419/MacNativeGames'];
 export const issueKey=(repo,n,comment)=>repo+'#'+n+(comment?'#'+comment:'');
 const sourceLink=(repo,n,comment)=>'https://github.com/'+repo+'/issues/'+n+(comment?'#issuecomment-'+comment:'');
 const ZERO={version:1,watermark:null,reviewed:{},candidates:{},invalid:{}};
@@ -35,16 +35,19 @@ function candidate(repo,issue){
 export async function synchronize({prior=ZERO,rules,api,startedAt=new Date().toISOString(),maxPages=24}){
  if(prior.version!==1||!validTime(startedAt)||(prior.watermark&&(!validTime(prior.watermark)||Date.parse(prior.watermark)>Date.parse(startedAt))))throw Error('Invalid issue cursor');
  for(const rule of rules)if(!repositories.includes(rule.repo)||!Number.isSafeInteger(rule.number))throw Error('Unapproved review rule repository');
- const since=new Date(Date.parse(prior.watermark||startedAt)-(prior.watermark?overlap:week)).toISOString();
+ 
  const candidates={};
  for(const [key,x] of Object.entries(prior.candidates||{})){
   const [,repo,n]=key.match(/^(.+)#([1-9]\d*)$/)||[];
   if(!repositories.includes(repo)||!validTime(x?.issueUpdatedAt)||!['open','closed'].includes(x.issueState))continue;
   candidates[key]={url:sourceLink(repo,n),issueState:x.issueState,issueUpdatedAt:x.issueUpdatedAt,review:'required'};
  }
- const next={version:1,watermark:startedAt,reviewed:{},candidates,invalid:{}};
+ const next={version:1,watermark:startedAt,sourceWatermarks:{},reviewed:{},candidates,invalid:{}};
  const pinned=new Set(rules.map(r=>issueKey(r.repo,r.number)));
  for(const repo of repositories){
+  const cursor=prior.sourceWatermarks?prior.sourceWatermarks[repo]:prior.watermark;
+  if(cursor&&(!validTime(cursor)||Date.parse(cursor)>Date.parse(startedAt)))throw Error('Invalid source cursor');
+  const since=new Date(Date.parse(cursor||startedAt)-(cursor?overlap:week)).toISOString();
   let ended=false;
   for(let p=1;p<=maxPages;p++){
    const params=new URLSearchParams({state:'all',since,sort:'updated',direction:'asc',per_page:'100',page:String(p)});
@@ -61,6 +64,7 @@ export async function synchronize({prior=ZERO,rules,api,startedAt=new Date().toI
    if(!more){ended=true;break}
   }
   if(!ended)throw Error('GitHub page cap reached: '+repo);
+  next.sourceWatermarks[repo]=startedAt;
  }
  for(const rule of rules){
   const key=issueKey(rule.repo,rule.number,rule.commentId);
@@ -92,7 +96,7 @@ export function makeTransport({fetcher=fetch,token=process.env.GITHUB_TOKEN}={})
   return single?{item:data}:{items:data,more:/rel="next"/.test(res.headers.get('link')||'')};
  };
 }
-const knownProjects=new Set(['nxnative','s2arm','nx2apple']);
+const knownProjects=new Set(['nxnative','s2arm','nx2apple','macnativegames']);
 export function publication(state){
  const items=Object.values(state.reviewed).filter(row=>knownProjects.has(row.project)).sort((a,b)=>a.id.localeCompare(b.id));
  return '// Generated from explicitly reviewed GitHub issue facts; do not hand edit.\nexport default '+JSON.stringify(items,null,2)+';\n';
