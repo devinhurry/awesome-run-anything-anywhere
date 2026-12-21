@@ -154,6 +154,18 @@ try{
   await mng.waitFor();
   assert.match(await mng.innerText(),/M1 Pro/);
   assert.equal(await dialog.locator('.compat-report').filter({hasText:'59.94 FPS'}).count(),0);
+  for(const language of ['zh','en']){
+   await page.goto(base+'/?lang='+language+'&from=PlayStation%20Portable&to=iOS%20%2F%20iPadOS');
+   await page.locator('#cards .art').filter({hasText:'PPSSPP'}).waitFor();
+   assert.equal(await page.locator('#platforms button[aria-pressed="true"]').count(),1);
+   assert.match(await page.locator('#machines button[aria-pressed="true"]').innerText(),/iOS \/ iPadOS/);
+   await page.goto(base+'/?lang='+language+'&from=Nintendo%203DS&to=iOS%20%2F%20iPadOS');
+   await page.locator('#cards .art').filter({hasText:'Folium'}).waitFor();
+   assert.equal(await page.locator('#cards .art').filter({hasText:'RetroArch'}).count(),0);
+   await source(language==='zh'?'经典冒险游戏引擎':'Classic adventure-game engines').click();
+   assert.equal(new URL(page.url()).searchParams.get('to'),'iOS / iPadOS');
+   await page.locator('#cards .art').filter({hasText:'ScummVM'}).waitFor();
+  }
   assert.deepEqual(errors,[]);
   await page.close();
   console.log(width+'px: macOS route, project drawer, exact Switch 2 game and evidence');
