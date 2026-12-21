@@ -23,7 +23,7 @@ start().catch(()=>{$('notice').textContent=t('Could not load the catalog. ','目
 
 function journey(){
  if(!ways.has(src)){src='';dst=''}else if(!ways.get(src).has(dst))dst='';
- for(const [k,v] of [['from',src],['to',dst]])if(v)loc.searchParams.set(k,v);else loc.searchParams.delete(k);history.replaceState(null,'',loc);
+ for(const [k,v] of [['from',src],['to',dst]])if(v)loc.searchParams.set(k,v);else loc.searchParams.delete(k);if(loc.href!==location.href)history.pushState(null,'',loc);
  $('ask').textContent=t('Browse by original platform','按原平台浏览');$('more').firstElementChild.textContent=t('More guest platforms','更多游戏平台与系统');$('where').textContent=src?t('Available on','可运行的平台'):'';
  for(const id of ['platforms','others','machines'])$(id).replaceChildren();const keys=[...ways.keys()],featured=[/Switch 1/i,/Xbox.*360/i,/PS3.*PS4/i,/Nintendo 64/i,/Windows.*x86/i,/GameCube/i,/Wii U/i,/PlayStation Vita/i,/Nintendo DS/i,/Nintendo 3DS/i,/Dreamcast/i,/PS1.*PS2/i,/Switch 2/i,/GB.*GBA/i,/PS5/i,/DOS/i].map(rx=>keys.find(k=>rx.test(k))).filter(Boolean);
  function chip(parent,label,selected,press,i){const b=el('button','',label);b.type='button';b.style.setProperty('--accent',palettes[i%8][0]);if(parent==='platforms'){b.style.setProperty('--ink',palettes[i%8][1]);const mark=el('i','');mark.setAttribute('aria-hidden','true');mark.innerHTML='<svg viewBox="0 0 120 90"><g fill="none" stroke="currentColor" stroke-width="4">'+shapes[[3,3,7,5,0,5,4,4,4,4,6,7,3,4,0,6][i%16]]+'</g></svg>';b.append(mark)}b.setAttribute('aria-pressed',String(selected));b.onclick=press;$(parent).append(b)}
@@ -31,3 +31,4 @@ function journey(){
  if(src){const group=ways.get(src);chip('machines',t('All listed hosts','所有可用平台'),!dst,()=>{dst='';journey()},0);for(const [k,ids] of group){const n=data.filter(x=>ids.includes(x.id)).length;if(n)chip('machines',k+' · '+n,k===dst,()=>{dst=k;journey()},0)}}
  draw()
 }
+window.addEventListener('popstate',()=>{loc.href=location.href;src=loc.searchParams.get('from')||'';dst=loc.searchParams.get('to')||'';journey()});
