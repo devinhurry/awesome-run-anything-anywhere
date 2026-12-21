@@ -16,6 +16,7 @@ test('all project title controls open in-page detail, with compatibility include
      assert.equal(primary.tag,'button');assert.equal(primary.type,'button');assert.equal(primary.href,undefined);
      primary.onclick(); assert.equal($('project-dialog').open,true);
      assert.equal($('project-title').textContent,id);
+    assert.deepEqual($('project-content').children[0].children[0].children.map(n=>n.textContent),['Active','Tools']);
      assert($('project-content').children.some(x=>x.children.some(y=>y.tag==='p'&&y.textContent&&y.textContent!=='Description')));
      assert($('project-content').children.some(x=>x.children.some(y=>y.cls==='project-sources'&&y.children[0].href==='https://example.org')));
      const game=$('project-content').children.flatMap(x=>x.children).find(x=>x.cls==='compat-library');

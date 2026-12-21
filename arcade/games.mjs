@@ -38,7 +38,7 @@ export function matchGameRoute(row,src,dst){
  const expectedSource={"Switch 1":"Nintendo Switch","Switch 2":"Nintendo Switch 2"}[src];
  if(src&&row.sourcePlatform!==expectedSource)return false;
  const acceptedHosts={macOS:['macOS'],iPhone:['iPhone'],'iPhone / iPad':['iPhone','iPad','iPadOS'],iPad:['iPad','iPadOS'],Android:['Android'],HarmonyOS:['HarmonyOS']}[dst];
- return !dst||Boolean(acceptedHosts?.includes(row.hostPlatform));
+ return !dst||Boolean(row.hostPlatform&&(acceptedHosts?.includes(row.hostPlatform)??row.hostPlatform===dst));
 }
 export async function loadGames(project){
  if(!Object.hasOwn(projects,project))throw Error('unsupported project');
@@ -77,8 +77,11 @@ export async function mountGames(root,project,zh,selected='',options={}){
      back.type='button';back.onclick=()=>{if(backButton){root.replaceChildren(find,count,list);backButton.focus()}else{showList();find.focus()}};
      hero.className='compat-game-hero';hero.append(heading,node('p',[...gameLabels(g),g.titleIds.join(', ')].filter(Boolean).join(' · ')));
      withGameIcon(hero,g,icons);
+     const runtime=options.host?games.filter(row=>matchGameRoute(row,'',options.host)):games;
      const compat=node('section');compat.className='compat-reports';compat.append(node('h4',t('Known runtime status','已知运行情况')));
-     for(const item of games){
+     const scope=node('p',options.host?t('Records for '+options.host+' only','仅显示 '+options.host+' 的记录'):t('All recorded platforms for this project','所有已收录平台'));scope.className='compat-host-scope';compat.append(scope);
+     if(!runtime.length)compat.append(node('p',t('No records for this host.','该平台暂无记录。')));
+     for(const item of runtime){
         const line=node('p');line.className='compat-platform-row';
         const profileOnly=!item.hostPlatform&&item.compatibility==='Profile listed; see source for test scope';
         if(profileOnly)line.append(node('strong',t('Profile available; no device test specified','仅有配置，未注明在哪台设备上验证')));
@@ -92,7 +95,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
      }
      const feed=node('section');feed.className='compat-reports';feed.append(node('h4',t('Device test reports','设备实测记录')));
      let runs=0;
-     for(const item of games)for(const o of item.observations){
+     for(const item of runtime)for(const o of item.observations){
        runs++;
        const article=node('article');article.className='compat-report';
        article.append(node('h5',o.device),node('p',[item.hostPlatform,o.testDate||t('Test date not stated','测试日期未注明'),o.os,o.build||t('Test build not stated','测试版本未注明')].filter(Boolean).join(' · ')));

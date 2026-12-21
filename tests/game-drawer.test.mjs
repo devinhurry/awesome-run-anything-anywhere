@@ -97,3 +97,18 @@ test('configuration status and version are separate for real unknown and known h
    assert(!texts.some(s=>s.includes(unwanted))); assert(row.children.some(n=>n.tag==='a'));
  }
 });
+
+test('host scope filters both runtime rows and device reports without unknown-host leakage',async()=>{
+ const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:JSON.parse(readFileSync(new URL('../'+url.slice(2),import.meta.url),'utf8'))})});
+ const title='0100F2C0115B6000',key=project=>JSON.stringify([title,project==='s2arm'?'Switch':null,'Nintendo Switch']);
+ const root=element('section'),rows=()=>root.children[0].children.filter(n=>n.className==='compat-platform-row'),reports=()=>root.children[1].children.filter(n=>n.tag==='article');
+ await mount(root,'s2arm',true,key('s2arm'),{reportOnly:true,host:'macOS'});
+ assert.equal(root.children[0].children[1].textContent,'仅显示 macOS 的记录');
+ assert.deepEqual(rows().map(n=>n.children[0].textContent),['macOS']);
+ assert.equal(reports().length,0);
+ await mount(root,'s2arm',true,key('s2arm'),{reportOnly:true});
+ assert.equal(root.children[0].children[1].textContent,'所有已收录平台');
+ assert(rows().some(n=>n.children[0].textContent==='HarmonyOS'));assert.equal(reports().length,1);
+ await mount(root,'nxnative',true,key('nxnative'),{reportOnly:true,host:'iPhone'});
+ assert.equal(rows().length,0);assert.equal(reports().length,0);assert(root.children[0].children.some(n=>n.textContent==='该平台暂无记录。'));
+});

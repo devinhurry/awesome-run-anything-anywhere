@@ -1,4 +1,4 @@
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,loadGameIcons,withGameIcon} from './games.mjs?v=57d0399b';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,loadGameIcons,withGameIcon} from './games.mjs?v=0d7790fe';
 import {projectMark} from './project-mark.mjs?v=794c3e2a';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=88520cc1';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -54,7 +54,7 @@ function openProject(p,selected=''){
  $('project-title').textContent=p.name;
  $('project-mark').replaceChildren(projectMark(slug(p.name),p.name));
  const intro=el('section','project-overview'), badges=el('div','project-badges');
- badges.append(el('strong','project-status',p.status),el('span','',p.category),el('span','',p.type));
+ badges.append(el('strong','project-status',p.status),el('span','',p.category));
  const route=el('div','project-route'), split=p.route.split('→');
  if(split.length===2&&!split[0].includes('；')&&!split[0].includes(';')){
    for(const [label,value] of [[t('Source','原平台'),split[0]],[t('Runs on','可运行的平台'),split[1]]]){
@@ -107,11 +107,13 @@ async function drawGameShelf(){
  $('notice').textContent=t('Loading game records…','正在读取游戏记录…');
  const [loaded,marks]=await Promise.all([Promise.allSettled(eligible.map(async p=>[p,await loadGames(p.id)])),loadGameIcons()]);
  if(token!==generation)return;
- const groups=new Map();
+ const groups=new Map(), availableForKey=new Map();
  for(const item of loaded){
    if(item.status!=='fulfilled')continue;
    const [project,records]=item.value,seen=new Set();
    for(const row of records){
+      const exact=exactGameKey(row);
+      if(exact){if(!availableForKey.has(exact))availableForKey.set(exact,new Map());const known=availableForKey.get(exact);if(!known.has(project.id))known.set(project.id,{project,row,id:gameKey(row)});}
       if(!matchGameRoute(row,src,dst))continue;
       if(query&&![row.title,row.titleZh,row.sourceId,row.hostPlatform,project.name,...row.observations.map(o=>o.device)].join(' ').toLowerCase().includes(query))continue;
       const id=gameKey(row);if(seen.has(id))continue;
@@ -140,7 +142,10 @@ async function drawGameShelf(){
     label.append(meta);
     for(const {project} of entries)projects.append(el('span','game-store-chip',project.name));
     const chevron=el('span','game-store-chevron','›');chevron.setAttribute('aria-hidden','true');
-    b.type='button';b.onclick=()=>openGameGroup(entries);
+    b.type='button';b.onclick=()=>{
+      const projectChoices=[...entries,...[...(availableForKey.get(exactGameKey(row))?.values()||[])].filter(p=>!entries.some(e=>e.project.id===p.project.id))];
+      openGameGroup(projectChoices,undefined,dst);
+    };
     b.append(art,label,projects,chevron);tile.append(b);return tile
  });
  if(matches.length>gameLimit){const more=el('button','game-store-more',t('Show 20 more','再显示 20 条'));more.type='button';more.onclick=()=>{gameLimit+=20;drawGameShelf()};cards.push(more)}
@@ -155,10 +160,10 @@ async function openRelatedGame(row,project){
    return found?{row:found,project:p,id:gameKey(found)}:null
  }));
  if(token!==relatedRequest||!$('project-dialog').open)return;
- openGameGroup([own,...matches.flatMap(x=>x.status==='fulfilled'&&x.value?[x.value]:[])],()=>openProject(project));
+ openGameGroup([own,...matches.flatMap(x=>x.status==='fulfilled'&&x.value?[x.value]:[])],()=>openProject(project),dst);
 }
 let relatedRequest=0;
-function openGameGroup(entries,goBack){
+function openGameGroup(entries,goBack,host=''){
  const drawer=$('project-dialog'),content=$('project-content'),{row}=entries[0],views=el('section','compat-library');
  $('project-title').textContent=(zh&&row.titleZh)||row.title;
  const mark=$('project-mark');mark.replaceChildren(el('span','game-hero-fallback',row.sourcePlatform==='Nintendo Switch 2'?'S2':'NS'));
@@ -172,7 +177,7 @@ function openGameGroup(entries,goBack){
  const chooser=el('div','shelf-tabs game-project-tabs');chooser.setAttribute('role','group');chooser.setAttribute('aria-label',t('Projects with records','支持项目'));
  function select(entry,button){
    if(button)for(const b of chooser.children)b.setAttribute('aria-pressed',String(b===button));
-   mountGames(views,entry.project.id,zh,entry.id,{reportOnly:true});
+   mountGames(views,entry.project.id,zh,entry.id,{reportOnly:true,host});
  }
  if(entries.length>1){
    for(const entry of entries){
