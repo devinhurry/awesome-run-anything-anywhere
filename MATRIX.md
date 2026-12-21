@@ -81,13 +81,14 @@ Compound platform labels and title/device restrictions retain their documented m
 | Wii U | macOS | [Cemu](README.md#cemu) (experimental) |
 | Wii U | SteamOS | [Cemu](README.md#cemu) |
 | Switch 1 | Windows / Linux | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), *[SavageWindRecomp](README.md#savagewindrecomp) (BOTW)* |
-| Switch 1 | macOS | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
+| Switch 1 | macOS | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
 | Switch 1 | Android | [Eden](README.md#eden) |
 | Switch 1 | iPhone / iPad | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [Touchable](README.md#touchable), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
 | Switch 1 | PS5 | [ProsperoEden](README.md#prosperoeden) |
 | Switch 1 | SteamOS | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden) |
 | Switch 2 | Windows / Linux / SteamOS | *[Hookshot](README.md#hookshot) (Ocarina of Time native port)* |
 | Switch 2 | iPhone | *[S2Arm](README.md#s2arm) (Ocarina of Time native port)* |
+| Switch 2 | macOS | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (Ocarina of Time)* |
 | PS1 / PS2 | Windows / Linux / macOS | [DuckStation](README.md#duckstation), [PCSX2](README.md#pcsx2), [RetroArch](README.md#retroarch) |
 | PS1 / PS2 | iOS / Switch (PS1) | [RetroArch](README.md#retroarch) |
 | PS1 / PS2 | Android | [NetherSX2-classic](README.md#nethersx2-classic), [RetroArch](README.md#retroarch) (PS1) |
@@ -130,7 +131,8 @@ Compound platform labels and title/device restrictions retain their documented m
 | macOS | macOS | native; Intel apps via [Rosetta 2](README.md#rosetta-2) |
 | macOS | Android | [Mac.apk](README.md#macapk), [UTM](README.md#utm) |
 | macOS | Wii U | [Cemu](README.md#cemu) (experimental) |
-| macOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
+| macOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
+| macOS | Switch 2 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (Ocarina of Time)* |
 | Android | Windows x86/x64 | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck) |
 | Android | Linux x86/x64 | [DroidDeck](README.md#droiddeck) |
 | Android | Linux arm64 | [DroidDeck](README.md#droiddeck) |

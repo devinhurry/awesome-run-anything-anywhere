@@ -2105,22 +2105,22 @@
       "category": 7,
       "en": {
         "name": "nxnative",
-        "route": "Nintendo Switch 1 games → iPhone and iPad (native execution, not emulation)",
+        "route": "Tested Nintendo Switch 1 games → Apple silicon Mac, iPhone and iPad; tested Switch 2 games → Mac",
         "status": "Experimental",
         "type": "Native porting toolkit",
         "paragraphs": [
-          "nxnative rewrites Switch NSO binaries, stands in for the Horizon OS, and translates NVN graphics to Metal, producing a sideloadable IPA from an NSP folder and `prod.keys`. It requires iOS/iPadOS 26 or later and an A17 Pro or M1-or-newer device because the games use BC-compressed textures. Only a small set of titles is supported, and it does not include any game data.",
-          "[Source](https://github.com/seedds/nxnative)"
+          "nxnative runs selected Switch games natively on Apple silicon. Its tested-games notes include original Switch games and separate Switch 2 Mac gameplay reports, including Donkey Kong Bananza. Some tests cover only the opening (for example, Final Fantasy VII Rebirth through Sector 0). For iPhone and iPad, check the specific title and device.",
+          "[Source](https://github.com/seedds/nxnative) · [Tested games](https://github.com/seedds/nxnative#games)"
         ]
       },
       "zh": {
         "name": "nxnative",
-        "route": "Nintendo Switch 1 游戏 → iPhone 与 iPad（原生执行，不是模拟）",
+        "route": "已测 Nintendo Switch 1 游戏 → Apple 芯片 Mac、iPhone 和 iPad；已测 Switch 2 游戏 → Mac",
         "status": "实验性",
         "type": "原生移植工具链",
         "paragraphs": [
-          "nxnative 重写 Switch NSO 二进制、替代 Horizon OS，并将 NVN 图形翻译为 Metal，从 NSP 文件夹与 `prod.keys` 生成可侧载的 IPA。它需要 iOS/iPadOS 26 或更高，以及 A17 Pro 或 M1 及更新设备，因为游戏使用 BC 压缩纹理。仅支持少量作品，且不包含任何游戏数据。",
-          "[源码](https://github.com/seedds/nxnative)"
+          "nxnative 可在 Apple 芯片设备上原生运行部分 Switch 游戏。上游分别记录 Switch 初代游戏及 Switch 2 的 Mac 实测，后者包括《咚奇刚 蕉力全开》。有些只测了开场，例如《最终幻想 VII 重生》测至第 0 区。iPhone 和 iPad 请按游戏及设备核对。",
+          "[源码](https://github.com/seedds/nxnative) · [实测游戏](https://github.com/seedds/nxnative#games)"
         ]
       }
     },
@@ -2129,22 +2129,22 @@
       "category": 7,
       "en": {
         "name": "NX2Apple",
-        "route": "Nintendo Switch 1 games → native iPhone/iPad apps, built on macOS",
+        "route": "Tested Nintendo Switch 1 and Switch 2 games → native Apple silicon Mac apps; selected titles → iPhone/iPad",
         "status": "Active",
         "type": "Native port builder (nxnative fork)",
         "paragraphs": [
-          "NX2Apple is a macOS GUI fork of nxnative that unpacks your game dumps, rewrites the game code for Apple silicon, translates NVN shaders to Metal, and packages a slim IPA plus a sharded RomFS archive that iOS can install. It ships 48 game profiles with the required update version for each; three are verified end to end on this fork, and roughly twenty more are reported playable on iPhone upstream. It requires an Apple silicon Mac, Xcode, and your own game files, keys, and firmware. It is not an emulator.",
-          "[Source](https://github.com/LNPANDY/NX2Apple)"
+          "NX2Apple adds a graphical Mac builder and launcher to nxnative. Its compatibility list documents actual Mac gameplay, including Switch 1 Hades II and the opening and first save of Tears of the Kingdom – Nintendo Switch 2 Edition. An available profile does not imply gameplay was tested; phone and tablet results are recorded separately.",
+          "[Source](https://github.com/LNPANDY/NX2Apple) · [Game compatibility](https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md)"
         ]
       },
       "zh": {
         "name": "NX2Apple",
-        "route": "Nintendo Switch 1 游戏 → 在 macOS 上构建的原生 iPhone/iPad 应用",
+        "route": "已测 Nintendo Switch 1 与 Switch 2 游戏 → Apple 芯片 Mac 原生应用；部分作品 → iPhone/iPad",
         "status": "活跃",
         "type": "原生移植构建器（nxnative 分支）",
         "paragraphs": [
-          "NX2Apple 是 nxnative 的 macOS GUI 分支：解包游戏转储、为 Apple silicon 重写游戏代码、把 NVN 着色器翻译为 Metal，并打包成 iOS 可安装的精简 IPA 与分片 RomFS 归档。它附带 48 个游戏配置及各自所需的更新版本；其中 3 个已在此分支端到端验证，另有约 20 个在上游报告可在 iPhone 上运行。它需要 Apple silicon Mac、Xcode，以及你自己的游戏文件、密钥与固件。它不是模拟器。",
-          "[源码](https://github.com/LNPANDY/NX2Apple)"
+          "NX2Apple 为 nxnative 提供 Mac 图形构建器和启动器。兼容表记录了实际 Mac 游玩，包括 Switch 初代《黑帝斯 II》，以及 Switch 2 版《王国之泪》的开场与首次存档。有配置不等于实测可玩，手机和平板结果单独记录。",
+          "[源码](https://github.com/LNPANDY/NX2Apple) · [游戏兼容表](https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md)"
         ]
       }
     },
@@ -2201,22 +2201,22 @@
       "category": 7,
       "en": {
         "name": "MacNativeGames",
-        "route": "The Legend of Zelda: Breath of the Wild, Tears of the Kingdom, and Super Mario Odyssey (Switch) → native Apple silicon Mac; Breath of the Wild 1.6 and Tears of the Kingdom also → iPhone/iPad",
+        "route": "Selected Nintendo Switch 1 games and Switch 2 Ocarina of Time → Apple silicon Mac; Breath of the Wild 1.6 and Tears of the Kingdom → iPhone/iPad",
         "status": "Active",
         "type": "Native port builder",
         "paragraphs": [
-          "MacNativeGames builds native apps from your own Switch game files, keys, and firmware. The game's ARM64 code runs directly on Apple silicon, Switch system services are answered by a host, and NVN graphics are rebuilt on Metal. It supports Breath of the Wild 1.6.0/1.9.0, Tears of the Kingdom 1.0.0/1.2.1/1.4.3, and an early Super Mario Odyssey port. Mac builds need macOS 26 or later; iPhone/iPad builds of Breath of the Wild 1.6 and Tears of the Kingdom need iOS/iPadOS 26, an iPhone 14 or newer, and produce unsigned IPAs. It is not an emulator and contains no game data.",
-          "[Source](https://github.com/ly05010419/MacNativeGames)"
+          "MacNativeGames provides native Apple silicon builds for Breath of the Wild 1.6.0/1.9.0, Tears of the Kingdom 1.0.0/1.2.1/1.4.3, and an early Super Mario Odyssey port. The Switch 2 Ocarina of Time port reached Kokiri Forest and village with save reload on an M4 Mac; no full playthrough was reported. Its Mac builds target macOS 26 or later.",
+          "[Source](https://github.com/ly05010419/MacNativeGames) · [Ocarina of Time on Mac](https://github.com/ly05010419/MacNativeGames/blob/main/games/oot/README.md)"
         ]
       },
       "zh": {
         "name": "MacNativeGames",
-        "route": "The Legend of Zelda: Breath of the Wild、Tears of the Kingdom 与 Super Mario Odyssey（Switch）→ Apple silicon Mac 原生应用；Breath of the Wild 1.6 与 Tears of the Kingdom 还可 → iPhone/iPad",
+        "route": "部分 Nintendo Switch 1 游戏与 Switch 2《时之笛》→ Apple 芯片 Mac；《旷野之息》1.6 和《王国之泪》→ iPhone/iPad",
         "status": "活跃",
         "type": "原生移植构建器",
         "paragraphs": [
-          "MacNativeGames 使用你自己的 Switch 游戏文件、密钥与固件构建原生应用。游戏的 ARM64 代码直接在 Apple silicon 上运行，Switch 系统服务由宿主响应，NVN 图形重建为 Metal。它支持 Breath of the Wild 1.6.0/1.9.0、Tears of the Kingdom 1.0.0/1.2.1/1.4.3，以及早期的 Super Mario Odyssey 移植。Mac 构建需要 macOS 26 或更高版本；Breath of the Wild 1.6 与 Tears of the Kingdom 的 iPhone/iPad 构建需要 iOS/iPadOS 26、iPhone 14 或更新设备，并生成未签名 IPA。它不是模拟器，也不包含游戏数据。",
-          "[源码](https://github.com/ly05010419/MacNativeGames)"
+          "MacNativeGames 支持在 Apple 芯片 Mac 上原生运行《旷野之息》1.6.0/1.9.0、《王国之泪》1.0.0/1.2.1/1.4.3，以及早期移植的《超级马力欧 奥德赛》。Switch 2《时之笛》在 M4 Mac 上测到科奇里森林和村庄并确认存档可读，尚未验证通关。Mac 构建面向 macOS 26 或更新版本。",
+          "[源码](https://github.com/ly05010419/MacNativeGames) · [《时之笛》Mac 实测](https://github.com/ly05010419/MacNativeGames/blob/main/games/oot/README.md)"
         ]
       }
     }
@@ -3379,12 +3379,14 @@
             "zh": "macOS"
           },
           "description": {
-            "en": "{1}, {2}, {3}, *{4}*",
-            "zh": "{1}、{2}、{3}、*{4}*"
+            "en": "{1}, {2}, {3}, {4}, {5}, *{6}*",
+            "zh": "{1}、{2}、{3}、{4}、{5}、*{6}*"
           },
           "projects": [
             "ryujinx",
             "eden",
+            "nxnative",
+            "nx2apple",
             "macnativegames",
             "s2arm"
           ]
@@ -3478,6 +3480,21 @@
           },
           "projects": [
             "s2arm"
+          ]
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "description": {
+            "en": "{1}, {2}, *{3} (Ocarina of Time)*",
+            "zh": "{1}、{2}、*{3}（时之笛）*"
+          },
+          "projects": [
+            "nxnative",
+            "nx2apple",
+            "macnativegames"
           ]
         }
       ]
@@ -4589,12 +4606,14 @@
             "zh": "Switch"
           },
           "description": {
-            "en": "{1}, {2}, {3}, *{4}*",
-            "zh": "{1}、{2}、{3}、*{4}*"
+            "en": "{1}, {2}, {3}, {4}, {5}, *{6}*",
+            "zh": "{1}、{2}、{3}、{4}、{5}、*{6}*"
           },
           "projects": [
             "ryujinx",
             "eden",
+            "nxnative",
+            "nx2apple",
             "macnativegames",
             "s2arm"
           ]
@@ -4640,6 +4659,21 @@
           },
           "projects": [
             "wasmtime"
+          ]
+        },
+        {
+          "label": {
+            "en": "Switch 2",
+            "zh": "Switch 2"
+          },
+          "description": {
+            "en": "{1}, {2}, *{3} (Ocarina of Time)*",
+            "zh": "{1}、{2}、*{3}（时之笛）*"
+          },
+          "projects": [
+            "nxnative",
+            "nx2apple",
+            "macnativegames"
           ]
         }
       ]
@@ -5358,7 +5392,7 @@
             "Ryujinx, Eden, *SavageWindRecomp (BOTW)*",
             "Ryujinx, Eden, *SavageWindRecomp (BOTW)*",
             "Ryujinx, Eden",
-            "Ryujinx, Eden, MacNativeGames, *S2Arm*",
+            "Ryujinx, Eden, nxnative, NX2Apple, MacNativeGames, *S2Arm*",
             "*nxnative, NX2Apple, S2Arm, Touchable, MacNativeGames*",
             "Eden",
             "—"
@@ -5368,7 +5402,7 @@
             "*Hookshot (Ocarina of Time)*",
             "*Hookshot (Ocarina of Time)*",
             "*Hookshot (Ocarina of Time)*",
-            "—",
+            "nxnative, NX2Apple, *MacNativeGames (Ocarina of Time)*",
             "*S2Arm (Ocarina of Time, iPhone)*",
             "—",
             "—"
@@ -5632,7 +5666,7 @@
             "Ryujinx、Eden、*SavageWindRecomp（BOTW）*",
             "Ryujinx、Eden、*SavageWindRecomp（BOTW）*",
             "Ryujinx、Eden",
-            "Ryujinx、Eden、MacNativeGames、*S2Arm*",
+            "Ryujinx、Eden、nxnative、NX2Apple、MacNativeGames、*S2Arm*",
             "*nxnative、NX2Apple、S2Arm、Touchable、MacNativeGames*",
             "Eden",
             "—"
@@ -5642,7 +5676,7 @@
             "*Hookshot（时之笛）*",
             "*Hookshot（时之笛）*",
             "*Hookshot（时之笛）*",
-            "—",
+            "nxnative、NX2Apple、*MacNativeGames（时之笛）*",
             "*S2Arm（时之笛，iPhone）*",
             "—",
             "—"

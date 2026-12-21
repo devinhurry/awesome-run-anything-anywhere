@@ -81,13 +81,14 @@
 | Wii U | macOS | [Cemu](README.zh-CN.md#cemu)（实验性） |
 | Wii U | SteamOS | [Cemu](README.zh-CN.md#cemu) |
 | Switch 1 | Windows / Linux | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、*[SavageWindRecomp](README.zh-CN.md#savagewindrecomp)（BOTW）* |
-| Switch 1 | macOS | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
+| Switch 1 | macOS | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
 | Switch 1 | Android | [Eden](README.zh-CN.md#eden) |
 | Switch 1 | iPhone / iPad | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[Touchable](README.zh-CN.md#touchable)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
 | Switch 1 | PS5 | [ProsperoEden](README.zh-CN.md#prosperoeden) |
 | Switch 1 | SteamOS | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden) |
 | Switch 2 | Windows / Linux / SteamOS | *[Hookshot](README.zh-CN.md#hookshot)（时之笛原生移植）* |
 | Switch 2 | iPhone | *[S2Arm](README.zh-CN.md#s2arm)（时之笛原生移植）* |
+| Switch 2 | macOS | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、*[MacNativeGames](README.zh-CN.md#macnativegames)（时之笛）* |
 | PS1 / PS2 | Windows / Linux / macOS | [DuckStation](README.zh-CN.md#duckstation)、[PCSX2](README.zh-CN.md#pcsx2)、[RetroArch](README.zh-CN.md#retroarch) |
 | PS1 / PS2 | iOS / Switch（PS1） | [RetroArch](README.zh-CN.md#retroarch) |
 | PS1 / PS2 | Android | [NetherSX2-classic](README.zh-CN.md#nethersx2-classic)、[RetroArch](README.zh-CN.md#retroarch)（PS1） |
@@ -130,7 +131,8 @@
 | macOS | macOS | 原生；Intel 应用经 [Rosetta 2](README.zh-CN.md#rosetta-2) |
 | macOS | Android | [Mac.apk](README.zh-CN.md#macapk)、[UTM](README.zh-CN.md#utm) |
 | macOS | Wii U | [Cemu](README.zh-CN.md#cemu)（实验性） |
-| macOS | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
+| macOS | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
+| macOS | Switch 2 | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、*[MacNativeGames](README.zh-CN.md#macnativegames)（时之笛）* |
 | Android | Windows x86/x64 | [Winlator](README.zh-CN.md#winlator)、[Boxedwine](README.zh-CN.md#boxedwine)、[DroidDeck](README.zh-CN.md#droiddeck) |
 | Android | Linux x86/x64 | [DroidDeck](README.zh-CN.md#droiddeck) |
 | Android | Linux arm64 | [DroidDeck](README.zh-CN.md#droiddeck) |

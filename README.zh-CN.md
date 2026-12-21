@@ -94,8 +94,8 @@
 | Nintendo 64 | RetroArch；Zelda64Recomp | RetroArch；Zelda64Recomp | RetroArch；Zelda64Recomp | RetroArch；Zelda64Recomp | RetroArch、Delta | RetroArch | — |
 | GameCube / Wii | Dolphin | Dolphin | Dolphin | Dolphin | — | Dolphin | — |
 | Wii U | Cemu | Cemu | Cemu | *Cemu* | — | — | — |
-| Switch 1 | Ryujinx、Eden、*SavageWindRecomp（BOTW）* | Ryujinx、Eden、*SavageWindRecomp（BOTW）* | Ryujinx、Eden | Ryujinx、Eden、MacNativeGames、*S2Arm* | *nxnative、NX2Apple、S2Arm、Touchable、MacNativeGames* | Eden | — |
-| Switch 2 | *Hookshot（时之笛）* | *Hookshot（时之笛）* | *Hookshot（时之笛）* | — | *S2Arm（时之笛，iPhone）* | — | — |
+| Switch 1 | Ryujinx、Eden、*SavageWindRecomp（BOTW）* | Ryujinx、Eden、*SavageWindRecomp（BOTW）* | Ryujinx、Eden | Ryujinx、Eden、nxnative、NX2Apple、MacNativeGames、*S2Arm* | *nxnative、NX2Apple、S2Arm、Touchable、MacNativeGames* | Eden | — |
+| Switch 2 | *Hookshot（时之笛）* | *Hookshot（时之笛）* | *Hookshot（时之笛）* | nxnative、NX2Apple、*MacNativeGames（时之笛）* | *S2Arm（时之笛，iPhone）* | — | — |
 | PS1 / PS2 | DuckStation、PCSX2、RetroArch | DuckStation、PCSX2、RetroArch | DuckStation、PCSX2、RetroArch | DuckStation、PCSX2、RetroArch | RetroArch（PS1） | NetherSX2、RetroArch（PS1） | — |
 | PS3 / PS4 | RPCS3、shadPS4 | RPCS3、shadPS4 | RPCS3、shadPS4 | RPCS3、shadPS4 | *Husk（PS4）*、*Bakugan Recomp（PS3，仅单作）* | — | — |
 | PS5 | *KytyPS5、SharpEmu* | *KytyPS5、SharpEmu* | *KytyPS5、SharpEmu* | *KytyPS5、SharpEmu* | — | — | — |
@@ -153,8 +153,8 @@
 | Nintendo 64 | **Windows / Linux / macOS：** [RetroArch](#retroarch)<br>**Android：** [RetroArch](#retroarch)<br>**iOS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Switch：** [RetroArch](#retroarch)<br>**Windows / Linux / macOS（原生移植）：** [N64Recomp](#n64recomp)、[Zelda64Recomp](#zelda64recomp)<br>**SteamOS：** [RetroArch](#retroarch)、[Zelda64Recomp](#zelda64recomp) |
 | GameCube / Wii | **Windows / Linux / macOS：** [Dolphin](#dolphin)<br>**Android：** [Dolphin](#dolphin)<br>**SteamOS：** [Dolphin](#dolphin) |
 | Wii U | **Windows / Linux：** [Cemu](#cemu)<br>**macOS：** [Cemu](#cemu)（实验性）<br>**SteamOS：** [Cemu](#cemu) |
-| Switch 1 | **Windows / Linux：** [Ryujinx](#ryujinx)、[Eden](#eden)、*[SavageWindRecomp](#savagewindrecomp)（BOTW）*<br>**macOS：** [Ryujinx](#ryujinx)、[Eden](#eden)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**Android：** [Eden](#eden)<br>**iPhone / iPad：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**PS5：** [ProsperoEden](#prosperoeden)<br>**SteamOS：** [Ryujinx](#ryujinx)、[Eden](#eden) |
-| Switch 2 | **Windows / Linux / SteamOS：** *[Hookshot](#hookshot)（时之笛原生移植）*<br>**iPhone：** *[S2Arm](#s2arm)（时之笛原生移植）* |
+| Switch 1 | **Windows / Linux：** [Ryujinx](#ryujinx)、[Eden](#eden)、*[SavageWindRecomp](#savagewindrecomp)（BOTW）*<br>**macOS：** [Ryujinx](#ryujinx)、[Eden](#eden)、[nxnative](#nxnative)、[NX2Apple](#nx2apple)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**Android：** [Eden](#eden)<br>**iPhone / iPad：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**PS5：** [ProsperoEden](#prosperoeden)<br>**SteamOS：** [Ryujinx](#ryujinx)、[Eden](#eden) |
+| Switch 2 | **Windows / Linux / SteamOS：** *[Hookshot](#hookshot)（时之笛原生移植）*<br>**iPhone：** *[S2Arm](#s2arm)（时之笛原生移植）*<br>**macOS：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（时之笛）* |
 | PS1 / PS2 | **Windows / Linux / macOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / Switch（PS1）：** [RetroArch](#retroarch)<br>**Android：** [NetherSX2-classic](#nethersx2-classic)、[RetroArch](#retroarch)（PS1）<br>**PS5：** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch) |
 | PS3 / PS4 | **Windows / Linux / macOS：** [RPCS3](#rpcs3)、[shadPS4](#shadps4)<br>**iOS / iPadOS（PS4）：** *[Husk](#husk)*<br>**iOS / iPadOS（PS3，仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS：** [RPCS3](#rpcs3)、[shadPS4](#shadps4) |
 | PS5 | **Windows / Linux / macOS：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)（实验性）<br>**SteamOS：** *[KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)* |
@@ -176,7 +176,7 @@
 | Linux | **Windows：** [Wine](#wine)、[Proton](#proton)、[FEX](#fex)、[Box64](#box64)、[Hangover](#hangover)<br>**Linux：** 原生<br>**Android：** [Waydroid](#waydroid)、[redroid](#redroid)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、*[SavageWindRecomp](#savagewindrecomp)（BOTW）*<br>**Switch 2：** *[Hookshot](#hookshot)（时之笛）*<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime) |
 | Linux on Arm64 | **Windows：** [FEX](#fex)、[Box64](#box64)、[Box86](#box86)、[Hangover](#hangover)<br>**Linux：** 原生<br>**Android：** [Waydroid](#waydroid)、[redroid](#redroid)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[PPSSPP](#ppsspp)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden) |
 | SteamOS | **Linux：** 原生<br>**Windows：** [Proton](#proton)、[Wine](#wine)<br>**Android：** *[Waydroid](#waydroid)（通过 Distrobox）*<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)<br>**Switch 2：** *[Hookshot](#hookshot)（时之笛）*<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime) |
-| macOS | **Windows：** [CrossOver](#crossover)、[Game Porting Toolkit](#game-porting-toolkit)、[Wine](#wine)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）<br>**macOS：** 原生；Intel 应用经 [Rosetta 2](#rosetta-2)<br>**Linux：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（x86 游戏经 FEX）<br>**SteamOS：** [steamac](#steamac)（ARM64）<br>**iOS 应用：** [touchHLE](#touchhle)（早期应用）、[PlayCover](#playcover)（Apple silicon）<br>**iOS 系统：** *[vphone-aio](#vphone-aio)*（Apple silicon）<br>**Android：** [Mac.apk](#macapk)、[UTM](#utm)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime) |
+| macOS | **Windows：** [CrossOver](#crossover)、[Game Porting Toolkit](#game-porting-toolkit)、[Wine](#wine)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）<br>**macOS：** 原生；Intel 应用经 [Rosetta 2](#rosetta-2)<br>**Linux：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（x86 游戏经 FEX）<br>**SteamOS：** [steamac](#steamac)（ARM64）<br>**iOS 应用：** [touchHLE](#touchhle)（早期应用）、[PlayCover](#playcover)（Apple silicon）<br>**iOS 系统：** *[vphone-aio](#vphone-aio)*（Apple silicon）<br>**Android：** [Mac.apk](#macapk)、[UTM](#utm)<br>**DOS：** [DOSBox-X](#dosbox-x)<br>**经典主机：** [RetroArch](#retroarch)、[Dolphin](#dolphin)、[DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RPCS3](#rpcs3)、[shadPS4](#shadps4)、[mGBA](#mgba)、[melonDS](#melonds)、[Azahar](#azahar)、[PPSSPP](#ppsspp)、[Vita3K](#vita3k)、[Flycast](#flycast)、[Cemu](#cemu)<br>**Switch：** [Ryujinx](#ryujinx)、[Eden](#eden)、[nxnative](#nxnative)、[NX2Apple](#nx2apple)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**PS5：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)<br>**Xbox / 360：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly：** [Wasmtime](#wasmtime)<br>**Switch 2：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（时之笛）* |
 | iOS / iPadOS | **macOS：** *[Henge](#henge)（完整系统）*<br>**Linux：** [iSH](#ish)、[UTM](#utm)、[LinPad OS](#linpad-os)<br>**经典主机 / GBA / N64 / DS：** [RetroArch](#retroarch)、[Delta](#delta)<br>**Android 游戏：** [Husk](#husk)<br>**PS4（实验性）：** *[Husk](#husk)*<br>**Switch：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、[Touchable](#touchable)、[MacNativeGames](#macnativegames)、*[S2Arm](#s2arm)*<br>**Switch 2：** *[S2Arm](#s2arm)（时之笛，iPhone）*<br>**PS3（仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)* |
 | Android | **Windows：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)<br>**Linux：** [DroidDeck](#droiddeck)<br>**Android：** 原生<br>**经典主机：** [mGBA](#mgba)、[melonDS](#melonds)、[Dolphin](#dolphin)、[PPSSPP](#ppsspp)、[Azahar](#azahar)、[Vita3K](#vita3k)、[Flycast](#flycast)<br>**PS1 / PS2：** [RetroArch](#retroarch)、[NetherSX2-classic](#nethersx2-classic)<br>**Switch：** [Eden](#eden) |
 | OPPO Pad Mini (OPD2515) | **macOS 27.3：** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos)（裸机双启动）* |
@@ -824,27 +824,27 @@ ScummVM 重实现了数百款冒险游戏的引擎，包括 SCUMM、Sierra 及�
 
 #### nxnative
 
-**路线：** Nintendo Switch 1 游戏 → iPhone 与 iPad（原生执行，不是模拟） · **状态：** 活跃 · **类型：** 原生移植工具链
+**路线：** 已测 Nintendo Switch 1 游戏 → Apple 芯片 Mac、iPhone 和 iPad；已测 Switch 2 游戏 → Mac · **状态：** 活跃 · **类型：** 原生移植工具链
 
-nxnative 重写 Switch NSO 二进制、替代 Horizon OS，并将 NVN 图形翻译为 Metal，从 NSP 文件夹与 `prod.keys` 生成可侧载的 IPA。它需要 iOS/iPadOS 26 或更高，以及 A17 Pro 或 M1 及更新设备，因为游戏使用 BC 压缩纹理。仅支持少量作品，且不包含任何游戏数据。
+nxnative 可在 Apple 芯片设备上原生运行部分 Switch 游戏。上游分别记录 Switch 初代游戏及 Switch 2 的 Mac 实测，后者包括《咚奇刚 蕉力全开》。有些只测了开场，例如《最终幻想 VII 重生》测至第 0 区。iPhone 和 iPad 请按游戏及设备核对。
 
-[源码](https://github.com/seedds/nxnative)
+[源码](https://github.com/seedds/nxnative) · [实测游戏](https://github.com/seedds/nxnative#games)
 
 #### NX2Apple
 
-**路线：** Nintendo Switch 1 游戏 → 在 macOS 上构建的原生 iPhone/iPad 应用 · **状态：** 活跃 · **类型：** 原生移植构建器（nxnative 分支）
+**路线：** 已测 Nintendo Switch 1 与 Switch 2 游戏 → Apple 芯片 Mac 原生应用；部分作品 → iPhone/iPad · **状态：** 活跃 · **类型：** 原生移植构建器（nxnative 分支）
 
-NX2Apple 是 nxnative 的 macOS GUI 分支：解包游戏转储、为 Apple silicon 重写游戏代码、把 NVN 着色器翻译为 Metal，并打包成 iOS 可安装的精简 IPA 与分片 RomFS 归档。它附带 48 个游戏配置及各自所需的更新版本；其中 3 个已在此分支端到端验证，另有约 20 个在上游报告可在 iPhone 上运行。它需要 Apple silicon Mac、Xcode，以及你自己的游戏文件、密钥与固件。它不是模拟器。
+NX2Apple 为 nxnative 提供 Mac 图形构建器和启动器。兼容表记录了实际 Mac 游玩，包括 Switch 初代《黑帝斯 II》，以及 Switch 2 版《王国之泪》的开场与首次存档。有配置不等于实测可玩，手机和平板结果单独记录。
 
-[源码](https://github.com/LNPANDY/NX2Apple)
+[源码](https://github.com/LNPANDY/NX2Apple) · [游戏兼容表](https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md)
 
 #### MacNativeGames
 
-**路线：** The Legend of Zelda: Breath of the Wild、Tears of the Kingdom 与 Super Mario Odyssey（Switch）→ Apple silicon Mac 原生应用；Breath of the Wild 1.6 与 Tears of the Kingdom 还可 → iPhone/iPad · **状态：** 活跃 · **类型：** 原生移植构建器
+**路线：** 部分 Nintendo Switch 1 游戏与 Switch 2《时之笛》→ Apple 芯片 Mac；《旷野之息》1.6 和《王国之泪》→ iPhone/iPad · **状态：** 活跃 · **类型：** 原生移植构建器
 
-MacNativeGames 使用你自己的 Switch 游戏文件、密钥与固件构建原生应用。游戏的 ARM64 代码直接在 Apple silicon 上运行，Switch 系统服务由宿主响应，NVN 图形重建为 Metal。它支持 Breath of the Wild 1.6.0/1.9.0、Tears of the Kingdom 1.0.0/1.2.1/1.4.3，以及早期的 Super Mario Odyssey 移植。Mac 构建需要 macOS 26 或更高版本；Breath of the Wild 1.6 与 Tears of the Kingdom 的 iPhone/iPad 构建需要 iOS/iPadOS 26、iPhone 14 或更新设备，并生成未签名 IPA。它不是模拟器，也不包含游戏数据。
+MacNativeGames 支持在 Apple 芯片 Mac 上原生运行《旷野之息》1.6.0/1.9.0、《王国之泪》1.0.0/1.2.1/1.4.3，以及早期移植的《超级马力欧 奥德赛》。Switch 2《时之笛》在 M4 Mac 上测到科奇里森林和村庄并确认存档可读，尚未验证通关。Mac 构建面向 macOS 26 或更新版本。
 
-[源码](https://github.com/ly05010419/MacNativeGames)
+[源码](https://github.com/ly05010419/MacNativeGames) · [《时之笛》Mac 实测](https://github.com/ly05010419/MacNativeGames/blob/main/games/oot/README.md)
 
 #### SavageWindRecomp
 
