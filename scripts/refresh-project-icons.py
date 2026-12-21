@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Refresh locally served icons from the reviewed manifest (Python 3.9+; sips on macOS for resizing)."""
-import argparse, hashlib, json, pathlib, re, shutil, struct, subprocess, tempfile, urllib.request, zlib
-from urllib.parse import urlsplit
+import argparse, hashlib, ipaddress, json, socket, pathlib, re, shutil, struct, subprocess, tempfile, urllib.request, zlib
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TARGET = ROOT / "arcade" / "project-icons"
@@ -54,10 +55,67 @@ def resize(data,wanted):
         subprocess.run(["sips","-Z",str(wanted),str(source),"--out",str(out)],check=True,capture_output=True,timeout=15)
         return validate(out.read_bytes())[0]
 
+
+# Deliberately finite, publisher-owned pages. No guessed domains or provider
+# favicon APIs; candidates are displayed for review and do not write anything.
+HOMEPAGES={
+    "s2arm":"https://s2arm.com/",
+    "utm":"https://mac.getutm.app/",
+    "retroarch":"https://www.retroarch.com/",
+    "dolphin":"https://dolphin-emu.org/",
+    "ruffle":"https://ruffle.rs/",
+    "openmw":"https://openmw.org/",
+}
+
+class IconLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.icons=[]
+    def handle_starttag(self, tag, attrs):
+        if tag != "link": return
+        a=dict(attrs)
+        if set((a.get("rel") or "").lower().split()).intersection({"icon","apple-touch-icon","apple-touch-icon-precomposed"}) and a.get("href"):
+            self.icons.append(a["href"])
+
+def candidates(page, html):
+    p=IconLinks()
+    p.feed(html)
+    out=set()
+    for link in p.icons:
+        result=urlsplit(urljoin(page,link))
+        if (result.scheme,result.netloc)!=("https",urlsplit(page).netloc): continue
+        if not result.path.lower().endswith((".png",".ico",".webp",".svg")): continue
+        out.add(result._replace(fragment="").geturl())
+    return sorted(out)
+
+def discover():
+    opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
+    output={}
+    for key,page in HOMEPAGES.items():
+        try:
+            hostname=urlsplit(page).hostname
+            addresses=socket.getaddrinfo(hostname,443,type=socket.SOCK_STREAM)
+            if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
+                raise ValueError("publisher resolved to a non-public address")
+            req=urllib.request.Request(page,headers={"User-Agent":"RAA project icon candidate review"})
+            with opener.open(req,timeout=5) as response:
+                if response.headers.get_content_type()!="text/html": raise ValueError("expected HTML")
+                doc=response.read(450001)
+                if len(doc)>450000: raise ValueError("HTML exceeds bounded discovery size")
+                output[key]={"publisher":page,"candidates":candidates(page,doc.decode("utf-8","replace"))}
+        except (ValueError,OSError) as error:
+            output[key]={"publisher":page,"candidates":[],"error":str(error)}
+    print(json.dumps(output,indent=2))
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check",action="store_true",help="offline integrity and integrity-lock validation")
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument("--discover",action="store_true",help="print review-only same-site candidates")
+    group.add_argument("--check",action="store_true",help="offline integrity and integrity-lock validation")
     args=parser.parse_args()
+    if args.discover:
+        discover()
+        return
     sources=json.loads((TARGET/"sources.json").read_text())
     lock=TARGET/"checksums.json"
     results={}
