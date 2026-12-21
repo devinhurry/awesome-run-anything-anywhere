@@ -1,7 +1,9 @@
 import issueEvidence from './issue-evidence.mjs?v=3f878724';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
-const projects={nxnative:'nxnative',s2arm:'S2Arm',nx2apple:'NX2Apple',macnativegames:'MacNativeGames'};
+const snapshotProjects={"krun-gaming":"krun-gaming","nx2apple":"NX2Apple","nxnative":"nxnative","s2arm":"S2Arm"}; // generated compatibility registry
+const projects={...snapshotProjects,macnativegames:'MacNativeGames'};
+export const hasGameProject=id=>Object.hasOwn(projects,id);
 const snapshots=new Map(),activeViews=new WeakMap();
 let gameIcons;
 export function loadGameIcons(){
@@ -61,8 +63,9 @@ export function exactGameKey(row){
 }
 export function gameKey(row){return JSON.stringify([row.sourceId||row.source.url,row.edition,row.sourcePlatform])}
 export function matchGameRoute(row,src,dst){
- const expectedSource={"Switch 1":"Nintendo Switch","Switch 2":"Nintendo Switch 2"}[src];
+ const expectedSource={"Switch 1":"Nintendo Switch","Switch 2":"Nintendo Switch 2","Windows x86/x64":"Windows"}[src]||src;
  if(src&&row.sourcePlatform!==expectedSource)return false;
+ if(/^macOS \((?:Apple silicon|Apple 芯片)\)$/i.test(dst))return row.hostPlatform==='macOS'&&row.observations.some(o=>/\bM[1-9]\d*\b|Apple silicon/i.test(o.device||''));
  const acceptedHosts={macOS:['macOS'],iPhone:['iPhone'],'iPhone / iPad':['iPhone','iPad','iPadOS'],iPad:['iPad','iPadOS'],Android:['Android'],HarmonyOS:['HarmonyOS']}[dst];
  return !dst||Boolean(row.hostPlatform&&(acceptedHosts?.includes(row.hostPlatform)??row.hostPlatform===dst));
 }

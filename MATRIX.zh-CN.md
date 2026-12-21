@@ -15,6 +15,7 @@
 | Windows x86/x64 | SteamOS | [Proton](README.zh-CN.md#proton)、[Wine](README.zh-CN.md#wine) |
 | Windows x86/x64 | iPhone | [Madeira](README.zh-CN.md#madeira)、[iDeck](README.zh-CN.md#ideck)、[BCD Games](README.zh-CN.md#bcd-games)、[Playport](README.zh-CN.md#playport)、[Porthole](README.zh-CN.md#porthole) |
 | Windows x86/x64 | iPad | [Madeira](README.zh-CN.md#madeira)、[BCD Games](README.zh-CN.md#bcd-games)、[Porthole](README.zh-CN.md#porthole) |
+| Windows x86/x64 | macOS (Apple 芯片) | [Whisky](README.zh-CN.md#whisky)、[krun-gaming](README.zh-CN.md#krun-gaming) |
 | Linux x86/x64 | Windows | [WSL](README.zh-CN.md#wsl)、[VirtualBox](README.zh-CN.md#virtualbox) |
 | Linux x86/x64 | macOS | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)、[steamac](README.zh-CN.md#steamac)（游戏经 FEX） |
 | Linux x86/x64 | iOS | [iSH](README.zh-CN.md#ish)、[UTM](README.zh-CN.md#utm) |
@@ -23,6 +24,7 @@
 | Linux x86/x64 | Switch | [Lakka](README.zh-CN.md#lakka) |
 | Linux x86/x64 | PS5 | [ps5-linux](README.zh-CN.md#ps5-linux) |
 | Linux x86/x64 | SteamOS | 原生 |
+| Linux x86/x64 | macOS (Apple 芯片) | [Apple Virtualization (Linux)](README.zh-CN.md#apple-virtualization-linux)：Arm Linux 客机中的 x86-64 用户程序，未声明支持 32 位程序。 |
 | Linux arm64 | Windows | [WSL](README.zh-CN.md#wsl) |
 | Linux arm64 | macOS | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[steamac](README.zh-CN.md#steamac)（SteamOS） |
 | Linux arm64 | iOS | [UTM](README.zh-CN.md#utm) |
@@ -31,6 +33,7 @@
 | Linux arm64 | PS5 | [ps5-linux](README.zh-CN.md#ps5-linux) |
 | Linux arm64 | SteamOS | — |
 | Linux arm64 | iPad | *[LinPad OS](README.zh-CN.md#linpad-os)（仅 iPadOS，预发布）* |
+| Linux arm64 | macOS (Apple 芯片) | [Apple Virtualization (Linux)](README.zh-CN.md#apple-virtualization-linux) |
 | SteamOS | Windows | *[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)* |
 | SteamOS | Linux | *[QEMU](README.zh-CN.md#qemu)* |
 | SteamOS | SteamOS | 原生 |
@@ -132,29 +135,45 @@
 | WebAssembly | 浏览器 | 原生 |
 | WebAssembly | SteamOS | [Wasmtime](README.zh-CN.md#wasmtime) |
 | NES / 红白机 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| NES / 红白机 | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | SNES / 超级任天堂 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| SNES / 超级任天堂 | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | Virtual Boy | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Virtual Boy | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | Pokémon mini | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
 | 世嘉 Master System / Game Gear | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| 世嘉 Master System / Game Gear | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | 世嘉 Genesis / Mega Drive | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Delta](README.zh-CN.md#delta)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| 世嘉 Genesis / Mega Drive | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | 世嘉 CD / 32X | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| 世嘉 CD / 32X | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | 世嘉土星 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| 世嘉土星 | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | 世嘉 SG-1000 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
 | PSP | iOS / iPadOS | [PPSSPP](README.zh-CN.md#ppsspp)、[RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| PSP | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | 街机 | iOS / iPadOS | [MAME4iOS](README.zh-CN.md#mame4ios)（MAME）；[RetroArch](README.zh-CN.md#retroarch)（已收录的街机核心） |
 | 世嘉 NAOMI / Atomiswave | iOS / iPadOS | *[iFly](README.zh-CN.md#ifly)（测试版）* |
 | Atari 2600 / 5200 / 7800 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Atari 2600 / 5200 / 7800 | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | Atari Jaguar | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
 | Atari Lynx | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Atari Lynx | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | Atari 8 位电脑 | iOS / iPadOS | [Provenance](README.zh-CN.md#provenance) |
 | Neo Geo / Neo Geo CD | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)；[Provenance](README.zh-CN.md#provenance)（Neo Geo，不含 CD） |
 | Neo Geo Pocket / Color | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Neo Geo Pocket / Color | macOS | [OpenEmu](README.zh-CN.md#openemu)：上游明确列出 Neo Geo Pocket。 |
 | WonderSwan / Color | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| WonderSwan / Color | macOS | [OpenEmu](README.zh-CN.md#openemu)：上游明确列出 WonderSwan。 |
 | ColecoVision | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)、[Folium](README.zh-CN.md#folium) |
+| ColecoVision | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | Intellivision | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Intellivision | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | Vectrex | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| Vectrex | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | PC Engine / TurboGrafx | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance)（含所列 CD / SuperGrafx 核心） |
 | PC-FX | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
+| PC-FX | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | NEC PC-98 | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch)、[Provenance](README.zh-CN.md#provenance) |
 | MSX | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
 | Amiga | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
@@ -171,6 +190,9 @@
 | Fairchild Channel F | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
 | Palm OS | iOS / iPadOS | [RetroArch](README.zh-CN.md#retroarch) |
 | 经典冒险游戏引擎 | iOS / iPadOS | [ScummVM](README.zh-CN.md#scummvm)；[RetroArch](README.zh-CN.md#retroarch)（ScummVM 核心；仅支持列表中的游戏） |
+| Famicom Disk System | macOS | [OpenEmu](README.zh-CN.md#openemu) |
+| SG-1000 | macOS | [OpenEmu](README.zh-CN.md#openemu) |
+| Odyssey² / Videopac+ | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 
 ## 按目标平台
 
@@ -200,6 +222,25 @@
 | macOS | Switch 1 | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)*、[Super Odyssey PC Recomp](README.zh-CN.md#super-odyssey-pc-recomp) |
 | macOS | Switch 2 | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、*[MacNativeGames](README.zh-CN.md#macnativegames)（部分作品，实验性）* |
 | macOS | PS4 | [Bloodborne Native for Mac](README.zh-CN.md#bloodborne-native-for-mac)、[PS4Recomp](README.zh-CN.md#ps4recomp)、[Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port)、[DriveClub Native Port](README.zh-CN.md#driveclub-native-port) |
+| macOS | NES / 红白机 | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | SNES / 超级任天堂 | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | Virtual Boy | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | 世嘉 Master System / Game Gear | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | 世嘉 Genesis / Mega Drive | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | 世嘉 CD / 32X | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | 世嘉土星 | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | PSP | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | Atari 2600 / 5200 / 7800 | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | Atari Lynx | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | Neo Geo Pocket / Color | [OpenEmu](README.zh-CN.md#openemu)：上游明确列出 Neo Geo Pocket。 |
+| macOS | WonderSwan / Color | [OpenEmu](README.zh-CN.md#openemu)：上游明确列出 WonderSwan。 |
+| macOS | ColecoVision | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | Intellivision | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | Vectrex | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | PC-FX | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | Famicom Disk System | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | SG-1000 | [OpenEmu](README.zh-CN.md#openemu) |
+| macOS | Odyssey² / Videopac+ | [OpenEmu](README.zh-CN.md#openemu) |
 | Android | Windows x86/x64 | [Winlator](README.zh-CN.md#winlator)、[Boxedwine](README.zh-CN.md#boxedwine)、[DroidDeck](README.zh-CN.md#droiddeck)、[Need for Speed Underground 2 Recompiled](README.zh-CN.md#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](README.zh-CN.md#batman-arkham-city-recomp) |
 | Android | Linux x86/x64 | [DroidDeck](README.zh-CN.md#droiddeck) |
 | Android | Linux arm64 | [DroidDeck](README.zh-CN.md#droiddeck) |
@@ -244,6 +285,9 @@
 | iPad | Windows x86/x64 | [Madeira](README.zh-CN.md#madeira)、[BCD Games](README.zh-CN.md#bcd-games)、[Porthole](README.zh-CN.md#porthole) |
 | iPad | Linux arm64 | *[LinPad OS](README.zh-CN.md#linpad-os)（仅 iPadOS，预发布）* |
 | iPad | Switch 2 | *[NX2Apple](README.zh-CN.md#nx2apple)（咚奇刚 蕉力全开）* |
+| macOS (Apple 芯片) | Windows x86/x64 | [Whisky](README.zh-CN.md#whisky)、[krun-gaming](README.zh-CN.md#krun-gaming) |
+| macOS (Apple 芯片) | Linux x86/x64 | [Apple Virtualization (Linux)](README.zh-CN.md#apple-virtualization-linux)：Arm Linux 客机中的 x86-64 用户程序，未声明支持 32 位程序。 |
+| macOS (Apple 芯片) | Linux arm64 | [Apple Virtualization (Linux)](README.zh-CN.md#apple-virtualization-linux) |
 | iOS | Linux x86/x64 | [iSH](README.zh-CN.md#ish)、[UTM](README.zh-CN.md#utm) |
 | iOS | Linux arm64 | [UTM](README.zh-CN.md#utm) |
 | iOS | iOS 应用（早期） | 原生（仅旧应用） |

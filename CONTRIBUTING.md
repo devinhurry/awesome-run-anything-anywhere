@@ -87,3 +87,7 @@ The directory ranks snapshots, never live browser requests. The score is 65 × l
 Run `sh scripts/browser-smoke.sh` to test the static site with Chromium at
 1440 and 390 CSS pixels. It uses the committed snapshots, serves the real site from
 loopback, blocks external requests, and leaves no screenshots or test fixtures.
+
+### Apple route audit
+
+Run `node scripts/apple-coverage.mjs` or `--json` to see which catalogued origins have a Mac, iPhone, or iPad route and which have device observations. Absence means no such entry in this catalog; it is not a compatibility verdict. `--check` validates explicit source links, unique repository declarations, and mapped project IDs offline. Execution mode is a cited project attribute, never inferred from a category. Remote-only projects are not added to local routes.
