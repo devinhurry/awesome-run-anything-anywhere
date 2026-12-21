@@ -17,7 +17,7 @@ test('all project title controls open in-page detail, with compatibility include
      primary.onclick(); assert.equal($('project-dialog').open,true);
      assert.equal($('project-title').textContent,id);
     assert.deepEqual($('project-content').children[0].children[0].children.map(n=>n.textContent),['Active','Tools']);
-     assert($('project-content').children.some(x=>x.children.some(y=>y.tag==='p'&&y.textContent&&y.textContent!=='Description')));
+     assert($('project-content').children.some(x=>x.cls.includes('project-about')&&x.children.some(y=>y.tag==='p'&&y.textContent)));
      assert($('project-content').children.some(x=>x.children.some(y=>y.cls==='project-sources'&&y.children[0].href==='https://example.org')));
      if(id==='savagewindrecomp'){
       const [badges,route,scope]=$('project-content').children[0].children;
