@@ -1,4 +1,4 @@
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,loadGameIcons,withGameIcon} from './games.mjs?v=fb0df6a4';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,loadGameIcons,withGameIcon} from './games.mjs?v=420da03b';
 import {projectMark} from './project-mark.mjs?v=794c3e2a';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=88520cc1';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -119,19 +119,23 @@ async function drawGameShelf(){
    }
  }
  const matches=[...groups.values()].map(entries=>({...entries[0],entries}));
- matches.sort((a,b)=>((zh&&a.row.titleZh)||a.row.title).localeCompare((zh&&b.row.titleZh)||b.row.title,lang));
+ const unnamed=row=>!!row.titleId&&row.title===row.titleId;
+ matches.sort((a,b)=>Number(unnamed(a.row))-Number(unnamed(b.row))||((zh&&a.row.titleZh)||a.row.title).localeCompare((zh&&b.row.titleZh)||b.row.title,lang));
  $('count').textContent=matches.length+t(' games / editions',' 个游戏／版本');
  const failed=loaded.some(x=>x.status==='rejected');
  $('notice').textContent=failed?t('Some compatibility sources did not load.','部分兼容资料加载失败。'):matches.length?'':t('No nxnative or S2Arm game records for this filter.','当前筛选下没有 nxnative 或 S2Arm 游戏记录。');
  const cards=matches.slice(0,gameLimit).map(({row,entries})=>{
-    const title=(zh&&row.titleZh)||row.title;
+    const title=unnamed(row)?t('Unidentified game','未识别的游戏'):((zh&&row.titleZh)||row.title);
     const tile=el('article','game-shelf-card'),b=el('button','compat-game game-store-row');
     const art=el('span','game-store-art'),iconLabel=el('span','game-store-letters',title.trim().split(/\s+/).slice(0,2).map(word=>[...word][0]).join('').toUpperCase());
     art.setAttribute('aria-hidden','true');art.append(iconLabel);withGameIcon(art,row,marks);
+    const image=art.firstElementChild;if(image?.tagName==='IMG'){
+      const reveal=()=>image.classList.add('game-store-cover-ready');
+      if(image.complete&&image.naturalWidth)reveal();else image.addEventListener('load',reveal,{once:true});
+    }
     const label=el('span','game-store-label'),meta=el('span','game-store-meta'),projects=el('span','game-store-support');
     label.append(el('strong','game-store-title',title));
-    if(row.sourcePlatform)meta.append(el('span','game-store-platform',row.sourcePlatform));
-    if(row.edition&&row.edition!=='Switch'&&row.edition!=='Switch 2')meta.append(el('span','game-store-edition',row.edition));
+    gameLabels(row).forEach((value,i)=>meta.append(el('span',i?'game-store-edition':'game-store-platform',value)));
     if(row.titleIds.length)meta.append(el('span','game-store-id',row.titleIds.join(', ')));
     label.append(meta);
     for(const {project} of entries)projects.append(el('span','game-store-chip',project.name));
@@ -163,7 +167,7 @@ function openGameGroup(entries,goBack){
  $('project-close').textContent=t('Close','关闭');
  const meta=el('div','project-overview game-screen-meta');
  if(goBack){const back=el('button','compat-back',t('← Project overview','← 返回项目'));back.type='button';back.onclick=goBack;meta.append(back)}
- meta.append(el('p','',[row.sourcePlatform,row.edition,row.titleIds.join(', ')].filter(Boolean).join(' · ')));
+ meta.append(el('p','',[...gameLabels(row),row.titleIds.join(', ')].filter(Boolean).join(' · ')));
  content.replaceChildren(meta);
  const chooser=el('div','shelf-tabs game-project-tabs');chooser.setAttribute('role','group');chooser.setAttribute('aria-label',t('Projects with records','支持项目'));
  function select(entry,button){

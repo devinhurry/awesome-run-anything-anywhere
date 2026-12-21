@@ -15,6 +15,14 @@ export function withGameIcon(element,row,icons){
  img.addEventListener('error',()=>img.remove(),{once:true});img.src=icon.url;element.prepend(img);return element
 }
 
+export function gameLabels(row){
+ const platform=row.sourcePlatform?.trim(),edition=row.edition?.trim();
+ const normalize=s=>s?.toLowerCase().replace(/^nintendo\s+/,'').replace(/\s+/g,' ');
+ const host=normalize(platform),release=normalize(edition);
+ if(host&&release===host)return [platform];
+ if(host==='switch 2'&&release==='switch 2 edition')return ['Nintendo Switch 2 Edition'];
+ return [platform,edition].filter(Boolean);
+}
 export function gameIdentity(row){
  const candidates=Array.isArray(row.titleIds)?row.titleIds:String(row.sourceId||'').split(',');
  const titleIds=[...new Set(candidates.map(x=>String(x).trim().toUpperCase()).filter(x=>/^[0-9A-F]{16}$/.test(x)))];
@@ -63,11 +71,11 @@ export async function mountGames(root,project,zh,selected='',options={}){
    const list=node('div'), count=node('p');list.className='compat-game-list';count.className='compat-count';count.setAttribute('role','status');
    let limit=20;
    const name=g=>(zh&&g.titleZh)||g.title;
-   const overview=g=>[name(g),g.edition,g.sourcePlatform].filter(Boolean).join(' · ');
+   const overview=g=>[name(g),...gameLabels(g)].join(' · ');
    function reports(games,backButton){
      const g=games[0], hero=node('div'), heading=node('h3',name(g)), back=node('button',t('← All games','← 返回游戏列表'));
      back.type='button';back.onclick=()=>{if(backButton){root.replaceChildren(find,count,list);backButton.focus()}else{showList();find.focus()}};
-     hero.className='compat-game-hero';hero.append(heading,node('p',[g.sourcePlatform,g.edition,g.titleIds.join(', ')].filter(Boolean).join(' · ')));
+     hero.className='compat-game-hero';hero.append(heading,node('p',[...gameLabels(g),g.titleIds.join(', ')].filter(Boolean).join(' · ')));
      withGameIcon(hero,g,icons);
      const compat=node('section');compat.className='compat-reports';compat.append(node('h4',t('Compatibility and builds','各平台兼容状态')));
      for(const item of games){
@@ -99,7 +107,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
      list.replaceChildren(...matches.slice(0,limit).map(rows=>{
        const row=rows[0],b=node('button'),labels=node('span'),mark=node('span'),go=node('span','›');
        labels.className='game-row-label';mark.className='game-row-mark';mark.setAttribute('aria-hidden','true');go.className='game-row-chevron';go.setAttribute('aria-hidden','true');
-       labels.append(node('strong',name(row)),node('small',[row.sourcePlatform,row.edition,t(rows.length+' platform entries',rows.length+' 条平台记录')].filter(Boolean).join(' · ')));
+       labels.append(node('strong',name(row)),node('small',[...gameLabels(row),t(rows.length+' platform entries',rows.length+' 条平台记录')].filter(Boolean).join(' · ')));
        b.append(mark,labels,go);b.className='compat-game';b.type='button';b.onclick=()=>options.onGame?options.onGame(rows[0]):reports(rows,b);return withGameIcon(b,row,icons)
      }));
      if(matches.length>limit){const b=node('button',t('Show 20 more','再显示 20 个'));b.type='button';b.onclick=()=>{limit+=20;draw()};list.append(b)}

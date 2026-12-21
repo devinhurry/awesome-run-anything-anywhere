@@ -121,3 +121,6 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
  .game-store-support{grid-area:support;justify-content:flex-start}
  .game-store-chevron{grid-area:arrow}.game-store-chip{padding:2px 5px}
 }
+
+.game-store-art .compat-game-icon{opacity:0}
+.game-store-art .compat-game-icon.game-store-cover-ready{opacity:1}
