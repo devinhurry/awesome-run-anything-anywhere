@@ -35,6 +35,7 @@ window.addEventListener('popstate',()=>{loc.href=location.href;src=loc.searchPar
 
 function platformMark(s){
  const marks = [
+ [/Switch(?!\s*2)/i,['nintendoswitch']], [/Xbox/i,['xbox']], [/Windows/i,['windows']], [/GameCube/i,['nintendogamecube','wii']], [/Wii U/i,['wiiu']], [/Nintendo 3DS/i,['nintendo3ds']],
  [/PS3.*PS4/i,['playstation3','playstation4']], [/PS1.*PS2/i,['playstation','playstation2']], [/PS5/i,['playstation5']], [/Vita/i,['playstationvita']], [/Dreamcast/i,['sega']], [/SteamOS/i,['steamdeck']], [/Linux/i,['linux']], [/Android/i,['android']], [/macOS|iOS/i,['apple']], [/Browser|浏览器|WebAssembly/i,['html5']]];
  const found=marks.find(([re])=>re.test(s));
  const span=el('span','logoUnit');
