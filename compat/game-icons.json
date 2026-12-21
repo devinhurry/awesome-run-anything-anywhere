@@ -1,0 +1,2583 @@
+{
+  "version": 1,
+  "region": "US",
+  "metadata": "https://github.com/Marxally/switchicons/blob/cfe3d78e5b61e4a260ff808fcffa8c0838126b3d/data.json",
+  "icons": {
+    "0100000000010000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ad4d31f664a1ce704f0219da2805f8459595bc3c01c3f04df2e32ba34a05b8c6.jpg"
+    },
+    "0100000011D90000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e4d86911bdcfa69882f399c7c4e2fb590e3c3629882f01d85af3241207623696.jpg"
+    },
+    "0100001019F6E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/72de157a8c2fc712d00ce86ad20a32f4a8eae1f21dc8c330ea70e566b64a2867.jpg"
+    },
+    "0100005027A18000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a64d2e4a7a011c84b8958ed5b931bcc65431864889182e5a070f44dcee06b26d.jpg"
+    },
+    "010000C013C42000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/13e3c58a2ed2b2511d6e0d1199faa5ec98fd8a55f0471181eb49fd246df12c87.jpg"
+    },
+    "0100011005D92000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d01a4634b9ec2a438692d03329a8529be2e5fd003073452afa2ccdfc89bac4c7.jpg"
+    },
+    "0100016028148000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5874ca549dce39c50521ec86d915b5004f1d7f00fae5ed5e8d416f5d5d6e3107.jpg"
+    },
+    "010001701248C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d77cf8370a37fc183d5b84679a3a6bbff3f52aa8cab2ecdef7de34ed04d23787.jpg"
+    },
+    "010001B005E5C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ac6ae826272eed7f7ccb279614bc5284ad03fe1b03a5ccd2e08d4fc4e2801d47.jpg"
+    },
+    "0100024008310000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/26d8cffc766c881960d471aa552dc86ded785bc4635419a2a383c33d8540b2d8.jpg"
+    },
+    "0100026016320000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/14ef6f1c890837254d84060e288b51a7f5c0908206ecfeca933270f8e4272765.jpg"
+    },
+    "010002D00632E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d2b95883c4bf5ec3b825230287a23d9dc33c3eb37d7e9b1dc79914b642d0d780.jpg"
+    },
+    "010002D00EDD0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/050e9f63c9d72dbc04c2366df59c813e6ecf73ac31bc74a154d54831abd314b7.jpg"
+    },
+    "01000320000CC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/309dd91466467f356370fb24f858bc15886af38cb344c2beffc928d5ddbd3b8a.jpg"
+    },
+    "010003F003A34000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/68319146899bcac903887a25ff13c361b86c2980f5fb3231cc7863188ffce251.jpg"
+    },
+    "0100041018810000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/470f6ebc19022a5502a716abb3e042ff0f0f5933381a556bc56c38686ff7c86c.jpg"
+    },
+    "0100052004384000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/415ca6adc7ac62187c0e897c27630ff698c4e3075a22b64c17c597a24f2a199f.jpg"
+    },
+    "010005501E68C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8858bf7e206f4751769eb8ddb4fccb6bf091c889fe79731fc5418501287c9da3.jpg"
+    },
+    "010006E0230AC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b8ca9eae7e28678332b4b27e2781ce2517c97087e802518618c428e3c170be1e.jpg"
+    },
+    "0100073011382000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/12ed2f8f08584ef9cd999490ef60e42137931848bf996de1a83005473e530af1.jpg"
+    },
+    "010007B010FCC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/cab853febf05d6b7989cfb6e4722757ca024f86b69cc7b63a80f03a2280a37f0.jpg"
+    },
+    "0100082015108000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e03f892c116977f1ac52f9116e11732b0a59fb6e1d4861d9b757084c65f4761a.jpg"
+    },
+    "010008501186E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7c7834a013ce3e25967cd7c8325af786943bd7ddca4e7996f2afdbec1662dad5.jpg"
+    },
+    "010008C01E742000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4f60940a785e1efdde2e190456f033621408f1a6e5b5bcb01474ace5471c5a40.jpg"
+    },
+    "0100092021C80000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/96e4d0c1b7966cbfefd460c7137729266eee1363c63402a9152dce1058e42283.jpg"
+    },
+    "010009601968E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d6b261c340149075588120f9c6dcd159fb82703f8e997519fec08aec5b007954.jpg"
+    },
+    "01000A001E978000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fa70d44e87c3d9e6d11f5f8970196830f4529fbeac4bebc32675fea95c67334b.jpg"
+    },
+    "01000A10041EA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e9b1545083c46c612295a6f76ac609c355f04aefa90db09cf94ceeca682460be.jpg"
+    },
+    "01000AA018F24000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fcc97df2f4ee2245a4cb4db0d3210ebbbbd7e14c0af4d325fa34a8bba81f27a9.jpg"
+    },
+    "01000AD01F94A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d446866f4c2e5e1ebbb9bc2fb4151a29d0b864156093ea7fc8c5e04685ebd90a.jpg"
+    },
+    "01000B20117B8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e350494d18634518a76f776a193d9fcc9697054b6d2d60443544d35d73cde789.jpg"
+    },
+    "01000B900D8B0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1972ebb4a507e7d83c7d4592ae4702ebdc5bf3738659644bc29c243b144782ee.jpg"
+    },
+    "01000BA01D500000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ecf1ba8dfa018b02d8b87926e88daa7ef2850d261da469e74719d96c34335038.jpg"
+    },
+    "01000CA004DCA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/61c1a1cd12c2b6b7fa0bfab9ea3552aa403eaa2c6d50d89a8e29b482b96313d3.jpg"
+    },
+    "01000D3015088000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c05334d7ef8bea2a6a1a22b2e9c6467abaec6ca490d5bad0c639b8d5e91ff583.jpg"
+    },
+    "01000F0002BB6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0b4f49bc374dc9d8beeb030e5547d5ed9ff4918dd3097f66271059d5056ba745.jpg"
+    },
+    "01000F1021FB0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1fd285c83681996b9145652094e8d7a073021b0c610e3c802936cdceff69a752.jpg"
+    },
+    "010010900F7B4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2314eb01c0580249ff20cb0dde910d302370ef9616156dd415dc26ce4b5fa33a.jpg"
+    },
+    "010010A00A95E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9b3dd852d3d723f4a8271b26e238884c0ad7274e7b08375e38414650ec0093f4.jpg"
+    },
+    "010011600C946000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/de0ae0748c28de16144def47c19b30f0f43b6d40d480ed6d7e34de0f375a990a.jpg"
+    },
+    "010012101468C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/25259ab4d90f092e66e9509f01f4f9fadf7e648bcd7c901a2b229033abbaeacc.jpg"
+    },
+    "0100122023706000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f6cc1da65d614cd8210e460e20d1d3824a80229de3e4a6a1e1fef9e63730d653.jpg"
+    },
+    "01001270012B6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9523e3ffc6de09654c132877d571269f6e09645980a077ccde7e62bb508ae5ca.jpg"
+    },
+    "010012F017576000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/dd3051cc3c7db90eaf6e4f35982fd3aec9d34d66546f251ad387adc247e486e2.jpg"
+    },
+    "010013C00E930000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c4b30420e548de5143759a7eb2c8a272304cdd72020b3d07667e6f7d2069a854.jpg"
+    },
+    "010014C011146000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/02e946a16a89406e8d8b2ee9b01e0649f16791036491c35549e6dab08a8fc509.jpg"
+    },
+    "010014E00DB56000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a85a5fc6d7634a34eeac0ca89c022a8bc8c35f5273273ce6b7db88621283773a.jpg"
+    },
+    "010015100B514000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bf2fca7eed5ad7ec96d03025907ea52c3efe168e02c8be96e868d8430a247a57.jpg"
+    },
+    "0100152000022000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/55e0720b1a064e28b5df173d30b343ecd91287dc86942f833ffbf979a7a66ec9.jpg"
+    },
+    "010016101100A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/03afcb1b07f4a94b487ff95f9429dce30a9dc18623f60fcec5b4214848d39584.jpg"
+    },
+    "010016E004796000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7d80694bd7ce8d92349a394f9fadf0873396de4addd188c17a22e6ac07897f5c.jpg"
+    },
+    "0100170008728000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5d22390d3ce2f355452c66f05ba4cf745dbe08d231e81fcf9802dba918aee42b.jpg"
+    },
+    "010017A0128C4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/466bec112ec8ae20be3bd995d8521bd4028fdea1029b45757b04aa32b69a1668.jpg"
+    },
+    "0100182014022000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3c3011e367e82258bbd36283bfe89d7292e6f44792bda005da3b964cd6388013.jpg"
+    },
+    "0100183010F12000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e5e97808dd539bf7a15f5eddefa56c8476864ebc13a17a301bf3bb7781df9ac9.jpg"
+    },
+    "0100187003A36000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/cf0dbdcad11b124c3a3090f7cf331fd484e1260efd91cf7208edfc9b621b3bdf.jpg"
+    },
+    "010018E011D92000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/52c7985db58362c21b825030d3cf35271013269f3538586db595c25a40b8f925.jpg"
+    },
+    "01001920156C2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/dfb72e9ab4f5d4284378b9afaf43c5a458bb00b62e328c893f7b82dcc2184dd7.jpg"
+    },
+    "010019401051C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a1256a05328ff5388f1b4fbe758496ea702ef89f891e4b2cbfa40897f7e566cf.jpg"
+    },
+    "0100199023B2E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/dfb3a248d92dd2997b69a216d676f4d95b9ff51184db74f983d54745d937648a.jpg"
+    },
+    "010019A01E2F2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/63656e54b4c7a1a5147755c25368071e45b8ea11410cfc4d323ad73f3b666676.jpg"
+    },
+    "01001A5014220000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1b0554ef0a05a1d54478f2e235b2f5fdcc578852b70c509787dfa92608e2bd04.jpg"
+    },
+    "01001B300B9BE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bf924a38ce1da69413bdba496afad2ef562f73ea5273621c09cac878ab7ad0b5.jpg"
+    },
+    "01001C700873E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5d9062c00757fef0ebaad2174d46369bc376ab2d66ad320a94a2f2f80d470d62.jpg"
+    },
+    "01001C8016B4E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7d046acb50d7e31897dbffc32618e9b0b56f232c71bf84799c9826f871d8242b.jpg"
+    },
+    "01001CC01B2D4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/301b80aaaaeb021141429303357de630ad7de839016cf23adea118eada3247cb.jpg"
+    },
+    "01001D301B83A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4fff13ba8400efa2ee4cb8b5677ccb9d16e4f76895e5de11c82d8692727848fd.jpg"
+    },
+    "01001DD020796000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/acc7db4175fc5564360d7e7fea5f0467d2136d77caf2c8fadef87cd1e5cf2037.jpg"
+    },
+    "01001E0013208000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9780ee6600a6aeb999232d91294dd9b7837e831862c8a6290936d69a1c45a845.jpg"
+    },
+    "01001F5010DFA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/96acc14bf510d575c210eae08b6372fd5a536dea802da5c0331b39c4c358fe7c.jpg"
+    },
+    "010020400E1C2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/90d4b3d63e0b002c97ea6373474318f859f514a85dd42351452e2b9564334ce8.jpg"
+    },
+    "0100204021538000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f308db45d8a7d0af086e2f3d9e9f06d1e5ea5d07ee353debf801f416af576529.jpg"
+    },
+    "010020D01AD24000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4519ab30d1b40a67a3ea3caa03cf792575954a15ecb1639f0e6b9eb9df169f37.jpg"
+    },
+    "010020D01B890000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b307cecb1b8ac4e5b40cbe3719022d72de743199f938a897b8ce1244a6232a7a.jpg"
+    },
+    "0100210019428000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6a26d56f4ac1c39b57f6648da5a857ef8358f01cee4e62f986d407fbccad14d4.jpg"
+    },
+    "010021101831E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a34bd16d6503ec24bb201e6a52041f7a3441d12a8dfb2bfdef6efe4858eddc18.jpg"
+    },
+    "0100217023F6C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8ec1eb5eb2ce9ca728290d5a5bc775a83f1e11f25218c2426307b44285a9f316.jpg"
+    },
+    "010021A0197BA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ccc924e64af7f0f3673aa8cd108cda704c6fc1c34cd68b28219018e7f767cc4e.jpg"
+    },
+    "010021C000B6A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3c1a8f954b40e3247eddcfc0491a7aed3d84cb3d8320eef4a17d2ba03147d155.jpg"
+    },
+    "010022D016030000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/426e1a68c9c0644850b9e06611a4c2965fa14c38964982560f59c0bda3b553c8.jpg"
+    },
+    "010023201421E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3d39545699ed3d9c01ab9dbe5aba768c473419cad893a1c0e423d3628617e637.jpg"
+    },
+    "010023301E41C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b21a456e68614dcdac2eadb14636089f29d0b49a33093c650c6193ff3a54194f.jpg"
+    },
+    "010024601BB16000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/21141a4a888b2fae9442c2029c99cf484125417c97fec3eb0f9830df136f6c64.jpg"
+    },
+    "010025801CEA8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c96a4173a8dddfe388f08024713e9fda372b0465f84e18633c40247ae2ceddec.jpg"
+    },
+    "010025901432A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a39b7e5db28adc3d8bf3fd8d221ccbf4f42fa39134c5ec0325d6001cc67ab0ab.jpg"
+    },
+    "01002620102C6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a3dbbff7fe455a48f0d3ff71e926bb958629571269458026aa2d00932bc1d7be.jpg"
+    },
+    "010026300BA4A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1a85dceca45405dc2797da0dd2a58b9098abee1439f8063de1bc5f29636522f9.jpg"
+    },
+    "010026501B4C6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/191902d0a6c0466807404edc1c6a8086b008dae7347be8259db1e4ae1fef8b1a.jpg"
+    },
+    "0100274004052000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/feb8af8585a2838c962903788f865e366d8db077f55176a80bd4eaa83641d197.jpg"
+    },
+    "010027400CDC6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/73808adc03351d838510f85dad07638813ab1db487c952ff21010294a7e5a72d.jpg"
+    },
+    "0100276009872000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e41590ee10372b8887a187286311294e5e57de8f9fd5392cfe9c835f7040b8fb.jpg"
+    },
+    "0100277011F1A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1508b077a5e1a81ac589453b9e559feea34c5e2e9c1ec048ff9a5ae686af14ad.jpg"
+    },
+    "010028600EBDA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4b24fd7398f9b569642ed7846edf633456dfbf5f85ae98479eaf5c49a797c4d0.jpg"
+    },
+    "010029300E5C4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c7ef450d370134cbd839494d161f2ee0c8ff875ae7b5a2e54c1cc10b2322fb0f.jpg"
+    },
+    "010029600D56A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/28d92cd1797707666ad227ced006001ff9bfa906d2656c54a2da39c96130f93a.jpg"
+    },
+    "010029B0118E8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2f61327bd19cff4806fb996060160c41cc628a39656546d9cc09c591ef37794c.jpg"
+    },
+    "010029B018432000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9f807b6dc6679daf0a9deb14c23b74bddc097db601e5419eb642d11888462403.jpg"
+    },
+    "010029D00E740000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fb2947fb7e2b19b6419627807327b6ba120971291728442b442107664b0c9620.jpg"
+    },
+    "010029F01BA3E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/63e3a9734e5e945c72ed1c1df2fb652b2c890b08ad2b63a6a589f7a8560e840a.jpg"
+    },
+    "01002AA026586000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1ed4fc7fbb6fc924dc609bdf3ed45a29161ec1ec35097c67d4a3c6fd336bab5c.jpg"
+    },
+    "01002AF014F4C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1654929d853431bac981929c818641a9d7a23d5bf694ee89de0404faab542a7c.jpg"
+    },
+    "01002B00111A2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9eb5a62527c0783cf7cf72b7144f6abe53c2c25264a5a62258e21650830d8b40.jpg"
+    },
+    "01002B30028F6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/64a18f84f1ff5bdcf5ccfe4c89a8b1fc4642d8afc281001cc62b36f0396aef4b.jpg"
+    },
+    "01002C9022770000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d7454986ccc1638e98961a4593bf8fcd641ebfbdb343c73e0d57a7824d8633a9.jpg"
+    },
+    "01002CC003FE6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fa39e175cae3fe974d58cdcb2adc05cb1240fa1f20efb069e9e3a0cb57f89088.jpg"
+    },
+    "01002CD00A51C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e34c65e833d45a749850de8927f92bd701ab4e8c4262590cc1dfdb345aa59c2a.jpg"
+    },
+    "01002CE017D26000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e5cf1528700b3e8bb0bbad068cd4a5196cc7ed88110383088a4db4513c299d3a.jpg"
+    },
+    "01002D4007AE0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/03c5aa7785bc5c7474c9316b8427fa55e8532e2ea2fabaea9a49ee3a96b20c12.jpg"
+    },
+    "01002DA013484000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7e575dbcd62ff138066bd6276afda8770f8c91c80ea99d13ab7480aed91b1ae1.jpg"
+    },
+    "01002DD016E50000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/59ae16a8df77cd5189927ed12dd0e99d835f8bff78ff53fbc65313d48cc9d217.jpg"
+    },
+    "01002E7016C46000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/88df7f43cd29f836da726b4a64c84fed52538b048fe93726c19b4cbb5af59578.jpg"
+    },
+    "01002EF01A316000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a00f56c54d8caf6c59f544d699b4ef42ae59e8960da3d1c2df49e3286a68e71c.jpg"
+    },
+    "01002FC00412C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/765c5c93eaa0adc70d13b5ff3af3ed3a940cbf537a8de576e67d2c8622b19040.jpg"
+    },
+    "01002FF008C24000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/639545a6797c147492117c59af403e712102781599a1561942b9db739dbcf3d9.jpg"
+    },
+    "0100300012F2A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5a9d72bc1a6f75d6be7d28d2821eb0096a88e67aa89732002c4a093b4948e0fa.jpg"
+    },
+    "0100309016E7A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4ead941b54a7c4bb7bb612d7329c23a3da8b6eb9133ba4d944207dddac43817c.jpg"
+    },
+    "010031101D400000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0529b303290c2aba7121d3b68031c06f73a9335df3f98d37cb5bdaf8460364cf.jpg"
+    },
+    "010031200E044000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3032d18026629ab5f727294ed9ea0dc698a16191653ce55ebaab916882541b3a.jpg"
+    },
+    "0100317013770000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e50b3eddb70294633d6a0e632ef82c2ae63dccb7d1611bf6ac9818c923bfa862.jpg"
+    },
+    "010031F019294000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b9c7e0dc30094622881edef17f3fd5d3c904eb0bf6fc4081b0e875aebf38d1ac.jpg"
+    },
+    "010032E00E6E2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/595d15d60bee9cf29d8657de9d60753247548208d74f945ec96ce13012bb107c.jpg"
+    },
+    "010033500E0DC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7b7919458830f75a82f6bd167ee1ee252f2270665235b40585224db56109bf92.jpg"
+    },
+    "010034D02340E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e4a160625794cb6bdb453b5331740213cd2855fc541aa6c305b9e67efa0fb688.jpg"
+    },
+    "0100354017668000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2e8472be3ed36a5d11cf81159534acb66bd03a68b9c3ed7ee1129f01aa2d1975.jpg"
+    },
+    "010035E0184E2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/26aad0a6aa5391b8cbcbd704ea4dba109395725ee901a29b08e8b97019181542.jpg"
+    },
+    "010035F022078000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1f868e2eebd4650fd414ee3a2bdf53211a709da36aa6654ed7d7280f151956d0.jpg"
+    },
+    "01003620068EA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0c5570589c4d178208589f00e8cbe6f061d3943b6052e13dadbf1683d068921b.jpg"
+    },
+    "010036B0034E4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b200ef18f68bed4e23b7e384700862b23bcb943966e0a040d98174b3e24bb7bd.jpg"
+    },
+    "010036D01937E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/04558fdd1e3370a35c94d07630cdc25761e8dd568d7aa79f6ba15aa455207740.jpg"
+    },
+    "010036E00FB20000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/db564f9afdadda94a8db88785f105da3b09204086478eab127d025b8658c171e.jpg"
+    },
+    "010036F01AE9E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ce48b7639d7f18feccb79c0a6b3b40a9350875d3fbb4c5f0394988b144c96fd5.jpg"
+    },
+    "0100371013B3E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/44194fb16813564443416a44268212efeff679b80aa1dce46dea139a5c3679a1.jpg"
+    },
+    "0100379013A62000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c893179cdc61502e4133fff3dadce00b20e0eb047d886d6f7e5027f2f15a78da.jpg"
+    },
+    "010037C01B982000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/289e705a7041b6784bb683797e975de282d3240f08c40987f5cdc39d74e36f18.jpg"
+    },
+    "010037C022390000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8b815aff267d38ceda93a8f327dc95d918f0a802a5da936d6c769061de9c0f3b.jpg"
+    },
+    "010038600B27E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1da3bc8352d2d876aa50551869ecfa7a1c610421297b6f2cb22938d11d55ef48.jpg"
+    },
+    "010038900DFE0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/223881bf0c6d98b7e1cf7e62c38e4fc17d614d5f225e1cd017c53480f374cab7.jpg"
+    },
+    "010038B015560000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7789505767ad9d916e1ad766371a9dc0cde02cd25ae6ae06c96d74a48de27161.jpg"
+    },
+    "01003A30012C0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/424285e21c7a4256f50504f70495b78a33d4a78d83d331b5f42cee4154a7cdeb.jpg"
+    },
+    "01003B200B372000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3504585ab1a8c2afa4448294e276b18b2043e55f056ac565032e6cfae876d492.jpg"
+    },
+    "01003B4015BE4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/31d8e4721cdbb45dc8794a88044728f1b6a81dc81e05dff42a08378dedd773c5.jpg"
+    },
+    "01003BC0000A0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a0af3e5f59b543af010e54c664c53fa17f66c37098418ba73b45aa6b43ac6f0d.jpg"
+    },
+    "01003D90058FC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/46ca6ae623deb428f999e26676f130b4dbbfb0fe6bbb067e7ff905037e0eaa76.jpg"
+    },
+    "01003DC0144B6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bc850a322c0b2e2b410bf462993fffa602a32803eafd1805ef22774ac634c779.jpg"
+    },
+    "01003E601E324000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/896bc740ebb439a306f18f63f805eb1f60408a68fbba7de0b34e4f4f04642498.jpg"
+    },
+    "01003EF007ABA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6b48bdd056445114af8de1c6df3ad44c3bd391ec6d2cfca1c3bfce26b9c0276f.jpg"
+    },
+    "01003F00163CE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8045c205ac16530045097f5c91d416c0fa0028d7279708d4abe555b96fbce973.jpg"
+    },
+    "01003FC01670C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ab6f2c889153415e5481cadfe5337dd725063e9df5a007fdaee8ff84997ec83a.jpg"
+    },
+    "010040502453E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/352a5f0b19d037318d3c3add59f8e22ad19dd15715d425e59f47ce7223c0de62.jpg"
+    },
+    "010040701B948000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9fc781983dc1a07395bd23a16491cbfc04453e075273276301b249bae6169b15.jpg"
+    },
+    "010040801A4C8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7aa0687d76fbbbdd44fcf1ebfdeb0832aafab299e096b38d9f1f75ff0d6f46a4.jpg"
+    },
+    "0100416004C00000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c2e67342379ca57e6e906c8ff6ed73b0cdb382ea0aedbb62c50a19584ed03495.jpg"
+    },
+    "010042000A986000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/784d4b9be1fc6d2d1572afcc9d830337df2be46ecd623faf1f2f9470d147e4c7.jpg"
+    },
+    "01004200189F4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a4fd16942173bb69e526d3eed9d770ee1adf7846683c3f56476157d07b7e9a3f.jpg"
+    },
+    "0100429011144000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b7f77ff9a2b2bb0bead8451c7dfcd6a60d2f896d93c62791267f4125c70d2841.jpg"
+    },
+    "010042B015582000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e198772e99a9cd5d553e703ba168c2043943bc53e13ba4e3afad0f840261e1e8.jpg"
+    },
+    "010042C011476000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bcec5c843ed71425e0a860dfe2238cf18be85dc36cf7c90131f632972919cf73.jpg"
+    },
+    "010042D00D900000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6849b7cca03fea9c8363524f31faaae42a196ddc8fe011a480e001858b36f53a.jpg"
+    },
+    "0100430013120000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/305407d38ba4e8d8cdb27d262369295083f3380e1824088c07a8e44f540d1d7d.jpg"
+    },
+    "010043B013C5C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d24f6bc77e3a6a06c8ee36501e952a640f78e2a33f220dac9d6e808c7c3a0fda.jpg"
+    },
+    "010044500C182000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c550cca25d48cba740bea69086847fb953c57f9912227dca64cc900b077fce9d.jpg"
+    },
+    "010044700DEB0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/66b639f88213ebf50af4a9eaca2da8c64a24a7314a0c80d587fec466df74d8b9.jpg"
+    },
+    "0100453012FEA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/895d95ac68b409bebcbc90ee568e22d96e6ec8a8ad6b93965b1d594d8ce3b69c.jpg"
+    },
+    "0100453019AA8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/31ec5995a721df28f9bb288fbebfa2ba1c1451a3c3ec02be72797f07dbe2c778.jpg"
+    },
+    "010045301B86C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/85cd020706d10c0672fc1e3a7316774e44a78948514819ed95ef7ddbd0d6cc91.jpg"
+    },
+    "010045B018EC2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b8879dbda85ac1829835e757e2802ade2d099557f691ccf0dcdd1fe3945c7ec3.jpg"
+    },
+    "010046701B488000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/929b6a8b8f4d3236cb2c41a198bd2e2da4567d46e315b80ad1c3f595b1f8c368.jpg"
+    },
+    "01004680124E6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0fde88278b650233595c8b07e327fb368a616a5508c1a4b7c966a94463111e70.jpg"
+    },
+    "010047700D540000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0cd1e319225b46271de1a164d30bb4a3ee63048c65141b3f33960c51a6a0a4a8.jpg"
+    },
+    "010048200AFC2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/852947e21e34e393ef4b0bd9cc2029db0b8e42e872ca9c52e0e3cea3a78f0e35.jpg"
+    },
+    "010048701995E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/887180a40caabe1066afacd065b5065769d0b454a116e1c6b7a26109118e10be.jpg"
+    },
+    "01004890117B2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0d9b9ce82c4c0f3efc5001ef11ddec912e05dc208db8425576389fb79b0c4b04.jpg"
+    },
+    "010048B026AE8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/09a563d1a3bbcd7ee97989eacf732337397aea8a7d10270ea3f88df9c8e790be.jpg"
+    },
+    "010049900F546000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/57c10fc8119099496c5a4fd31b0720a35be0b54a3350838b6e49ff140461b945.jpg"
+    },
+    "010049C0075F0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3e46841520555dfb1058ab8769603efcc33c3f8d391be42d8c42e0740e1c0493.jpg"
+    },
+    "01004A4010FEA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fb51186efe9a35471ce3ad80c947c62fbb0c2623f640207e8e9919d7c316248b.jpg"
+    },
+    "01004A600EC0A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/60064f20bd80b9938eb2bb375a3d4477d5e91ad1c5c186d926c0bbd3305b6831.jpg"
+    },
+    "01004AB00A260000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/70cababc9b81e73a866ba6762934c124ce6ed139682a76ffeb05b33a54047a5e.jpg"
+    },
+    "01004AD014BF0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/73de24157bb7d742ff0886f2e362748f1c359c15d187ebac1a8a7e4a9f73307d.jpg"
+    },
+    "01004B800AF5A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/54735548254514f77579fd5b7fb6701b5e49d1953d3fd9664b312aa4e626cf5d.jpg"
+    },
+    "01004BD017080000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/43118c9e76a49204f97d619919c021b687ce043d6a1510e6056625e8dd4af87b.jpg"
+    },
+    "01004C000AFDC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e973791829151c00733320a468662b4220fabb3a895382b180402946bb9b05e4.jpg"
+    },
+    "01004D300C5AE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2cbe1b8750ccd744a005beabcf9d2e12a8fb9d0c69a9b06fff66dad064cf138f.jpg"
+    },
+    "01004D5023B32000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e313ad7c1929cce2cf62c533066b6096881d146d0d4b97325a88a0557cfd70af.jpg"
+    },
+    "01004FF021942000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/88f774e34b30686938690b1717db614804837a4262ddc94d939404cbb85a25ad.jpg"
+    },
+    "010050F00BC1A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7a96d542f33d36678b5272508320bb3c0978dc28d0853790eb2fdedd22a44473.jpg"
+    },
+    "010051701FB46000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/55897ad569075efd6904f6e5e9b2b9f9bfa990dacd5701a37b84ea75737be7df.jpg"
+    },
+    "010051C0134F8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a461461c3ada3a1501a4544f994ce20ab7bf91a8818fcf85c326ef7c30d99656.jpg"
+    },
+    "010051D00E3A4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6a2b23e3b2ace9cdd6568de72b9eefe923e258aed30e7b30dddaa7196806b478.jpg"
+    },
+    "010051F0207B2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b5bbea3c7dbcc5932da310ed6bd1fd9c765c7daed12610f7f87d6ca17af7e7fd.jpg"
+    },
+    "0100522014E10000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0aac65488af4a15f0c994edf933ff93322a01fd4d3bb9598592b99064a63364a.jpg"
+    },
+    "0100522020894000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d53157c7dcfb49d33440e9990a0aa5749d96fd3a633346bd78a79568c5247876.jpg"
+    },
+    "01005270232F2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5f67c8e1b55156d1453257ea3b246f5dca14e5dbdc21435ea797514b1e8fe657.jpg"
+    },
+    "010052A00B5D2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/42cd952d4527f87dcc703566637180d2ca516747517bda3abbde1585c4757e0a.jpg"
+    },
+    "010052A01E9C0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6008a2f95df25908ecad1c533d5b19316ba15f4822ecaedb25b9ec4844d89b89.jpg"
+    },
+    "0100535012974000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ffb4843fac25d064a2d461e1c285d1face4caca8c7d6e817904e3ed12cc7c777.jpg"
+    },
+    "0100544020572000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b0c1b8529713b2272f4496e54b058fc9453a4f676673d22a9387f0c3ad386f8d.jpg"
+    },
+    "010054E01D878000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/53273df38b1b9878421b4f09bf8f19454c43fd116d5f49012169203420c7184f.jpg"
+    },
+    "0100554023408000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8d3027dcbed375864ead92a59c75d4cc40fdc2e686dae511f7febbfa9c05d8fc.jpg"
+    },
+    "010055D009F78000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/11c6f71a52f1ac7282fe02ef9b96e0db42f7f664fc694be5bff744becd79894d.jpg"
+    },
+    "0100563010E0C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/37e0b0a38fc81f8cd10c2a0721747dc919a1662ac7ec19c20d107603b99cbed1.jpg"
+    },
+    "010056500AD50000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fed85984bbe55040cb9c4f0971cd2122c5c6ad695e8267221710c597d1b0fb6f.jpg"
+    },
+    "010056B015FE8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5748ea8a81f18238f8d5b2f470f79feaec3ab4365fe2e5af510e625bfa183a32.jpg"
+    },
+    "010057D0021E8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/034f98b36f34420795a57274e0fa177333ff928f813eefc9257b6c98ac2d9131.jpg"
+    },
+    "010057D006492000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f38062570be139c883707da030a5ae16e645369c64f8628445fa47e40e5b6e18.jpg"
+    },
+    "010057D00B612000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8f773b5425a06493fad4db8bf0123bd4653d548c4f07fc6fae02415a5e9f1cae.jpg"
+    },
+    "0100581007068000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1f26701cf53ae4eb60a46fcaeb3366a4b1e181ad63629a54f76e1399b92d8751.jpg"
+    },
+    "0100582010AE0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/628f3436b87a02061bf9014ee7949fc379564c75364e66dca290fb1e54e9c095.jpg"
+    },
+    "0100583001DCA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4b07b87e4018fc0f2047b716652763842dadc5fbcf1a99ee5d144bf1855f66fd.jpg"
+    },
+    "01005970258FE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/90038dc782083cee051df743243dbc3b38b5139bd6e737a99c4ba801ed3efc92.jpg"
+    },
+    "010059D020C26000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2d8f509b557453409619dbde88b0346d6a6f2a1bb6a3cb62fd9cea8c8925ba1f.jpg"
+    },
+    "01005AE0209A8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ccb6092e229622b7b23e7697d9e11129f4863d07a46036ef3dca834564d01c60.jpg"
+    },
+    "01005B901F8EE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/68d079eb0363383ca084b289c4842bc5391d9170167ffe1757700aa1d94997e6.jpg"
+    },
+    "01005C600AC68000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7b38c18aea89010709adb85ff5d00b09d56bad81ef16ccda11c2b7ced7080ae6.jpg"
+    },
+    "01005CA01580E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2b53be41a90e61f45bf02505e77351945b1b2b3c74f1c5757f62717d076cd106.jpg"
+    },
+    "01005CF01E784000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/50d96f21074d590ba0572b7e8d10947cec190f600aa898ab3af540039f36fe6f.jpg"
+    },
+    "01005D001AE48000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d942c9a019ad0043421bd30fbdc4d3cd1940ef12a52b2bc76ed1515444218252.jpg"
+    },
+    "01005EA01C0FC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1c1d4df881bdad38dbd5173124367a9096143850a14b835b124f46346822efda.jpg"
+    },
+    "01005FF002E2A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4a0e952351a24d045b4137de43182b8cbd3e2db45d142cb1fda45c488ab3af71.jpg"
+    },
+    "01006000040C2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/eb4db2538ac3d439fce167fe2c23d2a58b09a80fdf1a8d00d1cbae50481f374f.jpg"
+    },
+    "0100606026F12000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2d51a6a93a2f757286097e73b72fa03fd5a02b8543a220b2a5b223ab0f93216e.jpg"
+    },
+    "010060F00AA70000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3e9efb3b52ac3dafe0f6e371a16251e54a1954abb95f56479a0131dc07ab6276.jpg"
+    },
+    "010061D00DB74000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/676c145d2c2e0e51fff93d4fdce84a7c10bdbeefed1e004e2357f56d875b9106.jpg"
+    },
+    "0100620012D6E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/192bfaed63623820d17c3ced894b4e5ac57d17e39b1880653b7bd12ae441178a.jpg"
+    },
+    "0100623017A58000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e2e78093c19c721a0a8f112c0d88aa79bb34a6b647ac6a0bde511a3cb5457098.jpg"
+    },
+    "010062B01525C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/35f666fb50302aa34d02aa423855f4467a422d7191775ec4ed64d1d28b270342.jpg"
+    },
+    "010062E01FE0C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0c95ca255d6a256d897b8d175c9c68c5c6ea4a7e9ba82285f66ec1562c3daf52.jpg"
+    },
+    "010063100B2C2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/33a3f005fe9d0be572958354f0ddca64616b39191e2d49796b21375143c2e636.jpg"
+    },
+    "0100633007D48000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/91540557d07599fd6b8d63e544320fc682e71ec8d30f2b7c3d13568af18323be.jpg"
+    },
+    "010063301BD50000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d3fe8a7a991e1408e635b8f7c356c0e49213f8818cf456faf6a7d5256e9001e8.jpg"
+    },
+    "010063B012DC6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0755c91e2bd49a35c439a31305c9f20194acd295ebb68226c14006b78456304e.jpg"
+    },
+    "010063F014176000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/eed96d0fbdea606b5d205834f5948fbf317a766866cd31a2cc925d8c374a13e7.jpg"
+    },
+    "0100646009FBE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/da66204a9af95bdab454b895166749f11ff5b492febfb274607e58f3ff07fe21.jpg"
+    },
+    "010064800F66A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8e67c09481cf36adc73e2edc0733a0726eb226b22e9b914cf3e8859564345b64.jpg"
+    },
+    "0100650018FE0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a9ee1f077f5321719b0b77bd520e2309202e640fa4eaa7839459f077c1ec021f.jpg"
+    },
+    "010065301A2E0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5b0c80027a2b43608d83a54911a3e9857df5c5c8df2704e145f1206c46b4487c.jpg"
+    },
+    "010065A014024000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/399bd3a4f656457bb63e921378eb701908298c8f2b2ad3193c437c206da97681.jpg"
+    },
+    "010065D018172000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6fe48e5887b8f9cb2eee9a508a5d728021ad1f51c92cbd96b585df5c8ae57f1a.jpg"
+    },
+    "010066101A55A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f8e6ecd237605ae5a839257a87190858bfebfa8f3b735eb73692a1e665699c80.jpg"
+    },
+    "0100665017A3A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8eb7a61d5c132a724ed8335641f7453c7d66580a890a722223e9f1cf58daacfb.jpg"
+    },
+    "0100670014482000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/aeab72bcb6fb6c79c32bddec987764f6e47c3e90cd32642a84de75f631b4eed0.jpg"
+    },
+    "010067300059A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ce5d8550709808b004a99f4c6671e67ab4eec459d86985f8945c76107f2d7125.jpg"
+    },
+    "010068B0185E8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f265f6503c174feb22c92349ae70cd80ded5bba308be4d592f839fd3b0aea7f2.jpg"
+    },
+    "010069401ADB8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1f0dc6477068ec077e6700877179b280797647e0b1929e6f8cb7914d50fff8d7.jpg"
+    },
+    "0100696014F4A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2e7877ce420a48cc6f413cb60b56a9f5be683af1a1c20c686fdfebb30e22acf1.jpg"
+    },
+    "0100698009C6E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0d22c98c3d3359af62fe364a353545999ae8c474ba6ad9f280cf73643945b91c.jpg"
+    },
+    "010069C00401A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bfcb8da9614c2df0c89402ea1c56cc542cde754fbef3b5f9de03a2495bf0299e.jpg"
+    },
+    "010069C01AB82000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/90d0b43d6a2af0afce08883e87988578fbb7a19b2a7f600e53e923bdbe38e86c.jpg"
+    },
+    "01006A800016E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/08af58551a19df2a73ccb36f720388434a1965776b34675c6f69af3f93280330.jpg"
+    },
+    "01006B0016AD6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1f9cd067281d63377d886b4692f4b9a18f2752a9094769e252ce21d135321e95.jpg"
+    },
+    "01006B601380E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/47e857e1fca6f4dba5b2f4edf371742bf31b3ac050009834584c08442a04427c.jpg"
+    },
+    "01006BB00800A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2bc2c34eaf26fccbb779c7e8abe4f0d7e40529a35c63a5fcb5a5f1920be2ff95.jpg"
+    },
+    "01006BB00C6F0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b0b0b2d150830b70b5bb259cdabefe21d2009b55cbd58854cf6a897587249054.jpg"
+    },
+    "01006BD001E06000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bfa03586e1f63eb96d711392402c720ee9bd34f28e038a85dc8841de69b16eea.jpg"
+    },
+    "01006C100EC08000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/118d811fd5916ad9c0ca2a0559b3f71b435563b0e656bff407648d32ca83f876.jpg"
+    },
+    "01006C300E9F0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2f38431f900de078c4e5057f8ed8604ca63ae15ff64f509c3619d355368712c0.jpg"
+    },
+    "01006C5015E84000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/cb29089396135cb1195b716f30eb23fa575e2278cf8f08eb2b16497efcd51a36.jpg"
+    },
+    "01006C70146A2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d12d1b0a891389c736accf9217771d066148c7793175c175c79907f020b81141.jpg"
+    },
+    "01006CB010840000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/61ec9e6424fdd1f8d1bb703d0d331208e4b54bd0b471e7ae04edd6a4296faa4e.jpg"
+    },
+    "01006D0017F7A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6836d9ca4c897416b489e6dab53b2fcd81c14f524215746c1f5ad36181ce6f84.jpg"
+    },
+    "01006D00241E6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c376dc3fe6066d000530794b92ed51cca7238c5c52f8ea1631791468cb8aa486.jpg"
+    },
+    "01006D4003BCE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/dcec17d6d520d1f65fc40ad389885d465562a8c3b82bcfb6b51c2cd6f27b8d9c.jpg"
+    },
+    "01006DC010326000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2aad4ebaefb3103c9322d54ec8fdda2a62c814beedcbf45a104d9a7ababae1ab.jpg"
+    },
+    "01006E001823C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/850737eaacc9800dde9beb099990942b14e1ab87eeaab7cca016945530fce369.jpg"
+    },
+    "01006E5019C5A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f68f1a22dffb20762d9038aad77754e1cfb832cf511d0061818ede978fa1c287.jpg"
+    },
+    "01006F0004FB4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9f5f27d7a4115150065537ddb64254f9922d6dc32647280c6e422db355f6e2f8.jpg"
+    },
+    "01006F40119B6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3291d1a162a7d91c94cc710110e74037749ff019bbd59e4aa4e8cabb23b4918d.jpg"
+    },
+    "01006F600FFC8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8b533fc1405205f238b1b333e4c47ce0361d52bc9b0de3a3a408554c1f57d186.jpg"
+    },
+    "01006F7001D10000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9f9afd76f5c2fd669664196c574aa126dd49da7a8e88b4d9f67e0787f1275c73.jpg"
+    },
+    "01006F8002326000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4a320d37cd85f49d6e4a675b6d7b82f5ad13ae10b212d5b220fe4208c7d7c2f8.jpg"
+    },
+    "01006FD0080B2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/42e5a29914d76769b140f4c58656bd2cec646170bfe5867f9d401a72d1aa5b43.jpg"
+    },
+    "01006FE013472000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/22fa52ed91f3cb5cf8ccba24ec495035903a2534ef4020406358c716b7c4e261.jpg"
+    },
+    "010070201D1BA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d55a870a1cd66c42a83fbfa27d40d07924d9078d869ef41b3fdb31d2d7dab1ad.jpg"
+    },
+    "0100704000B3A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c4c7ca6e9f1a1f777890e2dcf7fb84407bdd701f3e57a3e7ba07c78770331d23.jpg"
+    },
+    "010070E022546000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/443e180746c120de5b266d30a061b477866c0aeb807f868b7d056dd2bcd4e846.jpg"
+    },
+    "0100713016CCC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/70352b1b53ca8728193474a87b696dfa4af5bf6ddfb1bb336569378335ff7a50.jpg"
+    },
+    "010071400F204000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a4d88957537964663b3682a07dd896261a48a1d07ea5b89ecc92c41d22620be0.jpg"
+    },
+    "010071400F836000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b030d59c10cd314c7914eb9fb4ad3f5535f6902e01aea4c89a3567f0f71db819.jpg"
+    },
+    "010071F0143EA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d7a519b2d98e969fd11bd33ba16aff4a5125acc30453535080ad4b3ec804bf39.jpg"
+    },
+    "010072000BD32000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bac734675955057b83d72120f751dec094b5022aa87130c9f539f03785919000.jpg"
+    },
+    "01007200201C8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7704b92667d5f3611af933faf0c5503e85362841a29a08580be14861d7a0a2e1.jpg"
+    },
+    "0100726014352000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3555961fefd935624036664963fdcc3b4409d223802a52eb30040b3a84d256bc.jpg"
+    },
+    "01007300020FA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b5d62b0aa33e044693136763637b7c5eb94eb3c0541838e1eee5677dc28933a1.jpg"
+    },
+    "01007330027EE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/eed645c2d9fc81f162c3c0ae7ba73416ce73160a416ccf3c83a73b81915f2388.jpg"
+    },
+    "010073C01AF34000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7eb9bcef9d9ed46def0aafc826a4dc65a1cd4f794f14aee13e21a916fc8820f4.jpg"
+    },
+    "0100748009A28000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3cfb36922d6eb712ca605bd5db1e19a132a9c2ed6f3115b0337bbb5ad1821ab2.jpg"
+    },
+    "010074F013262000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/be4402ec6556f50be0ec05ee9745061d69fcd970c5cc6b8aa134cbab9291c07e.jpg"
+    },
+    "0100751007ADA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9925b7badea1dc4d4fcf546baa27ca95e7e13cd90109c0c983d10ce3ca11c6b7.jpg"
+    },
+    "0100751018DBA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0039ab307c437f33ba2fe0d2d1828f78ab9826db70eb1e699f9f60bd2f9c5008.jpg"
+    },
+    "010075101EF84000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ed6b343135b788974ab7078af01b2f3baf1afca46760eef31e0f46c0bf6a162f.jpg"
+    },
+    "010075400DDB8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/51914c6917780b148e4f3b34449f1d686f9076c8c45d5704c6cd49133b38536d.jpg"
+    },
+    "0100755017EE0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bd7ecccf1cb3166c7c47a33be6f22499b3a515a1b585ea6ab90591ffb68cc7a9.jpg"
+    },
+    "010075D00E8BA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/92ca1de4edc8b658b763274c38a42cf883bd362fc3e2ab1bc3ee40991744cb17.jpg"
+    },
+    "010076000F6B8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5f1f92b0440b380b0d80c6156fb10dad5f5187bbe59683d2e1467bd0d0fd9d8f.jpg"
+    },
+    "010076D00E4BA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f552bd1b46e33fd50e56ed473e6fddf627514320616d01b888d91e26a3f264c5.jpg"
+    },
+    "010076E009C5E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9665cb1fd0c47b1d891fbce6560da9f01d5e2d8c0067a2b45c11fd60d3b5a406.jpg"
+    },
+    "010076F0049A2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8dc9d52abe5f25dcbd586d62a9e67254d03d6aa40d7607a8dda4b81d4a092172.jpg"
+    },
+    "01007740160D4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ae107563f340968eb9de7e47eb63827e56967ca0659ee6b0569c6d15040d9b09.jpg"
+    },
+    "0100777022394000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1de372298fdf90b4ce7773037485c38a010f2d0d540ad0434a36f41489b39b1d.jpg"
+    },
+    "0100781020710000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/681c2add0b0d6193bd24db5c5c9fca8fa1fb85af66c7d152ef2189bcafa448d3.jpg"
+    },
+    "01007820196A6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/eb70e7f45ab003baa1e25d9bfc493484a23376b0f5634f0f41a1fccef223ca9c.jpg"
+    },
+    "010078C021280000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7f356d235051a028980f0ae7780962cf414c67bac288d91079bb85accf9451f5.jpg"
+    },
+    "010078D000F88000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7aaeb8795b83e9cb72b6773a897c66f651c145160d4407cace017be0b5dad8a9.jpg"
+    },
+    "010079400BEE0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/14ca9e309f81e28985f71423ac2db79b0786ef79f305f93a8114e377da763f89.jpg"
+    },
+    "010079500E0DA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a6a57bbe81d7c5dd808501f1eafcb9dd7bcd4930a4edbd8d45f009f43d159073.jpg"
+    },
+    "01007960049A0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/415c0b34a1a3b802767a633ed85b4fd0ccece7ab6185d33c5b5c4ed1524727a5.jpg"
+    },
+    "010079701C15C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8536b4b3df389644aedb3733e5a24a3680403e8d8c09d950fb464e5614c743cd.jpg"
+    },
+    "01007A2027548000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/05682664a6cb771a5ba9a64bda7d78e9bb5d4bf83cf48a55945c7602f6d2d240.jpg"
+    },
+    "01007A3009184000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f1627ab6745544bc8f7c862f3e219b583be25bd5b0b12e062c5f4b5f73ce7010.jpg"
+    },
+    "01007B5017A12000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e53534d94af595b5b92788778412bc8432def89037de839822c92b9a62de9bd3.jpg"
+    },
+    "01007B600D5BC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0507b8c029f44f49df826ccfe9948ed4b6631d132b46c2c1ac9c508efe5720f8.jpg"
+    },
+    "01007BB017812000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b80279e843715dccc7232ca60067a4b0d6c77a79545b54c8b9274d28a3217ae7.jpg"
+    },
+    "01007C50132C8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d7272d6a8fba70b8c7074b3e64fb3ebc16b1a02c6868326bb4110cc8f305aec4.jpg"
+    },
+    "01007C600EB42000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c2252102ffca6721192cb57324bb8eed57a90e7cf6e97a05d896d7a300ae0cac.jpg"
+    },
+    "01007C6012CC8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/73b14da6e3c439284d5d89bdf03dd35ce2e3455329229720df0cfa438cc7b8ee.jpg"
+    },
+    "01007CB025C58000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bbbbdb374f91ae6c4880cc209c4a38a6e0068527db7a593eb1ca99dcada31818.jpg"
+    },
+    "01007D7001D0E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b1f7db317bb09e1c977f18d8ae8e99f627917e2e807fc416a50f7e4c08484d14.jpg"
+    },
+    "01007DA0134C0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c6c9bdc5cac4d4de4c918bc561036f9fb1770992aa91c8a2f681a3e7a7bd9355.jpg"
+    },
+    "01007E100456C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7d816cd5cd4b7492dabd41eaed5a24e95dcb0d0447861c7fe9221aa6879f3b36.jpg"
+    },
+    "01007E3006DDA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ff44624d05899c24ef7e74dba3e8a43118641ffaab9f379425037608d3fc8f34.jpg"
+    },
+    "01007EC013ABC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1be0c304e0fd40dfc64e319c118d3f569ceb170edeee294d2b7fb180812d7156.jpg"
+    },
+    "01007EF00011E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d3c210e61e8487200fc4c344987243a60257838187a69a6a81c42d7447d5d192.jpg"
+    },
+    "01007F600B134000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b7c8b605f109a0f090fd4231a33c87eaf91ff1bb3a1b6fe94b9057a822162a6d.jpg"
+    },
+    "01007FB013B10000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/62725d58a82b63d0381b7dc37c553597630fe79db53b0905f357810cc79435aa.jpg"
+    },
+    "01007FC00206E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ca2855bd91c3e1062fde48a178b682041916961b6a0d9763b65c89949390349e.jpg"
+    },
+    "0100800015926000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0044579039b55761fba21cdd4b1383f6653201f77c43ab93783c4459fe3049c6.jpg"
+    },
+    "0100801011C3E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f1ca83fbed05624055aef083e78bab2bf62edd3c49aebd799c7c6c1ca576e416.jpg"
+    },
+    "010080B00AD66000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c0e24decb54ff6e59c1555aedf0cda06bf6e41e5751758984c8e9bfa792fe592.jpg"
+    },
+    "0100812014172000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/48171e239201df263a1bf8ae6e6abb8a251614cae88bf384af8621d639c8b3f1.jpg"
+    },
+    "010081A00EE62000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9377f09db17eb14309b90bdca865acce13d14a8f1baf78c0afa11575984c7130.jpg"
+    },
+    "010081D01E246000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/40643762d533f5020ad77b351d677047faf9e8fd9031fb59516d51411073a37f.jpg"
+    },
+    "010082301EC24000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/15af8ce255ffea2a07aad29f9d95c85f68f5ebc7d576230a5fbaacde6980b0a2.jpg"
+    },
+    "010082400BCC6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4e8b857cf14007f2a38799a6fa1e78a2381cab3cd24bc3fccfdded10cdff8f67.jpg"
+    },
+    "0100830004FB6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0037322bc05eb3105010a7cd53ff29cf2925abfeb43927a7069c4f47147dfb4d.jpg"
+    },
+    "01008310154C4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f538d995cfba240368d7c9b6deaba47cb1e8edee911f27f383c4036ef60dbe6f.jpg"
+    },
+    "010083A014174000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d92c1c8c5d729743a8c534592b7a090d6f268412cb1cc25da9e7b59f48fb845f.jpg"
+    },
+    "0100853015E86000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5c4c627aa469cd55f2862552377305bcfc94756c9fd0021d96f6b23f4ad4c849.jpg"
+    },
+    "010086300486E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ef2257099d902d5ab9cb93dbb7f0bd3f3dae912825c92e24113e699791e39904.jpg"
+    },
+    "010086A022444000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bfa3bc5bf1c03738a2880e672eead192b8c5beabb22b17854d2f5053972cb042.jpg"
+    },
+    "010087701B092000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b8f437504416c5d242d6a4ac7d1289ea51b8a4ce542ec24591641185cb8ea4d4.jpg"
+    },
+    "010088501B8F2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e17fa124bdd1d21b38353c410a0a4af42626dbcc0693a84012872f09bc030211.jpg"
+    },
+    "01008970149B0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/66bd07cc165ac4e2dab57a927a8bb7bf025ec50756af57d0c976358dbb647100.jpg"
+    },
+    "010089701567A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/20969c61bd45509f086768bf799983bb07ceecb90d7870caf15abe1f4f2a49a0.jpg"
+    },
+    "010089A0197E4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/98bd188f34a48db53c83b6789993d167924a21f47d83fe3801e75d33a30b3d1c.jpg"
+    },
+    "010089B00D09C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/21e9196d1fd5e5d25b5eb9b348cdcd4c555315715b4dbf0b86f69f3305459797.jpg"
+    },
+    "010089C01E9CA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/57c5025a278f6105a41be34d39227161250c588e68f20124dc7754431066adea.jpg"
+    },
+    "01008B900DC0A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f7901aaa2fefa6d7819f16c5fefddc79c40a09ac53172f3dd482b7970a1dc08b.jpg"
+    },
+    "01008BA02525A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6f498743317e0689bd8812450e41c80551f7eee1a68ef56aed4f6e93ac1aa56e.jpg"
+    },
+    "01008BE00E968000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f19e363694e701ffbfc98ae4c69cfdadb0d9ad051264db140bc3baee71880f3a.jpg"
+    },
+    "01008C0016544000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0ca120691be56dd260159f049714dcc970401b064fe610020ea413489c01b529.jpg"
+    },
+    "01008C2019598000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/701ecf1525831c6f4d72f7d082fad67ba7d96158df32cab72c6c6388d2282840.jpg"
+    },
+    "01008C50239BE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e9bf976b9414a15fbdd8315b419172717cc1390bf0a0f67003591a22f0370168.jpg"
+    },
+    "01008C8012920000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/dd2587ce5cd1e46cbc29e78479b176fa6c4f043ec01f0f2b9cf6184763468eaf.jpg"
+    },
+    "01008CB0156BC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/148392376beaee8d5051bc210241ce1220d3610d675cf8df13bdfa084a6e27ba.jpg"
+    },
+    "01008CB01E52E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ec97b3089755f543628523488b6e9251c8a28fb11f5fb666847e45d134d2361d.jpg"
+    },
+    "01008CD0172D6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fce1282f61e8ad483e4ad918faa0ce1bd2dcef44fb095ba200c2383a5040417b.jpg"
+    },
+    "01008CF01BAAC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2dc088f59a77a690046661216ae33948dc72dfe91675cf19d7d7ac757856bfc1.jpg"
+    },
+    "01008D100D43E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b08aa7e9a5a7df88d0d65f2555052c929ee450558b98457a1d5925368df47366.jpg"
+    },
+    "01008D300C50C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/af642cba3b005ff00e9dfaa726b32e0a726b7435752aca5511ad62c6c443c65e.jpg"
+    },
+    "01008D900B984000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9f50f7decdf1100a440c487ad42091ac9331d45962a6c13cd3740bb291e3beed.jpg"
+    },
+    "01008D9022462000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bc22e3899e5004f7102e3546898dbf9e6734500e5a36ed7a1dd5077496d57fcc.jpg"
+    },
+    "01008DA012EC0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d2a48562812848522c05117571e33a4a99a5ca37b2a2f0aa2ee0672f2540dfb7.jpg"
+    },
+    "01008DB008C2C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/959762efe1ebe8eb3e3eae454f7c6ee307df06446885dbab62f8bec7e2b4d91b.jpg"
+    },
+    "01008DD013200000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/53e3504c6e60eed018b4ea7ef1dfec76445d98be8e45374edd4c2a5036986c6f.jpg"
+    },
+    "01008E100E416000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/373c9672b18c0063c2407fd0dd4fd889455f92c0ba400876ce5733290ce545d2.jpg"
+    },
+    "01008E401E6D0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2c5a5f854008bc2a10f93e8c58d16b435812dc82fc56d459fcc7a7aeef976c72.jpg"
+    },
+    "01008E700CAAC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/39534f033d02ebac124b8a8ae14a8da9b3a391aa8581f12de098bfe99d0bc9d6.jpg"
+    },
+    "01008EF00C900000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3ff368a1d054afe92f977168792bff8528f38401e7487913af34e2b4b2e7d4fb.jpg"
+    },
+    "01008F1008DA6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/de6131b6c023aee7e3d3c55b548ed7912a5c22d6ca0d4638ba682704cb6fbd99.jpg"
+    },
+    "01008F2005154000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/638cac2d7b54493665e943f1178f820aeee34e63ca51778fa31a00e0e35cdb45.jpg"
+    },
+    "01008F4014A74000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/70f146f3d954491f4d6ffd26149cb4297c45ae71658bd1b6cf4447550de36a59.jpg"
+    },
+    "01008F6008C5E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/572379cee509d9dcd8ca11f8d41217d34889ea83c44aa320e22b7dd87093cedc.jpg"
+    },
+    "01008F701C074000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/59b264c91e4bba7273c8704a8a2315f0f3efe36bca42e1c6577c638dde823a7c.jpg"
+    },
+    "01008FD004DB6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ea5960469238b35a9730792cdb80c740f2f31c916f3347f2f030aa4f9d002ba3.jpg"
+    },
+    "01009040091E0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9c58d1a17737f10a1a0c81ecc62457b8cced1523d5643bba55ca01b68cafcde5.jpg"
+    },
+    "0100918018510000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6c318b46716f5fd48c245fd0e5005eb2649b17fba642509c3f00e0d9c47469e7.jpg"
+    },
+    "010091801BF70000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/39c9f248dc6d7ce92a7cde79675ff5e0469fb985ba30984683d73f5c56c94eff.jpg"
+    },
+    "0100921006A04000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/40cc1ee1afe55a423974659eb12de1f9db632b43f2bf658ede66c195b309640d.jpg"
+    },
+    "010092A00D43C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/603c828019a8f6ea52f90da832992282995f6a7dedd758098b4798cc6f12403e.jpg"
+    },
+    "010092A0172E4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1574fe219d48b358d5866cc0540e6f710d942c4e275894ab6f62a32abfd5a94a.jpg"
+    },
+    "010092B0091D0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/66d607c006f265a18492c9959284b6acb69b9cdb19d209b0b42e0e976abbc5b5.jpg"
+    },
+    "01009320084A4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e41e57a095739033330ba23f6099816f528dfba77f555c8a955888e79a456300.jpg"
+    },
+    "010093801237C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/924b1b82bc75719dba325773795096359df9e6b4be0de77efa90b0e3039c6fff.jpg"
+    },
+    "010093D00C726000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ed918b0c2219394bd391fb825b79407c5415808958054aa4ada0b8e95dc675ac.jpg"
+    },
+    "010093F00E818000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1bdc00682eb9408cd7dc5764b4c26737f3ac06c908efbfb05eac720e023dbbef.jpg"
+    },
+    "010094E00B52E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ec23522cc5d0f60cfc9c6d3414ad705bef7d58e4eeaf77bbd8d1223830d3602e.jpg"
+    },
+    "010095300B6A4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/998f31392c41f4384d5b6e072a0a0a44522dcc479ed5af7df1e203775f3f63f9.jpg"
+    },
+    "010095E018944000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ca56cc14f1cb24dbdb2d110d614ae36a7a415b83890cc335a9f7a28af1a2b5a6.jpg"
+    },
+    "0100965017338000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/404244f33a9808ec62bcb41c6a0d659fac887cb3ee376e3e42c91ab28548e06f.jpg"
+    },
+    "010096F00FF22000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/eed91f1c578b6de3a69ba6567a311d6c497455d8efb8e1768bd6c62333e4eab6.jpg"
+    },
+    "010097100EDD6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4dfb37171bdd954247af39a826e7bb700a52ae7c14b9fd5baa17c9a5be6aa965.jpg"
+    },
+    "01009720213B0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e6b1f1b48d3e36977140348f8356ded434213018f7a0ca68d39820428e5ae919.jpg"
+    },
+    "010097F018538000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c94866c17a79c2c8ec8816df7db3433d88f19b880969af491ebe51dc14d4a590.jpg"
+    },
+    "0100990011866000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fe835f1581a960687089d16733c19d4a79b4705fed2ca46cbf2f536c77bf9853.jpg"
+    },
+    "010099700B01A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/846bbafd3b872f52ff85e7caaec3a52d7dc414773da16cbf24ddb4c25e9c87c2.jpg"
+    },
+    "01009970122E4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4c2402afc04daba21972433b50e99fbba5ea3c2116f5485fd78adfeeefc28882.jpg"
+    },
+    "010099801870E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1b91a1a0d162f7bd9de062c8ec8ad3666a6328ddb342ff93a5b417822d9f5e30.jpg"
+    },
+    "010099801C4FA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d989208f72b9d4678beee818ba62c71c7a62e68a416f3695673f008f746394e8.jpg"
+    },
+    "010099C022B96000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9a1c0b724305ed05fb4498964e12fdcb8548960265260e3ca0ffc900363bbf9c.jpg"
+    },
+    "010099F013898000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8c5822072fd86f69fd7282152aaa57b950c1fab518cc9751cc8c80745b232a5b.jpg"
+    },
+    "01009A9012022000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4f278bc8e46727d557182160ba49ffddadb199ba882ead965d6a45b8d7e09a65.jpg"
+    },
+    "01009AA000FAA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/687ff984dcffc714fdef6b8684028c3039a3ea8e1630bb8898aa9583d8161771.jpg"
+    },
+    "01009AD023F90000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3077887cd9435fd21244d83709b8698e255b0932e0bc21e45d08cec0f88ae6fe.jpg"
+    },
+    "01009B2016104000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/47fdc28250aab12f4b104e5ace63f64187a071593480a99a477c0d6a8736c61d.jpg"
+    },
+    "01009B500007C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fa88abadfd692703f85f15182bff689015702b9359412ac37d6e8438ca233f12.jpg"
+    },
+    "01009B90006DC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6e3e4c0a8e88dd9470d686a55052dca29f1be48ae3af3249a0d34a39f77d2684.jpg"
+    },
+    "01009B900401E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/76181f318f0069cdece2c05b68fe49b26a33e667cd4e8edc69ce87c05227b9d1.jpg"
+    },
+    "01009BF0072D4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/63ca1c160b69fcf2b9dd8dd993bb6ef86218ff68f8afa5167b48d35d38c33478.jpg"
+    },
+    "01009C8009026000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/489b102d61fe87db8089a5169987c6d472a97f42cc6fa57e2d55bbdc7ae2d949.jpg"
+    },
+    "01009CE00AFAE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d148e73ddfce9d01880499a497e1beed748df3f4da7c44eb5a54e315696bc7d3.jpg"
+    },
+    "01009D901BC56000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e0332f20d185ac7d8aa13a6f508c8483f44d11e2a7173f77759f7e52cacfd1f3.jpg"
+    },
+    "01009DC001DB6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e2410d81cf44ba7913cf898399a0121a39d3a414320d8fad0708cd2e062ac5f5.jpg"
+    },
+    "01009F20086A0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8ee2e72dd791fb6da71ec349fc9cd2d63345db5bb226d2cbce74ece01f66e819.jpg"
+    },
+    "01009F301D746000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/370777a2118f73643986815de77ed75a49842dfab6b8bf1e4eef4513d29e9042.jpg"
+    },
+    "01009F701688E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9f0d81617c60394bda573b3c050f36e42ddc632b3c2601dd5983ab7300d160fd.jpg"
+    },
+    "01009F8017F48000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0574604ec96e9ab0e8b4dfd398f74196d3edf4905a6b577afdbe6e0f738ad8a1.jpg"
+    },
+    "0100A00019DE0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9fe2cf3cff033f5b6d73b16411865d8bc1e42f8838d356f467d1bcbe4bb0b7f3.jpg"
+    },
+    "0100A0902789A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/52291f5e2350c8cee27e6a106862402046223199d057f7b02101e8878dff91f7.jpg"
+    },
+    "0100A0D02127E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a0bbae1e1bba78cb62fb824022e87d2dbb052cae774aa5d0865cd31e09e3745a.jpg"
+    },
+    "0100A1C00359C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e52755a544037c95f8c88416f116d75e470d259f63d1a883539bb5da18c29b0e.jpg"
+    },
+    "0100A21017C42000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/92ad18a699f89d1ae53c03549bc1c6349377f433629cb896e630cabb1b6f66ca.jpg"
+    },
+    "0100A250097F0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/32a3d4dad2291af7aa56c1ae4e8a42a2818e07dbf1924ed23a8662a4cf6f0c8b.jpg"
+    },
+    "0100A3501946E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d4ee410411bb207f269c574d30997c3bc5998109163ff42d2cf0043caba198cd.jpg"
+    },
+    "0100A3900C3E2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0f9b01186ac3e3663853f9be978fa2e9a40d71f15bfa88e3a4512e5f410120f8.jpg"
+    },
+    "0100A3D008C5C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fa0f7bba88e0bc9b24cb0a2d1707990a6bc2c59480d22b821114d1a57762fafc.jpg"
+    },
+    "0100A3E015E2C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/330679194172176b46d225cf190fc077f6ef07def11402d2cc9d974bbe9507c7.jpg"
+    },
+    "0100A4C023B34000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/314720b5900d348889710838935dc9b64d3795c58b411691ec4da0e3038e80d2.jpg"
+    },
+    "0100A4E00F670000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/dea8d5490979e80443281f50912532071084ceb7bee378ec74341764237351b6.jpg"
+    },
+    "0100A59020CFE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c27e414ff75ce7e28090c5e43fcb6397495cc0f20511091628e0bcc98621e1d7.jpg"
+    },
+    "0100A5B00BDC6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/561db8795e4efbdad7c7e30e80e7a73e91cbf640cbb22d2970323c77a76e2d75.jpg"
+    },
+    "0100A5C00D162000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/139836b3193bb50dab4982ac706d5d5d148fb7cc34ff3c6c21c34cdefa4f5df7.jpg"
+    },
+    "0100A6301214E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b1fe4dd8552b80d836a7aaf8972a4e0d83133d805b141bc18b4fe8eb6f1353e2.jpg"
+    },
+    "0100A77018EA0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1bf3b65173e5880a5dea0f944abd493c0b13c0f44bcd9bf9ede18785984863ad.jpg"
+    },
+    "0100A83022A22000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/00e9bf8b2f331fc48740326b7525bf51a77be3c2185e947d17850fb7cf07eb2f.jpg"
+    },
+    "0100A88012504000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/19be4e4957ee248c354298de0dea98d92891011f486fba2b1b13dcd1bce5aa28.jpg"
+    },
+    "0100A8E016236000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5b043a9af19163ad3b17f7b085585d24c339c7bf82043905e87783bab07a52a4.jpg"
+    },
+    "0100A9D01C446000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/499096bfd8ba26ffe9425a793b89f5d54198961e0f010176bb29d23618d85136.jpg"
+    },
+    "0100AA001415E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0d19fcf11ecfccb719c950a18b60991cee970ad01387f76a905969fcbb761afa.jpg"
+    },
+    "0100AA201415C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c2231eac879ee08f32ef3a76a9bf4fbe7f3170f88f9ecdb78492d63cd1b8fa92.jpg"
+    },
+    "0100AA400A238000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fd194f25187e886d8d9c5b2171e084762bf990cb5bd3daf8e95568e112c089e9.jpg"
+    },
+    "0100AA7024094000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c8960a955491b21b39ba761b61712e692ed16a467f5f46d13ff38b62e56155a2.jpg"
+    },
+    "0100AAA00ACBE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/517a26a06bf1c241c3e26c6afceb247e0688d84d7c002691b22d765cf3d3d831.jpg"
+    },
+    "0100ABD01785C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/becd10cf389573e1d2dcf647427f10fb635786a308c906153ef020ddbe66610d.jpg"
+    },
+    "0100ABF008968000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0bf4bca3b619ae6ef04ca08214df7b2a438a8fec8616934b03ae73de839bd518.jpg"
+    },
+    "0100AC20128AC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fde7ca987cf40475c9d1c067474ac685a7b83b92d840d9d0702d1a44581e7a68.jpg"
+    },
+    "0100AC30133EC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fbc0fe96d9ec8d36313abea79b14528b1de2f3fb54dc1335c5ba6aaa5dedc277.jpg"
+    },
+    "0100AC800D022000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/31e0637d7929375da9197fd53798a64fabf5307e6d6b1be1fe5b50e526dd9cb0.jpg"
+    },
+    "0100ACB0187C0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4418fa2a11dc922e80f1afd2e13c775aa184b5b349abdde659f54db42f6e8fe3.jpg"
+    },
+    "0100ACD0163D0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e6e6e1be80bc988af61bfda6bf089f538927a1ed20da3897f9e9b0b06bea1dbf.jpg"
+    },
+    "0100AD10102B2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9ae5b1025c741330377ba56bef613e1c96e94c5ca82ab3af906008e5558e88a5.jpg"
+    },
+    "0100AD10185F8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ac966d6cdaad1b8d7c44d90295397dad082e90c7732db83440d0a3013523cad4.jpg"
+    },
+    "0100AD401A2F0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/faf94a40cdc5f707e2a34c86ac522344170003ae78ff5e49e26350f76f3cf7c2.jpg"
+    },
+    "0100AD80208A8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/28dbe9e48a95702f08b3648adbfc4bfa36e989c35fe5f38f8cb3ff53ba100cec.jpg"
+    },
+    "0100ADA012370000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ed6e3d3ec17bb261fa6c8306fc2c215eaffbf2cf407e9681e163cc91655bfd7d.jpg"
+    },
+    "0100AE0003424000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2307d7e1d40f18fd98655cdfb87dc5cf8f7f0140824eac7d9e9094ef9211d32d.jpg"
+    },
+    "0100AE00096EA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8d75a710f3feacbaa1be6e277648b2cb04ec61edf6a9e4c67f4a1d1321c0b57a.jpg"
+    },
+    "0100B04011742000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/10f565a04c2183b9c9a31365fd7885b991706e7c511e1388d8f1a930504d4edf.jpg"
+    },
+    "0100B05026436000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8329fee9fbb386560e072432362b4477132360b921c1adc5394ae596512ffc6b.jpg"
+    },
+    "0100B1A00D8CE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b9ac599f7915b7c1bace5e22fae109d1c657b8b1848d984db2f6c3a818918cfd.jpg"
+    },
+    "0100B2301F4A8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9e44fc94df774feff8049d3d22b3a2531ebf23854a9efd373598abab29e49bef.jpg"
+    },
+    "0100B31015AF8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/85f93974c5ee7e4091492096eeba65483353f962108d53744d3796e0b654e611.jpg"
+    },
+    "0100B36008F90000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e925d192814beca14d2962d1c7d048311d61a107ae5f19c9950c789f82515359.jpg"
+    },
+    "0100B3C014BDA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e4107dee6e46ac3e789aed0818f754b0c1d664bb41d21820718845ca2fa8f234.jpg"
+    },
+    "0100B3F000BE2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/12623dc3cb41523591f122ee7fc83f8030b6aece8c690979c8239498df78b58b.jpg"
+    },
+    "0100B42001DB4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a90fb288aa5c4f45514f5b09afc7bcc0aa557ebda61270285a8dd54ec8e4f070.jpg"
+    },
+    "0100B620139D8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/82a28a16f0be41a2804479788185b38c780c4cd1595b333ae58a36618bf56468.jpg"
+    },
+    "0100B62017E68000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d7052d30d8037f73b11db6a589241bcf01ddb67ca25356796046b56cb4999f9a.jpg"
+    },
+    "0100B63016916000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/304591a61f75bbaba2255773178a57a9d78c1df99087ebc2719f57766b8f8c53.jpg"
+    },
+    "0100B6800B5C8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f80fde9f24acb350839ff9538d657675ab17047dd6f8d4e56ca4abfe5ce4892d.jpg"
+    },
+    "0100B7C00933A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/06471c4bb150ff3f0a75afdaebf9891b0904ceeba003a4e888258c9cacd3c540.jpg"
+    },
+    "0100B7D0022EE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b0b1a32cb4c05d33d8dc831d1aedf4c5280c03cec31f76e9ca8eabaf481daca5.jpg"
+    },
+    "0100B87017D94000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b3fc7620767de8485745472456052468a1cd74ce27cd684be6974d76e7f63541.jpg"
+    },
+    "0100B9201406A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/49851ac74253715e82891ccc2290e1bacb472d80aa6d37eb3e9ad80561778903.jpg"
+    },
+    "0100B97002B44000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7e7ecda204585098a7117ad868751f39fbd2878fbbf145019e208219dc92ce6e.jpg"
+    },
+    "0100B99019412000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8b2bfebfa7dcb09e4ad4196df3f4f825395148941e2216c0404d35b3578a3bfc.jpg"
+    },
+    "0100BA0003EEA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/57d5bc884e74349bb1412a4f2fbf9294ec376828d969fd0b939717052de9565e.jpg"
+    },
+    "0100BA4026E94000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/54706954e3578326979186ca46898d782ea68f2b6d50ae3ca9d75c9ddf0e8c53.jpg"
+    },
+    "0100BA5012E54000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ffad9e414c544e602c9a84a3a67e792fb42c359ef4241047896eed0254ea3789.jpg"
+    },
+    "0100BA8001DC6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/11b0a0d714e1e9e16473e19f8bd745b84e73596f5c5c3751ae50da2dacdd4053.jpg"
+    },
+    "0100BAB00E8C0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/16c54dc9f82a3c9c048090d51e0f6e496afc531972365a65ab68be35d4a48874.jpg"
+    },
+    "0100BC0018138000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b15ff4449c0e8b3100919e965bd8483ec84c0bee9442522d32012ab949e2acb2.jpg"
+    },
+    "0100BC101C896000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fb16b0eec2d664f5029d913f9577cfeb64a967cb23e9d0cf291ba205acf71ab0.jpg"
+    },
+    "0100BC300CB48000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f3965d8ce348061d2de718722d5414515f82f674f19f75fc6e8ff52ab5fc6ccf.jpg"
+    },
+    "0100BC60099FE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5c0e18d23e7fff64728695f2a62b512578794e04cb5a51b787f4a1a2c995ddab.jpg"
+    },
+    "0100BDE00862A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fc49417f750582464961821c4e9e248d00941db65ec4fc0315fe5aa9ec8f0bf3.jpg"
+    },
+    "0100BE1025DA8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9204e05036bb6e7cab3536383fedb2cfab61c3ad96646bda4359159372067a22.jpg"
+    },
+    "0100BE7013E06000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/344b6e99120a3dcc7e6ff7ecad98d5b4f68be15b4ecfc7d387a4bb110936b06c.jpg"
+    },
+    "0100BF00112C0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/60b836f8d6a10fee9c5636a0e74ba0db00f80cee7a6e378b656a3fc13c3d6435.jpg"
+    },
+    "0100BF500207C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f8a2669c22241e9775fd2663f66ac9f6ac4d10bd03929f382cd2db97a4a2780e.jpg"
+    },
+    "0100BF9011B52000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/92d331673b8fe8163e9fa7aa4fbaba1d4aa2aa3dc8ca353210fcd4848b8fe761.jpg"
+    },
+    "0100BFA01787C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/66ae9fb53cd6b2c3e5174348e44a15008878ef0fae69e31f9bbbab1b0cfcd61f.jpg"
+    },
+    "0100C0401921A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6c7e9d15d7c12a0e22e36ffe6932a92eb519a57f7100b24d0c878c3ac1fc244c.jpg"
+    },
+    "0100C07018CA6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b37d816035dd709e271c94ce2f912a08839fc06c708e38ce6f50e3798920f87d.jpg"
+    },
+    "0100C1500B82E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d9c346d3bd01529967e9b8133218ea4c959793c6ab31f166d047061de0ca61cd.jpg"
+    },
+    "0100C1700CD94000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5455f2cc4040d835d7bf07c297e0b70f4b482e44a56f7c94122d364273d332b2.jpg"
+    },
+    "0100C18014DC0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fbf27ee686d31ba594fbc8dd973edf23cedf365d6a197bff98ae7ebd881959cc.jpg"
+    },
+    "0100C1E01666E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3367824c87e8739005567336617be94fcd3b8467c5365184ae4be54fb5cc97dd.jpg"
+    },
+    "0100C1F0051B6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1370a702e715506557628f669adc9108529ce211d62eae628954331e26c8fd2e.jpg"
+    },
+    "0100C2500FC20000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1a9980faeec7c32f7e3458ad2785e46ceb0324e0325a63ac4499d7d3958abcec.jpg"
+    },
+    "0100C250115DC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d6cdf7cd0d7039f07d9829bb5475e8ad679b0fbf70af7e188892a81508c62748.jpg"
+    },
+    "0100C2A01A730000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/06288664aca2dc45a0271e5b8bb54ea3892b8538edc837afbe9c53764a93c5a0.jpg"
+    },
+    "0100C3601518C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/008f19853f3c0bbf976136aa146663f7a4e2d9427ed63b7fa5847e0b0cc705e3.jpg"
+    },
+    "0100C39012E2A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/403327829e0293e70b69687d3b6c76527c73b8e21b4e4428fd759aafd3dd0e8a.jpg"
+    },
+    "0100C3C012718000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4ffe57aabf1b6a2bf19cab0139a8bb4f99d14ef2f0031f83acd0f28810f66dbf.jpg"
+    },
+    "0100C49025D3E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3bf11520cd9e2d2e4134020b838e8ff8c45a41f9df622974d72a56e3133a9a3e.jpg"
+    },
+    "0100C4C00E73E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/981c51a1a8e507cc6ce06d133075bf53b81e6c00c44bba340faf6b52cd61f03e.jpg"
+    },
+    "0100C510166F0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/dd8be0caa4b0647a7b0c2a9bf0056bb7206fc2b46227e6ec6391544085248fd3.jpg"
+    },
+    "0100C56010FD8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/02201d7dde750ce477c76491ffe5bac757368e31e63d84a37eb9990758c35118.jpg"
+    },
+    "0100C6000EEA8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3d289b1c34e9751560bbf361a223658b15d63bb9d48ca835db95696683d2225b.jpg"
+    },
+    "0100C610154CA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2548467b1872f78a4602535a4ecc4ccdff28a7a415f3c932d32e9b779b365292.jpg"
+    },
+    "0100C62011050000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b44625d18d099bedaef9486b5bfc181dc331d4db05e60f41d8c50c44ee8afbb3.jpg"
+    },
+    "0100C8D01F9FA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/11e87d3a120362e9d328d738b7aa2e1b80ee01132f96cc591f816f1088115d4d.jpg"
+    },
+    "0100C9600A88E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/58e43be338f843ab616f0b44423a06dad4e92ba562475b34457c753941681dfa.jpg"
+    },
+    "0100C9801FEE6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/39f6c99f9a8c66df72c2c8f1175eefb854bb1d8682b21ec8fc9863cbac6fb88b.jpg"
+    },
+    "0100C9A00ECE6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/63ebccbc4fd5a2578236f78d522cce7e4017958ca10c1917e6fc3122b19ed635.jpg"
+    },
+    "0100C9C00E25C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6d017de1dd9cdd46cc932237cf28584df5713f35f0353347768e85ed218d1ae6.jpg"
+    },
+    "0100C9F009F7A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c2ec1378b38c485b86f650eb835efb724871f53cffca17b9ed5149657f9426d7.jpg"
+    },
+    "0100CA9002322000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1983705b01ec44d5d77693794dacfcd414fa6f95543db224579ded410f9a3871.jpg"
+    },
+    "0100CB000A142000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0add5a50603d9fdf3792e1aac7e1d0866e7e32e3c1c7a0fc3981afe850c29bde.jpg"
+    },
+    "0100CB9018F5A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d89d5af9ba12f454f8fb8e3f061614f82e6a87a3db7ce18889016ea9415f46db.jpg"
+    },
+    "0100CBB027BA4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9189b64949008a17ee78103fa95537bb47c1a6ae452b005b16f1edfb81b00ec3.jpg"
+    },
+    "0100CBF022E18000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bcdb3f9c6129c4a7729c8fdd724867cbe49efca172883c3d6c1908f4964f03e5.jpg"
+    },
+    "0100CC00102B4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e29ff36a3889657926c61687cc6191e7521a971efa7ad78e15674e8bb19d38a0.jpg"
+    },
+    "0100CC80140F8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/32db40b3b4fee997bc69f63e4bce81d7a28d5e005b0d661ef6177f6d54c79cd9.jpg"
+    },
+    "0100CCF012E9A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5aadc4e14383077456fd0b24fcde7a584c1f7cf03a846dcf98dd09f5eb961843.jpg"
+    },
+    "0100CD3010AE2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9743b1bb18f8b7e40947a037557131be402985046b4e57f7c2c4796abe024b30.jpg"
+    },
+    "0100CD701434C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fe74ec7f61af79f3af5c192b25a425913d0d6d20f971e478c3fadac8acd1d1d1.jpg"
+    },
+    "0100CD801CE5E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1ace4b8e09e5a2aa7b31d8b57ede71c65d45458e31decb5a8b09b7c34f64bf89.jpg"
+    },
+    "0100CE4010AAC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5233c8afe8498751025cb9571f6edca34751d00187a339a8e6945ff80a8290a9.jpg"
+    },
+    "0100CEA007D08000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/eae2eb74652a1f82b3c8a0fd9dee68260ab4274509076df52330d784e80e8ac9.jpg"
+    },
+    "0100CF401A98E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c34c47e4cf6aa8c856972596ff9aa1839239bafb8b050e31fb608e13c006c25f.jpg"
+    },
+    "0100CF5010FEC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/314ad84762afe6dc918c280663d52b55b7310944f1338d8480945f7e26123c49.jpg"
+    },
+    "0100CFD00AFDE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/df215441ec3b1da823cb177c3d05d5b0ffa156a0b0defee57b43089691323e27.jpg"
+    },
+    "0100D0400D27A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7949ff91942c31fc7aeb7d550731e06376c811a50bda38cf7a118368a0c96da4.jpg"
+    },
+    "0100D0B00FB74000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6678299f2cdcdf38c95c3da34b6f9f20b317b39aec9a0ddbca950e8f9ef15356.jpg"
+    },
+    "0100D1801A0F4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9cf4a64f63997a3dc33ccc01dda72c7ee1161dd6298286f41450003b24bfe99c.jpg"
+    },
+    "0100D1C01B5B6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4458298c26b89d808aeeb2e16852bb5960c444594231c030ed8bab1fc5fe4e1b.jpg"
+    },
+    "0100D2600736A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/532c8e9fc5bbb683d37944a3eb446daaf66b93e55cbaefe7eabc3e9156699f48.jpg"
+    },
+    "0100D2C024D06000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c4a45230405c4f690ee00a5b6ed18c9e247ad55b574b8fa7a1c7920f79d1b815.jpg"
+    },
+    "0100D2D009028000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bbf2f37263ca8550b824c56af903c2b69fa075b5f59ee9db224833729a4523a5.jpg"
+    },
+    "0100D2D0190A4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ede28e8acc50bcf5a34f97c31d41780a1d5daf3505a100f23f07cca386f695ab.jpg"
+    },
+    "0100D2F00D5C0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/673d922befbb98a060c1244252e4df7a0c1a2cfbebf0da12103c8405894c95d2.jpg"
+    },
+    "0100D3D02477A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/38e381790751f9cf7ea2eb90fcd9f3410e2b53d0fd70b66f0e61bc0676236250.jpg"
+    },
+    "0100D440269E8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a3ebde2042a6c212cf359ffc6d5bb9af272c326d3d9ae46c779159a6b58a9d2a.jpg"
+    },
+    "0100D4900E82C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/30e1e5aed207066f1b8acb2c7d2a3e532b3d8707615c58e40635bc5d84377ce3.jpg"
+    },
+    "0100D4A012FF2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d38a9357d616d333295a5aa64a8e55385229c0b73e0da85990b113b51256aba0.jpg"
+    },
+    "0100D5501857E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b1a2cebab933f3657403020e4b3c708890aae5fb9aa4b18cf773a6d9707c5ec6.jpg"
+    },
+    "0100D560102C8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/28e13ab8fc86daf48124ff963143fbcd398be86c44a84c749b54f904592e83ec.jpg"
+    },
+    "0100D6200F2BA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fd79de881630e0b5a8bc9989c39816bd9e084c46a830e1d1aae21a475cbdf726.jpg"
+    },
+    "0100D71004694000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f87d7f4df76ea03ede6dabdee79ae96a6f9c05201b07fa9fe45196b3692ad476.jpg"
+    },
+    "0100D7B01AE58000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/499ab29f53fc8f382a06ff6ba306dda9cd3ed0ba29279539283a5668c9b0a976.jpg"
+    },
+    "0100D7C01F254000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a4bcea9ee34c21c659d8425cdc28e18a688e6db607aabfd5c1cefcb26218f00c.jpg"
+    },
+    "0100D870045B6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0d197f6de2db14afe2fa0fa105d7f2b2edce6b8336e6ac6d90e1f81e0c15999b.jpg"
+    },
+    "0100D8701421C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2208c39a7e11307d4179e9d8095fff076e2735aa96b5d928c63b885f8423425a.jpg"
+    },
+    "0100D9F01D474000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d05a7c4dbdf49ebd9f28564876c78b8a8073d6659dd5476ca4c7e142f1e3647b.jpg"
+    },
+    "0100DA70186D4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3101d376145e700a3c9a032419b294565b6c7f2a9e190878705e8bed77af3511.jpg"
+    },
+    "0100DA801624E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/728d95d001f134b3b302a98878323d498b207029d4e97b1e009399083ff8f2e3.jpg"
+    },
+    "0100DBD024EF6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fc08f8680cd3045af2ea291501fa42f781b69c4902f86b88ae3888525399f6c7.jpg"
+    },
+    "0100DBF01000A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/1d40d097ee8ef5638f53e4590655e4fe080df3268fc170fcf70ba05e35578294.jpg"
+    },
+    "0100DC0012E48000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5a0cdf690230da8c77af6cc55e151e0597742f4b2f21b31ce86e39b4f1b8ebe5.jpg"
+    },
+    "0100DC301186A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/458a88570044ee16e2f1eff9e8094696287803c37b66add5bca95e13a3db16b0.jpg"
+    },
+    "0100DC60167B4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fe8123c37a4ef38609da57a2a30156ad7177c673ecfb18fdde024af51913f735.jpg"
+    },
+    "0100DC601B96E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/124c6db1cf4f8ebb3968b87954330ff411b029860779a05516c786df7f3c4e47.jpg"
+    },
+    "0100DC701A388000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/c2921172be16dc2af7417eec93666b5452ddab94bfef6a6efff68262f6381fe2.jpg"
+    },
+    "0100DC800A602000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bfa5e4de1d46c249b6275f3e67e76741d4c37b529e3d65e551367c7abb028c7c.jpg"
+    },
+    "0100DCA0064A6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/60601a0a7cd4f96b7b736dd4fe6da14bcefc9f1d3b649084302dcd409618f23f.jpg"
+    },
+    "0100DCD01525A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/b7f6965a70c4d6ddbee1ea6d949a99ff92a5a6e29ac247d64734b2e433186b5c.jpg"
+    },
+    "0100DCD01E9EE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3abfb8a564d9ae0cef32c41c07aefda3189a51d8828f757f463cefc0c0ae75ce.jpg"
+    },
+    "0100DCD01F306000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/84b7427ac0abbce4e9fa3f58459040d7ec56ede593e2585f4869333a7e59b01d.jpg"
+    },
+    "0100DD300CF3A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d870ea4f1d98c5f53ffeb573ea1af53dbac927de2038b3aef03a40a62acb36f9.jpg"
+    },
+    "0100DE501433A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/eecc612ef98615bd462ce8094f43fb7ba59c35d99388b6e975cfc236caf765b0.jpg"
+    },
+    "0100DE70085E8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ddd05416e369a24a03cf30df5c7b1f01c402fc2888cf785d33c4dde62e7af482.jpg"
+    },
+    "0100DEC01622A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5143a39b2d4e9a6ff1cbfedb6b717e022d5c1bbccd8dbcf3782997a089e1104d.jpg"
+    },
+    "0100DF3009730000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3baa123d0b34e1a25ddae90aff44559889999407f28198f988d814a046a37159.jpg"
+    },
+    "0100DF3014170000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2ea4d63bf370eea34c7f5a16da332aca49d0a8bba3c6a2beb7c2ab8838790af6.jpg"
+    },
+    "0100E000191B4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5aa2d1a9403222d591fb0f56d8786e0dc90d7f0ae344ae6f9eadd3406e3a5aa9.jpg"
+    },
+    "0100E05011350000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2b30d80ee862de2444b11c1e5f85b0c9cb38068a2c4ad362687b1bc6ce91988c.jpg"
+    },
+    "0100E0A01DD20000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f40cd909fe21c5c264bd5051e50388f37cea8b008405a286748d1d38ac193f0a.jpg"
+    },
+    "0100E12013C1A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/cad91cfd280dfa9a82ffb15c89de9a29c5940db9c613c2665b7af28a68564fe4.jpg"
+    },
+    "0100E2701A888000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ab31fb66bc8ac9505a0f6da6d90781e3512897a682fd9641893eb2d69aaf8b8e.jpg"
+    },
+    "0100E2F014F46000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2e293a94e68e4c665c6347054aee0ce83b9d35a14fe42af69ac1c5a3caf75cc2.jpg"
+    },
+    "0100E3401D660000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d527ddb193f3479bde79e4c61b3ea31c8c27d2b5ba83bd828360259b5a071584.jpg"
+    },
+    "0100E44016C22000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/862797e2601a239b99555763a2049de3a3dc8f138b1823f05103784ee6965b84.jpg"
+    },
+    "0100E46006708000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/179c477efcf325e8a44b60f4ffe9bc9dd593b37ffb87f308a229492027fd42ab.jpg"
+    },
+    "0100E5600D446000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/78d73682833bab17b26827c7a4c38147a295dc3a178517c0b8a0fe277fe31122.jpg"
+    },
+    "0100E5D00CC0C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fccfb138993b8fc9767dc6fcdc4daa62cbcf0a8f12abfeef81ec6db690335d78.jpg"
+    },
+    "0100E5E01C098000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d2fbd9c2d06ec8921536da8f1d9e3b4b2783417abb2a10c9c369a19bd285874b.jpg"
+    },
+    "0100E6300AA3A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d0ee9821e36e994d2dea4d2195c6c3ad0d1e1007fc38e8ed96c2902faecc5ef0.jpg"
+    },
+    "0100E65002BB8000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/2c2d14a11ac7ee9439cfc88449360d238db52cedd921ac31309eea04053c08e7.jpg"
+    },
+    "0100E66010ADE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/7f4d41bf9dbc8f7379e2f7530b8e969220dfdc933506ec8eaab7085267533a50.jpg"
+    },
+    "0100E67012924000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fef0a997e4d9a83d307426c8097380d33f37e09a9003d46046ea3bb3e46e8b26.jpg"
+    },
+    "0100E7A019246000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/15cc3301af8292c0bbd68dffbc85b52c1d3000be66c83da98345ee1a4d80de6e.jpg"
+    },
+    "0100E870163CA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/225ba1889a524a117e4e13da68c908e6c764c1f31424650bbc0f746cc250046d.jpg"
+    },
+    "0100E910103B4000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0ec477677f6f620b63186f8c62a4c4bfb42e97fac0bdb9740c9df4e67cd9fb2a.jpg"
+    },
+    "0100E95004038000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0edb5a2abf375dfb0d29cf9e7c723450a93bf4d66f090dde4f3bdb68c4698ed9.jpg"
+    },
+    "0100EA80032EA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/658a846bafd5446bbdfc163c46937152887c6c39eb5f1e6b2337ddec3352b524.jpg"
+    },
+    "0100EB100AB42000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5f5459b25a38e07f83102eb966a2e26e84024282a7f34017c99c279e7f58c662.jpg"
+    },
+    "0100EB2001DCC000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3c98b1975ab136dc9d2c372b162e6e18378a284074077f08e109550138fb8ead.jpg"
+    },
+    "0100EBE002B3E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/707ff1622083274ff46f572f1d0a21e4eb28c71908f73ba1435ec63d2d8f7b4a.jpg"
+    },
+    "0100EBF00E702000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a06f117b3668dbdb41798c40f80e37af6ea62b668b96e3a5febf3047b9314273.jpg"
+    },
+    "0100EC70226F0000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/92c986075eff60d34962e6a567be213e7d4f270895f9be9585c0b01cc8bf1267.jpg"
+    },
+    "0100EC9010258000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/79be0825e04a14281c9b4ea2360ec609d63197d329bd19370f4ba0c7476659ad.jpg"
+    },
+    "0100ECD018EBE000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/bd5e46a27aa0e949e338bb55bb5e3b1d66b9483faa2d23a1ea4960d0df5d8be0.jpg"
+    },
+    "0100ED400EEC2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3267c984d116fc570fb784cb33e9ecc7a6aefa2ea2b333a2d54eb7e665588af2.jpg"
+    },
+    "0100ED7012DB2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/01a51066e8aa7eeb0ac90374bcdbaf19ba44ee99ceb29252f9a6044e2770f2d9.jpg"
+    },
+    "0100EDB01D368000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6ac9018df0318e4a2c64c7738f4d828462da52b053ea0540fbbe351a0831ba4b.jpg"
+    },
+    "0100EE601A408000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/60e7e5d66bd62bba1e13079639f84868a8445826c18c2da523d061dda25d8b92.jpg"
+    },
+    "0100EF100AFE6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d2cec853ed000b43cc14e6c5d2ec57bc060962b843173d508bf702f78a5d7993.jpg"
+    },
+    "0100EF802631A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ab909be2630158925776fcd28a6e5d44cd8fbfcfd5bc39ef7ebef190e009b406.jpg"
+    },
+    "0100EF901E552000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/fa5bdc84b7d37898b89b6de25981617683c4e3d50c410c9c5f3fc371cf694f63.jpg"
+    },
+    "0100F0400E850000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/29c1ff1b697b468082d43540425fca8f538865a8d1f876de46ae5490203b6c2e.jpg"
+    },
+    "0100F0400F202000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9ee812b6392babb4f39dfd637c721815d6a95c0ef1d0fa778428abbff62be6f2.jpg"
+    },
+    "0100F2200C984000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a24c3bf5c318afdf67b92dd4de87e2202738262ff4db62d3f2d10c4126a48f67.jpg"
+    },
+    "0100F28011892000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/56338277c4195d07e8061e477ae87ab3f08ee09d31ab77dff8b7aff114cc8e43.jpg"
+    },
+    "0100F2900B3E2000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/43701e5c151cb84120ec1720aeca6757770322cf6433fba2573477b5b00df410.jpg"
+    },
+    "0100F2C0115B6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4b53da7ca4b118fe37c8b8040609b84dc63214d6131c51592486de9bf29ef29c.jpg"
+    },
+    "0100F300169B6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/e4627e93a6e2a2a4e52fed729a28861244cc434e99d4163fa065f2baab3c9c6d.jpg"
+    },
+    "0100F43008C44000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/5b7ab9ae1642ca103189c3274fc4f5a7f6e44d2d9c5d306250d7f3658db3c364.jpg"
+    },
+    "0100F4300BF2C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/961f7e70e919bb9300c64d90e9e0ff3beb2d9128ce0d5137968e776fd8c2ec38.jpg"
+    },
+    "0100F4C009322000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/6a85a9a593013e4a7bcef55f27c5eea4b8a2ff3432413ce7df1ba927b68c669b.jpg"
+    },
+    "0100F5D01DA3A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/10d4445e8caadbbb078c163e25a4b2eb3f680b49614a1b3c48dfa7b59246e337.jpg"
+    },
+    "0100F7901971C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ca222aaf0630a3c91a7680eb611ee353433777be8f7080016c71cd19cde59f57.jpg"
+    },
+    "0100F7E00C70E000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f9dc003e469d3986eb0f7b6d972629ef201946028d530ac946823886e22ca3b2.jpg"
+    },
+    "0100F9F00C696000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d5c9d185a4a4aeab98c00f06f018db41f48ccd02d257ec99cc9873eefb5572ea.jpg"
+    },
+    "0100FA501AF90000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3a2686c450935ea40d45d88103500b6f8dcaefd6403d486c81a40fdc162a3ae8.jpg"
+    },
+    "0100FA801DB0A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/027939b2c87b01eb130cf0890f0dcbf94efa2bd35cb19cae36a99cd2228e9c62.jpg"
+    },
+    "0100FAA020246000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/0142e3a78bf32de87e5e7dd00913a841bd6f8d233b7c2fe60826c0e96b5680e8.jpg"
+    },
+    "0100FB700D224000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a0bae4811768bcbda3b98e6ab191f1b83d1c1e8a42c0c1e8c30e3466e64712ec.jpg"
+    },
+    "0100FBD013AB6000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/911db1918e74da41182873ad50a86a1e020583d11396768281aa3e71cf013a26.jpg"
+    },
+    "0100FCF002A58000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/d4fdb1d05ac87a067bb6086f7dc89569f7d1a684e2935fac2a0dafdeb602647b.jpg"
+    },
+    "0100FD101186C000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ee741a7a3618c9ed601f66d82e75d2a908418a850640624d178983ca1d105aed.jpg"
+    },
+    "0100FD8022DAA000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/8223299d5613cb05b0a0be3d448d8af8a6d38125e61bd4296312724e848771ed.jpg"
+    },
+    "0100FE701475A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/73cd6bcf2b6c3de76473e6097eef682ef54aeafb85f8dbbe5c3f9a5af3c91c5c.jpg"
+    },
+    "0100FF500E34A000": {
+      "platform": "Nintendo Switch",
+      "url": "https://img-eshop.cdn.nintendo.net/i/3b9eb62296e2835cc177bb44c360edcc6eac5d70b6abd6eacf3bb7c7d6ddf9e5.jpg"
+    },
+    "04000470212CE000": {
+      "platform": "Nintendo Switch 2",
+      "url": "https://img-eshop.cdn.nintendo.net/i/75e828fc6ae7784334b877a79280b94841f2d43db236bfe8192a18c4bb04b96c.jpg"
+    },
+    "0400303021AAC000": {
+      "platform": "Nintendo Switch 2",
+      "url": "https://img-eshop.cdn.nintendo.net/i/da523e5edda2c5886b781697e2b92deb0013c819d70306caf368c2bb6d836527.jpg"
+    },
+    "040041E0212AE000": {
+      "platform": "Nintendo Switch 2",
+      "url": "https://img-eshop.cdn.nintendo.net/i/63ba0f12aee6a5d18c45cd9ea61f249ad55f172fa60a9484c13395b3cf1a20f4.jpg"
+    },
+    "040057C02159A000": {
+      "platform": "Nintendo Switch 2",
+      "url": "https://img-eshop.cdn.nintendo.net/i/143c3c38ef6dab5012eb250571ac15157bbe79690ae8c6070970a04130fc71f7.jpg"
+    },
+    "04006CC0223D2000": {
+      "platform": "Nintendo Switch 2",
+      "url": "https://img-eshop.cdn.nintendo.net/i/a667624dfb0160e44ff3ce13c7690c368a053f53b1349a582dffb8696fa3ae7f.jpg"
+    },
+    "040074A01BF12000": {
+      "platform": "Nintendo Switch 2",
+      "url": "https://img-eshop.cdn.nintendo.net/i/4e338d7047c3cbdac2d8c8d2c20e7b89eec166be24530b65879287d2f84d547f.jpg"
+    },
+    "04009570209F8000": {
+      "platform": "Nintendo Switch 2",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9764093ce7ad09af9432aba161e96e4f3ff5a9b1fd1b75154d82012e7ac188c2.jpg"
+    },
+    "0400BBB020FF0000": {
+      "platform": "Nintendo Switch 2",
+      "url": "https://img-eshop.cdn.nintendo.net/i/ade4fcf13e7b96cf2874dbb058baaca6ee9f10abad437b723a4068320474f676.jpg"
+    },
+    "0400C3F00006E000": {
+      "platform": "Nintendo Switch 2",
+      "url": "https://img-eshop.cdn.nintendo.net/i/f881a2ef02b5e87cd52bdbc9713ac2b72c78dba9a6a050ba78389b846993ab2a.jpg"
+    },
+    "0400DDB020648000": {
+      "platform": "Nintendo Switch 2",
+      "url": "https://img-eshop.cdn.nintendo.net/i/9ed62009d3ddfe6e3c020fb1273374200052bb18c1880385ae2e5966223f93fe.jpg"
+    }
+  }
+}

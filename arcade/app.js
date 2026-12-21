@@ -1,4 +1,4 @@
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute} from './games.mjs?v=0b915248';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,loadGameIcons,withGameIcon} from './games.mjs?v=071299bb';
 import {projectMark} from './project-mark.mjs?v=794c3e2a';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=88520cc1';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -96,7 +96,7 @@ async function drawGameShelf(){
  if(lastGameFilter!==context){lastGameFilter=context;gameLimit=20}
  const eligible=data.filter(p=>['nxnative','s2arm'].includes(p.id)&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));
  $('notice').textContent=t('Loading game records…','正在读取游戏记录…');
- const loaded=await Promise.allSettled(eligible.map(async p=>[p,await loadGames(p.id)]));
+ const [loaded,marks]=await Promise.all([Promise.allSettled(eligible.map(async p=>[p,await loadGames(p.id)])),loadGameIcons()]);
  if(token!==generation)return;
  const groups=new Map();
  for(const item of loaded){
@@ -117,7 +117,7 @@ async function drawGameShelf(){
  const cards=matches.slice(0,gameLimit).map(({project,row,id,entries})=>{
     const tile=el('article','game-shelf-card'),b=el('button','compat-game',(zh&&row.titleZh)||row.title);
     b.type='button';b.onclick=()=>openGameGroup(entries);
-    tile.append(b,el('p','',[entries.map(e=>e.project.name).join(' / '),row.edition,row.sourcePlatform,row.titleIds.join(', ')].filter(Boolean).join(' · ')));return tile
+    tile.append(withGameIcon(b,row,marks),el('p','',[entries.map(e=>e.project.name).join(' / '),row.edition,row.sourcePlatform,row.titleIds.join(', ')].filter(Boolean).join(' · ')));return tile
  });
  if(matches.length>gameLimit){const more=el('button','',t('Show 20 more','再显示 20 条'));more.type='button';more.onclick=()=>{gameLimit+=20;drawGameShelf()};cards.push(more)}
  $('cards').replaceChildren(...cards);
@@ -138,6 +138,8 @@ function openGameGroup(entries,goBack){
  const drawer=$('project-dialog'),content=$('project-content'),{row}=entries[0],views=el('section','compat-library');
  $('project-title').textContent=(zh&&row.titleZh)||row.title;
  const mark=$('project-mark');mark.replaceChildren(el('span','game-hero-fallback',row.sourcePlatform==='Nintendo Switch 2'?'S2':'NS'));
+ const stamp=++relatedRequest;
+ loadGameIcons().then(icons=>{if(stamp!==relatedRequest||!drawer.open)return;const image=el('span','');withGameIcon(image,row,icons);if(image.firstElementChild)mark.replaceChildren(image.firstElementChild)});
  $('project-close').textContent=t('Close','关闭');
  const meta=el('div','project-overview game-screen-meta');
  if(goBack){const back=el('button','compat-back',t('← Project overview','← 返回项目'));back.type='button';back.onclick=goBack;meta.append(back)}

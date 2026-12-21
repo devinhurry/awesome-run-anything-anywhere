@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-const element=(tag)=>({tag,children:[],append(...v){this.children.push(...v)},replaceChildren(...v){this.children=v},setAttribute(){},focus(){this.focused=true}});
+const element=(tag)=>({tag,children:[],prepend(...v){this.children.unshift(...v)},addEventListener(){},append(...v){this.children.push(...v)},replaceChildren(...v){this.children=v},setAttribute(){},focus(){this.focused=true}});
 const src=readFileSync(new URL('../arcade/games.mjs',import.meta.url),'utf8').replaceAll('export ','');
 test('published snapshots group alternate hosts but preserve editions, and open device reports locally',async()=>{
  for(const [project,id,fps] of [['nxnative','0100F2C0115B6000','59.9 FPS'],['s2arm','01007EF00011E000','29.8 FPS']]){
    const data=JSON.parse(readFileSync(new URL('../compat/'+project+'.json',import.meta.url),'utf8'));
-   const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,getElementById:()=>null},fetch:async()=>({ok:true,json:async()=>data})});
+   const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:data})});
    const drawer=element('div');await mount(drawer,project,true);
    const [search,,list]=drawer.children;search.value=id;search.oninput();
    assert.equal(list.children.length,1);
@@ -47,9 +47,9 @@ test('exact shared Switch identity is independent of display titles and project,
 });
 
 test('Games tab opens one exact real title tile with both project records still separated',async()=>{
- const api=vm.runInNewContext(src+';({matchGameRoute,gameKey,exactGameKey,loadGames})',{
+ const api=vm.runInNewContext(src+';({matchGameRoute,gameKey,exactGameKey,loadGames,loadGameIcons,withGameIcon})',{
    document:{getElementById:()=>null},
-   fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+url.slice(2),import.meta.url),'utf8'))})
+   fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+url.slice(2).split('?')[0],import.meta.url),'utf8'))})
  });
  const app=readFileSync(new URL('../arcade/app.js',import.meta.url),'utf8');
  const shelf=app.match(/^async function drawGameShelf\([\s\S]+?^}/m)?.[0];
