@@ -52,7 +52,7 @@ export async function loadGames(project){
 export async function mountGames(root,project,zh,selected='',options={}){
  const t=(en,cn)=>zh?cn:en;
  const link=s=>{const a=node('a',t('Source','来源')+' ↗');a.href=s.url;return a};
- const states={declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Mac gameplay tested','Mac 游玩已验'),'Mac opening tested':t('Mac opening tested','仅验 Mac 开场'),'Mac boot only':t('Mac boot only','仅验 Mac 启动'),'Mac playtest (provisional)':t('Provisional Mac playtest','Mac 初步游玩测试'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
+ const states={declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Gameplay tested','已测试游玩'),'Mac opening tested':t('Opening tested only','仅测试开场'),'Mac boot only':t('Startup tested only','仅测试启动'),'Mac playtest (provisional)':t('Preliminary play test','已初步测试游玩'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
  const attribution={upstream:t('Upstream test','上游测试'),individual:t('Individual report','个人测试'),'community-aggregate':t('Community aggregate','社区汇总')};
  const metric={'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
  if(!projects[project])return;
@@ -80,8 +80,13 @@ export async function mountGames(root,project,zh,selected='',options={}){
      const compat=node('section');compat.className='compat-reports';compat.append(node('h4',t('Compatibility and builds','各平台兼容状态')));
      for(const item of games){
         const line=node('p');line.className='compat-platform-row';
-        line.append(node('strong',item.hostPlatform||t('Host unspecified','宿主未注明')),node('span',states[item.compatibility]||item.compatibility));
-        if(item.build)line.append(node('span',item.build));
+        const profileOnly=!item.hostPlatform&&item.compatibility==='Profile listed; see source for test scope';
+        if(profileOnly)line.append(node('strong',t('Profile available; no device test specified','仅有配置，未注明在哪台设备上验证')));
+        else {
+          if(item.hostPlatform)line.append(node('strong',item.hostPlatform));
+          line.append(node('span',states[item.compatibility]||item.compatibility));
+        }
+        if(item.build){const displayBuild=item.build.replace(/,?\s*(?:Mac opening verified|Mac boot only|provisional Mac profile)\s*(?=\))/gi,'').replace(/\s*\(\s*\)/g,'').trim();const version=node('small',t('Profile version: ','配置版本：')+displayBuild);version.className='compat-profile-version';line.append(version)}
         line.append(link(item.source));compat.append(line);
         if(item.frameRatePatch)compat.append(node('p',t('Frame-rate setting, not a measurement: ','帧率设置，非实测：')+item.frameRatePatch));
      }

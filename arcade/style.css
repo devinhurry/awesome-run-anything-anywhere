@@ -124,3 +124,5 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 
 .game-store-art .compat-game-icon{opacity:0}
 .game-store-art .compat-game-icon.game-store-cover-ready{opacity:1}
+
+.compat-profile-version{flex-basis:100%;order:1;color:var(--drawer-muted,#625b50);font-size:.74rem}

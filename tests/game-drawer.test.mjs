@@ -79,3 +79,18 @@ test('Switch display aliases do not repeat platform; distinct editions survive',
  assert.deepEqual(Array.from(labels({sourcePlatform:'Nintendo Switch 2',edition:'Nintendo Switch 2 Edition'})),['Nintendo Switch 2 Edition']);
  assert.deepEqual(Array.from(labels({sourcePlatform:'Nintendo Switch 2',edition:'Deluxe Edition'})),['Nintendo Switch 2','Deluxe Edition']);
 });
+
+test('configuration status and version are separate for real unknown and known host rows',async()=>{
+ const data=JSON.parse(readFileSync(new URL('../compat/nxnative.json',import.meta.url),'utf8'));
+ const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:data})});
+ for(const [id,required,version,unwanted] of [
+   ['01007EF00011E000',['仅有配置，未注明在哪台设备上验证'],'配置版本：1.9.0','宿主未注明'],
+   ['01004890117B2000',['macOS','仅测试开场'],'配置版本：1.9.21.1','Mac opening verified']
+ ]){
+   const root=element('section');await mount(root,'nxnative',true,JSON.stringify([id,null,'Nintendo Switch']),{reportOnly:true});
+   const row=root.children[0].children.find(n=>n.className==='compat-platform-row'),texts=row.children.map(n=>n.textContent);
+   for(const s of required)assert(texts.includes(s));
+   assert.equal(row.children.find(n=>n.className==='compat-profile-version').textContent,version);
+   assert(!texts.some(s=>s.includes(unwanted))); assert(row.children.some(n=>n.tag==='a'));
+ }
+});
