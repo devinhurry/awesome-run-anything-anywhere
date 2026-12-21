@@ -6,3 +6,9 @@ Run `node scripts/compat/scrape.mjs nxnative` or `node scripts/compat/scrape.mjs
 - S2Arm: upstream site profiles are matched by program ID and host to the official device table. An unmatched ID stays unnamed. No device model, FPS, dates or playthrough completion are inferred.
 - `testDate: null` means a test date was not provided. No fetch date, publication date or issue creation timestamp stands in for it. Project snapshots and individual observations each carry attribution.
 - No Issues are imported or published automatically. A future reviewed importer should accept an explicit project and title ID, game/app builds, exact device, test scene, metric and explicit test date; reject missing identity or mixed projects before publication.
+
+### Nintendo Switch game icon links
+
+`game-icons.json` contains US eShop **links only**, based on [Switch Icons' public icon metadata](https://github.com/Marxally/switchicons/blob/cfe3d78e5b61e4a260ff808fcffa8c0838126b3d/data.json). Artwork remains on Nintendo's CDN and belongs to the relevant rights holders. Exact catalog title IDs and source platforms are required; NSUIDs, unknown IDs, ambiguous editions and conflicting icon URLs are not mapped. The UI lazily loads a matching image without a referrer and keeps the game label if the image is unavailable.
+
+`python3 scripts/game-icons.py` validates the current index offline. To refresh it from its reviewed, pinned public metadata revision, use `python3 scripts/game-icons.py --refresh`, then `node scripts/catalog.mjs` to rebuild cache keys. Review a metadata revision change and its coverage before adopting it; there is no automatic scheduled pull.

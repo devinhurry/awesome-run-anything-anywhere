@@ -48,3 +48,5 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
  .market #journey h2{flex:none}
  .market #platforms{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;align-content:start;padding:4px 7px 10px 3px}
 }
+
+.compat-game-icon{width:42px;height:42px;object-fit:contain;vertical-align:middle;margin-inline-end:8px;border-radius:4px;flex:none}.game-shelf-card .compat-game{min-width:0;overflow-wrap:anywhere}@media(max-width:460px){.compat-game-icon{width:34px;height:34px;margin-inline-end:5px}}
