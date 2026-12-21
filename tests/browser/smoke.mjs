@@ -167,6 +167,28 @@ try{
   await mng.waitFor();
   assert.match(await mng.innerText(),/M1 Pro/);
   assert.equal(await dialog.locator('.compat-report').filter({hasText:'59.94 FPS'}).count(),0);
+  const m4=dialog.locator('.compat-report').filter({hasText:'95 FPS'}).first();
+  await m4.waitFor(); assert.match(await m4.innerText(),/M4 Mac.*Interpolation not specified/s);
+  await page.goto(base+'/?lang=en&view=games&project=nxnative&game='+encodeURIComponent(botw));
+  const later=dialog.locator('.compat-report').filter({hasText:'59.94 FPS'}).first();
+  await later.waitFor(); assert.match(await later.innerText(),/178-second capture average/);
+  assert(await later.getByText('Retest of earlier report').isVisible());
+  const earlier=dialog.locator('.compat-report').filter({hasText:'Historical report; see retest'}).first();
+  await earlier.waitFor(); assert(!/59\.94 FPS/.test(await earlier.innerText()));
+  assert.equal(await dialog.locator('.test-reading strong').getByText('120 FPS',{exact:true}).count(),0);
+  for(const language of ['zh','en']){
+   await page.goto(base+'/?lang='+language+'&from=PlayStation%20Portable&to=iOS%20%2F%20iPadOS');
+   await page.locator('#cards .art').filter({hasText:'PPSSPP'}).waitFor();
+   assert.equal(await page.locator('#platforms button[aria-pressed="true"]').count(),1);
+   assert.match(await page.locator('#machines button[aria-pressed="true"]').innerText(),/iOS \/ iPadOS/);
+   await page.goto(base+'/?lang='+language+'&from=Nintendo%203DS&to=iOS%20%2F%20iPadOS');
+   await page.locator('#cards .art').filter({hasText:'Folium'}).waitFor();
+   assert.equal(await page.locator('#cards .art').filter({hasText:'RetroArch'}).count(),0);
+   await source(language==='zh'?'经典冒险游戏引擎':'Classic adventure-game engines').click();
+   assert.equal(new URL(page.url()).searchParams.get('to'),'iOS / iPadOS');
+   await page.locator('#cards .art').filter({hasText:'ScummVM'}).waitFor();
+  }
+
   for(const language of ['zh','en']){
    await page.goto(base+'/?lang='+language+'&from=PlayStation%20Portable&to=iOS%20%2F%20iPadOS');
    await page.locator('#cards .art').filter({hasText:'PPSSPP'}).waitFor();
