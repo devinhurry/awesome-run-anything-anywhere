@@ -26,6 +26,8 @@ jobs:
           key: issue-evidence-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             issue-evidence-v1-
+      - name: Assert previous real runner checkpoint restored
+        run: node -e 'const s=require("./.raa-issue-cache/state.json"); if(!s.watermark || Object.keys(s.sourceWatermarks).length!==4 || !Object.keys(s.reviewed).length) process.exit(1); console.log("Restored prior runner watermark "+s.watermark)'
       - run: node scripts/issue-evidence/sync.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
