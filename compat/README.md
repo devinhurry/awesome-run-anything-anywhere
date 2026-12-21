@@ -12,3 +12,9 @@ Run `node scripts/compat/scrape.mjs nxnative` or `node scripts/compat/scrape.mjs
 `game-icons.json` contains US eShop **links only**, based on [Switch Icons' public icon metadata](https://github.com/Marxally/switchicons/blob/cfe3d78e5b61e4a260ff808fcffa8c0838126b3d/data.json). Artwork remains on Nintendo's CDN and belongs to the relevant rights holders. Exact catalog title IDs and source platforms are required; NSUIDs, unknown IDs, ambiguous editions and conflicting icon URLs are not mapped. The UI lazily loads a matching image without a referrer and keeps the game label if the image is unavailable.
 
 `python3 scripts/game-icons.py` validates the current index offline. To refresh it from its reviewed, pinned public metadata revision, use `python3 scripts/game-icons.py --refresh`, then `node scripts/catalog.mjs` to rebuild cache keys. Review a metadata revision change and its coverage before adopting it; there is no automatic scheduled pull.
+
+Run `node scripts/compat/refresh.mjs all --dry-run` to validate every public source
+and report counts without writing. Omit `--dry-run` to refresh the local snapshots
+after every source passes, then review the Git diff as one batch before committing.
+A fetch, schema, or unexpected row-loss error writes nothing. The command does not
+set game test dates or publish the resulting files.

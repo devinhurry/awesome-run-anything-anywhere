@@ -81,3 +81,7 @@ Some official sites block automated requests. If a link is correct but the check
 Do not contribute links to copyrighted content, firmware, BIOS files, decryption keys, or circumvention tools. This list documents execution routes, not content distribution.
 
 The directory ranks snapshots, never live browser requests. The score is 65 × ln(1+stars)/(ln(1+stars)+ln(101)) + 35 × 2^(−UTC calendar days since the default-branch commit/90). Ties and unscored entries retain curated order; missing data scores nothing and follows scored entries. For editorial Experimental entries only, the public view can say Active when a stable published release falls within 90 UTC days, or at least three observed commits by linked accounts not identified as bots span two UTC dates in that window. Samples are bounded to 40 commits and 20 releases: incomplete evidence cannot promote a project. Commit author identities are not retained. Neither activity nor rank certifies maturity or compatibility.
+
+Run `sh scripts/browser-smoke.sh` to test the static site with Chromium at
+1440 and 390 CSS pixels. It uses the committed snapshots, serves the real site from
+loopback, blocks external requests, and leaves no screenshots or test fixtures.

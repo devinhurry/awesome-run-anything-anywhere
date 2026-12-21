@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {run} from './refresh.mjs';
+test('dry run counts row changes, and failed second source leaves first untouched',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'raa-refresh-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const folder=pathToFileURL(dir+'/');
+ const file=new URL('nxnative.json',folder), sample={title:'Test',edition:null,sourcePlatform:'Nintendo Switch',hostPlatform:null,compatibility:'listed',source:{scope:'upstream',url:'https://example.com/'},observations:[]};
+ const raw=JSON.stringify({version:1,project:'nxnative',games:[sample]});
+ await writeFile(file,raw);
+ const load=async project=>{if(project==='s2arm')throw Error('mock upstream changed');return {version:1,project,games:[{...sample,compatibility:'tested'}]}};
+ const options={projects:['nxnative'],folder,load};
+ assert.equal((await run({...options,dryRun:true}))[0].changed,1);
+ await assert.rejects(()=>run({...options,projects:['nxnative','s2arm']}),/s2arm: mock/);
+ assert.equal(await readFile(file,'utf8'),raw);
+ await run(options);
+ assert.equal(JSON.parse(await readFile(file,'utf8')).games[0].compatibility,'tested');
+});

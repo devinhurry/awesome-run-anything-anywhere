@@ -10,7 +10,7 @@ test('all project title controls open in-page detail, with compatibility include
  for(const zh of [true,false]){
    const mounted=[];const nodes=new Map(),$=key=>{if(!nodes.has(key))nodes.set(key,element(key));return nodes.get(key)};
    $('project-dialog').showModal=()=>$('project-dialog').open=true;
-   const card=vm.runInNewContext(rendered+'\n'+modal+'\ncard',{el:element,$,zh,t:(a,b)=>zh?b:a,URLSearchParams,mountGames:(view,id)=>mounted.push([view,id]),palettes:Array(8).fill(['','']),slug:s=>s.toLowerCase(),projectMark:()=>element("img"),ways:new Map([['Switch 1',new Map([['Windows / Linux',['savagewindrecomp']],['macOS',['nxnative']]])]]),shapes:Array(8).fill('')});
+   const card=vm.runInNewContext(rendered+'\n'+modal+'\ncard',{navigateDetail:(_,render)=>render(),el:element,$,zh,t:(a,b)=>zh?b:a,URLSearchParams,mountGames:(view,id)=>mounted.push([view,id]),palettes:Array(8).fill(['','']),slug:s=>s.toLowerCase(),projectMark:()=>element("img"),ways:new Map([['Switch 1',new Map([['Windows / Linux',['savagewindrecomp']],['macOS',['nxnative']]])]]),shapes:Array(8).fill('')});
    for(const id of ['s2arm','nxnative','wine','savagewindrecomp']){
      const primary=card({id,name:id,index:0,category:'Tools',route:id==='savagewindrecomp'?'The Legend of Zelda: Breath of the Wild (Switch 1.8.2) → Windows and Linux':'A → B',status:'Active',type:'Native',body:['Description'],links:[{url:'https://example.org',label:'Source'}]}).children[0];
      assert.equal(primary.tag,'button');assert.equal(primary.type,'button');assert.equal(primary.href,undefined);
@@ -30,4 +30,23 @@ test('all project title controls open in-page detail, with compatibility include
      else {assert.deepEqual(mounted.at(-1),[game,id])}
    }
  }
+});
+test('drawer URLs preserve the shelf, history, exact identity and report selection',async()=>{
+ const nav=app.match(/^const detailKeys=[\s\S]+?^let locationReady=false;/m)?.[0];assert(nav);
+ const location={href:'https://example.org/?view=games&q=title&from=Switch+2&to=iPhone'},loc=new URL(location.href),history={state:null,backCalls:0};
+ for(const op of ['replaceState','pushState'])history[op]=function(state,_,url){this.state=state;location.href=String(url)};
+ history.back=()=>history.backCalls++;
+ const nodes={query:{value:'title'},'project-dialog':{open:true,close(){this.open=false}}};
+ const project={id:'s2arm'},row={title:'Donkey Kong Bananza',sourceId:'040074A01BF12000'},key='["040074A01BF12000","Switch 2","Nintendo Switch 2"]';
+ let rendered=null;
+ const api=vm.runInNewContext('let src="Switch 2",dst="iPhone",view="games",relatedRequest=0;'+nav+';({navigateDetail,closeDetail,restoreLocation,saveShelf})',{
+   location,loc,history,$:id=>nodes[id],filters:[],catalog:{},zh:false,data:[project],
+   setView(){},journey(){},openProject(){},openGameGroup:(rows,b,h,report)=>{rendered=[rows[0].row.title,h,report]},
+   localizeRoute:(_,s,d)=>[s,d],loadGames:async()=>[row],gameKey:()=>key,exactGameKey:()=>null
+ });
+ api.navigateDetail({project:'s2arm',game:key},()=>{});assert.equal(loc.searchParams.get('q'),'title');assert.equal(loc.searchParams.get('game'),key);
+ api.closeDetail();assert.equal(history.backCalls,1);
+ history.state=null;loc.searchParams.set('report','s2arm');location.href=loc.href;
+ await api.restoreLocation();assert.deepEqual(rendered,['Donkey Kong Bananza','iPhone','s2arm']);
+ api.closeDetail();assert.equal(new URL(location.href).searchParams.has('game'),false);assert.equal(new URL(location.href).searchParams.get('view'),'games');
 });

@@ -1,7 +1,7 @@
 import {mkdir,readFile,rename,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
-const allowed=new Set(['https://s2arm.com/en/games','https://raw.githubusercontent.com/jhaizhou-ops/S2Arm/main/docs/%E5%90%8D%E5%8D%95_%E7%9C%9F%E6%9C%BA%E9%AA%8C%E8%AF%81.tsv']);
+const allowed=new Set(['https://raw.githubusercontent.com/LNPANDY/NX2Apple/main/GAMES.md','https://s2arm.com/en/games','https://raw.githubusercontent.com/jhaizhou-ops/S2Arm/main/docs/%E5%90%8D%E5%8D%95_%E7%9C%9F%E6%9C%BA%E9%AA%8C%E8%AF%81.tsv']);
 export async function getText(url){
  assert(allowed.has(url)||/^https:\/\/raw\.githubusercontent\.com\/seedds\/nxnative\/main\/(?:README\.md|dm\/games\/(?:[0-9A-F]{16}\/)?README\.md)$/.test(url),'unknown source URL: '+url);
  const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(20000)});
@@ -32,7 +32,7 @@ export function validate(rows){
  return rows;
 }
 export async function refresh(project,load=getText){
- assert(['nxnative','s2arm'].includes(project),'usage: node scripts/compat/scrape.mjs nxnative|s2arm');
+ assert(['nxnative','s2arm','nx2apple'].includes(project),'usage: node scripts/compat/scrape.mjs nxnative|s2arm|nx2apple');
  const {scrape}=await import('./'+project+'.mjs');
  return {version:1,project,games:validate(await scrape({getText:load}))};
 }

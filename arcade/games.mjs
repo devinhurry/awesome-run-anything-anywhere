@@ -1,5 +1,5 @@
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
-const projects={nxnative:'nxnative',s2arm:'S2Arm'};
+const projects={nxnative:'nxnative',s2arm:'S2Arm',nx2apple:'NX2Apple'};
 const snapshots=new Map(),activeViews=new WeakMap();
 let gameIcons;
 export function loadGameIcons(){

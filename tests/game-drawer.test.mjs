@@ -58,7 +58,7 @@ test('Games tab opens one exact real title tile with both project records still 
  let opened;
  const draw=vm.runInNewContext('let generation=0,gameLimit=20,lastGameFilter="",src="Switch 1",dst="";'+shelf+';drawGameShelf',{
    ...api,$,data:[{id:'s2arm',name:'S2Arm'},{id:'nxnative',name:'nxnative'}],filters:[],lang:'en',zh:false,t:a=>a,
-   el:(tag,cls,textContent)=>Object.assign(element(tag),{textContent}),openGameGroup:entries=>{opened=entries}
+   el:(tag,cls,textContent)=>Object.assign(element(tag),{textContent}),showLinkedGame:entries=>{opened=entries}
  });
  $('query').value='0100F2C0115B6000';await draw();
  assert.equal($('cards').children.length,1);
