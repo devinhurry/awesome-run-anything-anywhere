@@ -1,4 +1,4 @@
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,loadGameIcons,withGameIcon} from './games.mjs?v=ab7d7710';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon} from './games.mjs?v=5ab57f7e';
 import {projectMark} from './project-mark.mjs?v=794c3e2a';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=88520cc1';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -125,7 +125,7 @@ async function drawGameShelf(){
       const exact=exactGameKey(row);
       if(exact){if(!availableForKey.has(exact))availableForKey.set(exact,new Map());const known=availableForKey.get(exact);if(!known.has(project.id))known.set(project.id,{project,row,id:gameKey(row)});}
       if(!matchGameRoute(row,src,dst))continue;
-      if(query&&![row.title,row.titleZh,row.sourceId,row.hostPlatform,project.name,...row.observations.map(o=>o.device)].join(' ').toLowerCase().includes(query))continue;
+      if(query&&![row.title,row.titleZh,row.sourceId,row.hostPlatform,project.name,...row.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])].join(' ').toLowerCase().includes(query))continue;
       const id=gameKey(row);if(seen.has(id))continue;
       seen.add(id);const canonical=exactGameKey(row)||JSON.stringify([project.id,id]);if(!groups.has(canonical))groups.set(canonical,[]);groups.get(canonical).push({project,row,id});
    }

@@ -23,6 +23,22 @@ export function gameLabels(row){
  if(host==='switch 2'&&release==='switch 2 edition')return ['Nintendo Switch 2 Edition'];
  return [platform,edition].filter(Boolean);
 }
+// Exact model identifiers, not inferred from the host or version.
+// iPhone18,2: https://github.com/devicekit/DeviceKit/blob/master/Source/Device.swift.gyb
+// HPR-W72: https://developer.huawei.com/consumer/cn/doc/harmonyos-releases/support-device/
+// V2454A: https://www.vivo.com.cn/vivo/param/x200ultra
+const deviceNames=new Map([
+ ['iPhone18,2','iPhone 17 Pro Max'],
+ ['MateBook HPR-W72','HUAWEI MateBook Fold 非凡大师'],
+ ['HPR-W72','HUAWEI MateBook Fold 非凡大师'],
+ ['vivo V2454A','vivo X200 Ultra'],
+ ['V2454A','vivo X200 Ultra']
+]);
+export function deviceDisplayName(device){return deviceNames.get(device?.trim())||device}
+export function reportScene(note){
+ const text=note?.trim()||'';
+ return /^(?:截图\s*[:：]\s*游玩画面|screenshot\s*:\s*gameplay)[。.]?$/i.test(text)?'':text;
+}
 export function gameDisplayName(row,zh){
  return row.titleId&&row.title===row.titleId?(zh?'未命名游戏':'Untitled game'):((zh&&row.titleZh)||row.title);
 }
@@ -106,9 +122,9 @@ export async function mountGames(root,project,zh,selected='',options={}){
      for(const item of runtime)for(const o of item.observations){
        runs++;
        const article=node('article');article.className='compat-report';
-       article.append(node('h5',o.device),node('p',[item.hostPlatform,o.testDate||t('Test date not stated','测试日期未注明'),o.os,o.build||t('Test build not stated','测试版本未注明')].filter(Boolean).join(' · ')));
+       article.append(node('h5',deviceDisplayName(o.device)),node('p',[o.testDate||t('Test date not stated','测试日期未注明'),o.os,o.build||t('Test build not stated','测试版本未注明')].filter(Boolean).join(' · ')));
        article.append(node('strong',o.fps===null?t('FPS not recorded','未记录帧率'):o.fps+' FPS · '+(metric[o.fpsMetric||o.metric]||o.fpsMetric||o.metric)));
-       if(o.conditions)article.append(node('p',o.conditions));
+       const scene=reportScene(o.conditions);if(scene)article.append(node('p',scene));
        article.append(node('small',(attribution[o.source.scope]||t('Source','来源'))+' · '),link(o.source));
        feed.append(article);
      }
@@ -118,7 +134,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
      else {root.replaceChildren(back,hero,compat,feed);back.focus()}
    }
    function draw(){
-     const q=find.value.trim().toLowerCase(),matches=[...groups.values()].filter(rows=>rows.some(x=>[x.title,x.titleZh,x.titleIds.join(' '),x.sourceId,x.hostPlatform,...x.observations.map(o=>o.device)].join(' ').toLowerCase().includes(q)));
+     const q=find.value.trim().toLowerCase(),matches=[...groups.values()].filter(rows=>rows.some(x=>[x.title,x.titleZh,x.titleIds.join(' '),x.sourceId,x.hostPlatform,...x.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])].join(' ').toLowerCase().includes(q)));
      count.textContent=matches.length+t(' titles / editions',' 个游戏／版本');
      list.replaceChildren(...matches.slice(0,limit).map(rows=>{
        const row=rows[0],b=node('button'),labels=node('span'),mark=node('span'),go=node('span','›');

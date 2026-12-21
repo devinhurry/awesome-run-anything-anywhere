@@ -47,7 +47,7 @@ test('exact shared Switch identity is independent of display titles and project,
 });
 
 test('Games tab opens one exact real title tile with both project records still separated',async()=>{
- const api=vm.runInNewContext(src+';({matchGameRoute,gameKey,exactGameKey,loadGames,loadGameIcons,withGameIcon,gameLabels,gameDisplayName})',{
+ const api=vm.runInNewContext(src+';({matchGameRoute,gameKey,exactGameKey,loadGames,loadGameIcons,withGameIcon,gameLabels,gameDisplayName,deviceDisplayName})',{
    document:{getElementById:()=>null,createElement:element},
    fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+url.slice(2).split('?')[0],import.meta.url),'utf8'))})
  });
@@ -121,4 +121,19 @@ test('unnamed Switch ID has a localized label without removing its exact identit
  assert.equal(display({title:id,titleId:id},true),'未命名游戏');
  assert.equal(display({title:id,titleId:id},false),'Untitled game');
  assert.equal(display({title:'Ordinary title',titleId:id},true),'Ordinary title');
+});
+
+test('verified device name and measured record are retained without generic evidence boilerplate',async()=>{
+ const data=JSON.parse(readFileSync(new URL('../compat/s2arm.json',import.meta.url),'utf8'));
+ const api=vm.runInNewContext(src+';({mountGames,deviceDisplayName,reportScene})',{document:{createElement:element,getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:data})});
+ const root=element('section');await api.mountGames(root,'s2arm',true,JSON.stringify(['01007EF00011E000','Switch','Nintendo Switch']),{reportOnly:true,host:'iPhone'});
+ const report=root.children[1].children.find(n=>n.tag==='article'),lines=report.children.map(n=>n.textContent);
+ assert.equal(lines[0],'iPhone 17 Pro Max');
+ assert.match(lines[1],/^2026-12-07 · 0\.7\.3 开发版$/);
+ assert(lines.some(x=>x.includes('29.8 FPS')));
+ assert(!lines.some(x=>/截图|iPhone18,2/.test(x)));
+ assert.equal(api.deviceDisplayName('vivo V2454A'),'vivo X200 Ultra');
+ assert.equal(api.deviceDisplayName('MateBook HPR-W72'),'HUAWEI MateBook Fold 非凡大师');
+ assert.equal(api.deviceDisplayName('unknown model'),'unknown model');
+ assert.equal(api.reportScene(' Sifumim Shrine; 1600×896 '),'Sifumim Shrine; 1600×896');
 });
