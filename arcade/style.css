@@ -206,3 +206,12 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 #project-dialog[data-detail="game"] #project-mark .compat-game-artwork{object-fit:contain;background:#f7ecd6}
 
 .logoUnit-composite .legacy-mark{font:inherit}.hostIcon .logoUnit-composite{gap:3px}#machines .hostIcon .logoUnit-composite img{width:12px;height:12px}
+
+/* Native overlay scrollbars vanish at rest on touch devices. */
+#platform-scroll{display:none}
+@media(max-width:700px){
+ .market #platforms{scrollbar-width:none}
+ .market #platforms::-webkit-scrollbar{display:none}
+ #platform-scroll:not([hidden]){display:block;position:relative;height:3px;margin:0 4px;border-radius:3px;background:#ddd9ce;pointer-events:none}
+ #platform-scroll span{display:block;height:100%;border-radius:inherit;background:#827d6f}
+}

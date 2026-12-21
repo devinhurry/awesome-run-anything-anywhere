@@ -26,15 +26,34 @@ for(const k of filters){const opts=[...new Set(data.flatMap(x=>k==='cat'?x.categ
 $('filters').onsubmit=e=>e.preventDefault();$('query').oninput=()=>{saveShelf();draw()};$('clear').onclick=()=>{$('filters').reset();$('game-sort').value='title';$('game-tested').checked=false;src='';dst='';journey()};restoreLocation()}
 start().catch(()=>{$('notice').textContent=t('Could not load the catalog. ','目录加载失败。');let l=el('a','',t('Open the original list ↗','打开原始清单 ↗'));l.href=repo+'/blob/main/'+file;$('notice').append(l)});
 
+const rail=$('platforms'),railTrack=$('platform-scroll'),narrowRail=matchMedia('(max-width:700px)');
+let railFrame=0;
+function syncRail(){
+ if(railFrame)return;
+ railFrame=requestAnimationFrame(()=>{
+   railFrame=0;const max=rail.scrollWidth-rail.clientWidth;
+   railTrack.hidden=!narrowRail.matches||max<=1;
+   if(railTrack.hidden)return;
+   const track=railTrack.clientWidth,thumb=Math.min(track,Math.max(24,track*rail.clientWidth/rail.scrollWidth));
+   const offset=Math.min(1,Math.max(0,rail.scrollLeft/max))*(track-thumb);
+   Object.assign(railTrack.firstElementChild.style,{width:thumb+'px',transform:'translateX('+offset+'px)'});
+ });
+}
+rail.addEventListener('scroll',syncRail,{passive:true});
+new ResizeObserver(syncRail).observe(rail);
+new MutationObserver(syncRail).observe(rail,{childList:true});
+narrowRail.addEventListener('change',syncRail);
+document.fonts?.ready.then(syncRail);
+
 function journey(push=true){
  if(!ways.has(src)){src='';dst=''}else if(!ways.get(src).has(dst))dst='';
  if(push)saveShelf(true);
  $('ask').textContent=t('Browse by original platform','按原平台浏览');
  for(const id of ['platforms','machines'])$(id).replaceChildren();const keys=[...ways.keys()],featured=[/Switch 1/i,/Xbox.*360/i,/^PS3$/i,/^PS4$/i,/Nintendo 64/i,/Windows.*x86/i,/GameCube/i,/Wii U/i,/PlayStation Vita/i,/Nintendo DS/i,/Nintendo 3DS/i,/Dreamcast/i,/PS1.*PS2/i,/Switch 2/i,/GB.*GBA/i,/PS5/i,/DOS/i].map(rx=>keys.find(k=>rx.test(k))).filter(Boolean);
  function chip(parent,label,selected,press,i,key){const b=el('button','',label);b.type='button';b.style.setProperty('--accent',palettes[i%8][0]);if(parent==='platforms'){b.style.setProperty('--ink',palettes[i%8][1]);const mark=el('i','');mark.setAttribute('aria-hidden','true');mark.append(platformMark(label));b.append(mark)}else if(parent==='machines'){const mark=el('i','hostIcon');mark.setAttribute('aria-hidden','true');mark.append(platformMark(label));b.prepend(mark)}b.setAttribute('aria-pressed',String(selected));const tick=el('span','selectedMark','✓');tick.setAttribute('aria-hidden','true');b.append(tick);if(key)b.dataset.host=key;b.onclick=ev=>{const position=[...$(parent).children].indexOf(b);press();if(ev.detail===0)$(parent).children[position]?.focus({preventScroll:true})};$(parent).append(b)}
- for(const [i,k] of [...featured,...keys.filter(k=>!featured.includes(k))].entries()){chip('platforms',k,k===src,()=>{src=k;dst='';journey()},i)}
+ for(const [i,k] of [...featured,...keys.filter(k=>!featured.includes(k))].entries()){chip('platforms',k,k===src,()=>{src=k;journey()},i)}
  if(src){chip('machines',t('All listed hosts','所有可用平台'),!dst,()=>{dst='';journey()},0);for(const [k] of ways.get(src))chip('machines',k,k===dst,()=>{dst=k;journey()},0,k)}
- draw()
+ syncRail();draw()
 }
 window.addEventListener('popstate',()=>{if(catalog)restoreLocation()});
 function renderHostCounts(count){

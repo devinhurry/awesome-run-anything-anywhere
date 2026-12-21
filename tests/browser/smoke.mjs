@@ -16,7 +16,7 @@ let browser;
 try{
  browser=await chromium.launch(process.env.RAA_BROWSER_CHANNEL?{channel:process.env.RAA_BROWSER_CHANNEL}:{});
  const base='http://127.0.0.1:'+server.address().port;
- for(const width of [1440,390]){
+ for(const width of [1440,390,320]){
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
@@ -26,6 +26,33 @@ try{
   await page.locator('#query').fill('Windows on Arm x86/x64 Emulation');
   await page.locator('#cards .art').filter({hasText:'Windows on Arm x86/x64 模拟'}).waitFor();
   await page.goto(base+'/?lang=en');
+  const source=name=>page.locator('#platforms').getByRole('button',{name,exact:true});
+  const track=page.locator('#platform-scroll');
+  if(width<=700){
+   await track.waitFor({state:'visible'});
+   const rail=page.locator('#platforms'),offset=()=>track.locator('span').evaluate(el=>el.getBoundingClientRect().left-el.parentElement.getBoundingClientRect().left);
+   // Scroll snap can align the first tile just past the rail’s four-pixel padding.
+   assert(Math.abs(await offset())<2);
+   await rail.evaluate(el=>el.scrollLeft=el.scrollWidth/2);
+   await page.waitForFunction(()=>document.querySelector('#platform-scroll span').getBoundingClientRect().left>document.querySelector('#platform-scroll').getBoundingClientRect().left+2);
+   const mid=await offset();
+   await rail.evaluate(el=>el.scrollLeft=el.scrollWidth);
+   await page.waitForFunction(()=>Math.abs(document.querySelector('#platform-scroll').getBoundingClientRect().right-document.querySelector('#platform-scroll span').getBoundingClientRect().right)<1);
+   assert(await offset()>mid);
+   await rail.evaluate(el=>[...el.children].slice(1).forEach(c=>c.remove()));
+   await page.setViewportSize({width:width+1,height:900});
+   await track.waitFor({state:'hidden'});
+   await page.setViewportSize({width,height:900});await page.reload();
+  }else assert(!await track.isVisible());
+  await source('Windows x86/x64').click();
+  await page.locator('#machines [data-host="macOS"]').click();
+  await source('Android').click();
+  assert.equal(await page.locator('#machines [data-host="macOS"]').getAttribute('aria-pressed'),'true');
+  assert.equal(new URL(page.url()).searchParams.get('to'),'macOS');
+  await page.reload();await page.locator('#machines [data-host="macOS"][aria-pressed="true"]').waitFor();
+  await source('Nintendo DS').click();
+  assert.equal(new URL(page.url()).searchParams.get('to'),null);
+  assert.equal(await page.locator('#machines button').first().getAttribute('aria-pressed'),'true');
   await page.locator('#platforms').getByRole('button',{name:'Switch 2',exact:true}).click();
   const host=page.locator('#machines').getByRole('button',{name:/^macOS ·/});
   await host.click();
