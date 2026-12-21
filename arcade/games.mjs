@@ -1,3 +1,5 @@
+import {normalizeFPS,evidenceMethod,normalizeHardware,normalizedGameEdition,evidenceHistory} from './evidence.mjs?v=a0e5976d';
+import primaryEvidence from './primary-evidence.mjs?v=d601ba40';
 import issueEvidence from './issue-evidence.mjs?v=3f878724';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
@@ -56,7 +58,8 @@ export function gameIdentity(row){
 }
 export function exactGameKey(row){
  const r=gameIdentity(row);
- const edition=['Switch','Switch 2',null,undefined].includes(r.edition)?null:r.edition;
+ const normalized=normalizedGameEdition(r,r.titleId);
+ const edition=['Switch','Switch 2',null,undefined].includes(normalized)?null:normalized;
  return r.titleId&&r.sourcePlatform?JSON.stringify([r.sourcePlatform,r.titleId,edition]):null;
 }
 export function gameKey(row){return JSON.stringify([row.sourceId||row.source.url,row.edition,row.sourcePlatform])}
@@ -78,10 +81,10 @@ export function mergeIssueGames(rows,evidence,project){
 export async function loadGames(project){
  if(!Object.hasOwn(projects,project))throw Error('unsupported project');
  if(!snapshots.has(project))snapshots.set(project,(async()=>{
-   if(project==='macnativegames')return issueEvidence.filter(x=>x.project===project).map(x=>gameIdentity(x.game));
+   if(project==='macnativegames')return reviewedEvidence.filter(x=>x.project===project).map(x=>gameIdentity(x.game));
  const r=await fetch('./compat/'+project+'.json');if(!r.ok)throw Error(r.status);
    const data=await r.json();if(data.version!==1||data.project!==project||!Array.isArray(data.games))throw Error('invalid snapshot');
-   return mergeIssueGames(data.games,issueEvidence,project).map(gameIdentity);
+   return mergeIssueGames(data.games,reviewedEvidence,project).map(gameIdentity);
  })().catch(error=>{snapshots.delete(project);throw error}));
  return snapshots.get(project);
 }
@@ -141,14 +144,17 @@ export async function mountGames(root,project,zh,selected='',options={}){
        const article=node('article');article.className='compat-report';
        const summary=node('div');summary.className='test-overview';
        const identity=node('div');identity.className='test-device';
-       identity.append(node('h5',deviceDisplayName(o.device)),node('p',[o.testDate||t('Test date not stated','测试日期未注明'),o.os,o.build||t('Test build not stated','测试版本未注明')].filter(Boolean).join(' · ')));
+       const hardware=normalizeHardware(o.device,o.os),fps=normalizeFPS(o),method=evidenceMethod(o,o.source.scope),history=evidenceHistory(o.source,o);
+       identity.append(node('h5',deviceDisplayName(hardware.name||o.device)),node('p',[o.testDate||t('Test date not stated','测试日期未注明'),o.os,o.build||t('Test build not stated','测试版本未注明')].filter(Boolean).join(' · ')));
        summary.append(identity);
-       if(o.fps!==null||Number.isFinite(o.fpsMin)&&Number.isFinite(o.fpsMax)){
+       if(fps){
          const reading=node('div');reading.className='test-reading';
          const type=metric[o.fpsMetric||o.metric]||o.fpsMetric||o.metric;
-         reading.append(node('strong',(o.fps!==null?o.fps:o.fpsMin+'–'+o.fpsMax)+' FPS'));if(type)reading.append(node('small',type));summary.append(reading)
+         reading.append(node('strong',(fps.kind==='range'?fps.min+'–'+fps.max:fps.value)+' FPS'));if(type)reading.append(node('small',type));if(fps.mode!=='unspecified-output')reading.append(node('small',({'rendered-game':t('Rendered game frames','游戏渲染帧'),'displayed-output':t('Displayed output','显示输出'),'interpolated-output':t('Includes generated frames','含生成帧')})[fps.mode]));summary.append(reading)
        }
        article.append(summary);
+       if(o.method&&method)article.append(node('small',({'developer-benchmark':t('Developer benchmark','开发者实测'),'individual-self-report':t('Individual self-report','玩家自报'),'configuration':t('Settings only','仅配置'),'report-without-number':t('No numeric measurement','未给出量化结果')})[method]));
+       if(history){const label=history.state==='retested'?t('Retest of earlier report','后续复测'):t('Historical report; see retest','历史报告，见后续复测');const related=history.supersedes||history.supersededBy;const detail=node('p',label+' ');if(related)detail.append(link({url:related}));article.append(detail)}
        const scene=reportScene(o.conditions);
        if(scene){const context=node('details');context.className='test-context';context.append(node('summary',t('Test conditions','测试条件')),node('p',scene));article.append(context)}
        const origin=node('div');origin.className='test-source';
