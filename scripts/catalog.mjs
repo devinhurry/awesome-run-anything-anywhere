@@ -42,7 +42,7 @@ function wire(file,replacements){
  else if(result!==old)write(path(file),result);
 }
 wire('arcade/project-mark.mjs',[[/\.\/project-icons\/index\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./project-icons/index.mjs','arcade/project-icons/index.mjs']]);
-wire('arcade/games.mjs',[[/\.\/search\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./search.mjs','arcade/search.mjs'],[/\.\/compat\/game-icons\.json(?:\?v=[a-f0-9]+)?(?=')/g,'./compat/game-icons.json','compat/game-icons.json']]);
+wire('arcade/games.mjs',[[/\.\/issue-evidence\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./issue-evidence.mjs','arcade/issue-evidence.mjs'],[/\.\/search\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./search.mjs','arcade/search.mjs'],[/\.\/compat\/game-icons\.json(?:\?v=[a-f0-9]+)?(?=')/g,'./compat/game-icons.json','compat/game-icons.json']]);
 wire('games.html',[[/arcade\/games\.mjs(?:\?v=[a-f0-9]+)?(?=")/g,'arcade/games.mjs','arcade/games.mjs'],[/arcade\/style\.css(?:\?v=[a-f0-9]+)?(?=")/g,'arcade/style.css','arcade/style.css']]);
 wire('arcade/app.js',[[/\.\/search\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./search.mjs','arcade/search.mjs'],[/\.\/keyboard\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./keyboard.mjs','arcade/keyboard.mjs'],[/\.\/games\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./games.mjs','arcade/games.mjs'],[/\.\/project-mark\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./project-mark.mjs','arcade/project-mark.mjs'],[/\.\/catalog\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./catalog.mjs','arcade/catalog.mjs'],[/\.\/catalog\.json(?:\?v=[a-f0-9]+)?(?=')/g,'./catalog.json','catalog.json']]);
 wire('index.html',[[/arcade\/style\.css(?:\?v=[a-f0-9]+)?(?=")/g,'arcade/style.css','arcade/style.css'],[/arcade\/app\.js(?:\?v=[a-f0-9]+)?(?=")/g,'arcade/app.js','arcade/app.js']]);

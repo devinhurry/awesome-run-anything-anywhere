@@ -1,0 +1,199 @@
+[
+  {
+    "repo": "seedds/nxnative",
+    "number": 1246,
+    "project": "nxnative",
+    "title": "Mario Tennis Fever",
+    "sourceId": "0400D4201C6EA000",
+    "sourcePlatform": "Nintendo Switch 2",
+    "hostPlatform": "macOS",
+    "compatibility": "observed-gameplay",
+    "build": "1.1.1",
+    "device": "MacBook Pro (M3 Pro, 18 GB)",
+    "observed": [
+      {
+        "min": 30,
+        "max": 45,
+        "conditions": "Adventure Mode free movement; outdoor texture glitches"
+      },
+      {
+        "fps": 60,
+        "conditions": "Free Play singles, Stadium Court (Grass)"
+      }
+    ],
+    "fingerprint": "ff8fd257120ba046e6fff5e40988a2260a0a451abda7f5dc2354f6d29b87af83"
+  },
+  {
+    "repo": "seedds/nxnative",
+    "number": 3580,
+    "project": "nxnative",
+    "title": "Sid Meier’s Civilization VI",
+    "sourceId": "010044500C182000",
+    "sourcePlatform": "Nintendo Switch",
+    "hostPlatform": "macOS",
+    "compatibility": "observed-gameplay",
+    "build": "1.2.19",
+    "device": "MacBook Air (M5)",
+    "observed": [
+      {
+        "fps": 60,
+        "conditions": "About 54 minutes of observed gameplay; initially"
+      },
+      {
+        "fps": 45,
+        "conditions": "Approximate, later as the map filled"
+      },
+      {
+        "fps": 32,
+        "conditions": "Approximate, late in the play session"
+      }
+    ],
+    "fingerprint": "52b2978e9fdc8f7d7c505dc5929d44dfaba181bf0c1681730588fa0c9a9f6a6d"
+  },
+  {
+    "repo": "LNPANDY/NX2Apple",
+    "number": 1875,
+    "project": "nx2apple",
+    "title": "Neon White",
+    "sourceId": "0100B9201406A000",
+    "sourcePlatform": "Nintendo Switch",
+    "hostPlatform": "iPhone",
+    "compatibility": "observed-gameplay",
+    "build": "1.0.2",
+    "device": "iPhone 13 (A15, 4 GB)",
+    "os": "iOS 27.0",
+    "projectBuild": "v1.5.4",
+    "observed": [
+      {
+        "fps": 60,
+        "conditions": "Reported stable during >15 min; 1920×1080 docked, frame generation and upscaling off; provisional profile"
+      }
+    ],
+    "fingerprint": "834cabffdaae5c4ce213504d1d8d107aef3955b10ff4aece04a36068b96b06b5"
+  },
+  {
+    "repo": "seedds/nxnative",
+    "number": 598,
+    "project": "nxnative",
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "sourceId": "01007EF00011E000",
+    "sourcePlatform": "Nintendo Switch",
+    "hostPlatform": "macOS",
+    "compatibility": "observed-gameplay",
+    "build": "1.9.0",
+    "device": "MacBook Air (M3)",
+    "os": "macOS 27.0.1",
+    "projectBuild": "beea17c",
+    "observed": [
+      {
+        "fps": 60,
+        "conditions": "Open world; default settings, plugged in"
+      },
+      {
+        "fps": 20,
+        "conditions": "Approximate, inside shrines; some views slower"
+      }
+    ],
+    "fingerprint": "1304f1a049f43dd5384796a222ed27ce592bbced6c6d8e6d8892e574c2229682"
+  },
+  {
+    "repo": "seedds/nxnative",
+    "number": 534,
+    "project": "nxnative",
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "sourceId": "01007EF00011E000",
+    "sourcePlatform": "Nintendo Switch",
+    "hostPlatform": "macOS",
+    "compatibility": "observed-gameplay",
+    "build": "9.0 (v1114112)",
+    "device": "MacBook Air (M2)",
+    "os": "macOS 27.0.1",
+    "projectBuild": "32ae3b1",
+    "observed": [
+      {
+        "min": 25,
+        "max": 27,
+        "conditions": "Approximate; Oman Au Shrine, looking at the same wall before opening the final gate"
+      },
+      {
+        "fps": 60,
+        "conditions": "Approximate; same wall after opening the final gate"
+      }
+    ],
+    "fingerprint": "d2a242adf179086f6b827e559fd25cf5febfd41e06a9ea9a9200ad63e082c255"
+  },
+  {
+    "repo": "seedds/nxnative",
+    "number": 71,
+    "commentId": 6378048939,
+    "project": "nxnative",
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "sourceId": "01007EF00011E000",
+    "sourcePlatform": "Nintendo Switch",
+    "hostPlatform": "macOS",
+    "compatibility": "observed-gameplay",
+    "build": "1.9.0 (v1114112)",
+    "device": "Apple M1 Pro (16 GB)",
+    "os": "macOS 26.6.2",
+    "projectBuild": "1822616",
+    "observed": [
+      {
+        "fps": 59.94,
+        "conditions": "Great Plateau running, about 178 seconds; reported capture average",
+        "metric": "whole-run-average"
+      }
+    ],
+    "fingerprint": "bd870ae18e08089b493be47749f24d74f4f14e989a2bbef50c1e918c25ab86c2"
+  },
+  {
+    "repo": "seedds/nxnative",
+    "number": 159,
+    "commentId": 6399542864,
+    "project": "nxnative",
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "sourceId": "01007EF00011E000",
+    "sourcePlatform": "Nintendo Switch",
+    "hostPlatform": "macOS",
+    "compatibility": "observed-gameplay",
+    "build": null,
+    "device": "Apple M2 Max",
+    "os": null,
+    "projectBuild": "ec4ea16 + #76 (1b37c0f) + #158",
+    "observed": [
+      {
+        "fps": 95.5,
+        "conditions": "Zora’s Domain in rain; 900p docked, 55-second scripted route, baseline; 120 FPS target, two runs per variant"
+      },
+      {
+        "fps": 93.3,
+        "conditions": "Same route and timing, present snapshot enabled; 120 FPS target, two runs per variant"
+      },
+      {
+        "fps": 93.9,
+        "conditions": "Same route and timing, additional #123–135 changes; 120 FPS target, two runs per variant"
+      }
+    ],
+    "fingerprint": "2c8187e3884d5916e8dfdbd1e36621c8bea6e030e2f822084feca8eb077fffbe"
+  },
+  {
+    "repo": "ly05010419/MacNativeGames",
+    "number": 2346,
+    "project": "macnativegames",
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "sourceId": "01007EF00011E000",
+    "sourcePlatform": "Nintendo Switch",
+    "hostPlatform": "macOS",
+    "compatibility": "observed-gameplay",
+    "build": "1.9.0 (v1114112)",
+    "device": "MacBook Pro 16-inch (M1 Pro, 16 GB)",
+    "os": "macOS 27.2.1",
+    "projectBuild": "7d5e7fb",
+    "observed": [
+      {
+        "fps": 39,
+        "conditions": "Approximate, native 4K gameplay; visual artifacts in dialogue gaps reported separately"
+      }
+    ],
+    "fingerprint": "b9032cc261c73f2214516fe66187ad78df993cab19ca52030762da477486bc92"
+  }
+]
