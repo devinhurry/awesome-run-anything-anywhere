@@ -10,3 +10,5 @@
 #journey .selectedMark,#machines .selectedMark{display:none}#journey button[aria-pressed=true] .selectedMark,#machines button[aria-pressed=true] .selectedMark{display:inline-block;font-weight:900;margin-left:5px}#machines button{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:4px 9px}#machines .hostIcon{font:800 10px ui-monospace,monospace;font-style:normal}#machines .hostIcon img{width:15px;height:15px}#machines button[aria-pressed=true]{background:#222820;color:#fff;border-color:#222820}#machines button[aria-pressed=true] img{filter:invert(1)}
 
 .logoUnit img[src*="nintendo_"],.logoUnit img[src*="sega_dreamcast"]{width:32px;object-fit:contain}.logoUnit{gap:4px}
+
+.projectMark{position:absolute;right:8%;top:8%;width:36%;height:60%;object-fit:contain;display:grid;place-items:center;line-height:1;font-weight:900;letter-spacing:-.08em;font-size:clamp(23px,4vw,48px)}.projectMark:where(span){border:2px solid currentColor;border-radius:12px;opacity:.74}.projectMark:where(img){image-rendering:auto;filter:drop-shadow(0 2px 4px #0004)}@media(max-width:560px){.projectMark{font-size:24px;right:7%;width:33%;height:48%}}
