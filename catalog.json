@@ -2867,6 +2867,121 @@
           "[源码](https://github.com/tylerkaska112/Porthole)"
         ]
       }
+    },
+    {
+      "id": "openemu",
+      "category": 5,
+      "execution": {
+        "kind": "local",
+        "source": "https://github.com/OpenEmu/OpenEmu/wiki#supported-systems"
+      },
+      "repository": "https://github.com/OpenEmu/OpenEmu",
+      "en": {
+        "name": "OpenEmu",
+        "route": "Classic consoles and handhelds → macOS",
+        "status": "See upstream",
+        "type": "Multi-system emulator",
+        "paragraphs": [
+          "A Mac game library with integrated emulator cores. Supported systems depend on the installed core.",
+          "[Source](https://github.com/OpenEmu/OpenEmu/wiki#supported-systems) · [Source](https://github.com/OpenEmu/OpenEmu)"
+        ]
+      },
+      "zh": {
+        "name": "OpenEmu",
+        "route": "经典主机及掌机 → macOS",
+        "status": "见项目说明",
+        "type": "多系统模拟器",
+        "paragraphs": [
+          "在 Mac 游戏库中管理和运行经典主机及掌机游戏，每种机型使用相应的模拟核心。",
+          "[来源](https://github.com/OpenEmu/OpenEmu/wiki#supported-systems) · [来源](https://github.com/OpenEmu/OpenEmu)"
+        ]
+      }
+    },
+    {
+      "id": "whisky",
+      "category": 0,
+      "execution": {
+        "kind": "local",
+        "source": "https://github.com/Whisky-App/Whisky"
+      },
+      "repository": "https://github.com/Whisky-App/Whisky",
+      "en": {
+        "name": "Whisky",
+        "route": "Windows games → Apple silicon Macs",
+        "status": "See upstream",
+        "type": "Wine wrapper",
+        "paragraphs": [
+          "Runs Windows games in local Wine bottles on macOS 14 or later. Upstream has stopped active maintenance.",
+          "[Source](https://github.com/Whisky-App/Whisky)"
+        ]
+      },
+      "zh": {
+        "name": "Whisky",
+        "route": "Windows 游戏 → Apple 芯片 Mac",
+        "status": "见项目说明",
+        "type": "Wine 封装",
+        "paragraphs": [
+          "在 macOS 14 及更新版本通过本地 Wine 容器运行 Windows 游戏；上游已停止主动维护。",
+          "[来源](https://github.com/Whisky-App/Whisky)"
+        ]
+      }
+    },
+    {
+      "id": "krun-gaming",
+      "category": 3,
+      "execution": {
+        "kind": "vm",
+        "source": "https://michaellocher.github.io/krun-gaming/"
+      },
+      "repository": "https://github.com/michaellocher/krun-gaming",
+      "en": {
+        "name": "krun-gaming",
+        "route": "Steam Windows games → Apple silicon Macs",
+        "status": "See upstream",
+        "type": "Linux gaming VM",
+        "paragraphs": [
+          "Runs Steam and Proton inside a local Linux microVM. Upstream has tested Banished on M1 Pro.",
+          "[Source](https://michaellocher.github.io/krun-gaming/) · [Source](https://github.com/michaellocher/krun-gaming)"
+        ]
+      },
+      "zh": {
+        "name": "krun-gaming",
+        "route": "Steam Windows 游戏 → Apple 芯片 Mac",
+        "status": "见项目说明",
+        "type": "Linux 游戏虚拟机",
+        "paragraphs": [
+          "在本地 Linux 微型虚拟机运行 Steam 和 Proton；上游已在 M1 Pro 实测《放逐之城》。",
+          "[来源](https://michaellocher.github.io/krun-gaming/) · [来源](https://github.com/michaellocher/krun-gaming)"
+        ]
+      }
+    },
+    {
+      "id": "apple-linux-vm",
+      "category": 3,
+      "execution": {
+        "kind": "vm",
+        "source": "https://developer.apple.com/documentation/virtualization/running-intel-binaries-in-linux-vms"
+      },
+      "en": {
+        "name": "Apple Virtualization (Linux)",
+        "route": "Linux arm64 and Linux x86-64 applications → Apple silicon Macs",
+        "status": "See upstream",
+        "type": "Local Linux VM",
+        "paragraphs": [
+          "Boot an Arm Linux guest locally. Apple documents x86-64 user-program translation; this does not establish GPU support or gameplay for any particular title.",
+          "[Source](https://developer.apple.com/documentation/virtualization/running-intel-binaries-in-linux-vms)"
+        ]
+      },
+      "zh": {
+        "name": "Apple Virtualization (Linux)",
+        "route": "Linux arm64 及 Linux x86-64 程序 → Apple 芯片 Mac",
+        "status": "见项目说明",
+        "type": "本地 Linux 虚拟机",
+        "paragraphs": [
+          "可启动 Arm Linux 客机，并在客机中翻译 x86-64 用户程序。没有具体游戏或图形接口的验证。",
+          "[来源](https://developer.apple.com/documentation/virtualization/running-intel-binaries-in-linux-vms)"
+        ]
+      }
     }
   ],
   "guests": [
@@ -3008,6 +3123,16 @@
             "bcd-games",
             "porthole"
           ]
+        },
+        {
+          "label": {
+            "en": "macOS (Apple silicon)",
+            "zh": "macOS (Apple 芯片)"
+          },
+          "projects": [
+            "whisky",
+            "krun-gaming"
+          ]
         }
       ]
     },
@@ -3126,6 +3251,19 @@
             "zh": "原生"
           },
           "projects": []
+        },
+        {
+          "label": {
+            "en": "macOS (Apple silicon)",
+            "zh": "macOS (Apple 芯片)"
+          },
+          "projects": [
+            "apple-linux-vm"
+          ],
+          "description": {
+            "en": "{1}: x86-64 user programs in Arm Linux; no 32-bit support claimed.",
+            "zh": "{1}：Arm Linux 客机中的 x86-64 用户程序，未声明支持 32 位程序。"
+          }
         }
       ]
     },
@@ -3238,6 +3376,15 @@
           },
           "projects": [
             "linpad-os"
+          ]
+        },
+        {
+          "label": {
+            "en": "macOS (Apple silicon)",
+            "zh": "macOS (Apple 芯片)"
+          },
+          "projects": [
+            "apple-linux-vm"
           ]
         }
       ]
@@ -4824,6 +4971,15 @@
             "en": "{1}, {2}, {3}, {4}",
             "zh": "{1}、{2}、{3}、{4}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -4848,6 +5004,15 @@
             "en": "{1}, {2}, {3}, {4}",
             "zh": "{1}、{2}、{3}、{4}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -4870,6 +5035,15 @@
             "en": "{1}, {2}",
             "zh": "{1}、{2}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -4914,6 +5088,15 @@
             "en": "{1}, {2}",
             "zh": "{1}、{2}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -4938,6 +5121,15 @@
             "en": "{1}, {2}, {3}, {4}",
             "zh": "{1}、{2}、{3}、{4}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -4960,6 +5152,15 @@
             "en": "{1}, {2}",
             "zh": "{1}、{2}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -4982,6 +5183,15 @@
             "en": "{1}, {2}",
             "zh": "{1}、{2}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -5027,6 +5237,15 @@
             "en": "{1}, {2}, {3}",
             "zh": "{1}、{2}、{3}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -5092,6 +5311,15 @@
             "en": "{1}, {2}",
             "zh": "{1}、{2}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -5136,6 +5364,15 @@
             "en": "{1}, {2}",
             "zh": "{1}、{2}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -5201,6 +5438,19 @@
             "en": "{1}, {2}",
             "zh": "{1}、{2}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ],
+          "description": {
+            "en": "{1}: upstream explicitly lists Neo Geo Pocket.",
+            "zh": "{1}：上游明确列出 Neo Geo Pocket。"
+          }
         }
       ]
     },
@@ -5223,6 +5473,19 @@
           "description": {
             "en": "{1}, {2}, {3}",
             "zh": "{1}、{2}、{3}"
+          }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ],
+          "description": {
+            "en": "{1}: upstream explicitly lists WonderSwan.",
+            "zh": "{1}：上游明确列出 WonderSwan。"
           }
         }
       ]
@@ -5247,6 +5510,15 @@
             "en": "{1}, {2}, {3}",
             "zh": "{1}、{2}、{3}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -5269,6 +5541,15 @@
             "en": "{1}, {2}",
             "zh": "{1}、{2}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -5291,6 +5572,15 @@
             "en": "{1}, {2}",
             "zh": "{1}、{2}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -5335,6 +5625,15 @@
             "en": "{1}, {2}",
             "zh": "{1}、{2}"
           }
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     },
@@ -5676,6 +5975,57 @@
             "en": "{1}; {2} (ScummVM core; supported games only)",
             "zh": "{1}；{2}（ScummVM 核心；仅支持列表中的游戏）"
           }
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Famicom Disk System",
+        "zh": "Famicom Disk System"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "SG-1000",
+        "zh": "SG-1000"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Odyssey² / Videopac+",
+        "zh": "Odyssey² / Videopac+"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "projects": [
+            "openemu"
+          ]
         }
       ]
     }

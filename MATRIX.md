@@ -15,6 +15,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows x86/x64 | SteamOS | [Proton](README.md#proton), [Wine](README.md#wine) |
 | Windows x86/x64 | iPhone | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole) |
 | Windows x86/x64 | iPad | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole) |
+| Windows x86/x64 | macOS (Apple silicon) | [Whisky](README.md#whisky), [krun-gaming](README.md#krun-gaming) |
 | Linux x86/x64 | Windows | [WSL](README.md#wsl), [VirtualBox](README.md#virtualbox) |
 | Linux x86/x64 | macOS | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu), [steamac](README.md#steamac) (games via FEX) |
 | Linux x86/x64 | iOS | [iSH](README.md#ish), [UTM](README.md#utm) |
@@ -23,6 +24,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Linux x86/x64 | Switch | [Lakka](README.md#lakka) |
 | Linux x86/x64 | PS5 | [ps5-linux](README.md#ps5-linux) |
 | Linux x86/x64 | SteamOS | native |
+| Linux x86/x64 | macOS (Apple silicon) | [Apple Virtualization (Linux)](README.md#apple-virtualization-linux): x86-64 user programs in Arm Linux; no 32-bit support claimed. |
 | Linux arm64 | Windows | [WSL](README.md#wsl) |
 | Linux arm64 | macOS | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [steamac](README.md#steamac) (SteamOS) |
 | Linux arm64 | iOS | [UTM](README.md#utm) |
@@ -31,6 +33,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Linux arm64 | PS5 | [ps5-linux](README.md#ps5-linux) |
 | Linux arm64 | SteamOS | — |
 | Linux arm64 | iPad | *[LinPad OS](README.md#linpad-os) (iPadOS-only pre-release)* |
+| Linux arm64 | macOS (Apple silicon) | [Apple Virtualization (Linux)](README.md#apple-virtualization-linux) |
 | SteamOS | Windows | *[VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu)* |
 | SteamOS | Linux | *[QEMU](README.md#qemu)* |
 | SteamOS | SteamOS | native |
@@ -132,29 +135,45 @@ Compound platform labels and title/device restrictions retain their documented m
 | WebAssembly | Browser | native |
 | WebAssembly | SteamOS | [Wasmtime](README.md#wasmtime) |
 | NES / Famicom | iOS / iPadOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| NES / Famicom | macOS | [OpenEmu](README.md#openemu) |
 | SNES / Super Famicom | iOS / iPadOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| SNES / Super Famicom | macOS | [OpenEmu](README.md#openemu) |
 | Virtual Boy | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Virtual Boy | macOS | [OpenEmu](README.md#openemu) |
 | Pokémon mini | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
 | Sega Master System / Game Gear | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Sega Master System / Game Gear | macOS | [OpenEmu](README.md#openemu) |
 | Sega Genesis / Mega Drive | iOS / iPadOS | [RetroArch](README.md#retroarch), [Delta](README.md#delta), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| Sega Genesis / Mega Drive | macOS | [OpenEmu](README.md#openemu) |
 | Sega CD / 32X | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Sega CD / 32X | macOS | [OpenEmu](README.md#openemu) |
 | Sega Saturn | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Sega Saturn | macOS | [OpenEmu](README.md#openemu) |
 | Sega SG-1000 | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
 | PlayStation Portable | iOS / iPadOS | [PPSSPP](README.md#ppsspp), [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| PlayStation Portable | macOS | [OpenEmu](README.md#openemu) |
 | Arcade | iOS / iPadOS | [MAME4iOS](README.md#mame4ios) (MAME); [RetroArch](README.md#retroarch) (available arcade cores) |
 | Sega NAOMI / Atomiswave | iOS / iPadOS | *[iFly](README.md#ifly) (beta)* |
 | Atari 2600 / 5200 / 7800 | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Atari 2600 / 5200 / 7800 | macOS | [OpenEmu](README.md#openemu) |
 | Atari Jaguar | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
 | Atari Lynx | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Atari Lynx | macOS | [OpenEmu](README.md#openemu) |
 | Atari 8-bit computers | iOS / iPadOS | [Provenance](README.md#provenance) |
 | Neo Geo / Neo Geo CD | iOS / iPadOS | [RetroArch](README.md#retroarch); [Provenance](README.md#provenance) (Neo Geo only) |
 | Neo Geo Pocket / Color | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Neo Geo Pocket / Color | macOS | [OpenEmu](README.md#openemu): upstream explicitly lists Neo Geo Pocket. |
 | WonderSwan / Color | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| WonderSwan / Color | macOS | [OpenEmu](README.md#openemu): upstream explicitly lists WonderSwan. |
 | ColecoVision | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance), [Folium](README.md#folium) |
+| ColecoVision | macOS | [OpenEmu](README.md#openemu) |
 | Intellivision | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Intellivision | macOS | [OpenEmu](README.md#openemu) |
 | Vectrex | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| Vectrex | macOS | [OpenEmu](README.md#openemu) |
 | PC Engine / TurboGrafx | iOS / iPadOS | [RetroArch](README.md#retroarch) and [Provenance](README.md#provenance) (including documented CD / SuperGrafx cores) |
 | PC-FX | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
+| PC-FX | macOS | [OpenEmu](README.md#openemu) |
 | NEC PC-98 | iOS / iPadOS | [RetroArch](README.md#retroarch), [Provenance](README.md#provenance) |
 | MSX | iOS / iPadOS | [RetroArch](README.md#retroarch) |
 | Amiga | iOS / iPadOS | [RetroArch](README.md#retroarch) |
@@ -171,6 +190,9 @@ Compound platform labels and title/device restrictions retain their documented m
 | Fairchild Channel F | iOS / iPadOS | [RetroArch](README.md#retroarch) |
 | Palm OS | iOS / iPadOS | [RetroArch](README.md#retroarch) |
 | Classic adventure-game engines | iOS / iPadOS | [ScummVM](README.md#scummvm); [RetroArch](README.md#retroarch) (ScummVM core; supported games only) |
+| Famicom Disk System | macOS | [OpenEmu](README.md#openemu) |
+| SG-1000 | macOS | [OpenEmu](README.md#openemu) |
+| Odyssey² / Videopac+ | macOS | [OpenEmu](README.md#openemu) |
 
 ## By destination
 
@@ -200,6 +222,25 @@ Compound platform labels and title/device restrictions retain their documented m
 | macOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)*, [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp) |
 | macOS | Switch 2 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (selected experimental titles)* |
 | macOS | PS4 | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port) |
+| macOS | NES / Famicom | [OpenEmu](README.md#openemu) |
+| macOS | SNES / Super Famicom | [OpenEmu](README.md#openemu) |
+| macOS | Virtual Boy | [OpenEmu](README.md#openemu) |
+| macOS | Sega Master System / Game Gear | [OpenEmu](README.md#openemu) |
+| macOS | Sega Genesis / Mega Drive | [OpenEmu](README.md#openemu) |
+| macOS | Sega CD / 32X | [OpenEmu](README.md#openemu) |
+| macOS | Sega Saturn | [OpenEmu](README.md#openemu) |
+| macOS | PlayStation Portable | [OpenEmu](README.md#openemu) |
+| macOS | Atari 2600 / 5200 / 7800 | [OpenEmu](README.md#openemu) |
+| macOS | Atari Lynx | [OpenEmu](README.md#openemu) |
+| macOS | Neo Geo Pocket / Color | [OpenEmu](README.md#openemu): upstream explicitly lists Neo Geo Pocket. |
+| macOS | WonderSwan / Color | [OpenEmu](README.md#openemu): upstream explicitly lists WonderSwan. |
+| macOS | ColecoVision | [OpenEmu](README.md#openemu) |
+| macOS | Intellivision | [OpenEmu](README.md#openemu) |
+| macOS | Vectrex | [OpenEmu](README.md#openemu) |
+| macOS | PC-FX | [OpenEmu](README.md#openemu) |
+| macOS | Famicom Disk System | [OpenEmu](README.md#openemu) |
+| macOS | SG-1000 | [OpenEmu](README.md#openemu) |
+| macOS | Odyssey² / Videopac+ | [OpenEmu](README.md#openemu) |
 | Android | Windows x86/x64 | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck), [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](README.md#batman-arkham-city-recomp) |
 | Android | Linux x86/x64 | [DroidDeck](README.md#droiddeck) |
 | Android | Linux arm64 | [DroidDeck](README.md#droiddeck) |
@@ -244,6 +285,11 @@ Compound platform labels and title/device restrictions retain their documented m
 | iPad | Windows x86/x64 | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole) |
 | iPad | Linux arm64 | *[LinPad OS](README.md#linpad-os) (iPadOS-only pre-release)* |
 | iPad | Switch 2 | *[NX2Apple](README.md#nx2apple) (Donkey Kong Bananza)* |
+| macOS (Apple silicon) | Windows x86/x64 | [Whisky](README.md#whisky), [krun-gaming](README.md#krun-gaming) |
+| macOS (Apple silicon) | Linux x86/x64 | [Apple Virtualization (Linux)](README.md#apple-virtualization-linux): x86-64 user programs in Arm Linux; no 32-bit support claimed. |
+| macOS (Apple silicon) | Linux arm64 | [Apple Virtualization (Linux)](README.md#apple-virtualization-linux) |
+| macOS (Apple silicon) | iOS apps (modern) | [PlayCover](README.md#playcover) |
+| macOS (Apple silicon) | iOS system (virtual iPhone) | *[vphone-aio](README.md#vphone-aio)* |
 | iOS | Linux x86/x64 | [iSH](README.md#ish), [UTM](README.md#utm) |
 | iOS | Linux arm64 | [UTM](README.md#utm) |
 | iOS | iOS apps (early) | native (old apps only) |
@@ -314,8 +360,6 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS Vita (homebrew, one title) | macOS | *[mina-recomp](README.md#mina-recomp)* |
 | OPPO Pad Mini (OPD2515) | macOS | *[OPPO Pad Mini macOS](README.md#oppo-pad-mini-macos)* |
 | Windows / macOS / Android / Linux | iOS apps (early) | [touchHLE](README.md#touchhle) |
-| macOS (Apple silicon) | iOS apps (modern) | [PlayCover](README.md#playcover) |
-| macOS (Apple silicon) | iOS system (virtual iPhone) | *[vphone-aio](README.md#vphone-aio)* |
 | Windows / Linux / macOS | DOS / Windows 3.x–9x | [DOSBox-X](README.md#dosbox-x) |
 | Windows / Linux / macOS | GB / GBC / GBA | [mGBA](README.md#mgba), [RetroArch](README.md#retroarch) |
 | Windows / Linux / macOS | Nintendo DS | [melonDS](README.md#melonds), [RetroArch](README.md#retroarch) |

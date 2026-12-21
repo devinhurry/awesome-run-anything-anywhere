@@ -1,4 +1,4 @@
-import {readFileSync as read, writeFileSync as write} from 'node:fs';
+import {readFileSync as read, writeFileSync as write, readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {render,library,routeMatrix,visibleCatalog} from '../arcade/catalog.mjs';
 const root=new URL('../',import.meta.url), path=name=>new URL(name,root);
@@ -41,6 +41,18 @@ function wire(file,replacements){
  if(check)assert.equal(result===old,true,file+' cache keys are stale');
  else if(result!==old)write(path(file),result);
 }
+const registry=Object.create(null), activeIds=new Map(catalog.projects.map(p=>[p.id,p.en.name]));
+for(const f of readdirSync(path('compat/')).sort()){
+ const id=f.replace(/\.json$/,'');if(!f.endsWith('.json')||!activeIds.has(id))continue;
+ const snap=JSON.parse(read(path('compat/'+f),'utf8'));
+ assert(snap.version===1&&snap.project===id&&Array.isArray(snap.games),'invalid compatibility snapshot '+f);
+ registry[id]=activeIds.get(id);
+}
+const registryFile=path('arcade/games.mjs'),currentRegistry=read(registryFile,'utf8');
+const registryPattern=/^const snapshotProjects=.*; \/\/ generated compatibility registry$/m;
+assert(registryPattern.test(currentRegistry),'missing snapshot registry');
+const nextRegistry=currentRegistry.replace(registryPattern,()=>`const snapshotProjects=${JSON.stringify(registry)}; // generated compatibility registry`);
+if(check)assert.equal(currentRegistry===nextRegistry,true,'compatibility registry is stale');else if(currentRegistry!==nextRegistry)write(registryFile,nextRegistry);
 wire('arcade/project-mark.mjs',[[/\.\/project-icons\/index\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./project-icons/index.mjs','arcade/project-icons/index.mjs']]);
 wire('arcade/games.mjs',[[/\.\/evidence\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./evidence.mjs','arcade/evidence.mjs'],[/\.\/primary-evidence\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./primary-evidence.mjs','arcade/primary-evidence.mjs'],[/\.\/issue-evidence\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./issue-evidence.mjs','arcade/issue-evidence.mjs'],[/\.\/search\.mjs(?:\?v=[a-f0-9]+)?(?=')/g,'./search.mjs','arcade/search.mjs'],[/\.\/compat\/game-icons\.json(?:\?v=[a-f0-9]+)?(?=')/g,'./compat/game-icons.json','compat/game-icons.json']]);
 wire('games.html',[[/arcade\/games\.mjs(?:\?v=[a-f0-9]+)?(?=")/g,'arcade/games.mjs','arcade/games.mjs'],[/arcade\/style\.css(?:\?v=[a-f0-9]+)?(?=")/g,'arcade/style.css','arcade/style.css']]);

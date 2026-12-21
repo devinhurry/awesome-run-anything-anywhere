@@ -137,9 +137,9 @@
 
 | Guest | 宿主与对应项目 |
 | --- | --- |
-| Windows x86/x64 | **Windows：** 原生；Arm 上使用 [Windows on Arm 模拟](#windows-on-arm-x86x64-模拟)、[Red Alert 2 Recomp](#red-alert-2-recomp)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux：** [Wine](#wine)、[Proton](#proton)、[CrossOver](#crossover)、[Hangover](#hangover)、[FEX](#fex)、[Box64](#box64)、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS：** [CrossOver](#crossover)、[Wine](#wine)、[Game Porting Toolkit](#game-porting-toolkit)、[Rosetta 2](#rosetta-2)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**浏览器：** [v86](#v86)、[CheerpX](#cheerpx)、[JSLinux](#jslinux)<br>**SteamOS：** [Proton](#proton)、[Wine](#wine)<br>**iPhone：** [Madeira](#madeira)、[iDeck](#ideck)、[BCD Games](#bcd-games)、[Playport](#playport)、[Porthole](#porthole)<br>**iPad：** [Madeira](#madeira)、[BCD Games](#bcd-games)、[Porthole](#porthole) |
-| Linux x86/x64 | **Windows：** [WSL](#wsl)、[VirtualBox](#virtualbox)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（游戏经 FEX）<br>**iOS：** [iSH](#ish)、[UTM](#utm)<br>**Android：** [DroidDeck](#droiddeck)<br>**浏览器：** [v86](#v86)、[JSLinux](#jslinux)、[CheerpX](#cheerpx)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** 原生 |
-| Linux arm64 | **Windows：** [WSL](#wsl)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[steamac](#steamac)（SteamOS）<br>**iOS：** [UTM](#utm)<br>**Android：** [DroidDeck](#droiddeck)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** —<br>**iPad：** *[LinPad OS](#linpad-os)（仅 iPadOS，预发布）* |
+| Windows x86/x64 | **Windows：** 原生；Arm 上使用 [Windows on Arm 模拟](#windows-on-arm-x86x64-模拟)、[Red Alert 2 Recomp](#red-alert-2-recomp)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux：** [Wine](#wine)、[Proton](#proton)、[CrossOver](#crossover)、[Hangover](#hangover)、[FEX](#fex)、[Box64](#box64)、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS：** [CrossOver](#crossover)、[Wine](#wine)、[Game Porting Toolkit](#game-porting-toolkit)、[Rosetta 2](#rosetta-2)、[Parallels Desktop](#parallels-desktop)、[VMware Fusion](#vmware-fusion)、[UTM](#utm)、[steamac](#steamac)（Proton + FEX）、[Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**浏览器：** [v86](#v86)、[CheerpX](#cheerpx)、[JSLinux](#jslinux)<br>**SteamOS：** [Proton](#proton)、[Wine](#wine)<br>**iPhone：** [Madeira](#madeira)、[iDeck](#ideck)、[BCD Games](#bcd-games)、[Playport](#playport)、[Porthole](#porthole)<br>**iPad：** [Madeira](#madeira)、[BCD Games](#bcd-games)、[Porthole](#porthole)<br>**macOS (Apple 芯片)：** [Whisky](#whisky)、[krun-gaming](#krun-gaming) |
+| Linux x86/x64 | **Windows：** [WSL](#wsl)、[VirtualBox](#virtualbox)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[QEMU](#qemu)、[steamac](#steamac)（游戏经 FEX）<br>**iOS：** [iSH](#ish)、[UTM](#utm)<br>**Android：** [DroidDeck](#droiddeck)<br>**浏览器：** [v86](#v86)、[JSLinux](#jslinux)、[CheerpX](#cheerpx)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** 原生<br>**macOS (Apple 芯片)：** [Apple Virtualization (Linux)](#apple-virtualization-linux)：Arm Linux 客机中的 x86-64 用户程序，未声明支持 32 位程序。 |
+| Linux arm64 | **Windows：** [WSL](#wsl)<br>**macOS：** [UTM](#utm)、[Lima](#lima)、[VirtualBox](#virtualbox)、[steamac](#steamac)（SteamOS）<br>**iOS：** [UTM](#utm)<br>**Android：** [DroidDeck](#droiddeck)<br>**Switch：** [Lakka](#lakka)<br>**PS5：** [ps5-linux](#ps5-linux)<br>**SteamOS：** —<br>**iPad：** *[LinPad OS](#linpad-os)（仅 iPadOS，预发布）*<br>**macOS (Apple 芯片)：** [Apple Virtualization (Linux)](#apple-virtualization-linux) |
 | SteamOS | **Windows：** *[VirtualBox](#virtualbox)、[QEMU](#qemu)*<br>**Linux：** *[QEMU](#qemu)*<br>**SteamOS：** 原生<br>**macOS：** [steamac](#steamac)（ARM64）、*[UTM](#utm)、[QEMU](#qemu)*<br>**Android（alioth）：** *[SteamOSforAlioth](#steamosforalioth)* |
 | macOS | **macOS：** 原生；Intel 应用经 [Rosetta 2](#rosetta-2)<br>**Linux：** [Darling](#darling)<br>**iOS / iPadOS：** *[Henge](#henge)（完整 macOS Guest）*<br>**SteamOS：** —<br>**PS Vita（自制软件，仅单作）：** *[mina-recomp](#mina-recomp)*<br>**OPPO Pad Mini (OPD2515)：** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos)* |
 | iOS 应用（早期） | **Windows / macOS / Android / Linux：** [touchHLE](#touchhle)<br>**iOS：** 原生（仅旧应用）<br>**SteamOS：** — |
@@ -164,30 +164,30 @@
 | Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox：** [Flycast](#flycast)<br>**SteamOS：** [Flycast](#flycast)<br>**iOS / iPadOS：** [Provenance](#provenance)；*[iFly](#ifly)（基于 Flycast 的 iOS 测试版）* |
 | Xbox / Xbox 360 | **Windows / Linux / macOS：** [xemu](#xemu)<br>**Windows / Linux：** [Xenia](#xenia)<br>**Windows / Linux（原生移植）：** [XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**SteamOS：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp) |
 | WebAssembly | **Windows / Linux / macOS：** [Wasmtime](#wasmtime)<br>**浏览器：** 原生<br>**SteamOS：** [Wasmtime](#wasmtime) |
-| NES / 红白机 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium) |
-| SNES / 超级任天堂 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium) |
-| Virtual Boy | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| NES / 红白机 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium)<br>**macOS：** [OpenEmu](#openemu) |
+| SNES / 超级任天堂 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium)<br>**macOS：** [OpenEmu](#openemu) |
+| Virtual Boy | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**macOS：** [OpenEmu](#openemu) |
 | Pokémon mini | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
-| 世嘉 Master System / Game Gear | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
-| 世嘉 Genesis / Mega Drive | **iOS / iPadOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium) |
-| 世嘉 CD / 32X | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
-| 世嘉土星 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| 世嘉 Master System / Game Gear | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**macOS：** [OpenEmu](#openemu) |
+| 世嘉 Genesis / Mega Drive | **iOS / iPadOS：** [RetroArch](#retroarch)、[Delta](#delta)、[Provenance](#provenance)、[Folium](#folium)<br>**macOS：** [OpenEmu](#openemu) |
+| 世嘉 CD / 32X | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**macOS：** [OpenEmu](#openemu) |
+| 世嘉土星 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**macOS：** [OpenEmu](#openemu) |
 | 世嘉 SG-1000 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
-| PSP | **iOS / iPadOS：** [PPSSPP](#ppsspp)、[RetroArch](#retroarch)、[Provenance](#provenance) |
+| PSP | **iOS / iPadOS：** [PPSSPP](#ppsspp)、[RetroArch](#retroarch)、[Provenance](#provenance)<br>**macOS：** [OpenEmu](#openemu) |
 | 街机 | **iOS / iPadOS：** [MAME4iOS](#mame4ios)（MAME）；[RetroArch](#retroarch)（已收录的街机核心） |
 | 世嘉 NAOMI / Atomiswave | **iOS / iPadOS：** *[iFly](#ifly)（测试版）* |
-| Atari 2600 / 5200 / 7800 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| Atari 2600 / 5200 / 7800 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**macOS：** [OpenEmu](#openemu) |
 | Atari Jaguar | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
-| Atari Lynx | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| Atari Lynx | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**macOS：** [OpenEmu](#openemu) |
 | Atari 8 位电脑 | **iOS / iPadOS：** [Provenance](#provenance) |
 | Neo Geo / Neo Geo CD | **iOS / iPadOS：** [RetroArch](#retroarch)；[Provenance](#provenance)（Neo Geo，不含 CD） |
-| Neo Geo Pocket / Color | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
-| WonderSwan / Color | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium) |
-| ColecoVision | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium) |
-| Intellivision | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
-| Vectrex | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| Neo Geo Pocket / Color | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**macOS：** [OpenEmu](#openemu)：上游明确列出 Neo Geo Pocket。 |
+| WonderSwan / Color | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium)<br>**macOS：** [OpenEmu](#openemu)：上游明确列出 WonderSwan。 |
+| ColecoVision | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium)<br>**macOS：** [OpenEmu](#openemu) |
+| Intellivision | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**macOS：** [OpenEmu](#openemu) |
+| Vectrex | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**macOS：** [OpenEmu](#openemu) |
 | PC Engine / TurboGrafx | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)（含所列 CD / SuperGrafx 核心） |
-| PC-FX | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
+| PC-FX | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)<br>**macOS：** [OpenEmu](#openemu) |
 | NEC PC-98 | **iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance) |
 | MSX | **iOS / iPadOS：** [RetroArch](#retroarch) |
 | Amiga | **iOS / iPadOS：** [RetroArch](#retroarch) |
@@ -204,6 +204,9 @@
 | Fairchild Channel F | **iOS / iPadOS：** [RetroArch](#retroarch) |
 | Palm OS | **iOS / iPadOS：** [RetroArch](#retroarch) |
 | 经典冒险游戏引擎 | **iOS / iPadOS：** [ScummVM](#scummvm)；[RetroArch](#retroarch)（ScummVM 核心；仅支持列表中的游戏） |
+| Famicom Disk System | **macOS：** [OpenEmu](#openemu) |
+| SG-1000 | **macOS：** [OpenEmu](#openemu) |
+| Odyssey² / Videopac+ | **macOS：** [OpenEmu](#openemu) |
 
 ## 按 Host 分类
 
@@ -433,6 +436,14 @@ iPhone 与 iPad 本地运行 Windows 游戏的应用。项目记录 Steam 游戏
 
 [源码](https://github.com/tylerkaska112/Porthole)
 
+#### Whisky
+
+**路线：** Windows 游戏 → Apple 芯片 Mac · **状态：** 见项目说明 · **类型：** Wine 封装
+
+在 macOS 14 及更新版本通过本地 Wine 容器运行 Windows 游戏；上游已停止主动维护。
+
+[来源](https://github.com/Whisky-App/Whisky)
+
 ### 二进制翻译与用户态模拟
 
 #### FEX
@@ -646,6 +657,22 @@ VMware Fusion Pro 在 Apple silicon 上运行 Arm Guest，在 Intel Mac 上运�
 SteamOS 3 是 Valve 面向 Steam Deck、Steam Machine 以及 AMD 掌机与台式机的 Arch Linux 发行版。作为宿主，它通过 Proton 运行 Windows 游戏、原生运行 Linux 游戏与模拟器；作为 Guest，它可以安装到 x86 宿主上的 QEMU/KVM、VirtualBox 或 VMware 中。SteamOS 3.9 改进了虚拟机 Guest 的 virtio-gpu 与 venus 图形加速支持，但 Valve 并不提供通用虚拟机镜像。官方安装面向 AMD 硬件，Intel 与 NVIDIA 支持仍在开发中。
 
 [官网](https://store.steampowered.com/steamos/) · [安装 FAQ](https://help.steampowered.com/en/faqs/view/65B4-2AA3-5F37-4227) · [SteamOS 3.9 说明](https://steamcommunity.com/games/1675200/announcements/detail/687519694976975288)
+
+#### krun-gaming
+
+**路线：** Steam Windows 游戏 → Apple 芯片 Mac · **状态：** 见项目说明 · **类型：** Linux 游戏虚拟机
+
+在本地 Linux 微型虚拟机运行 Steam 和 Proton；上游已在 M1 Pro 实测《放逐之城》。
+
+[来源](https://michaellocher.github.io/krun-gaming/) · [来源](https://github.com/michaellocher/krun-gaming)
+
+#### Apple Virtualization (Linux)
+
+**路线：** Linux arm64 及 Linux x86-64 程序 → Apple 芯片 Mac · **状态：** 见项目说明 · **类型：** 本地 Linux 虚拟机
+
+可启动 Arm Linux 客机，并在客机中翻译 x86-64 用户程序。没有具体游戏或图形接口的验证。
+
+[来源](https://developer.apple.com/documentation/virtualization/running-intel-binaries-in-linux-vms)
 
 ### 浏览器与 WebAssembly
 
@@ -946,6 +973,14 @@ ProsperoEden 是 Eden 的非官方 PS5 移植，以原生 PS5 自制应用形式
 Lakka 是围绕 RetroArch 构建的轻量 LibreELEC 发行版。在 Switch 1 上，它通过 Switchroot 与 hekate 安装在未打补丁的主机上，是把主机变成 RetroArch 宿主的方式之一。Switchroot 还提供 Android、L4T Ubuntu 与 L4T Fedora。这些路线属于社区项目：需要未打补丁的主机，可能不稳定，且不受任天堂支持。
 
 [官网](https://www.lakka.tv/) · [Switch 指南](https://www.lakka.tv/doc/Nintendo-Switch/) · [Switchroot FAQ](https://wiki.switchroot.org/wiki/faq)
+
+#### OpenEmu
+
+**路线：** 经典主机及掌机 → macOS · **状态：** 见项目说明 · **类型：** 多系统模拟器
+
+在 Mac 游戏库中管理和运行经典主机及掌机游戏，每种机型使用相应的模拟核心。
+
+[来源](https://github.com/OpenEmu/OpenEmu/wiki#supported-systems) · [来源](https://github.com/OpenEmu/OpenEmu)
 
 ### 游戏引擎重实现
 

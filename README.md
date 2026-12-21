@@ -137,9 +137,9 @@ Start from the software you want to run. Each host is followed by the projects t
 
 | Guest | Hosts and projects |
 | --- | --- |
-| Windows x86/x64 | **Windows:** native; Arm uses [Windows on Arm emulation](#windows-on-arm-x86x64-emulation), [Red Alert 2 Recomp](#red-alert-2-recomp), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux:** [Wine](#wine), [Proton](#proton), [CrossOver](#crossover), [Hangover](#hangover), [FEX](#fex), [Box64](#box64), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS:** [CrossOver](#crossover), [Wine](#wine), [Game Porting Toolkit](#game-porting-toolkit), [Rosetta 2](#rosetta-2), [Parallels Desktop](#parallels-desktop), [VMware Fusion](#vmware-fusion), [UTM](#utm), [steamac](#steamac) (Proton + FEX), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android:** [Winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Browser:** [v86](#v86), [CheerpX](#cheerpx), [JSLinux](#jslinux)<br>**SteamOS:** [Proton](#proton), [Wine](#wine)<br>**iPhone:** [Madeira](#madeira), [iDeck](#ideck), [BCD Games](#bcd-games), [Playport](#playport), [Porthole](#porthole)<br>**iPad:** [Madeira](#madeira), [BCD Games](#bcd-games), [Porthole](#porthole) |
-| Linux x86/x64 | **Windows:** [WSL](#wsl), [VirtualBox](#virtualbox)<br>**macOS:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [QEMU](#qemu), [steamac](#steamac) (games via FEX)<br>**iOS:** [iSH](#ish), [UTM](#utm)<br>**Android:** [DroidDeck](#droiddeck)<br>**Browser:** [v86](#v86), [JSLinux](#jslinux), [CheerpX](#cheerpx)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux](#ps5-linux)<br>**SteamOS:** native |
-| Linux arm64 | **Windows:** [WSL](#wsl)<br>**macOS:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [steamac](#steamac) (SteamOS)<br>**iOS:** [UTM](#utm)<br>**Android:** [DroidDeck](#droiddeck)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux](#ps5-linux)<br>**SteamOS:** —<br>**iPad:** *[LinPad OS](#linpad-os) (iPadOS-only pre-release)* |
+| Windows x86/x64 | **Windows:** native; Arm uses [Windows on Arm emulation](#windows-on-arm-x86x64-emulation), [Red Alert 2 Recomp](#red-alert-2-recomp), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux:** [Wine](#wine), [Proton](#proton), [CrossOver](#crossover), [Hangover](#hangover), [FEX](#fex), [Box64](#box64), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS:** [CrossOver](#crossover), [Wine](#wine), [Game Porting Toolkit](#game-porting-toolkit), [Rosetta 2](#rosetta-2), [Parallels Desktop](#parallels-desktop), [VMware Fusion](#vmware-fusion), [UTM](#utm), [steamac](#steamac) (Proton + FEX), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android:** [Winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Browser:** [v86](#v86), [CheerpX](#cheerpx), [JSLinux](#jslinux)<br>**SteamOS:** [Proton](#proton), [Wine](#wine)<br>**iPhone:** [Madeira](#madeira), [iDeck](#ideck), [BCD Games](#bcd-games), [Playport](#playport), [Porthole](#porthole)<br>**iPad:** [Madeira](#madeira), [BCD Games](#bcd-games), [Porthole](#porthole)<br>**macOS (Apple silicon):** [Whisky](#whisky), [krun-gaming](#krun-gaming) |
+| Linux x86/x64 | **Windows:** [WSL](#wsl), [VirtualBox](#virtualbox)<br>**macOS:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [QEMU](#qemu), [steamac](#steamac) (games via FEX)<br>**iOS:** [iSH](#ish), [UTM](#utm)<br>**Android:** [DroidDeck](#droiddeck)<br>**Browser:** [v86](#v86), [JSLinux](#jslinux), [CheerpX](#cheerpx)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux](#ps5-linux)<br>**SteamOS:** native<br>**macOS (Apple silicon):** [Apple Virtualization (Linux)](#apple-virtualization-linux): x86-64 user programs in Arm Linux; no 32-bit support claimed. |
+| Linux arm64 | **Windows:** [WSL](#wsl)<br>**macOS:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [steamac](#steamac) (SteamOS)<br>**iOS:** [UTM](#utm)<br>**Android:** [DroidDeck](#droiddeck)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux](#ps5-linux)<br>**SteamOS:** —<br>**iPad:** *[LinPad OS](#linpad-os) (iPadOS-only pre-release)*<br>**macOS (Apple silicon):** [Apple Virtualization (Linux)](#apple-virtualization-linux) |
 | SteamOS | **Windows:** *[VirtualBox](#virtualbox), [QEMU](#qemu)*<br>**Linux:** *[QEMU](#qemu)*<br>**SteamOS:** native<br>**macOS:** [steamac](#steamac) (ARM64), *[UTM](#utm), [QEMU](#qemu)*<br>**Android (alioth):** *[SteamOSforAlioth](#steamosforalioth)* |
 | macOS | **macOS:** native; Intel apps via [Rosetta 2](#rosetta-2)<br>**Linux:** [Darling](#darling)<br>**iOS / iPadOS:** *[Henge](#henge) (full macOS guest)*<br>**SteamOS:** —<br>**PS Vita (homebrew, one title):** *[mina-recomp](#mina-recomp)*<br>**OPPO Pad Mini (OPD2515):** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos)* |
 | iOS apps (early) | **Windows / macOS / Android / Linux:** [touchHLE](#touchhle)<br>**iOS:** native (old apps only)<br>**SteamOS:** — |
@@ -164,30 +164,30 @@ Start from the software you want to run. Each host is followed by the projects t
 | Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox:** [Flycast](#flycast)<br>**SteamOS:** [Flycast](#flycast)<br>**iOS / iPadOS:** [Provenance](#provenance); *[iFly](#ifly) (Flycast-based iOS beta)* |
 | Xbox / Xbox 360 | **Windows / Linux / macOS:** [xemu](#xemu)<br>**Windows / Linux:** [Xenia](#xenia)<br>**Windows / Linux (native ports):** [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**SteamOS:** [xemu](#xemu), [Xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp) |
 | WebAssembly | **Windows / Linux / macOS:** [Wasmtime](#wasmtime)<br>**Browser:** native<br>**SteamOS:** [Wasmtime](#wasmtime) |
-| NES / Famicom | **iOS / iPadOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium) |
-| SNES / Super Famicom | **iOS / iPadOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium) |
-| Virtual Boy | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
+| NES / Famicom | **iOS / iPadOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**macOS:** [OpenEmu](#openemu) |
+| SNES / Super Famicom | **iOS / iPadOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**macOS:** [OpenEmu](#openemu) |
+| Virtual Boy | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
 | Pokémon mini | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
-| Sega Master System / Game Gear | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
-| Sega Genesis / Mega Drive | **iOS / iPadOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium) |
-| Sega CD / 32X | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
-| Sega Saturn | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
+| Sega Master System / Game Gear | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
+| Sega Genesis / Mega Drive | **iOS / iPadOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**macOS:** [OpenEmu](#openemu) |
+| Sega CD / 32X | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
+| Sega Saturn | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
 | Sega SG-1000 | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
-| PlayStation Portable | **iOS / iPadOS:** [PPSSPP](#ppsspp), [RetroArch](#retroarch), [Provenance](#provenance) |
+| PlayStation Portable | **iOS / iPadOS:** [PPSSPP](#ppsspp), [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
 | Arcade | **iOS / iPadOS:** [MAME4iOS](#mame4ios) (MAME); [RetroArch](#retroarch) (available arcade cores) |
 | Sega NAOMI / Atomiswave | **iOS / iPadOS:** *[iFly](#ifly) (beta)* |
-| Atari 2600 / 5200 / 7800 | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
+| Atari 2600 / 5200 / 7800 | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
 | Atari Jaguar | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
-| Atari Lynx | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
+| Atari Lynx | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
 | Atari 8-bit computers | **iOS / iPadOS:** [Provenance](#provenance) |
 | Neo Geo / Neo Geo CD | **iOS / iPadOS:** [RetroArch](#retroarch); [Provenance](#provenance) (Neo Geo only) |
-| Neo Geo Pocket / Color | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
-| WonderSwan / Color | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium) |
-| ColecoVision | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium) |
-| Intellivision | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
-| Vectrex | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
+| Neo Geo Pocket / Color | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu): upstream explicitly lists Neo Geo Pocket. |
+| WonderSwan / Color | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium)<br>**macOS:** [OpenEmu](#openemu): upstream explicitly lists WonderSwan. |
+| ColecoVision | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium)<br>**macOS:** [OpenEmu](#openemu) |
+| Intellivision | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
+| Vectrex | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
 | PC Engine / TurboGrafx | **iOS / iPadOS:** [RetroArch](#retroarch) and [Provenance](#provenance) (including documented CD / SuperGrafx cores) |
-| PC-FX | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
+| PC-FX | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
 | NEC PC-98 | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
 | MSX | **iOS / iPadOS:** [RetroArch](#retroarch) |
 | Amiga | **iOS / iPadOS:** [RetroArch](#retroarch) |
@@ -204,6 +204,9 @@ Start from the software you want to run. Each host is followed by the projects t
 | Fairchild Channel F | **iOS / iPadOS:** [RetroArch](#retroarch) |
 | Palm OS | **iOS / iPadOS:** [RetroArch](#retroarch) |
 | Classic adventure-game engines | **iOS / iPadOS:** [ScummVM](#scummvm); [RetroArch](#retroarch) (ScummVM core; supported games only) |
+| Famicom Disk System | **macOS:** [OpenEmu](#openemu) |
+| SG-1000 | **macOS:** [OpenEmu](#openemu) |
+| Odyssey² / Videopac+ | **macOS:** [OpenEmu](#openemu) |
 
 ## By host
 
@@ -433,6 +436,14 @@ A local Windows game launcher for iPhone and iPad using Madeira. Provides a comb
 
 [Source](https://github.com/tylerkaska112/Porthole)
 
+#### Whisky
+
+**Route:** Windows games → Apple silicon Macs · **Status:** See upstream · **Type:** Wine wrapper
+
+Runs Windows games in local Wine bottles on macOS 14 or later. Upstream has stopped active maintenance.
+
+[Source](https://github.com/Whisky-App/Whisky)
+
 ### Binary translation and userspace emulation
 
 #### FEX
@@ -646,6 +657,22 @@ VMware Fusion Pro runs Arm guests on Apple silicon and x86/x64 guests on Intel M
 SteamOS 3 is Valve's Arch-based Linux distribution for Steam Deck, Steam Machine, and AMD-powered handhelds and desktops. As a host it runs Windows games through Proton, Linux games natively, and emulators; as a guest it can be installed in QEMU/KVM, VirtualBox, or VMware on x86 hosts. SteamOS 3.9 added improved VM-guest support with accelerated virtio-gpu and venus graphics, but Valve does not provide a general-purpose VM image. Official installation targets AMD hardware; Intel and NVIDIA support is still being developed.
 
 [Website](https://store.steampowered.com/steamos/) · [Installation FAQ](https://help.steampowered.com/en/faqs/view/65B4-2AA3-5F37-4227) · [SteamOS 3.9 notes](https://steamcommunity.com/games/1675200/announcements/detail/687519694976975288)
+
+#### krun-gaming
+
+**Route:** Steam Windows games → Apple silicon Macs · **Status:** See upstream · **Type:** Linux gaming VM
+
+Runs Steam and Proton inside a local Linux microVM. Upstream has tested Banished on M1 Pro.
+
+[Source](https://michaellocher.github.io/krun-gaming/) · [Source](https://github.com/michaellocher/krun-gaming)
+
+#### Apple Virtualization (Linux)
+
+**Route:** Linux arm64 and Linux x86-64 applications → Apple silicon Macs · **Status:** See upstream · **Type:** Local Linux VM
+
+Boot an Arm Linux guest locally. Apple documents x86-64 user-program translation; this does not establish GPU support or gameplay for any particular title.
+
+[Source](https://developer.apple.com/documentation/virtualization/running-intel-binaries-in-linux-vms)
 
 ### Browser and WebAssembly
 
@@ -946,6 +973,14 @@ ProsperoEden is an unofficial PS5 port of Eden, packaged as native PS5 homebrew.
 Lakka is a lightweight LibreELEC-based distribution built around RetroArch. On Switch 1 it is installed through Switchroot and hekate on an unpatched console, and it is one of the ways to turn the console into a RetroArch host. Switchroot also offers Android, L4T Ubuntu, and L4T Fedora. These routes are community projects: they require an unpatched console, can be fragile, and are not supported by Nintendo.
 
 [Website](https://www.lakka.tv/) · [Switch guide](https://www.lakka.tv/doc/Nintendo-Switch/) · [Switchroot FAQ](https://wiki.switchroot.org/wiki/faq)
+
+#### OpenEmu
+
+**Route:** Classic consoles and handhelds → macOS · **Status:** See upstream · **Type:** Multi-system emulator
+
+A Mac game library with integrated emulator cores. Supported systems depend on the installed core.
+
+[Source](https://github.com/OpenEmu/OpenEmu/wiki#supported-systems) · [Source](https://github.com/OpenEmu/OpenEmu)
 
 ### Game engine reimplementations
 
