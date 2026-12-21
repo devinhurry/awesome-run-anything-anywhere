@@ -1,4 +1,4 @@
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon} from './games.mjs?v=5ab57f7e';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=d64e8c98';
 import {projectMark} from './project-mark.mjs?v=794c3e2a';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=88520cc1';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -115,7 +115,8 @@ async function drawGameShelf(){
  if(lastGameFilter!==context){lastGameFilter=context;gameLimit=20}
  const eligible=data.filter(p=>['nxnative','s2arm'].includes(p.id)&&filters.every(k=>!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value))));
  $('notice').textContent=t('Loading game records…','正在读取游戏记录…');
- const [loaded,marks]=await Promise.all([Promise.allSettled(eligible.map(async p=>[p,await loadGames(p.id)])),loadGameIcons()]);
+ const iconTask=eligible.length?loadGameIcons():Promise.resolve({});
+ const loaded=await Promise.allSettled(eligible.map(async p=>[p,await loadGames(p.id)]));
  if(token!==generation)return;
  const groups=new Map(), availableForKey=new Map();
  for(const item of loaded){
@@ -136,11 +137,12 @@ async function drawGameShelf(){
  $('count').textContent=matches.length+t(' games / editions',' 个游戏／版本');
  const failed=loaded.some(x=>x.status==='rejected');
  $('notice').textContent=failed?t('Some compatibility sources did not load.','部分兼容资料加载失败。'):matches.length?'':t('No nxnative or S2Arm game records for this filter.','当前筛选下没有 nxnative 或 S2Arm 游戏记录。');
+ if(failed){const retry=el('button','',t('Retry game records','重试游戏记录'));retry.type='button';retry.onclick=drawGameShelf;$('notice').append(' ',retry)}
  const cards=matches.slice(0,gameLimit).map(({row,entries})=>{
     const title=gameDisplayName(row,zh);
     const tile=el('article','game-shelf-card'),b=el('button','compat-game game-store-row');
     const art=el('span','game-store-art'),iconLabel=el('span','game-store-letters',title.trim().split(/\s+/).slice(0,2).map(word=>[...word][0]).join('').toUpperCase());
-    art.setAttribute('aria-hidden','true');art.append(iconLabel);withGameIcon(art,row,marks);
+    art.setAttribute('aria-hidden','true');art.append(iconLabel);hydrateGameIcon(art,row,iconTask);
     const image=art.firstElementChild;if(image?.tagName==='IMG'){
       const reveal=()=>image.classList.add('game-store-cover-ready');
       if(image.complete&&image.naturalWidth)reveal();else image.addEventListener('load',reveal,{once:true});

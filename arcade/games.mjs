@@ -15,6 +15,14 @@ export function withGameIcon(element,row,icons){
  img.addEventListener('error',()=>img.remove(),{once:true});img.src=icon.url;element.prepend(img);return element
 }
 
+
+// Optional art may arrive well after rows. Only hydrate the original node;
+// never re-render rows, change focus, or block the data promise.
+export function hydrateGameIcon(element,row,pending,apply=withGameIcon){
+ pending.then(icons=>apply(element,row,icons)).catch(()=>{});
+ return element;
+}
+
 export function gameLabels(row){
  const platform=row.sourcePlatform?.trim(),edition=row.edition?.trim();
  const normalize=s=>s?.toLowerCase().replace(/^nintendo\s+/,'').replace(/\s+/g,' ');
@@ -79,7 +87,8 @@ export async function mountGames(root,project,zh,selected='',options={}){
  const notice=node('p',t('Loading compatibility…','正在读取兼容数据…'));notice.setAttribute('role','status');
  root.replaceChildren(notice);
  try{
-   const [rows,icons]=await Promise.all([loadGames(project),loadGameIcons()]);
+   const iconTask=loadGameIcons();
+   const rows=await loadGames(project);
    if(activeViews.get(root)!==marker)return;
    const groups=new Map();
    for(const g of rows){
@@ -95,7 +104,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
      const g=games[0], hero=node('div'), gameTitle=node('h3',name(g)), back=node('button',t('← All games','← 返回游戏列表'));
      back.type='button';back.onclick=()=>{if(backButton){root.replaceChildren(find,count,list);backButton.focus()}else{showList();find.focus()}};
      hero.className='compat-game-hero';hero.append(gameTitle,node('p',[...gameLabels(g),g.titleIds.join(', ')].filter(Boolean).join(' · ')));
-     withGameIcon(hero,g,icons);
+     if(!options.reportOnly)hydrateGameIcon(hero,g,iconTask);
      const runtime=options.host?games.filter(row=>matchGameRoute(row,'',options.host)):games;
      const heading=options.host?t(options.host+' compatibility',options.host+' 兼容情况'):t('Compatibility','兼容情况');
      const compat=node('section');compat.className='compat-reports compat-runtime';compat.append(node('h4',heading));
@@ -140,13 +149,13 @@ export async function mountGames(root,project,zh,selected='',options={}){
        const row=rows[0],b=node('button'),labels=node('span'),mark=node('span'),go=node('span','›');
        labels.className='game-row-label';mark.className='game-row-mark';mark.setAttribute('aria-hidden','true');go.className='game-row-chevron';go.setAttribute('aria-hidden','true');
        labels.append(node('strong',name(row)),node('small',[...gameLabels(row),t(rows.length+' platform entries',rows.length+' 条平台记录')].filter(Boolean).join(' · ')));
-       b.append(mark,labels,go);b.className='compat-game';b.type='button';b.onclick=()=>options.onGame?options.onGame(rows[0]):reports(rows,b);return withGameIcon(b,row,icons)
+       b.append(mark,labels,go);b.className='compat-game';b.type='button';b.onclick=()=>options.onGame?options.onGame(rows[0]):reports(rows,b);return hydrateGameIcon(b,row,iconTask)
      }));
      if(matches.length>limit){const b=node('button',t('Show 20 more','再显示 20 个'));b.type='button';b.onclick=()=>{limit+=20;draw()};list.append(b)}
    }
    function showList(){root.replaceChildren(find,count,list);draw()}
    find.oninput=()=>{limit=20;draw()};if(groups.has(selected))reports(groups.get(selected));else showList();
- }catch{notice.textContent=t('Could not load compatibility.','无法加载兼容资料。')}
+ }catch{notice.textContent=t('Could not load compatibility.','无法加载兼容资料。');const retry=node('button',t('Retry','重试'));retry.type='button';retry.onclick=()=>mountGames(root,project,zh,selected,options);root.append(retry)}
 }
 const standalone=document.getElementById('games');
 if(standalone){

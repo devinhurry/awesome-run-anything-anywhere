@@ -136,3 +136,6 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 .compat-runtime .compat-platform-row strong{font-size:.92rem}
 .compat-runtime .compat-platform-row a{white-space:nowrap}
 .compat-runtime + .compat-reports{margin-top:1rem}
+
+/* The placeholder frame remains stable while optional store art hydrates. */
+.game-shelf-card .game-store-art,.compat-game .game-row-mark{aspect-ratio:1;flex-shrink:0}
