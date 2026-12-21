@@ -87,3 +87,11 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 #project-mark>.compat-game-icon{margin:0;width:100%;height:100%;object-fit:cover;border-radius:8px}
 .compat-game-hero:has(.compat-game-icon){display:flow-root}
 .compat-game-hero .compat-game-icon{float:inline-start}
+
+#project-dialog .project-header form{width:auto;margin:0;padding:0;border:0;display:block;justify-self:end}
+.compat-platform-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 8px;padding:4px 0;border-bottom:1px solid var(--drawer-line,#e8dfcd)}
+.compat-platform-row strong{font-size:.82rem}.compat-platform-row span{color:var(--drawer-muted,#625b50)}.compat-platform-row a{margin-left:auto}
+.compat-game-list .game-row-mark{display:block;flex:none;width:42px}
+.compat-game-list .compat-game:has(.compat-game-icon) .game-row-mark{display:none}
+.compat-game-list .compat-game-icon{margin-inline-end:0;background:#f7eddc}
+@media(max-width:460px){.compat-game-list .game-row-mark{width:34px}}

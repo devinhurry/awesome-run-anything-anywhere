@@ -71,7 +71,9 @@ export async function mountGames(root,project,zh,selected='',options={}){
      withGameIcon(hero,g,icons);
      const compat=node('section');compat.className='compat-reports';compat.append(node('h4',t('Compatibility and builds','各平台兼容状态')));
      for(const item of games){
-        const line=node('p',[(item.hostPlatform||t('Host unspecified','宿主未注明')),states[item.compatibility]||item.compatibility,item.build,item.titleIds.join(', ')||item.sourceId,item.notes].filter(Boolean).join(' · ')+' ');
+        const line=node('p');line.className='compat-platform-row';
+        line.append(node('strong',item.hostPlatform||t('Host unspecified','宿主未注明')),node('span',states[item.compatibility]||item.compatibility));
+        if(item.build)line.append(node('span',item.build));
         line.append(link(item.source));compat.append(line);
         if(item.frameRatePatch)compat.append(node('p',t('Frame-rate setting, not a measurement: ','帧率设置，非实测：')+item.frameRatePatch));
      }

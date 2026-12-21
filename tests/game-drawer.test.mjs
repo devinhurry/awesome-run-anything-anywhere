@@ -48,7 +48,7 @@ test('exact shared Switch identity is independent of display titles and project,
 
 test('Games tab opens one exact real title tile with both project records still separated',async()=>{
  const api=vm.runInNewContext(src+';({matchGameRoute,gameKey,exactGameKey,loadGames,loadGameIcons,withGameIcon})',{
-   document:{getElementById:()=>null},
+   document:{getElementById:()=>null,createElement:element},
    fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+url.slice(2).split('?')[0],import.meta.url),'utf8'))})
  });
  const app=readFileSync(new URL('../arcade/app.js',import.meta.url),'utf8');
