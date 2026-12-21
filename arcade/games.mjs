@@ -1,7 +1,8 @@
 const q=new URLSearchParams(location.search),project=q.get('project'),zh=q.get('lang')==='zh';
 const t=(en,cn)=>zh?cn:en, el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text}), $=id=>document.getElementById(id);
 document.documentElement.lang=zh?'zh-CN':'en';
-$('back').href='./?lang='+(zh?'zh':'en');
+const back=new URLSearchParams(q.get('back')||''); back.set('lang',zh?'zh':'en');
+$('back').href='./?'+back;
 $('title').textContent=t('Game compatibility','兼容游戏')+' · '+({nxnative:'nxnative',s2arm:'S2Arm'}[project]||'RAA');
 $('scope').textContent=t('Listing, startup and gameplay are separate claims. FPS applies only to the cited device and conditions.','列出、启动和进入游玩是不同的验证范围。帧率只适用于所列设备与测试条件。');
 $('filter').placeholder=t('Search games and device IDs','搜索游戏或设备型号');
