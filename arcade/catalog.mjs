@@ -9,7 +9,7 @@ export function library(c,lang){
      for(const m of line.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g))if(!links.some(l=>l.url===m[2]))links.push({label:m[1],url:m[2]});
      if(!line.startsWith('[')&&line!=='---')body.push(line.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*|__|\x60/g,''));
    }
-   return {id:localized(p.id),name,route,status,type,body,links,category:c.categories[p.category][lang],guest:facets(c.guests,p.id),host:facets(c.hostIndex,p.id)};
+   return {id:localized(p.id),sourceId:p.id,name,route,status,type,body,links,category:c.categories[p.category][lang],guest:facets(c.guests,p.id),host:facets(c.hostIndex,p.id)};
  });
  const ways=new Map();
  for(const row of c.guests){

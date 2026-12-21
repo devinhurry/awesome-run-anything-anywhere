@@ -20,6 +20,11 @@ try{
   const page=await browser.newPage({viewport:{width,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  await page.goto(base+'/?lang=zh');
+  await page.locator('#cards .art').filter({hasText:'Windows on Arm x86/x64 模拟'}).waitFor();
+  assert(!((await page.locator('#notice').innerText()).includes('目录加载失败')));
+  await page.locator('#query').fill('Windows on Arm x86/x64 Emulation');
+  await page.locator('#cards .art').filter({hasText:'Windows on Arm x86/x64 模拟'}).waitFor();
   await page.goto(base+'/?lang=en');
   await page.locator('#platforms').getByRole('button',{name:'Switch 2',exact:true}).click();
   const host=page.locator('#machines').getByRole('button',{name:/^macOS ·/});
