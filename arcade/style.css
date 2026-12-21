@@ -141,3 +141,63 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 #shelf-views [role=tab]:focus-visible,#project-dialog button:focus-visible,#project-dialog a:focus-visible{outline:3px solid #b63521;outline-offset:3px}#shelf-views [role=tab]:focus-visible{position:relative;z-index:1}
 /* The placeholder frame remains stable while optional store art hydrates. */
 .game-shelf-card .game-store-art,.compat-game .game-row-mark{aspect-ratio:1;flex-shrink:0}
+
+/* Details use the same paper as the shelves, with one visual band per kind of evidence. */
+#project-dialog .project-header{
+  grid-template-columns:66px minmax(0,1fr) auto;gap:1rem;padding-block:1rem;
+  border-bottom:1px solid var(--drawer-line);
+}
+#project-dialog #project-mark{width:66px;height:66px;border-radius:9px;overflow:hidden;position:relative}
+#project-dialog #project-mark img{object-fit:contain}
+#project-dialog[data-detail="game"] #project-mark img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#project-dialog .detail-identity{min-width:0}
+#project-dialog .project-header h2{font-size:clamp(1.26rem,3.4vw,1.85rem);line-height:1.08}
+#detail-caption{margin:.34rem 0 0;color:var(--drawer-muted);font-size:.78rem;line-height:1.35}
+#detail-caption:empty{display:none}
+#project-dialog .detail-project-intro{padding:0;background:none;border:0}
+.detail-summary{font-size:1rem;line-height:1.56;margin:.1rem 0 1rem;max-width:58ch;color:var(--ink,#23251f)}
+.project-route.detail-facts{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;margin:0;padding:0;overflow:hidden}
+.detail-facts .route-cell{padding:.66rem .8rem}
+.detail-facts .route-cell + .route-cell{border-inline-start:1px solid var(--drawer-line)}
+.detail-facts dt,.detail-id span{font-size:.73rem;color:var(--drawer-muted);margin-bottom:.22rem}
+.detail-facts dd{margin:0;font-size:.88rem;line-height:1.42;overflow-wrap:anywhere}
+.detail-scope{padding:.65rem 0 0;margin:.65rem 0 0;border-top:1px solid var(--drawer-line)}
+.detail-scope h3,.detail-scope p{margin:0;font-size:.84rem;line-height:1.5}
+.detail-scope p{color:var(--drawer-muted);margin-top:.2rem}
+#project-dialog .project-section{margin-top:1.4rem}
+#project-dialog .project-section h3{font-size:1.04rem;margin:.15rem 0 .6rem}
+#project-dialog .detail-sources{border-top:1px solid var(--drawer-line);padding-top:.9rem;margin-bottom:.4rem}
+#project-dialog .detail-sources a{text-underline-offset:3px}
+.game-screen-meta{margin:.05rem 0 .6rem;padding:0}
+.detail-id{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .5rem;font-size:.79rem;color:var(--drawer-muted);overflow-wrap:anywhere}
+.detail-id code{font-size:.76rem;color:inherit;user-select:text}
+.detail-project-tabs{padding-bottom:.35rem;margin:.28rem 0 .7rem;gap:.35rem;border-bottom:1px solid var(--drawer-line)}
+.detail-project-tabs button[aria-selected="true"]{background:#eadbc2;color:#302516;border-color:#c7a678}
+.detail-single-project{font-size:.78rem;font-weight:650;color:var(--drawer-muted);margin:.45rem 0 .6rem}
+.detail-runtime{padding:.74rem .86rem .38rem;background:#faf3e7}
+.detail-runtime h4,.detail-tests h4{font-size:1.02rem;letter-spacing:-.015em}
+.detail-runtime .compat-platform-row{padding:.42rem 0;margin-inline:0;font-size:.81rem}
+.detail-runtime .compat-profile-version{font-size:.74rem}
+.detail-tests>h4{margin:0 0 .6rem}
+.detail-tests .compat-report{background:#fffaf2;border:1px solid var(--drawer-line,#e8dfcd);padding:.72rem .8rem;margin:.55rem 0;border-radius:8px}
+.test-overview{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.56rem}
+.test-device h5{font-size:.94rem;line-height:1.35}
+.test-device p{margin:.28rem 0 0;font-size:.73rem;color:var(--drawer-muted);line-height:1.48;overflow-wrap:anywhere}
+.test-reading{text-align:right;min-width:0;display:grid;gap:.18rem}
+.test-reading strong{font-variant-numeric:tabular-nums;font-size:1rem;line-height:1.24;color:#754217}
+.test-reading small{font-size:.69rem;line-height:1.2;color:var(--drawer-muted);max-width:8rem}
+.detail-tests .test-context{margin:.58rem 0 .1rem;border-top:1px solid var(--drawer-line,#e8dfcd);padding-top:.42rem;font-size:.78rem}
+.test-context summary{cursor:pointer;font-weight:650;color:#634525}
+.test-context p{line-height:1.5}
+.test-source{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap;margin-top:.45rem;color:var(--drawer-muted)}
+.detail-tests .test-source small,.detail-tests .test-source a{font-size:.73rem}
+@media(max-width:440px){
+ #project-dialog .project-header{grid-template-columns:48px minmax(0,1fr) auto;gap:.62rem;padding-block:.75rem}
+ #project-dialog #project-mark{width:48px;height:48px;border-radius:7px}
+ .detail-facts .route-cell{padding:.57rem .61rem}
+ .detail-tests .compat-report{padding:.62rem .68rem}
+ .test-reading small{max-width:5.75rem}
+}
+
+.detail-facts .route-cell:only-child{grid-column:1/-1}
+#project-dialog #project-mark .projectMark{width:76%;height:76%}

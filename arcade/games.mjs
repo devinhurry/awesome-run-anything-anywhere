@@ -102,7 +102,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
      if(!options.reportOnly)hydrateGameIcon(hero,g,iconTask);
      const runtime=options.host?games.filter(row=>matchGameRoute(row,'',options.host)):games;
      const heading=options.host?t(options.host+' compatibility',options.host+' 兼容情况'):t('Compatibility','兼容情况');
-     const compat=node('section');compat.className='compat-reports compat-runtime';compat.append(node('h4',heading));
+     const compat=node('section');compat.className='compat-reports compat-runtime detail-runtime';compat.append(node('h4',heading));
      if(!runtime.length)compat.append(node('p',t('No records for this host.','该平台暂无记录。')));
      for(const item of runtime){
         const line=node('p');line.className='compat-platform-row';
@@ -121,15 +121,25 @@ export async function mountGames(root,project,zh,selected='',options={}){
         line.append(link(item.source));compat.append(line);
 
      }
-     const feed=node('section');feed.className='compat-reports';feed.append(node('h4',t('Device test reports','设备实测记录')));
+     const feed=node('section');feed.className='compat-reports detail-tests';feed.append(node('h4',t('Device test reports','设备实测记录')));
      let runs=0;
      for(const item of runtime)for(const o of item.observations){
        runs++;
        const article=node('article');article.className='compat-report';
-       article.append(node('h5',deviceDisplayName(o.device)),node('p',[o.testDate||t('Test date not stated','测试日期未注明'),o.os,o.build||t('Test build not stated','测试版本未注明')].filter(Boolean).join(' · ')));
-       article.append(node('strong',o.fps===null?t('FPS not recorded','未记录帧率'):o.fps+' FPS · '+(metric[o.fpsMetric||o.metric]||o.fpsMetric||o.metric)));
-       const scene=reportScene(o.conditions);if(scene)article.append(node('p',scene));
-       article.append(node('small',(attribution[o.source.scope]||t('Source','来源'))+' · '),link(o.source));
+       const summary=node('div');summary.className='test-overview';
+       const identity=node('div');identity.className='test-device';
+       identity.append(node('h5',deviceDisplayName(o.device)),node('p',[o.testDate||t('Test date not stated','测试日期未注明'),o.os,o.build||t('Test build not stated','测试版本未注明')].filter(Boolean).join(' · ')));
+       summary.append(identity);
+       if(o.fps!==null){
+         const reading=node('div');reading.className='test-reading';
+         const type=metric[o.fpsMetric||o.metric]||o.fpsMetric||o.metric;
+         reading.append(node('strong',o.fps+' FPS'));if(type)reading.append(node('small',type));summary.append(reading)
+       }
+       article.append(summary);
+       const scene=reportScene(o.conditions);
+       if(scene){const context=node('details');context.className='test-context';context.append(node('summary',t('Test conditions','测试条件')),node('p',scene));article.append(context)}
+       const origin=node('div');origin.className='test-source';
+       origin.append(node('small',attribution[o.source.scope]||t('Source','来源')),link(o.source));article.append(origin);
        feed.append(article);
      }
      if(!runs)feed.append(node('p',t('No device-specific test reports yet.','暂无可核实的设备实测记录。')));

@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const element=(tag)=>({tag,children:[],prepend(...v){this.children.unshift(...v)},addEventListener(){},append(...v){this.children.push(...v)},replaceChildren(...v){this.children=v},setAttribute(){},focus(){this.focused=true}});
 const search=readFileSync(new URL('../arcade/search.mjs',import.meta.url),'utf8').replaceAll('export ','');
+const textNodes=n=>[n.textContent,...n.children.flatMap(textNodes)].filter(x=>typeof x==='string'&&x);
 const src=search+readFileSync(new URL('../arcade/games.mjs',import.meta.url),'utf8').replace(/^import.*\n/m,'').replaceAll('export ','');
 test('published snapshots group alternate hosts but preserve editions, and open device reports locally',async()=>{
  for(const [project,id,fps] of [['nxnative','0100F2C0115B6000','59.9 FPS'],['s2arm','01007EF00011E000','29.8 FPS']]){
@@ -15,9 +16,9 @@ test('published snapshots group alternate hosts but preserve editions, and open 
    list.children[0].onclick();
    const [back,,scope,runs]=drawer.children;
    assert(scope.children.some(x=>x.tag==='p'));
-   assert(runs.children.some(x=>x.tag==='article'&&x.children.some(y=>y.textContent?.includes(fps))));
+   assert(runs.children.some(x=>x.tag==='article'&&textNodes(x).some(y=>y.includes(fps))));
    if(project==='nxnative'){
-     const reportText=runs.children.filter(x=>x.tag==='article').flatMap(x=>x.children.map(y=>y.textContent));
+     const reportText=runs.children.filter(x=>x.tag==='article').flatMap(textNodes);
      assert(reportText.some(s=>s.includes('测试版本未注明')));
      assert(!reportText.some(s=>s.includes('1.4.3')));
    }
@@ -128,7 +129,7 @@ test('verified device name and measured record are retained without generic evid
  const data=JSON.parse(readFileSync(new URL('../compat/s2arm.json',import.meta.url),'utf8'));
  const api=vm.runInNewContext(src+';({mountGames,deviceDisplayName,reportScene})',{document:{createElement:element,getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:data})});
  const root=element('section');await api.mountGames(root,'s2arm',true,JSON.stringify(['01007EF00011E000','Switch','Nintendo Switch']),{reportOnly:true,host:'iPhone'});
- const report=root.children[1].children.find(n=>n.tag==='article'),lines=report.children.map(n=>n.textContent);
+ const report=root.children[1].children.find(n=>n.tag==='article'),lines=textNodes(report);
  assert.equal(lines[0],'iPhone 17 Pro Max');
  assert.match(lines[1],/^2026-12-07 · 0\.7\.3 开发版$/);
  assert(lines.some(x=>x.includes('29.8 FPS')));

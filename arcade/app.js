@@ -1,6 +1,6 @@
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 import {restoreTrigger,activateTab,wireTablist} from './keyboard.mjs?v=40b6edf0';
-import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=7630999a';
+import {mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=bf621b59';
 import {projectMark} from './project-mark.mjs?v=794c3e2a';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=88520cc1';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -61,11 +61,10 @@ function platformMark(s){
 
 function openProject(p,selected=''){
  const modal=$('project-dialog'),content=$('project-content');rememberDialogTrigger(modal);
- $('project-title').textContent=p.name;
+ modal.dataset.detail='project';$('project-title').textContent=p.name;$('detail-caption').textContent=[...new Set([p.category,p.status])].join(' · ');
  $('project-mark').replaceChildren(projectMark(slug(p.name),p.name));
- const intro=el('section','project-overview'), badges=el('div','project-badges');
- badges.append(el('strong','project-status',p.status),el('span','',p.category));
- const route=el('div','project-route');
+ const intro=el('section','project-overview detail-project-intro');
+ const route=el('dl','project-route detail-facts');
  const labelPlatform=label=>({'Switch 1':'Nintendo Switch','Switch 2':'Nintendo Switch 2'})[label]||label;
  const guest=new Set(),hosts=new Set();
  for(const [source,targets] of ways)for(const [target,ids] of targets){
@@ -73,14 +72,13 @@ function openProject(p,selected=''){
  }
  for(const [label,items] of [[t('Source platform','原平台'),guest],[t('Tested or documented hosts','可运行的平台'),hosts]]){
    if(!items.size)continue;
-   const cell=el('div','route-cell');cell.append(el('small','',label),el('strong','',[...items].join(' / ')));route.append(cell)
+   const cell=el('div','route-cell');cell.append(el('dt','',label),el('dd','',[...items].join(' / ')));route.append(cell)
  }
- intro.append(badges);
- if(guest.size||hosts.size)intro.append(route);
+
  const same=(list,str)=>{const normalized=x=>x.toLowerCase().replace(/\s/g,'').replace(/、|，/g,',').replace(/nintendoswitch1/g,'nintendoswitch');return normalized([...list].join(' / '))===normalized(str)};
  const chunks=p.route.split('→').map(s=>s.trim());
  if(p.route&&!(chunks.length===2&&same(guest,chunks[0])&&same(hosts,chunks[1]))){
-   const scope=el('p','project-scope');scope.append(el('strong','',t('Scope: ','适用范围：')),el('span','',p.route));intro.append(scope);
+   const scope=el('div','project-scope detail-scope');scope.append(el('h3','',t('Scope','适用范围')),el('p','',p.route));intro.append(scope);
  }
  content.replaceChildren(intro);
  if(['nxnative','s2arm','nx2apple'].includes(p.id)){
@@ -88,24 +86,23 @@ function openProject(p,selected=''){
    section.append(el('h3','',t('Compatible games','兼容游戏')),game);content.append(section);
    mountGames(game,p.id,zh,selected,{onGame:row=>openRelatedGame(row,p)});
  }
- const summary=el('section','project-section project-about');
+ const summary=el('section','project-section project-about detail-sources');
  const shortCopy={
-   s2arm:t('Use one game library for selected Switch games on iPhone, iPad, and Mac. Android is in beta; compatibility varies by title and device.','用同一个游戏库在 iPhone、iPad 和 Mac 运行选定的 Switch 游戏。Android 仍在测试，兼容性随游戏和设备而变。'),
-   nxnative:t('Run supported Switch titles as native apps on Apple devices. Check the game list for the exact host and how far testing went.','把支持的 Switch 游戏做成 Apple 设备上原生运行的应用。能在哪台设备跑、测到了哪里，看对应游戏记录。'),
+   s2arm:t('Several games can share one native app and library. Android support is still in beta.','多款游戏可以共用一个原生应用和游戏库。Android 版仍在测试。'),
+   nxnative:t('Build a separate native app for each supported Switch game.','给支持的 Switch 游戏分别构建原生应用。'),
    nx2apple:t('Run selected Switch games natively on tested Apple silicon Macs; selected titles also have native iPhone and iPad builds. Check each title for the device and test scope.','在已验证的 Apple 芯片 Mac 上原生运行部分 Switch 游戏，部分游戏也提供 iPhone、iPad 原生版。具体兼容范围看各游戏记录。'),
    macnativegames:t('Native builds for selected games, including Breath of the Wild and Tears of the Kingdom. Only some game versions also have iPhone and iPad builds.','为《旷野之息》《王国之泪》等少数游戏提供原生版。只有部分游戏版本也能在 iPhone 和 iPad 上运行。'),
    wine:t('Run Windows apps without a Windows installation. Wine does not translate CPU instructions; kernel drivers and some anti-cheat systems remain incompatible.','不装 Windows 也能运行部分 Windows 应用。Wine 不翻译 CPU 指令，内核驱动和部分反作弊系统仍不兼容。')
  };
  const firstSentence=[...new Intl.Segmenter(zh?'zh':'en',{granularity:'sentence'}).segment(p.body[0]||'')][0]?.segment.trim();
- summary.append(el('h3','',t('About','项目简介')));
- if(shortCopy[p.id]||firstSentence)summary.append(el('p','',shortCopy[p.id]||firstSentence));
+ if(guest.size||hosts.size)intro.prepend(route);
+ if(shortCopy[p.id]||firstSentence)intro.prepend(el('p','detail-summary',shortCopy[p.id]||firstSentence));
  if(p.links.length){
    const sources=el('div','project-sources');
    for(const item of p.links){const link=el('a','',item.label+' ↗');link.href=item.url;sources.append(link)}
-   summary.append(el('h4','',t('Sources','资料来源')),sources)
+   summary.append(el('h3','',t('Sources','资料来源')),sources);content.append(summary)
  }
- content.append(summary);
- $('project-close').textContent=t('Close','关闭');modal.scrollTop=0;if(!modal.open)modal.showModal();
+ $('project-close').textContent=t('Close','关闭');modal.scrollTop=0;if(!modal.open)modal.showModal();else $('project-title').focus({preventScroll:true});
 }
 let drawerTrigger;
 function rememberDialogTrigger(dialog){if(!dialog.open)drawerTrigger=document.activeElement}
@@ -252,7 +249,8 @@ async function restoreLocation(){
 let locationReady=false;
 let relatedRequest=0;
 function openGameGroup(entries,goBack,host='',selectedReport=''){
- const drawer=$('project-dialog'),content=$('project-content'),{row}=entries[0],views=el('section','compat-library');rememberDialogTrigger(drawer);
+ const drawer=$('project-dialog'),content=$('project-content'),{row}=entries[0],views=el('section','compat-library detail-game-records');rememberDialogTrigger(drawer);
+ drawer.dataset.detail='game';$('detail-caption').textContent=gameLabels(row).join(' · ');
  $('project-title').textContent=gameDisplayName(row,zh);
  const mark=$('project-mark');mark.replaceChildren(el('span','game-hero-fallback',row.sourcePlatform==='Nintendo Switch 2'?'S2':'NS'));
  const stamp=++relatedRequest;
@@ -260,19 +258,19 @@ function openGameGroup(entries,goBack,host='',selectedReport=''){
  $('project-close').textContent=t('Close','关闭');
  const meta=el('div','project-overview game-screen-meta');
  if(goBack){const back=el('button','compat-back',t('← Project overview','← 返回项目'));back.type='button';back.onclick=goBack;meta.append(back)}
- meta.append(el('p','',[...gameLabels(row),row.titleIds.join(', ')].filter(Boolean).join(' · ')));
- content.replaceChildren(meta);
- const chooser=el('div','shelf-tabs game-project-tabs');chooser.setAttribute('role','group');chooser.setAttribute('aria-label',t('Projects with records','支持项目'));
+ if(row.titleIds.length){const ids=el('div','detail-id');ids.append(el('span','',row.titleIds.length>1?'Title IDs':'Title ID'),el('code','',row.titleIds.join(', ')));meta.append(ids)}
+ content.replaceChildren(...(meta.children.length?[meta]:[]));
+ const chooser=el('div','shelf-tabs game-project-tabs detail-project-tabs');chooser.setAttribute('role','tablist');chooser.setAttribute('aria-label',t('Projects with records','支持项目'));views.id='game-detail-records';
  function select(entry,button){
-   if(button)for(const b of chooser.children)b.setAttribute('aria-pressed',String(b===button));
+   if(button)activateTab(chooser,button,views);
    mountGames(views,entry.project.id,zh,entry.id,{reportOnly:true,host});
  }
  if(entries.length>1){
    for(const entry of entries){
-      const b=el('button','',entry.project.name);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{loc.searchParams.set('report',entry.project.id);history.replaceState(history.state,'',loc);select(entry,b)};chooser.append(b)
+      const b=el('button','',entry.project.name);b.type='button';b.id='game-detail-project-'+entry.project.id;b.setAttribute('role','tab');b.setAttribute('aria-controls',views.id);b.onclick=()=>{loc.searchParams.set('report',entry.project.id);history.replaceState(history.state,'',loc);select(entry,b)};chooser.append(b)
    }
-   content.append(chooser);
- }else content.append(el('div','game-one-project',entries[0].project.name));
- content.append(views);drawer.scrollTop=0;if(!drawer.open)drawer.showModal();
+   views.setAttribute('role','tabpanel');wireTablist(chooser);content.append(chooser);
+ }else content.append(el('div','game-one-project detail-single-project',entries[0].project.name));
+ content.append(views);drawer.scrollTop=0;if(!drawer.open)drawer.showModal();else $('project-title').focus({preventScroll:true});
  const selected=Math.max(0,entries.findIndex(e=>e.project.id===selectedReport));select(entries[selected],chooser.children[selected]);
 }

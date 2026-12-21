@@ -3,7 +3,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const app=readFileSync(new URL('../arcade/app.js',import.meta.url),'utf8');
-const element=(tag,cls,textContent)=>({tag,cls,textContent,children:[],style:{setProperty(){}},append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x}});
+const element=(tag,cls,textContent)=>({tag,cls,textContent,children:[],dataset:{},focus(){},prepend(...x){this.children.unshift(...x)},style:{setProperty(){}},append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x}});
 test('all project title controls open in-page detail, with compatibility included only where available',()=>{
  const rendered=app.match(/^function card\(.*$/m)?.[0],modal=app.match(/^function openProject\([\s\S]+?^}/m)?.[0];
  assert(rendered&&modal);
@@ -16,11 +16,11 @@ test('all project title controls open in-page detail, with compatibility include
      assert.equal(primary.tag,'button');assert.equal(primary.type,'button');assert.equal(primary.href,undefined);
      primary.onclick(); assert.equal($('project-dialog').open,true);
      assert.equal($('project-title').textContent,id);
-    assert.deepEqual($('project-content').children[0].children[0].children.map(n=>n.textContent),['Active','Tools']);
-     assert($('project-content').children.some(x=>x.cls.includes('project-about')&&x.children.some(y=>y.tag==='p'&&y.textContent)));
+    assert.equal($('detail-caption').textContent,'Tools · Active');
+     assert($('project-content').children[0].children.some(x=>x.cls==='detail-summary'&&x.textContent));
      assert($('project-content').children.some(x=>x.children.some(y=>y.cls==='project-sources'&&y.children[0].href==='https://example.org')));
      if(id==='savagewindrecomp'){
-      const [badges,route,scope]=$('project-content').children[0].children;
+      const [intro,route,scope]=$('project-content').children[0].children;
       assert.equal(route.children[0].children[1].textContent,'Nintendo Switch');
       assert.equal(route.children[1].children[1].textContent,'Windows / Linux');
       assert.match(scope.children[1].textContent,/Switch 1\.8\.2/);
