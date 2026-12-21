@@ -69,7 +69,16 @@ function openProject(p,selected=''){
    mountGames(game,p.id,zh,selected,{onGame:row=>openRelatedGame(row,p)});
  }
  const summary=el('section','project-section project-about');
- summary.append(el('h3','',t('About','项目简介')),...p.body.map(line=>el('p','',line)));
+ const shortCopy={
+   s2arm:t('Use one game library for selected Switch games on iPhone, iPad, and Mac. Android is in beta; compatibility varies by title and device.','用同一个游戏库在 iPhone、iPad 和 Mac 运行选定的 Switch 游戏。Android 仍在测试，兼容性随游戏和设备而变。'),
+   nxnative:t('Run supported Switch titles as native apps on Apple devices. Check the game list for the exact host and how far testing went.','把支持的 Switch 游戏做成 Apple 设备上原生运行的应用。能在哪台设备跑、测到了哪里，看对应游戏记录。'),
+   nx2apple:t('Build native iPhone and iPad apps for supported Switch games on a Mac. The desktop build is the packaging tool, not proof that every game runs on the phone.','在 Mac 上把支持的 Switch 游戏打包成原生 iPhone 或 iPad 应用。手机能跑哪些游戏，以兼容记录为准。'),
+   macnativegames:t('Native builds for selected games, including Breath of the Wild and Tears of the Kingdom. Only some game versions also have iPhone and iPad builds.','为《旷野之息》《王国之泪》等少数游戏提供原生版。只有部分游戏版本也能在 iPhone 和 iPad 上运行。'),
+   wine:t('Run Windows apps without a Windows installation. Wine does not translate CPU instructions; kernel drivers and some anti-cheat systems remain incompatible.','不装 Windows 也能运行部分 Windows 应用。Wine 不翻译 CPU 指令，内核驱动和部分反作弊系统仍不兼容。')
+ };
+ const firstSentence=[...new Intl.Segmenter(zh?'zh':'en',{granularity:'sentence'}).segment(p.body[0]||'')][0]?.segment.trim();
+ summary.append(el('h3','',t('About','项目简介')));
+ if(shortCopy[p.id]||firstSentence)summary.append(el('p','',shortCopy[p.id]||firstSentence));
  if(p.links.length){
    const sources=el('div','project-sources');
    for(const item of p.links){const link=el('a','',item.label+' ↗');link.href=item.url;sources.append(link)}
