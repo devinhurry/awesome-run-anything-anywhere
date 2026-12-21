@@ -125,8 +125,14 @@ try{
   assert.match(await report.innerText(),/whole-run average/);
   assert(!((await dialog.locator('.detail-runtime').innerText()).includes('macOS')));
   await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});
+  await page.goto(base+'/?lang=en&view=games&from=Switch+1&to=iPhone+%2F+iPad&q=never-a-game-21439');
+  await page.locator('#notice').getByRole('button',{name:'Clear search'}).click();
+  assert.equal(await page.locator('#query').inputValue(),'');
+  assert.equal(new URL(page.url()).searchParams.get('to'),'iPhone / iPad');
   const key=JSON.stringify(['0100F2C0115B6000',null,'Nintendo Switch']);
   await page.goto(base+'/?lang=en&view=games&project=nxnative&game='+encodeURIComponent(key));
+  await dialog.locator('.game-comparison').getByText(/M6 Mac mini.*59\.9 FPS/).waitFor();
+  assert(await dialog.locator('.game-comparison').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   const disclosure=dialog.locator('.test-context summary').first();await disclosure.waitFor();
   await disclosure.click();assert(await dialog.locator('.test-context[open]').first().isVisible());
   assert(await dialog.locator('.test-source a').first().isVisible());
