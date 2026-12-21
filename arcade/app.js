@@ -55,13 +55,23 @@ function openProject(p,selected=''){
  $('project-mark').replaceChildren(projectMark(slug(p.name),p.name));
  const intro=el('section','project-overview'), badges=el('div','project-badges');
  badges.append(el('strong','project-status',p.status),el('span','',p.category));
- const route=el('div','project-route'), split=p.route.split('→');
- if(split.length===2&&!split[0].includes('；')&&!split[0].includes(';')){
-   for(const [label,value] of [[t('Source','原平台'),split[0]],[t('Runs on','可运行的平台'),split[1]]]){
-     const cell=el('div','route-cell');cell.append(el('small','',label),el('strong','',value.trim()));route.append(cell)
-   }
- }else route.append(el('p','',p.route));
- intro.append(badges,route);
+ const route=el('div','project-route');
+ const labelPlatform=label=>({'Switch 1':'Nintendo Switch','Switch 2':'Nintendo Switch 2'})[label]||label;
+ const guest=new Set(),hosts=new Set();
+ for(const [source,targets] of ways)for(const [target,ids] of targets){
+   if(ids.includes(p.id)){guest.add(labelPlatform(source));hosts.add(labelPlatform(target))}
+ }
+ for(const [label,items] of [[t('Source platform','原平台'),guest],[t('Tested or documented hosts','可运行的平台'),hosts]]){
+   if(!items.size)continue;
+   const cell=el('div','route-cell');cell.append(el('small','',label),el('strong','',[...items].join(' / ')));route.append(cell)
+ }
+ intro.append(badges);
+ if(guest.size||hosts.size)intro.append(route);
+ const same=(list,str)=>{const normalized=x=>x.toLowerCase().replace(/\s/g,'').replace(/、|，/g,',').replace(/nintendoswitch1/g,'nintendoswitch');return normalized([...list].join(' / '))===normalized(str)};
+ const chunks=p.route.split('→').map(s=>s.trim());
+ if(p.route&&!(chunks.length===2&&same(guest,chunks[0])&&same(hosts,chunks[1]))){
+   const scope=el('p','project-scope');scope.append(el('strong','',t('Scope: ','适用范围：')),el('span','',p.route));intro.append(scope);
+ }
  content.replaceChildren(intro);
  if(['nxnative','s2arm'].includes(p.id)){
    const section=el('section','project-section'),game=el('div','compat-library');
@@ -72,7 +82,7 @@ function openProject(p,selected=''){
  const shortCopy={
    s2arm:t('Use one game library for selected Switch games on iPhone, iPad, and Mac. Android is in beta; compatibility varies by title and device.','用同一个游戏库在 iPhone、iPad 和 Mac 运行选定的 Switch 游戏。Android 仍在测试，兼容性随游戏和设备而变。'),
    nxnative:t('Run supported Switch titles as native apps on Apple devices. Check the game list for the exact host and how far testing went.','把支持的 Switch 游戏做成 Apple 设备上原生运行的应用。能在哪台设备跑、测到了哪里，看对应游戏记录。'),
-   nx2apple:t('Build native iPhone and iPad apps for supported Switch games on a Mac. The desktop build is the packaging tool, not proof that every game runs on the phone.','在 Mac 上把支持的 Switch 游戏打包成原生 iPhone 或 iPad 应用。手机能跑哪些游戏，以兼容记录为准。'),
+   nx2apple:t('Run selected Switch games natively on tested Apple silicon Macs; selected titles also have native iPhone and iPad builds. Check each title for the device and test scope.','在已验证的 Apple 芯片 Mac 上原生运行部分 Switch 游戏，部分游戏也提供 iPhone、iPad 原生版。具体兼容范围看各游戏记录。'),
    macnativegames:t('Native builds for selected games, including Breath of the Wild and Tears of the Kingdom. Only some game versions also have iPhone and iPad builds.','为《旷野之息》《王国之泪》等少数游戏提供原生版。只有部分游戏版本也能在 iPhone 和 iPad 上运行。'),
    wine:t('Run Windows apps without a Windows installation. Wine does not translate CPU instructions; kernel drivers and some anti-cheat systems remain incompatible.','不装 Windows 也能运行部分 Windows 应用。Wine 不翻译 CPU 指令，内核驱动和部分反作弊系统仍不兼容。')
  };

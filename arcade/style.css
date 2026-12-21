@@ -128,3 +128,5 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 .compat-profile-version{flex-basis:100%;order:1;color:var(--drawer-muted,#625b50);font-size:.74rem}
 
 .compat-host-scope{color:var(--drawer-muted,#625b50);font-size:.8rem}
+
+.project-scope{margin:.6rem 0 0;font-size:.82rem;color:var(--drawer-muted,#625b50)}
