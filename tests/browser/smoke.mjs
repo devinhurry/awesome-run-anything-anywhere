@@ -149,6 +149,17 @@ try{
   assert.equal(await page.locator('#query').inputValue(),'');
   assert.equal(new URL(page.url()).searchParams.get('to'),'iPhone / iPad');
   await page.goto(base+'/?lang=en&view=games&from=Switch+1&to=macOS&q=01007EF00011E000');
+  if(width===1440){
+   for(const lang of ['en','zh']){
+    await page.goto(base+'/?lang='+lang+'&from=Xbox+360&to=iPhone&project=native-ios-ports');
+    await dialog.locator('.compat-game').filter({hasText:/Crysis 3|孤岛危机 3/}).first().waitFor();
+    await page.goto(base+'/?lang='+lang+'&view=games&from=Xbox+360&to=iPhone');
+    await page.locator('#cards .compat-game').filter({hasText:/Crysis 3|孤岛危机 3/}).first().click();
+    await dialog.locator('.compat-report').getByText('30 FPS',{exact:true}).waitFor();
+    await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});
+   }
+   await page.goto(base+'/?lang=en&view=games&from=Switch+1&to=macOS&q=01007EF00011E000');
+  }
   const gameRow=page.locator('#cards .compat-game').first();
   await gameRow.locator('.game-evidence-count').filter({hasText:/2 playtested/}).waitFor();
   await gameRow.click();

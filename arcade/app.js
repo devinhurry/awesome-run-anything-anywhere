@@ -119,7 +119,7 @@ function openProject(p,selected=''){
  if(hasGameProject(p.sourceId||p.id)){
    const section=el('section','project-section'),game=el('div','compat-library');
    section.append(el('h3','',t('Compatible games','兼容游戏')),game);content.append(section);
-   mountGames(game,p.id,zh,selected,{onGame:row=>openRelatedGame(row,p)});
+   mountGames(game,p.sourceId||p.id,zh,selected,{onGame:row=>openRelatedGame(row,p)});
  }
  const summary=el('section','project-section project-about detail-sources');
  const shortCopy={
@@ -170,7 +170,7 @@ async function drawGameShelf(){
  const eligible=data.filter(p=>hasGameProject(p.sourceId||p.id)&&projectFilters(p));
  renderHostCounts();$('count').textContent='';$('notice').textContent=t('Loading game records…','正在读取游戏记录…');
  const iconTask=eligible.length?loadGameIcons():Promise.resolve({});
- const loaded=await Promise.allSettled(eligible.map(async p=>[p,await loadGames(p.id)]));
+ const loaded=await Promise.allSettled(eligible.map(async p=>[p,await loadGames(p.sourceId||p.id)]));
  if(token!==generation)return;
  const measurements=new Map(), groups=new Map(), availableForKey=new Map(),recent=new Map(),hostGroups=new Map([...ways.get(src)?.keys()||[]].map(k=>[k,new Set()]));
  for(const item of loaded){
@@ -235,7 +235,7 @@ async function openRelatedGame(row,project){
  const own={row,project,id:gameKey(row)},key=exactGameKey(row),token=++relatedRequest;
  const others=key?data.filter(p=>p.id!==project.id&&hasGameProject(p.sourceId||p.id)):[];
  const matches=await Promise.allSettled(others.map(async p=>{
-   const found=(await loadGames(p.id)).find(item=>exactGameKey(item)===key);
+   const found=(await loadGames(p.sourceId||p.id)).find(item=>exactGameKey(item)===key);
    return found?{row:found,project:p,id:gameKey(found)}:null
  }));
  if(token!==relatedRequest||!$('project-dialog').open)return;
@@ -277,13 +277,13 @@ async function restoreLocation(){
  if(!project){if($('project-dialog').open)$('project-dialog').close();return}
  if(!game){openProject(project);return}
  try{
-   const row=(await loadGames(project.id)).find(r=>gameKey(r)===game);
+   const row=(await loadGames(project.sourceId||project.id)).find(r=>gameKey(r)===game);
    if(token!==relatedRequest)return;
    if(!row){openProject(project);return}
    const exact=exactGameKey(row),entries=[{row,project,id:game}];
    if(exact){
      const others=await Promise.allSettled(data.filter(p=>p.id!==project.id&&hasGameProject(p.sourceId||p.id)).map(async p=>{
-       const found=(await loadGames(p.id)).find(r=>exactGameKey(r)===exact);return found&&{row:found,project:p,id:gameKey(found)};
+       const found=(await loadGames(p.sourceId||p.id)).find(r=>exactGameKey(r)===exact);return found&&{row:found,project:p,id:gameKey(found)};
      }));
      for(const result of others)if(result.status==='fulfilled'&&result.value)entries.push(result.value)
    }
@@ -311,7 +311,7 @@ function openGameGroup(entries,goBack,host='',selectedReport=''){
  const chooser=el('div','game-comparison-list detail-project-tabs'),buttons=new Map();let current=entries[0];
  overview.append(chooser);content.append(overview);views.id='game-detail-records';
  function renderComparison(scope){
-   Promise.allSettled(entries.map(async entry=>({entry,rows:(await loadGames(entry.project.id)).filter(r=>gameKey(r)===entry.id)}))).then(results=>{
+   Promise.allSettled(entries.map(async entry=>({entry,rows:(await loadGames(entry.project.sourceId||entry.project.id)).filter(r=>gameKey(r)===entry.id)}))).then(results=>{
      if(stamp!==relatedRequest||!drawer.open)return;
      const buckets=new Map();
      results.forEach((result,i)=>{
@@ -345,7 +345,7 @@ function openGameGroup(entries,goBack,host='',selectedReport=''){
  }
  function select(entry,button){
    current=entry;if(button)activateTab(chooser,button,views);
-   mountGames(views,entry.project.id,zh,entry.id,{reportOnly:true,host});
+   mountGames(views,entry.project.sourceId||entry.project.id,zh,entry.id,{reportOnly:true,host});
  }
  if(entries.length>1){
    for(const entry of entries){
