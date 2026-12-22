@@ -3294,6 +3294,30 @@
           "[源码](https://github.com/Rinto02/shadow-of-the-tomb-raider-android) · [发行版](https://github.com/Rinto02/shadow-of-the-tomb-raider-android/releases/tag/v1.2.0) · [作者实测](https://github.com/Rinto02/shadow-of-the-tomb-raider-android#readme)"
         ]
       }
+    },
+    {
+      "id": "nativeiosports",
+      "category": 7,
+      "en": {
+        "name": "Native iOS Ports",
+        "route": "Xbox 360 → iPhone",
+        "status": "Experimental",
+        "type": "Index of per-game PowerPC static recompilations",
+        "paragraphs": [
+          "The author uses ReXGlue to recompile Xbox 360 PowerPC code ahead of time for native Arm64 execution on iPhone. Support varies by title; the game shelf includes three author-reported gameplay measurements confirmed against their individual READMEs.",
+          "[Project index](https://github.com/ibuhs/nativeiosports)"
+        ]
+      },
+      "zh": {
+        "name": "Native iOS Ports",
+        "route": "Xbox 360 → iPhone",
+        "status": "实验性",
+        "type": "单作 PowerPC 静态重编译项目索引",
+        "paragraphs": [
+          "作者用 ReXGlue 提前把 Xbox 360 的 PowerPC 代码重编译为 iPhone 的 Arm64 原生代码。各作单独维护，运行范围和帧率以对应项目记录为准。游戏列表先收录三条能核对到游玩场景的作者报告。",
+          "[项目索引](https://github.com/ibuhs/nativeiosports)"
+        ]
+      }
     }
   ],
   "guests": [
@@ -5241,6 +5265,27 @@
             "xenia",
             "xenonrecomp",
             "unleashedrecomp"
+          ]
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Xbox 360",
+        "zh": "Xbox 360"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iPhone",
+            "zh": "iPhone"
+          },
+          "description": {
+            "en": "*{1} (selected titles)*",
+            "zh": "*{1}（部分作品）*"
+          },
+          "projects": [
+            "nativeiosports"
           ]
         }
       ]

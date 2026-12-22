@@ -132,6 +132,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Xbox / Xbox 360 | Windows / Linux | [Xenia](README.md#xenia) |
 | Xbox / Xbox 360 | Windows / Linux (native ports) | [XenonRecomp](README.md#xenonrecomp), [UnleashedRecomp](README.md#unleashedrecomp) |
 | Xbox / Xbox 360 | SteamOS | [xemu](README.md#xemu), [Xenia](README.md#xenia), [XenonRecomp](README.md#xenonrecomp), [UnleashedRecomp](README.md#unleashedrecomp) |
+| Xbox 360 | iPhone | *[Native iOS Ports](README.md#native-ios-ports) (selected titles)* |
 | WebAssembly | Windows / Linux / macOS | [Wasmtime](README.md#wasmtime) |
 | WebAssembly | Browser | native |
 | WebAssembly | SteamOS | [Wasmtime](README.md#wasmtime) |
@@ -284,6 +285,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | iPhone | Windows x86/x64 | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole); *[WineGlass](README.md#wineglass) (limited scope)* |
 | iPhone | Switch 2 | *[S2Arm](README.md#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](README.md#nx2apple) (selected titles)* |
 | iPhone | PS4 | [Olympus (God of War III)](README.md#olympus-god-of-war-iii) |
+| iPhone | Xbox 360 | *[Native iOS Ports](README.md#native-ios-ports) (selected titles)* |
 | iPad | Windows x86/x64 | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole); *[recomp-kit](README.md#recomp-kit) (limited scope)*; *[Populous Recomp](README.md#populous-recomp) (limited scope)* |
 | iPad | Linux arm64 | *[LinPad OS](README.md#linpad-os) (iPadOS-only pre-release)* |
 | iPad | Switch 2 | *[NX2Apple](README.md#nx2apple) (Donkey Kong Bananza)* |

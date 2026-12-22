@@ -132,6 +132,7 @@
 | Xbox / Xbox 360 | Windows / Linux | [Xenia](README.zh-CN.md#xenia) |
 | Xbox / Xbox 360 | Windows / Linux（原生移植） | [XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
 | Xbox / Xbox 360 | SteamOS | [xemu](README.zh-CN.md#xemu)、[Xenia](README.zh-CN.md#xenia)、[XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
+| Xbox 360 | iPhone | *[Native iOS Ports](README.zh-CN.md#native-ios-ports)（部分作品）* |
 | WebAssembly | Windows / Linux / macOS | [Wasmtime](README.zh-CN.md#wasmtime) |
 | WebAssembly | 浏览器 | 原生 |
 | WebAssembly | SteamOS | [Wasmtime](README.zh-CN.md#wasmtime) |
@@ -284,6 +285,7 @@
 | iPhone | Windows x86/x64 | [Madeira](README.zh-CN.md#madeira)、[iDeck](README.zh-CN.md#ideck)、[BCD Games](README.zh-CN.md#bcd-games)、[Playport](README.zh-CN.md#playport)、[Porthole](README.zh-CN.md#porthole)；*[WineGlass](README.zh-CN.md#wineglass)（范围有限）* |
 | iPhone | Switch 2 | *[S2Arm](README.zh-CN.md#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](README.zh-CN.md#nx2apple)（部分作品）* |
 | iPhone | PS4 | [Olympus (God of War III)](README.zh-CN.md#olympus-god-of-war-iii) |
+| iPhone | Xbox 360 | *[Native iOS Ports](README.zh-CN.md#native-ios-ports)（部分作品）* |
 | iPad | Windows x86/x64 | [Madeira](README.zh-CN.md#madeira)、[BCD Games](README.zh-CN.md#bcd-games)、[Porthole](README.zh-CN.md#porthole)；*[recomp-kit](README.zh-CN.md#recomp-kit)（范围有限）*；*[Populous Recomp](README.zh-CN.md#populous-recomp)（范围有限）* |
 | iPad | Linux arm64 | *[LinPad OS](README.zh-CN.md#linpad-os)（仅 iPadOS，预发布）* |
 | iPad | Switch 2 | *[NX2Apple](README.zh-CN.md#nx2apple)（咚奇刚 蕉力全开）* |

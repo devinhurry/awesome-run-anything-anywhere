@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "project": "nativeiosports",
+  "games": [
+    {
+      "sourceId": "nativeiosports:rivals",
+      "title": "Need for Speed Rivals",
+      "titleZh": "极品飞车：宿敌",
+      "edition": null,
+      "sourcePlatform": "Xbox 360",
+      "hostPlatform": "iPhone",
+      "build": null,
+      "compatibility": "observed-gameplay",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/ibuhs/RivalsiOS/blob/main/README.md"
+      },
+      "observations": [
+        {
+          "device": "iPhone Duo (author label; exact model unspecified)",
+          "fps": 30,
+          "testDate": null,
+          "conditions": "About 30 FPS during open-world gameplay using direct Metal, with occasional drops; four 10-second windows averaged 22.7–26.5 FPS in one 11-minute session. / 开放世界直连 Metal；11 分钟内四个 10 秒窗口降至平均 22.7–26.5 FPS。",
+          "source": {
+            "scope": "upstream",
+            "url": "https://github.com/ibuhs/RivalsiOS/blob/main/README.md"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "nativeiosports:crysis-3",
+      "title": "Crysis 3",
+      "titleZh": "孤岛危机 3",
+      "edition": null,
+      "sourcePlatform": "Xbox 360",
+      "hostPlatform": "iPhone",
+      "build": null,
+      "compatibility": "observed-gameplay",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/ibuhs/CryiOS/blob/main/README.md"
+      },
+      "observations": [
+        {
+          "device": "iPhone Duo (author label; exact model unspecified)",
+          "fps": 30,
+          "testDate": null,
+          "conditions": "Author reports stable 30 FPS in the Jailbreak level using direct Metal. The Vulkan fallback has different performance. / 作者在 Jailbreak 关卡使用直连 Metal，报告稳定 30 FPS；不涵盖 Vulkan 后备路径。",
+          "source": {
+            "scope": "upstream",
+            "url": "https://github.com/ibuhs/CryiOS/blob/main/README.md"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "nativeiosports:marvel-vs-capcom-3",
+      "title": "Marvel vs. Capcom 3: Fate of Two Worlds",
+      "titleZh": "漫威大战卡普空 3",
+      "edition": null,
+      "sourcePlatform": "Xbox 360",
+      "hostPlatform": "iPhone",
+      "build": null,
+      "compatibility": "observed-gameplay",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/ibuhs/MVC3/blob/main/README.md"
+      },
+      "observations": [
+        {
+          "device": "iPhone Duo (author label; exact model unspecified)",
+          "fps": 60,
+          "testDate": null,
+          "conditions": "Author reports 60 FPS in matches via Vulkan on Metal. / 作者报告 Vulkan 转 Metal 路线对战约 60 FPS。",
+          "source": {
+            "scope": "upstream",
+            "url": "https://github.com/ibuhs/MVC3/blob/main/README.md"
+          }
+        }
+      ]
+    }
+  ]
+}

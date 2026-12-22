@@ -46,3 +46,21 @@ for (const l of ['en','zh']) test('new PC and PlayStation ports keep exact sourc
  assert.ok(!has('PS4','iOS / iPadOS (experimental)','olympus-gow3'));
  assert.ok(!has('Windows x86/x64','iPhone','apple-silicon-port-factory'));
 });
+
+test('Native iOS Ports shows iPhone-only Xbox 360 tested titles without inventing device IDs',async()=>{
+ const {matchGameRoute}=await import('../arcade/games.mjs');
+ const snapshot=JSON.parse(readFileSync(new URL('../compat/nativeiosports.json',import.meta.url)));
+ for(const l of ['en','zh']){
+  const {ways,data}=library(c,l);
+  const p=data.find(row=>row.sourceId==='nativeiosports');
+  assert.ok(ways.get('Xbox 360').get('iPhone').includes(p.id));
+  for(const row of snapshot.games){
+   assert.ok(matchGameRoute(row,'Xbox 360','iPhone'));
+   assert.ok(!matchGameRoute(row,'Xbox 360','iPad'));
+   assert.ok(!matchGameRoute(row,'Xbox 360','macOS'));
+   assert.equal(row.observations[0].testDate,null);
+   assert.match(row.observations[0].device,/exact model unspecified/);
+  }
+ }
+ assert.deepEqual(snapshot.games.map(row=>row.observations[0].fps),[30,30,60]);
+});
