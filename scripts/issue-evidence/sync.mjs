@@ -32,18 +32,51 @@ function candidate(repo,issue){
  if(!titleIds.length||!/\b(?:gameplay|played|playtest|fps|frames per second)\b|实测|游玩|遊玩/i.test(s))return null;
  return {url:sourceLink(repo,issue.number),issueState:issue.state,issueUpdatedAt:issue.updated_at,review:'required'};
 }
+const reportSignal=/\b(?:\d+(?:\.\d+)?\s*(?:fps|frames per second)|gameplay|played|playtest)\b|实测|游玩|遊玩/i;
+async function collectComments(repo,{prior,next,api,startedAt,maxPages,pinned}){
+ const cursor=prior.commentWatermarks?.[repo], end=Date.parse(startedAt);
+ if(cursor&&(!validTime(cursor)||Date.parse(cursor)>end))throw Error('Invalid comment cursor: '+repo);
+ const floor=Date.parse(cursor||startedAt)-(cursor?overlap:week), since=new Date(floor).toISOString();
+ const base='https://api.github.com/repos/'+repo, parents=new Map(), seen=new Map();
+ for(let page=1;page<=maxPages;page++){
+  const params=new URLSearchParams({since,sort:'updated',direction:'asc',per_page:'100',page:String(page)});
+  const {items,more}=await api('/repos/'+repo+'/issues/comments?'+params);
+  if(!Array.isArray(items))throw Error('Unexpected issue comments list: '+repo);
+  for(const comment of items){
+   const prefix=base+'/issues/', url=comment?.issue_url;
+   if(typeof url!=='string'||!url.startsWith(prefix)||!Number.isSafeInteger(comment.id)||comment.id<1||!validTime(comment.updated_at)||typeof comment.body!=='string')continue;
+   const raw=url.slice(prefix.length), n=Number(raw), time=Date.parse(comment.updated_at);
+   if(!/^[1-9]\d*$/.test(raw)||!Number.isSafeInteger(n)||time>end||time<floor)continue;
+   const key=issueKey(repo,n,comment.id);
+   if(pinned.has(key)||time<Math.max(seen.get(key)||0,Date.parse(next.candidates[key]?.commentUpdatedAt)||0))continue;
+   seen.set(key,time);
+   if(!reportSignal.test(comment.body)){delete next.candidates[key];continue;}
+   if(!parents.has(n)){
+    if(parents.size>=250)throw Error('GitHub comment parent cap reached: '+repo);
+    const {item}=await api('/repos/'+repo+'/issues/'+n,true);
+    if(item&&Date.parse(item.updated_at)>end)throw Error('Comment parent changed while syncing: '+key);
+    parents.set(n,item);
+   }
+   const issue=parents.get(n);
+   if(!usable(issue)||issue.number!==n||issue.repository_url!==base||!issue.title.trim()){delete next.candidates[key];continue;}
+   next.candidates[key]={url:sourceLink(repo,n,comment.id),issueState:issue.state,issueUpdatedAt:issue.updated_at,commentUpdatedAt:comment.updated_at,review:'required'};
+  }
+  if(!more){next.commentWatermarks[repo]=startedAt;return;}
+ }
+ throw Error('GitHub comment page cap reached: '+repo);
+}
 export async function synchronize({prior=ZERO,rules,api,startedAt=new Date().toISOString(),maxPages=24}){
  if(prior.version!==1||!validTime(startedAt)||(prior.watermark&&(!validTime(prior.watermark)||Date.parse(prior.watermark)>Date.parse(startedAt))))throw Error('Invalid issue cursor');
  for(const rule of rules)if(!repositories.includes(rule.repo)||!Number.isSafeInteger(rule.number))throw Error('Unapproved review rule repository');
  
  const candidates={};
  for(const [key,x] of Object.entries(prior.candidates||{})){
-  const [,repo,n]=key.match(/^(.+)#([1-9]\d*)$/)||[];
-  if(!repositories.includes(repo)||!validTime(x?.issueUpdatedAt)||!['open','closed'].includes(x.issueState))continue;
-  candidates[key]={url:sourceLink(repo,n),issueState:x.issueState,issueUpdatedAt:x.issueUpdatedAt,review:'required'};
+  const [,repo,n,comment]=key.match(/^([^#]+)#([1-9]\d*)(?:#([1-9]\d*))?$/)||[];
+  if(!repositories.includes(repo)||!validTime(x?.issueUpdatedAt)||(comment&&!validTime(x.commentUpdatedAt))||!['open','closed'].includes(x.issueState))continue;
+  candidates[key]={url:sourceLink(repo,n,comment),issueState:x.issueState,issueUpdatedAt:x.issueUpdatedAt,...(comment?{commentUpdatedAt:x.commentUpdatedAt}:{}),review:'required'};
  }
- const next={version:1,watermark:startedAt,sourceWatermarks:{},reviewed:{},candidates,invalid:{}};
- const pinned=new Set(rules.map(r=>issueKey(r.repo,r.number)));
+ const next={version:1,watermark:startedAt,sourceWatermarks:{},commentWatermarks:{},reviewed:{},candidates,invalid:{}};
+ const pinned=new Set(rules.map(r=>issueKey(r.repo,r.number,r.commentId)));
  for(const repo of repositories){
   const cursor=prior.sourceWatermarks?prior.sourceWatermarks[repo]:prior.watermark;
   if(cursor&&(!validTime(cursor)||Date.parse(cursor)>Date.parse(startedAt)))throw Error('Invalid source cursor');
@@ -65,6 +98,7 @@ export async function synchronize({prior=ZERO,rules,api,startedAt=new Date().toI
   }
   if(!ended)throw Error('GitHub page cap reached: '+repo);
   next.sourceWatermarks[repo]=startedAt;
+  await collectComments(repo,{prior,next,api,startedAt,maxPages,pinned});
  }
  for(const rule of rules){
   const key=issueKey(rule.repo,rule.number,rule.commentId);
@@ -76,16 +110,26 @@ export async function synchronize({prior=ZERO,rules,api,startedAt=new Date().toI
   if(record)next.reviewed[key]=record;
   else next.invalid[key]={url:sourceLink(rule.repo,rule.number,rule.commentId),reason:item&&(!rule.commentId||comment)?'edited-since-review':'not-found',issueState:item?.state??null};
  }
- const keep=Object.entries(next.candidates).filter(([k,x])=>!pinned.has(k)&&Date.parse(x.issueUpdatedAt)>=Date.parse(startedAt)-30*24*60*60*1000)
-   .sort((a,b)=>b[1].issueUpdatedAt.localeCompare(a[1].issueUpdatedAt)||a[0].localeCompare(b[0])).slice(0,250);
+ const keep=Object.entries(next.candidates).filter(([k,x])=>!pinned.has(k)&&Date.parse(x.commentUpdatedAt??x.issueUpdatedAt)>=Date.parse(startedAt)-30*24*60*60*1000)
+   .sort((a,b)=>(b[1].commentUpdatedAt??b[1].issueUpdatedAt).localeCompare(a[1].commentUpdatedAt??a[1].issueUpdatedAt)||a[0].localeCompare(b[0])).slice(0,250);
  const fixed=Object.fromEntries(keep);
  return {...next,candidates:fixed};
 }
 export function makeTransport({fetcher=fetch,token=process.env.GITHUB_TOKEN}={}){
+ const publicSources=new Set();
  return async(path,single=false)=>{
-  if(!/^\/repos\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/issues(?:\/(?:comments\/)?[1-9]\d*|\?.+)$/.test(path))throw Error('Unauthorized Issues endpoint');
+  const repo=repositories.find(x=>path.startsWith("/repos/"+x+"/issues"));
+  if(!repo)throw Error("Unapproved Issues endpoint");
+  if(!/^\/repos\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/issues(?:\/(?:comments\/)?[1-9]\d*|(?:\/comments)?\?.+)$/.test(path))throw Error('Unauthorized Issues endpoint');
   const headers={Accept:'application/vnd.github+json','User-Agent':'RAA-compatible-game-evidence','X-GitHub-Api-Version':'2022-11-28'};
   if(token)headers.Authorization='Bearer '+token;
+  if(path.startsWith('/repos/'+repo+'/issues/comments?')&&!publicSources.has(repo)){
+   const response=await fetcher('https://api.github.com/repos/'+repo,{redirect:'error',signal:AbortSignal.timeout(15000)});
+   if(!response.ok)throw Error('Cannot verify public comment source: '+repo);
+   const info=await response.json();
+   if(info.full_name?.toLowerCase()!==repo.toLowerCase()||info.private!==false||info.visibility!=='public')throw Error('Comment source is not public: '+repo);
+   publicSources.add(repo);
+  }
   const res=await fetcher('https://api.github.com'+path,{headers,redirect:'error',signal:AbortSignal.timeout(15000)});
   if(single&&res.status===404)return {item:null};
   if(!res.ok)throw Error('GitHub Issues API returned '+res.status);
