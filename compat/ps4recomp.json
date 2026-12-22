@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "project": "ps4recomp",
+  "games": [
+    {
+      "sourceId": "CUSA05070",
+      "title": "Yakuza 0",
+      "titleZh": "如龙 0",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-playable",
+      "notes": "First mission, settings and cutscenes.",
+      "notesZh": "首个任务、设置及过场。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA00093",
+      "title": "Driveclub",
+      "titleZh": "驾驶俱乐部",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-playable",
+      "notes": "Cutscenes and gameplay.",
+      "notesZh": "过场及游玩。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA01113",
+      "title": "Gravity Rush Remastered",
+      "titleZh": "重力异想世界 重制版",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-playable",
+      "notes": "Boot, menus, cutscenes and DualSense gyro for gravity shift.",
+      "notesZh": "启动、菜单、过场及 DualSense 陀螺仪重力切换。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA02343",
+      "title": "Uncharted: The Nathan Drake Collection",
+      "titleZh": "神秘海域：德雷克合集",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-playable",
+      "notes": "Drake’s Fortune only; intro, gunplay and HUD at 1080p. Other entries untested.",
+      "notesZh": "仅测试第一部《德雷克船长的宝藏》的序章、枪战及 HUD（1080p），合集其余作品未测。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA00785",
+      "title": "The Order: 1886",
+      "titleZh": "教团：1886",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-playable",
+      "notes": "Menus, audio and first level only.",
+      "notesZh": "仅测试菜单、声音和首关。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA00557",
+      "title": "The Last of Us Remastered",
+      "titleZh": "最后生还者 重制版",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-in-game",
+      "notes": "Boot, 3D graphics and audio observed.",
+      "notesZh": "能启动，有 3D 画面及声音。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA03627",
+      "title": "The Last Guardian",
+      "titleZh": "最后的守护者",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-in-game",
+      "notes": "Boot and 3D rendering observed.",
+      "notesZh": "能启动，有 3D 画面。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA14836",
+      "title": "Catherine: Full Body",
+      "titleZh": "凯瑟琳：浓郁口感",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-in-game",
+      "notes": "Starts with visual artifacts.",
+      "notesZh": "能启动，画面有瑕疵。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA03173",
+      "title": "Bloodborne: Game of the Year Edition",
+      "titleZh": "血源诅咒 年度版",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-in-game",
+      "notes": "Reaches gameplay with visual artifacts.",
+      "notesZh": "能进入游玩，画面有瑕疵。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA39420",
+      "title": "Hollow Knight: Silksong",
+      "titleZh": "空洞骑士：丝之歌",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-in-game",
+      "notes": "Author reports 60 FPS on base M1. Scene and settings unspecified.",
+      "notesZh": "作者在基础款 M1 报告 60 FPS；场景与设置未注明。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": [
+        {
+          "device": "Apple M1 (base)",
+          "fps": 60,
+          "metric": "upstream-reported-fps",
+          "testDate": null,
+          "conditions": null,
+          "source": {
+            "scope": "upstream",
+            "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "CUSA12824",
+      "title": "Hogwarts Legacy",
+      "titleZh": "霍格沃茨之遗",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-in-game",
+      "notes": "Starts with visual artifacts.",
+      "notesZh": "能启动，画面有瑕疵。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA07671",
+      "title": "Wipeout Omega Collection",
+      "titleZh": "反重力赛车：欧米伽合集",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-in-game",
+      "notes": "Menus, audio and first race only.",
+      "notesZh": "仅测试菜单、声音及首场比赛。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA00575",
+      "title": "inFamous First Light",
+      "titleZh": "恶名昭彰：破晓",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-in-game",
+      "notes": "Menus, audio and first level only.",
+      "notesZh": "仅测试菜单、声音及首关。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA00004",
+      "title": "inFamous Second Son",
+      "titleZh": "恶名昭彰：次子",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-in-game",
+      "notes": "Menus, audio and first level only.",
+      "notesZh": "仅测试菜单、声音及首关。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA00190",
+      "title": "Killzone: Shadow Fall",
+      "titleZh": "杀戮地带：暗影坠落",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-in-game",
+      "notes": "Menus, audio and first level only.",
+      "notesZh": "仅测试菜单、声音及首关。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/wie-project/PS4Recomp#compatibility-status"
+      },
+      "observations": []
+    }
+  ]
+}

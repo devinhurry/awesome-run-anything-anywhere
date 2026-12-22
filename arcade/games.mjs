@@ -3,7 +3,7 @@ import primaryEvidence from './primary-evidence.mjs?v=d601ba40';
 import issueEvidence from './issue-evidence.mjs?v=3f878724';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
-const snapshotProjects={"krun-gaming":"krun-gaming","nativeiosports":"Native iOS Ports","nx2apple":"NX2Apple","nxnative":"nxnative","s2arm":"S2Arm"}; // generated compatibility registry
+const snapshotProjects={"krun-gaming":"krun-gaming","nativeiosports":"Native iOS Ports","nx2apple":"NX2Apple","nxnative":"nxnative","ps4recomp":"PS4Recomp","s2arm":"S2Arm"}; // generated compatibility registry
 const projects={...snapshotProjects,macnativegames:'MacNativeGames'};
 export const hasGameProject=id=>Object.hasOwn(projects,id);
 const snapshots=new Map(),activeViews=new WeakMap();
@@ -69,7 +69,7 @@ export function gameKey(row){return JSON.stringify([row.sourceId||row.source.url
 export function matchGameRoute(row,src,dst){
  const expectedSource={"Switch 1":"Nintendo Switch","Switch 2":"Nintendo Switch 2","Windows x86/x64":"Windows"}[src]||src;
  if(src&&row.sourcePlatform!==expectedSource)return false;
- if(/^macOS \((?:Apple silicon|Apple 芯片)\)$/i.test(dst))return row.hostPlatform==='macOS'&&row.observations.some(o=>/\bM[1-9]\d*\b|Apple silicon/i.test(o.device||''));
+ if(/^macOS \((?:Apple silicon|Apple 芯片)\)$/i.test(dst))return row.hostPlatform==='macOS'&&(row.hostArchitecture==='arm64'||row.observations.some(o=>/\bM[1-9]\d*\b|Apple silicon/i.test(o.device||'')));
  const acceptedHosts={macOS:['macOS'],iPhone:['iPhone'],'iPhone / iPad':['iPhone','iPad','iPadOS'],iPad:['iPad','iPadOS'],Android:['Android'],HarmonyOS:['HarmonyOS']}[dst];
  return !dst||Boolean(row.hostPlatform&&(acceptedHosts?.includes(row.hostPlatform)??row.hostPlatform===dst));
 }
@@ -95,9 +95,9 @@ export async function loadGames(project){
 export async function mountGames(root,project,zh,selected='',options={}){
  const t=(en,cn)=>zh?cn:en;
  const link=s=>{const a=node('a',t('Source','来源')+' ↗');a.href=s.url;return a};
- const states={declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Gameplay tested','已测试游玩'),'Mac opening tested':t('Opening tested only','仅测试开场'),'Mac boot only':t('Startup tested only','仅测试启动'),'Mac playtest (provisional)':t('Preliminary play test','已初步测试游玩'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
+ const states={'upstream-playable':t('Playable in upstream testing','上游标为可玩'),'upstream-in-game':t('In-game in upstream testing','上游标为进入游戏'),declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Gameplay tested','已测试游玩'),'Mac opening tested':t('Opening tested only','仅测试开场'),'Mac boot only':t('Startup tested only','仅测试启动'),'Mac playtest (provisional)':t('Preliminary play test','已初步测试游玩'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
  const attribution={upstream:t('Upstream test','上游测试'),individual:t('Individual report','个人测试'),'community-aggregate':t('Community aggregate','社区汇总')};
- const metric={'botw-178s-average':t('Approx. 178-second capture average','约 178 秒采样平均'),'issue-reported':t('Reported in issue','Issue 报告值'),'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
+ const metric={'upstream-reported-fps':t('Upstream report','上游报告'),'botw-178s-average':t('Approx. 178-second capture average','约 178 秒采样平均'),'issue-reported':t('Reported in issue','Issue 报告值'),'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
  if(!projects[project])return;
  const marker={};activeViews.set(root,marker);
  const notice=node('p',t('Loading compatibility…','正在读取兼容数据…'));notice.setAttribute('role','status');
@@ -139,6 +139,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
         }
         if(item.build){const displayBuild=item.build.replace(/,?\s*(?:Mac opening verified|Mac boot only|provisional Mac profile)\s*(?=\))/gi,'').replace(/\s*\(\s*\)/g,'').trim();const version=node('small',t('Profile version: ','配置版本：')+displayBuild);version.className='compat-profile-version';line.append(version)}
         line.append(link(item.source));compat.append(line);
+        if(item.notesZh&&item.notes)compat.append(node('p',zh?item.notesZh:item.notes));
 
      }
      const feed=node('section');feed.className='compat-reports detail-tests';feed.append(node('h4',t('Device test reports','设备实测记录')));
