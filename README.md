@@ -997,7 +997,7 @@ A Mac game library with integrated emulator cores. Supported systems depend on t
 
 **Route:** PlayStation 5 → macOS · **Status:** Experimental · **Type:** PS5 emulator with direct Metal
 
-Experimental Mac fork: direct Metal V2, no Vulkan or MoltenVK. The shipped build is x86-64 and runs under Rosetta 2 on Apple silicon. This fork explicitly focuses on PS5, not PS4.
+Experimental PS5-only Mac fork with direct Metal V2 (no Vulkan or MoltenVK); its x86-64 build uses Rosetta 2 on Apple silicon. This is not a PS4 host.
 
 [Source](https://github.com/sharpemu/sharpemu-mac)
 
@@ -1169,7 +1169,7 @@ The PC game is statically translated through PCRecomp. The project documents qui
 
 **Route:** PlayStation 4 → Apple silicon macOS · **Status:** Experimental · **Type:** Native gameplay port with optional static recompilation
 
-Title-specific Apple silicon port with ahead-of-time CPU recompilation available, no Rosetta 2. Direct Metal is the default; the older Vulkan → MoltenVK renderer remains selectable. Upstream reports gameplay, including an M3 Pro test in Iosefka’s Clinic.
+Apple silicon Bloodborne port with CPU AOT and direct Metal by default; the older Vulkan → MoltenVK backend remains selectable. Upstream reports gameplay, including an M3 Pro test in Iosefka’s Clinic.
 
 [Source](https://github.com/bloodborne-native/bloodborne-mac) · [Recompiler](https://github.com/bloodborne-native/bloodborne-recomp) · [PS4 runtime and graphics](https://github.com/bloodborne-native/bloodborne-runtime)
 
@@ -1185,7 +1185,7 @@ Experimental Apple silicon toolkit with static PS4 x86-64 → ARM64 recompilatio
 
 **Route:** PlayStation 4 → Apple silicon macOS · **Status:** Experimental · **Type:** ARM64 static recompilation with Metal
 
-Early PS4Recomp-derived ARM64 static recompilation app for Apple silicon (M1 or newer, macOS 26+). Direct Metal 3 and 4 are documented; upstream validates scoped gameplay on Metal 3 in The Last of Us Remastered, Sonic 1 / Sonic CD in Sonic Origins Plus, and early offline Bloodborne GOTY. Uncharted 4 remains in progress.
+Early PS4Recomp-derived app for Apple silicon: native ARM64 static recompilation with direct Metal 3/4. Requires M1 or newer and macOS 26+. Direct Metal 3 validations cover scoped The Last of Us Remastered gameplay, Sonic 1 / Sonic CD in Sonic Origins Plus, and early offline Bloodborne GOTY. Uncharted 4 remains in progress.
 
 [Source](https://github.com/manjarqo/ps4-native-mac) · [Compatibility and test conditions](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)
 
@@ -1377,7 +1377,7 @@ Native ARM64 port of the US GoldenEye 007 with Metal. Mobile needs iOS/iPadOS 17
 
 **Route:** PlayStation 4 → macOS · **Status:** Experimental · **Type:** Rosetta-based single-game port
 
-Separate work-in-progress port. The original PS4 x86-64 CPU code runs under Rosetta 2; rendering uses direct Metal since 0.5.0, with MoltenVK in earlier versions. Not the ARM64 AOT project.
+The original PS4 x86-64 code runs under Rosetta 2 on Apple silicon, with direct Metal graphics since 0.5.0. Earlier versions used MoltenVK. This is separate from the ARM64 AOT port.
 
 [Source](https://github.com/Wooloomooloo2/bloodborne_mac_port)
 

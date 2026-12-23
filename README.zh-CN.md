@@ -997,7 +997,7 @@ Lakka 是围绕 RetroArch 构建的轻量 LibreELEC 发行版。在 Switch 1 上
 
 **路线：** PlayStation 5 → macOS · **状态：** 实验性 · **类型：** 直连 Metal 的 PS5 模拟器
 
-实验性 Mac 分支：Metal V2 直连，不经 Vulkan 或 MoltenVK。发布版为 x86-64，Apple 芯片通过 Rosetta 2 运行。该分支明确聚焦 PS5，不支持 PS4。
+实验性 PS5 Mac 分支，图形直连 Metal V2（不经 Vulkan 或 MoltenVK），Apple 芯片通过 Rosetta 2 运行 x86-64 版。该分支不支持 PS4。
 
 [源码](https://github.com/sharpemu/sharpemu-mac)
 
@@ -1169,7 +1169,7 @@ Hookshot 在你的 PC 上将游戏的 ARM64 代码重编译为 C，重新实现�
 
 **路线：** PlayStation 4 → Apple 芯片 macOS · **状态：** 实验性 · **类型：** 原生移植，可选静态重编译
 
-Apple 芯片单作移植，可使用 CPU AOT，不依赖 Rosetta 2。默认直连 Metal，仍可切换旧版 Vulkan → MoltenVK 后端。上游报告过实战，包括 M3 Pro 在约瑟夫卡诊所的测试。
+Apple 芯片《血源诅咒》移植，可使用 CPU AOT，默认直连 Metal，仍可选 Vulkan → MoltenVK。上游报告过实战，包括 M3 Pro 在约瑟夫卡诊所的测试。
 
 [源码](https://github.com/bloodborne-native/bloodborne-mac) · [重编译器](https://github.com/bloodborne-native/bloodborne-recomp) · [PS4 运行层与图形](https://github.com/bloodborne-native/bloodborne-runtime)
 
@@ -1185,7 +1185,7 @@ Apple 芯片单作移植，可使用 CPU AOT，不依赖 Rosetta 2。默认直�
 
 **路线：** PlayStation 4 → Apple 芯片 macOS · **状态：** 实验性 · **类型：** ARM64 静态重编译与 Metal 渲染
 
-基于 PS4Recomp 的早期 Apple 芯片 Mac 应用（M1 起，macOS 26+），CPU 静态重编译为 ARM64。支持直连 Metal 3／4；上游在 Metal 3 验证过《最后生还者 重制版》、Sonic Origins Plus 的 Sonic 1／CD 及《血源诅咒》年度版早期离线场景。《神秘海域 4》仍在开发。
+基于 PS4Recomp 的早期 Apple 芯片 Mac 应用，CPU 静态重编译为 ARM64，图形直连 Metal 3／4。M1 起，macOS 26+；上游在 Metal 3 验证过《最后生还者 重制版》、Sonic Origins Plus 的 Sonic 1／CD 及《血源诅咒》年度版早期离线场景。《神秘海域 4》仍在开发。
 
 [源码](https://github.com/manjarqo/ps4-native-mac) · [兼容记录与测试条件](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)
 
@@ -1377,7 +1377,7 @@ PS4《战神 III 重制版》的 x86-64 PC 移植，支持 Windows，另有实�
 
 **路线：** PlayStation 4 → macOS · **状态：** 实验性 · **类型：** Rosetta 单作移植
 
-独立的开发中移植。PS4 x86-64 游戏代码通过 Rosetta 2 运行；0.5.0 起改为直连 Metal，更早版本通过 MoltenVK。与 ARM64 AOT 项目分开。
+PS4 x86-64 游戏代码通过 Rosetta 2 运行，0.5.0 起图形直连 Metal。更早版本通过 MoltenVK，与 ARM64 AOT 项目分开。
 
 [源码](https://github.com/Wooloomooloo2/bloodborne_mac_port)
 

@@ -2541,7 +2541,7 @@
         "status": "Experimental",
         "type": "Native gameplay port with optional static recompilation",
         "paragraphs": [
-          "Title-specific Apple silicon port with ahead-of-time CPU recompilation available, no Rosetta 2. Direct Metal is the default; the older Vulkan → MoltenVK renderer remains selectable. Upstream reports gameplay, including an M3 Pro test in Iosefka’s Clinic.",
+          "Apple silicon Bloodborne port with CPU AOT and direct Metal by default; the older Vulkan → MoltenVK backend remains selectable. Upstream reports gameplay, including an M3 Pro test in Iosefka’s Clinic.",
           "[Source](https://github.com/bloodborne-native/bloodborne-mac) · [Recompiler](https://github.com/bloodborne-native/bloodborne-recomp) · [PS4 runtime and graphics](https://github.com/bloodborne-native/bloodborne-runtime)"
         ]
       },
@@ -2551,7 +2551,7 @@
         "status": "实验性",
         "type": "原生移植，可选静态重编译",
         "paragraphs": [
-          "Apple 芯片单作移植，可使用 CPU AOT，不依赖 Rosetta 2。默认直连 Metal，仍可切换旧版 Vulkan → MoltenVK 后端。上游报告过实战，包括 M3 Pro 在约瑟夫卡诊所的测试。",
+          "Apple 芯片《血源诅咒》移植，可使用 CPU AOT，默认直连 Metal，仍可选 Vulkan → MoltenVK。上游报告过实战，包括 M3 Pro 在约瑟夫卡诊所的测试。",
           "[源码](https://github.com/bloodborne-native/bloodborne-mac) · [重编译器](https://github.com/bloodborne-native/bloodborne-recomp) · [PS4 运行层与图形](https://github.com/bloodborne-native/bloodborne-runtime)"
         ]
       }
@@ -2589,7 +2589,7 @@
         "status": "Experimental",
         "type": "ARM64 static recompilation with Metal",
         "paragraphs": [
-          "Early PS4Recomp-derived ARM64 static recompilation app for Apple silicon (M1 or newer, macOS 26+). Direct Metal 3 and 4 are documented; upstream validates scoped gameplay on Metal 3 in The Last of Us Remastered, Sonic 1 / Sonic CD in Sonic Origins Plus, and early offline Bloodborne GOTY. Uncharted 4 remains in progress.",
+          "Early PS4Recomp-derived app for Apple silicon: native ARM64 static recompilation with direct Metal 3/4. Requires M1 or newer and macOS 26+. Direct Metal 3 validations cover scoped The Last of Us Remastered gameplay, Sonic 1 / Sonic CD in Sonic Origins Plus, and early offline Bloodborne GOTY. Uncharted 4 remains in progress.",
           "[Source](https://github.com/manjarqo/ps4-native-mac) · [Compatibility and test conditions](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)"
         ]
       },
@@ -2599,7 +2599,7 @@
         "status": "实验性",
         "type": "ARM64 静态重编译与 Metal 渲染",
         "paragraphs": [
-          "基于 PS4Recomp 的早期 Apple 芯片 Mac 应用（M1 起，macOS 26+），CPU 静态重编译为 ARM64。支持直连 Metal 3／4；上游在 Metal 3 验证过《最后生还者 重制版》、Sonic Origins Plus 的 Sonic 1／CD 及《血源诅咒》年度版早期离线场景。《神秘海域 4》仍在开发。",
+          "基于 PS4Recomp 的早期 Apple 芯片 Mac 应用，CPU 静态重编译为 ARM64，图形直连 Metal 3／4。M1 起，macOS 26+；上游在 Metal 3 验证过《最后生还者 重制版》、Sonic Origins Plus 的 Sonic 1／CD 及《血源诅咒》年度版早期离线场景。《神秘海域 4》仍在开发。",
           "[源码](https://github.com/manjarqo/ps4-native-mac) · [兼容记录与测试条件](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)"
         ]
       }
@@ -3439,7 +3439,7 @@
         "status": "Experimental",
         "type": "Rosetta-based single-game port",
         "paragraphs": [
-          "Separate work-in-progress port. The original PS4 x86-64 CPU code runs under Rosetta 2; rendering uses direct Metal since 0.5.0, with MoltenVK in earlier versions. Not the ARM64 AOT project.",
+          "The original PS4 x86-64 code runs under Rosetta 2 on Apple silicon, with direct Metal graphics since 0.5.0. Earlier versions used MoltenVK. This is separate from the ARM64 AOT port.",
           "[Source](https://github.com/Wooloomooloo2/bloodborne_mac_port)"
         ]
       },
@@ -3449,7 +3449,7 @@
         "status": "实验性",
         "type": "Rosetta 单作移植",
         "paragraphs": [
-          "独立的开发中移植。PS4 x86-64 游戏代码通过 Rosetta 2 运行；0.5.0 起改为直连 Metal，更早版本通过 MoltenVK。与 ARM64 AOT 项目分开。",
+          "PS4 x86-64 游戏代码通过 Rosetta 2 运行，0.5.0 起图形直连 Metal。更早版本通过 MoltenVK，与 ARM64 AOT 项目分开。",
           "[源码](https://github.com/Wooloomooloo2/bloodborne_mac_port)"
         ]
       }
@@ -3463,7 +3463,7 @@
         "status": "Experimental",
         "type": "PS5 emulator with direct Metal",
         "paragraphs": [
-          "Experimental Mac fork: direct Metal V2, no Vulkan or MoltenVK. The shipped build is x86-64 and runs under Rosetta 2 on Apple silicon. This fork explicitly focuses on PS5, not PS4.",
+          "Experimental PS5-only Mac fork with direct Metal V2 (no Vulkan or MoltenVK); its x86-64 build uses Rosetta 2 on Apple silicon. This is not a PS4 host.",
           "[Source](https://github.com/sharpemu/sharpemu-mac)"
         ]
       },
@@ -3473,7 +3473,7 @@
         "status": "实验性",
         "type": "直连 Metal 的 PS5 模拟器",
         "paragraphs": [
-          "实验性 Mac 分支：Metal V2 直连，不经 Vulkan 或 MoltenVK。发布版为 x86-64，Apple 芯片通过 Rosetta 2 运行。该分支明确聚焦 PS5，不支持 PS4。",
+          "实验性 PS5 Mac 分支，图形直连 Metal V2（不经 Vulkan 或 MoltenVK），Apple 芯片通过 Rosetta 2 运行 x86-64 版。该分支不支持 PS4。",
           "[源码](https://github.com/sharpemu/sharpemu-mac)"
         ]
       }
