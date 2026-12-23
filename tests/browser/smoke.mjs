@@ -368,6 +368,22 @@ try{
    await dialog.locator('.compat-game').filter({hasText:/Bloodborne/}).waitFor();
    assert.equal(await dialog.locator('.compat-game').count(),1);
   }
+  if(width!==320){
+   const lang=width===390?'zh':'en';
+   for(const [from,to,project,title,scope] of [
+    ['macOS','Linux on Arm64','xnulinux','xnulinux',/托管式 XNU|hosted XNU/],
+    ['Linux arm64','Apple Silicon Macs','aurora-silicon','Aurora Silicon',/直接启动 ARM64 Linux|Boots ARM64 Linux directly/],
+   ]){
+    await page.goto(base+'/?'+new URLSearchParams({lang,from,to,project}));
+    await dialog.getByRole('heading',{name:title,exact:true}).waitFor();
+    assert.match(await dialog.innerText(),scope);
+    const route=new URL(page.url()).searchParams;
+    assert.equal(route.get('from'),from);
+    assert.equal(route.get('to'),to);
+    const expectedHost=lang==='zh'&&project==='aurora-silicon'?'Apple 芯片 Mac':to;
+    assert.equal(await page.locator('#machines [data-host][aria-pressed=true]').getAttribute('data-host'),expectedHost);
+   }
+  }
   // The public snapshot is separate from repository activity, including unknown coverage.
   if(width!==320){
    const lang=width===390?'zh':'en';

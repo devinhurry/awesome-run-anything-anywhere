@@ -3477,6 +3477,56 @@
           "[源码](https://github.com/sharpemu/sharpemu-mac)"
         ]
       }
+    },
+    {
+      "id": "xnulinux",
+      "category": 0,
+      "repository": "https://github.com/AFK-surf/xnulinux",
+      "en": {
+        "name": "xnulinux",
+        "route": "macOS userspace → ARM64 Linux",
+        "status": "Experimental",
+        "type": "Hosted XNU kernel",
+        "paragraphs": [
+          "Runs macOS userspace alongside ARM64 Linux through a hosted XNU kernel module. The author shows a macOS desktop and apps on a bare-metal NVIDIA DGX Spark and separately inside an ARM64 Linux VM on Apple Silicon. No game compatibility or FPS data is published.",
+          "[Project source](https://github.com/AFK-surf/xnulinux)"
+        ]
+      },
+      "zh": {
+        "name": "xnulinux",
+        "route": "macOS 用户空间 → ARM64 Linux",
+        "status": "实验性",
+        "type": "托管式 XNU 内核",
+        "paragraphs": [
+          "通过托管式 XNU 内核模块，在 ARM64 Linux 上并行运行 macOS 用户空间。作者分别在裸机 NVIDIA DGX Spark 和 Apple 芯片 Mac 上的 ARM64 Linux 虚拟机中展示了 macOS 桌面与应用。未公布游戏兼容性或帧率数据。",
+          "[项目源码](https://github.com/AFK-surf/xnulinux)"
+        ]
+      }
+    },
+    {
+      "id": "aurora-silicon",
+      "category": 7,
+      "repository": "https://github.com/aurora-silicon/aurora-installer",
+      "en": {
+        "name": "Aurora Silicon",
+        "route": "ARM64 Linux → Apple Silicon Macs (native boot)",
+        "status": "Beta",
+        "type": "Bare-metal OS port",
+        "paragraphs": [
+          "Boots ARM64 Linux directly on supported Apple Silicon Macs, with an installer, kernel and graphics drivers. Hardware support varies by Mac model and software revision. The separate Windows effort is still in development and is not part of this Linux route.",
+          "[Official site](https://aurorasilicon.org/) · [Project source](https://github.com/aurora-silicon) · [Linux support](https://aurorasilicon.org/docs/linux/)"
+        ]
+      },
+      "zh": {
+        "name": "Aurora Silicon",
+        "route": "ARM64 Linux → Apple 芯片 Mac（原生启动）",
+        "status": "测试版",
+        "type": "裸机系统移植",
+        "paragraphs": [
+          "在受支持的 Apple 芯片 Mac 上直接启动 ARM64 Linux，提供安装器、内核和图形驱动。硬件支持因机型和软件版本而异。Windows 移植仍在开发，不属于这条 Linux 路线。",
+          "[官网](https://aurorasilicon.org/) · [项目源码](https://github.com/aurora-silicon) · [Linux 支持说明](https://aurorasilicon.org/docs/linux/)"
+        ]
+      }
     }
   ],
   "guests": [
@@ -3893,6 +3943,19 @@
           "projects": [
             "apple-linux-vm"
           ]
+        },
+        {
+          "label": {
+            "en": "Apple Silicon Macs",
+            "zh": "Apple 芯片 Mac"
+          },
+          "description": {
+            "en": "{1} (native boot; beta)",
+            "zh": "{1}（原生启动；测试版）"
+          },
+          "projects": [
+            "aurora-silicon"
+          ]
         }
       ]
     },
@@ -4060,6 +4123,19 @@
           },
           "projects": [
             "agepad"
+          ]
+        },
+        {
+          "label": {
+            "en": "Linux on Arm64",
+            "zh": "Linux on Arm64"
+          },
+          "description": {
+            "en": "{1} (ARM64 host; macOS userspace only)",
+            "zh": "{1}（仅 ARM64 宿主；macOS 用户空间）"
+          },
+          "projects": [
+            "xnulinux"
           ]
         }
       ]
@@ -7184,6 +7260,19 @@
           "projects": [
             "gr2port"
           ]
+        },
+        {
+          "label": {
+            "en": "macOS",
+            "zh": "macOS"
+          },
+          "description": {
+            "en": "{1} (ARM64 host; macOS userspace only)",
+            "zh": "{1}（仅 ARM64 宿主；macOS 用户空间）"
+          },
+          "projects": [
+            "xnulinux"
+          ]
         }
       ]
     },
@@ -8024,6 +8113,27 @@
           },
           "projects": [
             "mina-recomp"
+          ]
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Apple Silicon Macs",
+        "zh": "Apple 芯片 Mac"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "Linux arm64",
+            "zh": "Linux arm64"
+          },
+          "description": {
+            "en": "{1} (native boot; beta)",
+            "zh": "{1}（原生启动；测试版）"
+          },
+          "projects": [
+            "aurora-silicon"
           ]
         }
       ]

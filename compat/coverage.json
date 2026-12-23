@@ -2,9 +2,9 @@
   "version": 1,
   "generatedAt": "2026-12-23T06:14:07.347Z",
   "inventoryStartedAt": "2026-12-23T06:12:49.334Z",
-  "totalProjects": 140,
+  "totalProjects": 142,
   "totals": {
-    "no-configured-source": 115,
+    "no-configured-source": 117,
     "structured": 4,
     "reference-read": 9,
     "unchanged": 0,
@@ -81,6 +81,22 @@
       "issueReview": null
     },
     "apple-silicon-port-factory": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "aurora-silicon": {
       "kind": "none",
       "status": "no-configured-source",
       "lastAttemptAt": null,
@@ -2318,6 +2334,22 @@
       "issueReview": null
     },
     "xenonrecomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "xnulinux": {
       "kind": "none",
       "status": "no-configured-source",
       "lastAttemptAt": null,

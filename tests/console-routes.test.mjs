@@ -79,3 +79,19 @@ for(const l of ['en','zh']) test('PS4 and PS5 graphics variants retain true host
  assert.ok(!c.projects.some(p=>p.id==='bloodborne-runtime'));
  for(const id of ['gow3-macos-arm64','olympus-gow3']) assert.match(c.projects.find(p=>p.id===id)[l].paragraphs[0],/Vulkan.*MoltenVK/);
 });
+
+for(const lang of ['en','zh'])test('xnulinux and Aurora encode OS vs hardware explicitly in '+lang,()=>{
+ const {ways,data}=library(c,lang), project=id=>data.find(p=>p.sourceId===id);
+ const xn=project('xnulinux'), au=project('aurora-silicon'), mac=lang==='zh'?'Apple 芯片 Mac':'Apple Silicon Macs';
+ assert.deepEqual([...ways.get('macOS')].filter(([,ids])=>ids.includes(xn.id)).map(([host])=>host),['Linux on Arm64']);
+ assert.deepEqual([...ways.get('Linux arm64')].filter(([,ids])=>ids.includes(au.id)).map(([host])=>host),[mac]);
+ assert.deepEqual(localizeRoute(c,'Linux arm64','Apple Silicon Macs',lang),['Linux arm64',mac]);
+ assert.ok(!ways.get('Linux arm64').get('macOS').includes(au.id));
+ assert.ok(!ways.get('macOS').get('Linux').includes(xn.id));
+ const coverage=JSON.parse(readFileSync(new URL('../compat/coverage.json',import.meta.url)));
+ for(const id of ['xnulinux','aurora-silicon']){
+  assert.equal(coverage.projects[id].status,'no-configured-source');
+  assert.equal(coverage.projects[id].lastAttemptAt,null);
+  assert.equal(coverage.projects[id].reviewed.withFPS,0);
+ }
+});

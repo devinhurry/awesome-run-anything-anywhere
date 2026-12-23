@@ -34,6 +34,7 @@
 | Linux arm64 | SteamOS | — |
 | Linux arm64 | iPad | *[LinPad OS](README.zh-CN.md#linpad-os)（仅 iPadOS，预发布）* |
 | Linux arm64 | macOS (Apple 芯片) | [Apple Virtualization (Linux)](README.zh-CN.md#apple-virtualization-linux) |
+| Linux arm64 | Apple 芯片 Mac | [Aurora Silicon](README.zh-CN.md#aurora-silicon)（原生启动；测试版） |
 | SteamOS | Windows | *[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)* |
 | SteamOS | Linux | *[QEMU](README.zh-CN.md#qemu)* |
 | SteamOS | SteamOS | 原生 |
@@ -46,6 +47,7 @@
 | macOS | PS Vita（自制软件，仅单作） | *[mina-recomp](README.zh-CN.md#mina-recomp)* |
 | macOS | OPPO Pad Mini (OPD2515) | *[OPPO Pad Mini macOS](README.zh-CN.md#oppo-pad-mini-macos)* |
 | macOS | iPad | [AgePad](README.zh-CN.md#agepad) |
+| macOS | Linux on Arm64 | [xnulinux](README.zh-CN.md#xnulinux)（仅 ARM64 宿主；macOS 用户空间） |
 | iOS 应用（早期） | Windows / macOS / Android / Linux | [touchHLE](README.zh-CN.md#touchhle) |
 | iOS 应用（早期） | iOS | 原生（仅旧应用） |
 | iOS 应用（早期） | SteamOS | — |
@@ -328,6 +330,7 @@
 | PS5 | GB / GBC / GBA | [PS5 RetroArch](README.zh-CN.md#ps5-retroarch) |
 | PS5 | Switch 1 | [ProsperoEden](README.zh-CN.md#prosperoeden) |
 | PS5 | PS1 / PS2 | [PS5 RetroArch](README.zh-CN.md#ps5-retroarch) |
+| Apple 芯片 Mac | Linux arm64 | [Aurora Silicon](README.zh-CN.md#aurora-silicon)（原生启动；测试版） |
 | Android（alioth） | SteamOS | *[SteamOSforAlioth](README.zh-CN.md#steamosforalioth)* |
 | iOS / iPadOS | macOS | *[Henge](README.zh-CN.md#henge)（完整 macOS Guest）*；*[CyPort](README.zh-CN.md#cyport)（范围有限）* |
 | iOS / iPadOS | iOS 应用（现代） | 原生 |
@@ -379,6 +382,7 @@
 | iOS / iPadOS | 经典冒险游戏引擎 | [ScummVM](README.zh-CN.md#scummvm)；[RetroArch](README.zh-CN.md#retroarch)（ScummVM 核心；仅支持列表中的游戏） |
 | PS Vita（自制软件，仅单作） | macOS | *[mina-recomp](README.zh-CN.md#mina-recomp)* |
 | OPPO Pad Mini (OPD2515) | macOS | *[OPPO Pad Mini macOS](README.zh-CN.md#oppo-pad-mini-macos)* |
+| Linux on Arm64 | macOS | [xnulinux](README.zh-CN.md#xnulinux)（仅 ARM64 宿主；macOS 用户空间） |
 | Windows / macOS / Android / Linux | iOS 应用（早期） | [touchHLE](README.zh-CN.md#touchhle) |
 | macOS（Apple silicon） | iOS 应用（现代） | [PlayCover](README.zh-CN.md#playcover) |
 | macOS（Apple silicon） | iOS 系统（虚拟 iPhone） | *[vphone-aio](README.zh-CN.md#vphone-aio)* |

@@ -34,6 +34,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Linux arm64 | SteamOS | — |
 | Linux arm64 | iPad | *[LinPad OS](README.md#linpad-os) (iPadOS-only pre-release)* |
 | Linux arm64 | macOS (Apple silicon) | [Apple Virtualization (Linux)](README.md#apple-virtualization-linux) |
+| Linux arm64 | Apple Silicon Macs | [Aurora Silicon](README.md#aurora-silicon) (native boot; beta) |
 | SteamOS | Windows | *[VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu)* |
 | SteamOS | Linux | *[QEMU](README.md#qemu)* |
 | SteamOS | SteamOS | native |
@@ -46,6 +47,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | macOS | PS Vita (homebrew, one title) | *[mina-recomp](README.md#mina-recomp)* |
 | macOS | OPPO Pad Mini (OPD2515) | *[OPPO Pad Mini macOS](README.md#oppo-pad-mini-macos)* |
 | macOS | iPad | [AgePad](README.md#agepad) |
+| macOS | Linux on Arm64 | [xnulinux](README.md#xnulinux) (ARM64 host; macOS userspace only) |
 | iOS apps (early) | Windows / macOS / Android / Linux | [touchHLE](README.md#touchhle) |
 | iOS apps (early) | iOS | native (old apps only) |
 | iOS apps (early) | SteamOS | — |
@@ -330,6 +332,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS5 | GB / GBC / GBA | [PS5 RetroArch](README.md#ps5-retroarch) |
 | PS5 | Switch 1 | [ProsperoEden](README.md#prosperoeden) |
 | PS5 | PS1 / PS2 | [PS5 RetroArch](README.md#ps5-retroarch) |
+| Apple Silicon Macs | Linux arm64 | [Aurora Silicon](README.md#aurora-silicon) (native boot; beta) |
 | Android (alioth) | SteamOS | *[SteamOSforAlioth](README.md#steamosforalioth)* |
 | iOS / iPadOS | macOS | *[Henge](README.md#henge) (full macOS guest)*; *[CyPort](README.md#cyport) (limited scope)* |
 | iOS / iPadOS | iOS apps (modern) | native |
@@ -381,6 +384,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | iOS / iPadOS | Classic adventure-game engines | [ScummVM](README.md#scummvm); [RetroArch](README.md#retroarch) (ScummVM core; supported games only) |
 | PS Vita (homebrew, one title) | macOS | *[mina-recomp](README.md#mina-recomp)* |
 | OPPO Pad Mini (OPD2515) | macOS | *[OPPO Pad Mini macOS](README.md#oppo-pad-mini-macos)* |
+| Linux on Arm64 | macOS | [xnulinux](README.md#xnulinux) (ARM64 host; macOS userspace only) |
 | Windows / macOS / Android / Linux | iOS apps (early) | [touchHLE](README.md#touchhle) |
 | Windows / Linux / macOS | DOS / Windows 3.x–9x | [DOSBox-X](README.md#dosbox-x) |
 | Windows / Linux / macOS | GB / GBC / GBA | [mGBA](README.md#mgba), [RetroArch](README.md#retroarch) |
