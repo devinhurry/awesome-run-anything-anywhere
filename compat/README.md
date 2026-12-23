@@ -29,3 +29,7 @@ Use `node scripts/issue-evidence/sync.mjs --dry-run` for a no-write API check or
 Public discussions are not traversed. A specifically reviewed comment can be pinned by its issue number and comment ID, linked directly, and revalidated each run. A different comment under the same issue does not inherit the review.
 
 See [the copyable evidence template](REPORTING.md) for reproducible new reports. Review exact report identity, metrics, output method and historical/retest relationships before adding data.
+
+The 250-entry review display is round-robin across upstream repositories. The separate `pending` checkpoint retains metadata only (up to 1,000 per source). At capacity, the collector saves the bounded queue and reports that repository in `blockedSources`, retaining both of its previous cursors and the exact replay floors. Other sources can continue. Review the pending entries before retrying: entries with an explicit reviewed rule or an upstream edit removing the signal release capacity. The full pending metadata is available in the retained state artifact, even when an older entry is no longer shown in the display slice. Cache and artifact retention still apply.
+
+For a **confirmed** omission in a legacy display-only checkpoint, an operator can preview a bounded replay using `node scripts/issue-evidence/sync.mjs [state-file] --backfill-since=<UTC timestamp within the last seven days> --dry-run`. Omit `--dry-run` only to save the checkpoint. This replay cannot be combined with `--emit-reviewed`; no pending entries publish automatically.
