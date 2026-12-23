@@ -1,7 +1,7 @@
 import {normalizeFPS,evidenceHistory,normalizeHardware} from './evidence.mjs?v=d22fe58d';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 import {restoreTrigger,activateTab,wireTablist} from './keyboard.mjs?v=40b6edf0';
-import {hasGameProject,mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=2edee35f';
+import {hasGameProject,mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=d2e12565';
 import {projectMark} from './project-mark.mjs?v=da40f890';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=75966bbb';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -46,7 +46,7 @@ function draw(focusAt){
 function projectFilters(p,rows=false){return filters.every(k=>(rows&&k==='host')||!$(k).value||(k==='cat'?p.category===$(k).value:[p[k]].flat().includes($(k).value)))}
 function selectedGameHost(){return dst||$('host').value}
 function card(p){const a=el('article'),art=el('button','art'),tags=el('div','tags'),d=el('details'),hash=[...p.name].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,1),colors=palettes[(hash+p.index)%8];art.type='button';art.onclick=()=>navigateDetail({project:p.id},()=>openProject(p));art.style.setProperty('--bg',colors[0]);art.style.setProperty('--ink',colors[1]);art.append(projectMark(p.sourceId||slug(p.name),p.name,p.icon));art.append(el('small','',String(p.index+1).padStart(3,'0')),el('strong','',p.name));tags.append(el('b','',p.status),el('span','',p.category));if(Number.isInteger(p.stars)&&p.stars>=0){const count=new Intl.NumberFormat(zh?'zh-CN':'en').format(p.stars);const badge=el('span','project-stars','★ '+count);badge.setAttribute('role','img');badge.setAttribute('aria-label',t(count+' GitHub stars','GitHub '+count+' 颗星'));tags.append(badge)}const sampled=typeof p.lastCommit==='string'?Date.parse(p.lastCommit):NaN;if(Number.isFinite(sampled)){const date=new Intl.DateTimeFormat(zh?'zh-CN':'en',{dateStyle:'medium',timeZone:'UTC'}).format(sampled);const updated=el('time','project-updated',t('Updated '+date,'更新于 '+date));updated.dateTime=p.lastCommit;updated.title=t('Latest indexed commit','最近收录的提交');tags.append(updated)}d.append(el('summary','',t('Notes & sources','简介与来源')),el('p','',p.body.join(' ')));for(const s of p.links){const l=el('a','',s.label+' ↗');l.href=s.url;d.append(l)}a.append(art,tags,el('p','route',p.route),d);return a}
-async function start(){const r=await fetch('./catalog.json?v=ab2d2548');if(!r.ok)throw Error(r.status);({data,ways}=library(catalog=visibleCatalog(await r.json()),zh?'zh':'en'));if(!data.length)throw Error('Empty catalog');const originals=new Map(catalog.projects.map(p=>[p.id,p]));data.forEach((x,i)=>{x.index=i;const sample=catalog.activity?.records?.[x.sourceId];x.stars=sample?.stars;x.lastCommit=sample?.lastCommit;const p=originals.get(x.sourceId);x.searchLabels=[p.en.name,p.zh.name,p.en.route,p.zh.route,catalog.categories[p.category].en,catalog.categories[p.category].zh]});
+async function start(){const r=await fetch('./catalog.json?v=50af5100');if(!r.ok)throw Error(r.status);({data,ways}=library(catalog=visibleCatalog(await r.json()),zh?'zh':'en'));if(!data.length)throw Error('Empty catalog');const originals=new Map(catalog.projects.map(p=>[p.id,p]));data.forEach((x,i)=>{x.index=i;const sample=catalog.activity?.records?.[x.sourceId];x.stars=sample?.stars;x.lastCommit=sample?.lastCommit;const p=originals.get(x.sourceId);x.searchLabels=[p.en.name,p.zh.name,p.en.route,p.zh.route,catalog.categories[p.category].en,catalog.categories[p.category].zh]});
 for(const k of filters){const opts=[...new Set(data.flatMap(x=>k==='cat'?x.category:x[k]))].sort((a,b)=>a.localeCompare(b,lang));$(k).replaceChildren(new Option(t('All','全部'),''));for(const v of opts)$(k).add(new Option(v,v));$(k).onchange=()=>{if(k==='host'&&$(k).value){dst='';preferredHost='';journey();return}saveShelf();draw()}}
 $('filters').onsubmit=e=>e.preventDefault();$('query').oninput=()=>{saveShelf();draw()};$('clear').onclick=()=>{$('filters').reset();$('game-sort').value='title';$('game-tested').checked=false;src='';dst='';preferredHost='';journey()};restoreLocation()}
 async function loadCatalog(){
@@ -137,7 +137,7 @@ function platformMark(s){
 
 let collectionStatus;
 function loadCollectionStatus(){
- if(!collectionStatus)collectionStatus=fetch('./compat/coverage.json?v=a29f39c5').then(r=>{
+ if(!collectionStatus)collectionStatus=fetch('./compat/coverage.json?v=103d1bb7').then(r=>{
    if(!r.ok)throw Error('Collection status unavailable');return r.json();
  }).then(r=>{if(r.version!==1||!r.projects||typeof r.projects!=='object')throw Error('Invalid collection snapshot');return r})
  .catch(()=>{collectionStatus=null;return null});

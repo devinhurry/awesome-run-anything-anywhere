@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "project": "sts2-ios",
+  "games": [
+    {
+      "sourceId": "steam:2868840",
+      "title": "Slay the Spire 2",
+      "titleZh": "杀戮尖塔 2",
+      "edition": null,
+      "sourcePlatform": "PC",
+      "hostPlatform": "iPhone",
+      "build": null,
+      "compatibility": "declared",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/jhaizhou-ops/sts2-ios/blob/be1144212c7d5ac5d6c78fa56f7cb1d969397389/README.md"
+      },
+      "observations": []
+    }
+  ]
+}

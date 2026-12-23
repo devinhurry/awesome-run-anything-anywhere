@@ -48,6 +48,7 @@
 | macOS | OPPO Pad Mini (OPD2515) | *[OPPO Pad Mini macOS](README.zh-CN.md#oppo-pad-mini-macos)* |
 | macOS | iPad | [AgePad](README.zh-CN.md#agepad) |
 | macOS | Linux on Arm64 | [xnulinux](README.zh-CN.md#xnulinux)（仅 ARM64 宿主；macOS 用户空间） |
+| PC | iPhone | [杀戮尖塔 2 iOS](README.zh-CN.md#杀戮尖塔-2-ios) |
 | iOS 应用（早期） | Windows / macOS / Android / Linux | [touchHLE](README.zh-CN.md#touchhle) |
 | iOS 应用（早期） | iOS | 原生（仅旧应用） |
 | iOS 应用（早期） | SteamOS | — |
@@ -301,6 +302,7 @@
 | SteamOS | Xbox / Xbox 360 | [xemu](README.zh-CN.md#xemu)、[Xenia](README.zh-CN.md#xenia)、[XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
 | SteamOS | WebAssembly | [Wasmtime](README.zh-CN.md#wasmtime) |
 | iPhone | Windows x86/x64 | [Madeira](README.zh-CN.md#madeira)、[iDeck](README.zh-CN.md#ideck)、[BCD Games](README.zh-CN.md#bcd-games)、[Playport](README.zh-CN.md#playport)、[Porthole](README.zh-CN.md#porthole)；*[WineGlass](README.zh-CN.md#wineglass)（范围有限）*、[HaloPad](README.zh-CN.md#halopad) |
+| iPhone | PC | [杀戮尖塔 2 iOS](README.zh-CN.md#杀戮尖塔-2-ios) |
 | iPhone | Nintendo 64 | [GoldenPad](README.zh-CN.md#goldenpad) |
 | iPhone | Switch 2 | *[S2Arm](README.zh-CN.md#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](README.zh-CN.md#nx2apple)（部分作品）* |
 | iPhone | PS4 | [Olympus (God of War III)](README.zh-CN.md#olympus-god-of-war-iii) |

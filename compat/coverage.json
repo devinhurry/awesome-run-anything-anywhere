@@ -2,9 +2,9 @@
   "version": 1,
   "generatedAt": "2026-12-23T06:14:07.347Z",
   "inventoryStartedAt": "2026-12-23T06:12:49.334Z",
-  "totalProjects": 144,
+  "totalProjects": 145,
   "totals": {
-    "no-configured-source": 119,
+    "no-configured-source": 120,
     "structured": 4,
     "reference-read": 9,
     "unchanged": 0,
@@ -1953,6 +1953,22 @@
       "reviewed": {
         "games": 0,
         "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "sts2-ios": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 1,
+        "rows": 1,
         "observations": 0,
         "withFPS": 0
       },

@@ -41,3 +41,25 @@ test('Apple reverse host index derives qualifiers and leaves iPad, iPhone, tvOS 
  const copy=structuredClone(c);copy.guests[0].groups.push({label:{en:'tvOS',zh:'tvOS'},projects:['mame4ios']});
  assert(!hostIndex(copy).some(r=>r.label.en==='tvOS'));
 });
+
+test('Slay the Spire 2 stays in PC → iPhone without inventing an iPad test',async()=>{
+ const id='sts2-ios';
+ for(const lang of ['en','zh']){
+   const {data,ways}=library(c,lang);
+   const project=data.find(p=>p.sourceId===id);
+   assert.deepEqual(project.guest,['PC']);
+   assert.deepEqual(project.host,['iPhone']);
+   const [from,to]=localizeRoute(c,'PC','iPhone',lang);
+   assert.ok(ways.get(from).get(to).includes(project.id));
+ }
+ const {hasGameProject,matchGameRoute}=await import('../arcade/games.mjs');
+ const snapshot=JSON.parse(fs.readFileSync(new URL('../compat/sts2-ios.json',import.meta.url),'utf8'));
+ assert.ok(hasGameProject(id));
+ assert.equal(snapshot.project,id);
+ assert.equal(snapshot.games.length,1);
+ const [row]=snapshot.games;
+ assert.ok(matchGameRoute(row,'PC','iPhone'));
+ assert.ok(!matchGameRoute(row,'PC','iPad'));
+ assert.equal(row.compatibility,'declared');
+ assert.deepEqual(row.observations,[]);
+});

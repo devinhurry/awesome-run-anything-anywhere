@@ -3346,6 +3346,35 @@
       }
     },
     {
+      "id": "sts2-ios",
+      "category": 7,
+      "repository": "https://github.com/jhaizhou-ops/sts2-ios",
+      "execution": {
+        "kind": "local",
+        "source": "https://github.com/jhaizhou-ops/sts2-ios"
+      },
+      "en": {
+        "name": "Slay the Spire 2 iOS",
+        "route": "PC → iOS (iPhone)",
+        "status": "Experimental",
+        "type": "Single-game NativeAOT porting toolkit",
+        "paragraphs": [
+          "Unofficial single-game toolchain for native play on iPhone. It uses Mono.Cecil and .NET NativeAOT with Godot and adds touchscreen controls and mobile UI. The documented build needs a Mac with Xcode and your own Steam game files from the macOS build. No game files are included.",
+          "[Source](https://github.com/jhaizhou-ops/sts2-ios) · [Original game](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/)"
+        ]
+      },
+      "zh": {
+        "name": "杀戮尖塔 2 iOS",
+        "route": "PC → iOS（iPhone）",
+        "status": "实验性",
+        "type": "单作 NativeAOT 原生移植工具链",
+        "paragraphs": [
+          "《杀戮尖塔 2》非官方 iPhone 原生移植。使用 Mono.Cecil、.NET NativeAOT 和 Godot，适配触屏和移动界面。按上游文档，构建需要 Mac、Xcode 及自备 Steam 正版的 macOS 游戏文件。仓库不含游戏本体。",
+          "[源码](https://github.com/jhaizhou-ops/sts2-ios) · [原版游戏](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/)"
+        ]
+      }
+    },
+    {
       "id": "agepad",
       "category": 7,
       "repository": "https://github.com/chrissotraidis/agepad",
@@ -4188,6 +4217,23 @@
           },
           "projects": [
             "xnulinux"
+          ]
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "PC",
+        "zh": "PC"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iPhone",
+            "zh": "iPhone"
+          },
+          "projects": [
+            "sts2-ios"
           ]
         }
       ]
@@ -9975,6 +10021,11 @@
           "days": 2,
           "stableRelease": null
         }
+      },
+      "sts2-ios": {
+        "repo": "jhaizhou-ops/sts2-ios",
+        "stars": 130,
+        "lastCommit": "2026-07-15T07:36:18Z"
       }
     }
   }

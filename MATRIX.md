@@ -48,6 +48,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | macOS | OPPO Pad Mini (OPD2515) | *[OPPO Pad Mini macOS](README.md#oppo-pad-mini-macos)* |
 | macOS | iPad | [AgePad](README.md#agepad) |
 | macOS | Linux on Arm64 | [xnulinux](README.md#xnulinux) (ARM64 host; macOS userspace only) |
+| PC | iPhone | [Slay the Spire 2 iOS](README.md#slay-the-spire-2-ios) |
 | iOS apps (early) | Windows / macOS / Android / Linux | [touchHLE](README.md#touchhle) |
 | iOS apps (early) | iOS | native (old apps only) |
 | iOS apps (early) | SteamOS | — |
@@ -301,6 +302,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | SteamOS | Xbox / Xbox 360 | [xemu](README.md#xemu), [Xenia](README.md#xenia), [XenonRecomp](README.md#xenonrecomp), [UnleashedRecomp](README.md#unleashedrecomp) |
 | SteamOS | WebAssembly | [Wasmtime](README.md#wasmtime) |
 | iPhone | Windows x86/x64 | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole); *[WineGlass](README.md#wineglass) (limited scope)*, [HaloPad](README.md#halopad) |
+| iPhone | PC | [Slay the Spire 2 iOS](README.md#slay-the-spire-2-ios) |
 | iPhone | Nintendo 64 | [GoldenPad](README.md#goldenpad) |
 | iPhone | Switch 2 | *[S2Arm](README.md#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](README.md#nx2apple) (selected titles)* |
 | iPhone | PS4 | [Olympus (God of War III)](README.md#olympus-god-of-war-iii) |
