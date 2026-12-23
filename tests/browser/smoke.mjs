@@ -34,7 +34,7 @@ try{
   }
   }
   await page.goto(base+'/?lang=zh');
-  await page.locator('#cards .art').filter({hasText:'Windows on Arm x86/x64 模拟'}).waitFor();
+  await page.locator('#cards .art').first().waitFor();
   assert(!((await page.locator('#notice').innerText()).includes('目录加载失败')));
   await page.locator('#query').fill('Windows on Arm x86/x64 Emulation');
   await page.locator('#cards .art').filter({hasText:'Windows on Arm x86/x64 模拟'}).waitFor();
@@ -293,17 +293,80 @@ try{
    await dialog.getByRole('tab',{name:'PS4 Native',exact:true}).waitFor();
    await dialog.getByRole('tab',{name:'PS4Recomp',exact:true}).waitFor();
    await page.goto(base+route+'&view=games&q=CUSA04529&game='+encodeURIComponent(JSON.stringify(['CUSA04529',null,'PS4']))+'&project=ps4-native');
-   await dialog.getByText(cn?'适配中':'Work in progress',{exact:true}).waitFor();
+   await dialog.locator('.compat-platform-row').getByText(cn?'适配中':'Work in progress',{exact:true}).waitFor();
   }
   if(width!==320){
    const lang=width===390?'zh':'en';
    await page.goto(base+'/?lang='+lang+'&from=PS3');
    await page.locator('#machines').getByRole('button',{name:/FreeBSD/}).click();
    assert.equal(new URL(page.url()).searchParams.get('to'),'FreeBSD');
-   const rpc=page.locator('#cards .art').filter({hasText:'RPCS3'});
-   await rpc.click();
+   const rpc=page.locator('#cards article').filter({has:page.locator('.art').filter({hasText:'RPCS3'})});
+   const stats=JSON.parse(await readFile(new URL('../../catalog.json',import.meta.url)));
+   const stars=new Intl.NumberFormat(lang==='zh'?'zh-CN':'en').format(stats.activity.records.rpcs3.stars);
+   assert.equal(await rpc.locator('.project-stars').innerText(),'★ '+stars);
+   assert.equal(await rpc.locator('.project-updated').getAttribute('datetime'),stats.activity.records.rpcs3.lastCommit);
+   await rpc.locator('.art').click();
    await dialog.getByRole('heading',{name:'RPCS3',exact:true}).waitFor();
    assert.match(await dialog.locator('.detail-scope').innerText(),/FreeBSD/);
+  }
+  // Discovery, exact device scope and share links in the real storefront.
+  const english=base+'/?lang=en';
+  if(width===1440){
+   const catalogRequest='**/catalog.json?*';
+   await page.route(catalogRequest,route=>route.fulfill({status:503}),{times:1});
+   await page.goto(english);
+   await page.getByRole('button',{name:'Retry catalog',exact:true}).click();
+   await page.locator('#cards .art').first().waitFor();
+   assert.equal(await page.locator('#cards .art').count(),24);
+   await page.getByRole('button',{name:'Show 24 more projects',exact:true}).click();
+   assert.equal(await page.locator('#cards .art').count(),48);
+   assert(await page.locator('#cards .art').nth(24).evaluate(el=>el===document.activeElement));
+   await page.goto(english+'&view=games&q=Crysis+3&host=macOS');
+   await page.locator('#notice').getByText(/No game records/).waitFor();
+   assert.equal(await page.locator('#cards .compat-game').count(),0);
+   await page.locator('#host').selectOption('iPhone');
+   await page.locator('#cards .compat-game').filter({hasText:'Crysis 3'}).waitFor();
+   await page.goto(english+'&from=Xbox+360&to=iPhone');
+   await page.locator('#platforms').getByRole('button',{name:/^PS3/}).click();
+   assert(!new URL(page.url()).searchParams.has('to'));
+   await page.locator('#platforms').getByRole('button',{name:/^Xbox 360/}).click();
+   assert.equal(new URL(page.url()).searchParams.get('to'),'iPhone');
+  }
+  if(width!==1440){
+   await page.goto(english+'&from=Atari+Lynx');
+   await page.locator('#platforms [aria-pressed=true]').filter({hasText:'Atari Lynx'}).waitFor();
+   assert(await page.locator('#platforms [aria-pressed=true]').evaluate(el=>{
+     const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();return a.right>b.left&&a.left<b.right
+   }));
+  }
+  if(width!==320){
+   await page.goto(english+'&view=games&from=PS4&to=Android&q=CUSA04529');
+   await page.locator('#notice').getByRole('button',{name:/^macOS · 1$/}).click();
+   assert.equal(new URL(page.url()).searchParams.get('q'),'CUSA04529');
+   assert.equal(new URL(page.url()).searchParams.get('to'),'macOS');
+   const title=page.locator('#cards .compat-game').filter({hasText:/Uncharted 4/});
+   assert.equal(await title.locator('.project-stars, .project-updated').count(),0);
+   await title.click();assert(!(await title.innerText()).includes('CUSA04529'));
+   await dialog.locator('.game-comparison').getByRole('heading',{name:'Work in progress',exact:true}).waitFor();
+   await dialog.locator('.detail-id code').getByText('CUSA04529',{exact:true}).waitFor();
+   await dialog.getByRole('button',{name:'Compare all devices',exact:true}).click();
+   assert.equal(new URL(page.url()).searchParams.get('scope'),'all');
+   await page.reload();
+   await dialog.getByRole('button',{name:'Only macOS',exact:true}).waitFor();
+   await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+   await dialog.getByRole('button',{name:'Copy link',exact:true}).click();
+   await dialog.locator('#copy-feedback').getByText('Link copied',{exact:true}).waitFor();
+   const shared=new URL(await page.evaluate(()=>navigator.clipboard.readText()));
+   assert.equal(shared.searchParams.get('scope'),'all');
+   assert.equal(shared.searchParams.get('project'),'ps4-native');
+   assert.equal(shared.searchParams.get('to'),'macOS');
+   assert.equal(shared.searchParams.has('q'),false);
+   await dialog.getByRole('button',{name:'Only macOS',exact:true}).click();
+   assert.equal(new URL(page.url()).searchParams.has('scope'),false);
+   await page.goto(english+'&from=PS4&to=macOS&project=ps4-native');
+   await dialog.getByRole('searchbox',{name:'Search games or devices'}).fill('CUSA03173');
+   await dialog.locator('.compat-game').filter({hasText:/Bloodborne/}).waitFor();
+   assert.equal(await dialog.locator('.compat-game').count(),1);
   }
   await page.close();
   console.log(width+'px: catalog routes, title deep links and evidence');

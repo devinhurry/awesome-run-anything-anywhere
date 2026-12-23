@@ -37,6 +37,10 @@ test('game tab filters exact evidence routes, never treats unknown or a sibling 
  assert(!matches({sourcePlatform:null,hostPlatform:'iPhone'},'Switch 2','iPhone'));
  assert(matches({sourcePlatform:null,hostPlatform:'iPhone'},'',''));
  assert(!matches({sourcePlatform:'Nintendo Switch',hostPlatform:'Android'},'Switch 1','iPhone / iPad'));
+ assert(matches({sourcePlatform:'PS4',hostPlatform:'macOS'},'PS4','Windows / Linux / macOS'));
+ assert(!matches({sourcePlatform:'PS4',hostPlatform:'Linux'},'PS4','macOS'));
+ assert(!matches({sourcePlatform:'Nintendo Switch 2',hostPlatform:'iPad'},'Switch 2','iPhone'));
+ assert(matches({sourcePlatform:'Nintendo Switch 2',hostPlatform:'iPad'},'Switch 2','iOS / iPadOS (experimental)'));
 });
 
 test('exact shared Switch identity is independent of display titles and project, without collapsing regions or multi-ID listings',()=>{

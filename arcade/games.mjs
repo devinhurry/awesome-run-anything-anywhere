@@ -80,8 +80,13 @@ export function matchGameRoute(row,src,dst){
  const expectedSource={"Switch 1":"Nintendo Switch","Switch 2":"Nintendo Switch 2","Windows x86/x64":"Windows"}[src]||src;
  if(src&&row.sourcePlatform!==expectedSource)return false;
  if(/^macOS \((?:Apple silicon|Apple 芯片)\)$/i.test(dst))return row.hostPlatform==='macOS'&&(row.hostArchitecture==='arm64'||row.observations.some(o=>/\bM[1-9]\d*\b|Apple silicon/i.test(o.device||'')));
- const acceptedHosts={macOS:['macOS'],iPhone:['iPhone'],'iPhone / iPad':['iPhone','iPad','iPadOS'],iPad:['iPad','iPadOS'],Android:['Android'],HarmonyOS:['HarmonyOS']}[dst];
- return !dst||Boolean(row.hostPlatform&&(acceptedHosts?.includes(row.hostPlatform)??row.hostPlatform===dst));
+ if(!dst)return true;
+ if(!row.hostPlatform)return false;
+ if(dst===row.hostPlatform)return true;
+ const platform=dst.replace(/\s*[（(].*$/,'');
+ const names={macOS:['macOS'], iPhone:['iPhone'], iPad:['iPad','iPadOS'], iPadOS:['iPad','iPadOS'], iOS:['iOS','iPhone','iPad','iPadOS'], 'iOS / iPadOS':['iOS','iPhone','iPad','iPadOS']};
+ const accepted=names[platform]||platform.split(' / ').flatMap(part=>names[part]||[part]);
+ return accepted.includes(row.hostPlatform);
 }
 export function mergeIssueGames(rows,evidence,project){
  return [...rows,...evidence.filter(x=>x.project===project).map(({game})=>{
@@ -182,7 +187,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
      else {root.replaceChildren(back,hero,compat,feed);back.focus()}
    }
    function draw(){
-     const q=searchQuery(find.value),matches=[...groups.values()].filter(rows=>rows.some(x=>matchesSearch(q,[x.title,x.titleZh,x.titleAliases,x.titleIds,x.hostPlatform,...x.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])],x.titleIds)));
+     const q=searchQuery(find.value),matches=[...groups.values()].filter(rows=>rows.some(x=>matchesSearch(q,[x.title,x.titleZh,x.titleAliases,x.titleIds,x.sourcePlatform==='PS4'?x.sourceId:null,x.hostPlatform,...x.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])],x.titleIds)));
      count.textContent=matches.length+t(' titles / editions',' 个游戏／版本');
      list.replaceChildren(...matches.slice(0,limit).map(rows=>{
        const row=rows[0],b=node('button'),labels=node('span'),mark=node('span'),go=node('span','›');
