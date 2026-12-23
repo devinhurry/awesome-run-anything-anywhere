@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "project": "gow3-macos-arm64",
+  "games": [
+    {
+      "sourceId": "ps4:god-of-war-iii-remastered",
+      "title": "God of War III Remastered",
+      "titleZh": "战神 III 重制版",
+      "titleAliases": [
+        "God of War 3 Remastered",
+        "GOW3",
+        "战神3",
+        "战神3重制版",
+        "战神 III Remastered"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Apple silicon, macOS 26 or later. Upstream qualifies CUSA01623 v1.02; other regions or updates are not qualified.",
+      "notesZh": "Apple 芯片、macOS 26 或更新版本。上游验证范围为 CUSA01623 v1.02；其他区域或更新未验证。",
+      "source": {
+        "url": "https://github.com/xPXavierx/gow3-macos-arm64",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

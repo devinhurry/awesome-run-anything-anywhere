@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "project": "spartanport",
+  "games": [
+    {
+      "sourceId": "ps4:god-of-war-iii-remastered",
+      "title": "God of War III Remastered",
+      "titleZh": "战神 III 重制版",
+      "titleAliases": [
+        "God of War 3 Remastered",
+        "GOW3",
+        "战神3",
+        "战神3重制版",
+        "战神 III Remastered"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Windows",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Windows x86-64. Upstream lists CUSA01623 and CUSA01715 at 01.00 and 01.02 as tested.",
+      "notesZh": "Windows x86-64。上游列出的测试范围为 CUSA01623 和 CUSA01715，版本 01.00 或 01.02。",
+      "source": {
+        "url": "https://github.com/FelipePrado0/SpartanPort",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "ps4:god-of-war-iii-remastered",
+      "title": "God of War III Remastered",
+      "titleZh": "战神 III 重制版",
+      "titleAliases": [
+        "God of War 3 Remastered",
+        "GOW3",
+        "战神3",
+        "战神3重制版",
+        "战神 III Remastered"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Linux",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Experimental x86-64 AppImage. Upstream reports a test on Arch Linux with Radeon RX 7800 XT; no Linux-specific CUSA list.",
+      "notesZh": "实验性 x86-64 AppImage。上游报告在 Arch Linux 和 Radeon RX 7800 XT 测试过；未单列 Linux 对应的 CUSA。",
+      "source": {
+        "url": "https://github.com/FelipePrado0/SpartanPort#linux-appimage-experimental",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "project": "olympus-gow3",
+  "games": [
+    {
+      "sourceId": "ps4:god-of-war-iii-remastered",
+      "title": "God of War III Remastered",
+      "titleZh": "战神 III 重制版",
+      "titleAliases": [
+        "God of War 3 Remastered",
+        "GOW3",
+        "战神3",
+        "战神3重制版",
+        "战神 III Remastered"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "iPhone",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "observed-gameplay",
+      "frameRatePatch": null,
+      "notes": "Upstream lists CUSA01623, CUSA01715 and CUSA01720 at update 01.02. The iPhone 17 gameplay report does not name the tested region.",
+      "notesZh": "上游列出更新 01.02 的 CUSA01623、CUSA01715、CUSA01720；iPhone 17 游玩报告未注明所测地区。",
+      "source": {
+        "url": "https://github.com/MohinShaikh5689/god-of-war-3-ios",
+        "scope": "upstream"
+      },
+      "observations": [
+        {
+          "device": "iPhone 17",
+          "fps": null,
+          "testDate": null,
+          "conditions": "Author reports gameplay through the Poseidon fight. The stated 30 FPS is a cap, not an average.",
+          "conditionsZh": "作者报告游玩至波塞冬战斗。30 FPS 为帧率上限，非平均实测。",
+          "source": {
+            "url": "https://github.com/MohinShaikh5689/god-of-war-3-ios#project-status",
+            "scope": "upstream"
+          }
+        }
+      ]
+    }
+  ]
+}
