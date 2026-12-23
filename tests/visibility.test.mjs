@@ -16,6 +16,9 @@ test('only declared upstream repo roots count; missing or private stays unknown'
  const a=mk('one','[Source](https://github.com/a/b) [Compatibility](https://github.com/c/d)');
  const b=mk('two','[Source](https://github.com/a/c)');const bad=mk('extra','[Docs](https://github.com/d/e/blob/main/X)');const missing=mk('three','[Project](https://github.com/a/d)');
  assert.equal(canonical(a),'a/b');assert.equal(canonical(bad),null);
+ assert.equal(canonical(mk('x','[Project source](https://github.com/tiann/iDroid)')),'tiann/iDroid');
+ assert.equal(canonical(mk('x','[Project source](https://github.com/aurora-silicon)')),null);
+ assert.equal(canonical(mk('x','[Source](https://github.com/tiann/iDroid) [Project source](https://github.com/virztilla/iDroid)')),null);
  assert.equal(canonical(mk('x','[Source](https://github.com/a/b) [Project](https://github.com/c/d)')),null);
  const result=refresh({projects:[a,b,bad,missing]},()=>({data:{r0:{isPrivate:false,nameWithOwner:'a/b',stargazerCount:49,defaultBranchRef:{name:'main',target:{committedDate:'2020-01-01T00:00:00Z'}}},r1:{isPrivate:true},r2:null},errors:[{type:'NOT_FOUND'}]}),'2026-12-21');
  assert.deepEqual(Object.keys(result.records),['one']);

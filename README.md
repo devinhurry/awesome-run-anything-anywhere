@@ -267,9 +267,17 @@ DroidDeck runs Valve's Steam client in Big Picture locally on Android, using ARM
 
 [Source](https://github.com/Droid-Deck/DroidDeck)
 
+#### iDroid
+
+**Route:** iOS / iPadOS 27.2.1 → ARM64 Android · **Status:** Active · **Type:** ARM64 kernel compatibility layer
+
+Runs iOS and iPadOS 27.2.1 inside an Android app using native ARM64 code execution and a kernel compatibility layer. The project describes iOS as the most mature system; app compatibility varies. The published interface refresh rate is not a game benchmark.
+
+[Official site](https://idroid.run/) · [Project source](https://github.com/tiann/iDroid)
+
 #### Darling
 
-**Route:** macOS applications → Linux · **Status:** Active · **Type:** Darwin/macOS compatibility layer
+**Route:** macOS applications → Linux · **Status:** Experimental · **Type:** Darwin/macOS compatibility layer
 
 Darling implements macOS's Mach IPC, POSIX, and Darwin syscall interfaces on top of Linux, together with reimplementations of Apple frameworks. It uses DPREFIXes in the spirit of Wine prefixes. Command-line tools are the most usable target; GUI support, AppKit, and the Metal-on-Vulkan backend are still in development. It does not support `.mpkg` installers yet, and prefixes require overlayfs.
 
@@ -283,13 +291,21 @@ Waydroid boots a full Android system image in a Linux container using namespaces
 
 [Source](https://github.com/waydroid/waydroid)
 
-#### Winlator
+#### xnulinux
 
-**Route:** Windows x86/x64 applications → Android on Arm · **Status:** Active · **Type:** Android app bundling Wine and Box86/Box64
+**Route:** macOS userspace → ARM64 Linux · **Status:** Active · **Type:** Hosted XNU kernel
 
-Winlator packages Wine, Box86/Box64, and graphics drivers into an Android app for running Windows games and utilities. It works best on Snapdragon/Adreno devices and with older or simpler titles. Expect thermal limits, driver-specific bugs, no kernel anti-cheat support, and a non-trivial setup process.
+Runs macOS userspace alongside ARM64 Linux through a hosted XNU kernel module. The author shows a macOS desktop and apps on a bare-metal NVIDIA DGX Spark and separately inside an ARM64 Linux VM on Apple Silicon. No game compatibility or FPS data is published.
 
-[Source](https://github.com/brunodev85/winlator)
+[Project source](https://github.com/AFK-surf/xnulinux)
+
+#### Mac.apk
+
+**Route:** Android apps → macOS 26.4+ on Apple silicon · **Status:** Active · **Type:** Android application environment
+
+Mac.apk implements the Android application environment directly on macOS instead of booting Android in an emulator or virtual machine. Apps launch as ordinary Mac processes, use the Mac GPU, and run arm64 code natively; a recompiler handles older 32-bit ARM native libraries. It requires macOS 26.4 or later and Apple silicon, and its compatibility list reports 58 fully playable apps out of 71 tested (October 2026). It is alpha software, and apps run with your macOS user permissions rather than a phone-style sandbox.
+
+[Source](https://github.com/kksimp/Mac.apk) · [Compatibility](https://github.com/kksimp/Mac.apk/blob/main/COMPATIBILITY.md)
 
 #### Wine
 
@@ -299,6 +315,14 @@ Wine reimplements the Windows NT user and kernel interfaces as Unix libraries, s
 
 [Website](https://www.winehq.org/) · [Source](https://github.com/wine-mirror/wine)
 
+#### Winlator
+
+**Route:** Windows x86/x64 applications → Android on Arm · **Status:** Active · **Type:** Android app bundling Wine and Box86/Box64
+
+Winlator packages Wine, Box86/Box64, and graphics drivers into an Android app for running Windows games and utilities. It works best on Snapdragon/Adreno devices and with older or simpler titles. Expect thermal limits, driver-specific bugs, no kernel anti-cheat support, and a non-trivial setup process.
+
+[Source](https://github.com/brunodev85/winlator)
+
 #### Hangover
 
 **Route:** Windows x86/x64 applications → Arm64 Linux · **Status:** Active · **Type:** Wine WoW64 with ARM64EC and FEX
@@ -306,6 +330,14 @@ Wine reimplements the Windows NT user and kernel interfaces as Unix libraries, s
 Hangover runs x86 and x86-64 Windows applications on Arm64 Wine using ARM64EC and emulator DLLs. Only the application code is emulated; Windows and Unix calls execute natively outside the emulator. It also runs native Arm64 Windows binaries. It is Arm64 Linux only, DXVK needs a Vulkan 1.3 driver, and the project is explicitly experimental.
 
 [Source](https://github.com/AndreRH/hangover)
+
+#### apksim
+
+**Route:** Android APKs → Apple silicon macOS (interactive apps); Linux x86_64 / arm64 (headless Docker UI tests) · **Status:** Active · **Type:** Android compatibility layer and test runner
+
+apksim runs compatible APKs as a single process, with interactive windows on Apple silicon Macs. Its Linux Docker path runs headless Android UI tests on x86_64 and arm64 without KVM. The runtime has no Google Play Services; Flutter is not currently supported, and native libraries must match the host ABI. The upstream compatibility dashboard tracks launches of selected public APKs on Linux arm64 only.
+
+[Source](https://github.com/aglose/apksim) · [Linux and Docker](https://apksim.dev/latest/linux-and-docker/) · [Linux arm64 launch results](https://apksim.dev/compatibility/)
 
 #### Boxedwine
 
@@ -323,22 +355,6 @@ Husk runs Android APKs on iOS. Its translation layer executes the game's 64-bit 
 
 [Source](https://github.com/Leviidev/Husk)
 
-#### Mac.apk
-
-**Route:** Android apps → macOS 26.4+ on Apple silicon · **Status:** Active · **Type:** Android application environment
-
-Mac.apk implements the Android application environment directly on macOS instead of booting Android in an emulator or virtual machine. Apps launch as ordinary Mac processes, use the Mac GPU, and run arm64 code natively; a recompiler handles older 32-bit ARM native libraries. It requires macOS 26.4 or later and Apple silicon, and its compatibility list reports 58 fully playable apps out of 71 tested (October 2026). It is alpha software, and apps run with your macOS user permissions rather than a phone-style sandbox.
-
-[Source](https://github.com/kksimp/Mac.apk) · [Compatibility](https://github.com/kksimp/Mac.apk/blob/main/COMPATIBILITY.md)
-
-#### apksim
-
-**Route:** Android APKs → Apple silicon macOS (interactive apps); Linux x86_64 / arm64 (headless Docker UI tests) · **Status:** Active · **Type:** Android compatibility layer and test runner
-
-apksim runs compatible APKs as a single process, with interactive windows on Apple silicon Macs. Its Linux Docker path runs headless Android UI tests on x86_64 and arm64 without KVM. The runtime has no Google Play Services; Flutter is not currently supported, and native libraries must match the host ABI. The upstream compatibility dashboard tracks launches of selected public APKs on Linux arm64 only.
-
-[Source](https://github.com/aglose/apksim) · [Linux and Docker](https://apksim.dev/latest/linux-and-docker/) · [Linux arm64 launch results](https://apksim.dev/compatibility/)
-
 #### Proton
 
 **Route:** Windows games → Linux (Steam Deck and desktop Steam) · **Status:** Mature · **Type:** Wine distribution with graphics translation
@@ -355,6 +371,14 @@ LinPad OS is a pre-release Linux desktop environment for iPad built on Alpine Li
 
 [Website](https://linpados.com/) · [Source](https://github.com/fspecii/LinPad)
 
+#### Madeira
+
+**Route:** Windows PC games → local iPhone / iPad · **Status:** Active · **Type:** Compatibility runtime
+
+Runs compatible Windows PC games on iPhone and iPad with Wine, FEX and Metal. Madeira Dock runs Valve’s Windows Steam client for games that need it. The game runs on the device rather than streaming from another computer.
+
+[Source](https://github.com/willfaust/Madeira)
+
 #### PlayCover
 
 **Route:** iOS apps and games → macOS 12+ on Apple silicon · **Status:** Active · **Type:** Native application compatibility wrapper
@@ -363,6 +387,22 @@ PlayCover wraps iOS apps in an environment that imitates an iPad, letting them r
 
 [Source](https://github.com/PlayCover/PlayCover) · [Documentation](https://docs.playcover.io/)
 
+#### Playport
+
+**Route:** Windows PC games → local iPhone · **Status:** Active · **Type:** Windows game launcher and runtime
+
+Runs selected Windows games locally on iPhone with a Madeira-derived runtime. The publisher documents multiple storefront libraries and a Portal 2 playtest; sign-in and downloads are not evidence of interactive Valve Steam Big Picture.
+
+[Source](https://github.com/playportdev/playport) · [Release notes](https://playport.dev/releases/)
+
+#### iDeck
+
+**Route:** Windows PC games → local iPhone · **Status:** Active · **Type:** Steam Big Picture launcher using Madeira
+
+Uses the real Valve Steam client in Big Picture with local Windows gameplay provided by Madeira. The project reports interactive Steam login and local gameplay on a test iPhone. The iPad is a target, but iPad gameplay testing remains open.
+
+[Source](https://github.com/kuscholar/iDeck)
+
 #### touchHLE
 
 **Route:** Early iOS apps (iPhone OS 2.x–4.0) → Windows, macOS, Android, and Linux builds · **Status:** Active · **Type:** High-level emulator
@@ -370,6 +410,14 @@ PlayCover wraps iOS apps in an environment that imitates an iPad, letting them r
 touchHLE does not emulate iPhone hardware. It takes the place of iOS and provides its own Foundation, UIKit, OpenGL ES, and OpenAL implementations, while Dynarmic executes the 32-bit app code. It targets early games rather than modern apps. Compatibility is tracked in a community database, but most apps from the era still do not work, and 64-bit iOS is explicitly out of scope.
 
 [Source](https://github.com/touchHLE/touchHLE) · [Compatibility database](https://appdb.touchhle.org/)
+
+#### Porthole
+
+**Route:** Windows PC games → local iPhone / iPad · **Status:** Active · **Type:** Multi-store Madeira launcher
+
+An iPhone/iPad launcher using the Madeira runtime. The author reports around 57 FPS in Factorio on an M4 iPad Pro. The public app documents JIT; a separate AOT experiment is not a generally available JIT-free path.
+
+[Source](https://github.com/tylerkaska112/Porthole)
 
 #### Hydroid
 
@@ -395,54 +443,6 @@ libhybris lets glibc systems load and use bionic-based Android hardware adaptati
 
 [Source](https://github.com/libhybris/libhybris)
 
-#### CrossOver
-
-**Route:** Windows applications and games → macOS (Intel and Apple silicon) and Linux · **Status:** Proprietary · **Type:** Commercial Wine distribution
-
-CrossOver is CodeWeavers' supported Wine build with installers, a polished UI, and per-application fixes. On Apple silicon it runs x86 Windows binaries through Rosetta 2 and can use Apple's D3DMetal or Vulkan-based graphics paths. It is the least fiddly way to run many Windows productivity apps on a Mac, but it is paid software and does not solve anti-cheat or driver-level dependencies.
-
-[Website](https://www.codeweavers.com/crossover)
-
-#### Madeira
-
-**Route:** Windows PC games → local iPhone / iPad · **Status:** Experimental · **Type:** Compatibility runtime
-
-Runs compatible Windows PC games on iPhone and iPad with Wine, FEX and Metal. Madeira Dock runs Valve’s Windows Steam client for games that need it. The game runs on the device rather than streaming from another computer.
-
-[Source](https://github.com/willfaust/Madeira)
-
-#### iDeck
-
-**Route:** Windows PC games → local iPhone · **Status:** Experimental · **Type:** Steam Big Picture launcher using Madeira
-
-Uses the real Valve Steam client in Big Picture with local Windows gameplay provided by Madeira. The project reports interactive Steam login and local gameplay on a test iPhone. The iPad is a target, but iPad gameplay testing remains open.
-
-[Source](https://github.com/kuscholar/iDeck)
-
-#### BCD Games
-
-**Route:** Windows PC games → local iPhone / iPad · **Status:** Experimental · **Type:** Madeira-based compatibility app
-
-A local Windows game runtime for iOS and iPadOS. The project documents Steam library downloads and BCD Dock launching titles through Valve’s own Windows Steam client. Compatibility depends on the title and device.
-
-[Source](https://github.com/thebcd69/bcd-games)
-
-#### Playport
-
-**Route:** Windows PC games → local iPhone · **Status:** Experimental · **Type:** Windows game launcher and runtime
-
-Runs selected Windows games locally on iPhone with a Madeira-derived runtime. The publisher documents multiple storefront libraries and a Portal 2 playtest; sign-in and downloads are not evidence of interactive Valve Steam Big Picture.
-
-[Source](https://github.com/playportdev/playport) · [Release notes](https://playport.dev/releases/)
-
-#### Porthole
-
-**Route:** Windows PC games → local iPhone / iPad · **Status:** Experimental · **Type:** Multi-store Madeira launcher
-
-An iPhone/iPad launcher using the Madeira runtime. The author reports around 57 FPS in Factorio on an M4 iPad Pro. The public app documents JIT; a separate AOT experiment is not a generally available JIT-free path.
-
-[Source](https://github.com/tylerkaska112/Porthole)
-
 #### Whisky
 
 **Route:** Windows games → Apple silicon Macs · **Status:** See upstream · **Type:** Wine wrapper
@@ -459,21 +459,21 @@ Experimental x86/x64 Windows program support on iPhone using blink JIT and a Win
 
 [Source](https://github.com/Contonion/WineGlass)
 
-#### xnulinux
+#### CrossOver
 
-**Route:** macOS userspace → ARM64 Linux · **Status:** Experimental · **Type:** Hosted XNU kernel
+**Route:** Windows applications and games → macOS (Intel and Apple silicon) and Linux · **Status:** Proprietary · **Type:** Commercial Wine distribution
 
-Runs macOS userspace alongside ARM64 Linux through a hosted XNU kernel module. The author shows a macOS desktop and apps on a bare-metal NVIDIA DGX Spark and separately inside an ARM64 Linux VM on Apple Silicon. No game compatibility or FPS data is published.
+CrossOver is CodeWeavers' supported Wine build with installers, a polished UI, and per-application fixes. On Apple silicon it runs x86 Windows binaries through Rosetta 2 and can use Apple's D3DMetal or Vulkan-based graphics paths. It is the least fiddly way to run many Windows productivity apps on a Mac, but it is paid software and does not solve anti-cheat or driver-level dependencies.
 
-[Project source](https://github.com/AFK-surf/xnulinux)
+[Website](https://www.codeweavers.com/crossover)
 
-#### iDroid
+#### BCD Games
 
-**Route:** iOS / iPadOS 27.2.1 → ARM64 Android · **Status:** Experimental · **Type:** ARM64 kernel compatibility layer
+**Route:** Windows PC games → local iPhone / iPad · **Status:** Experimental · **Type:** Madeira-based compatibility app
 
-Runs iOS and iPadOS 27.2.1 inside an Android app using native ARM64 code execution and a kernel compatibility layer. The project describes iOS as the most mature system; app compatibility varies. The published interface refresh rate is not a game benchmark.
+A local Windows game runtime for iOS and iPadOS. The project documents Steam library downloads and BCD Dock launching titles through Valve’s own Windows Steam client. Compatibility depends on the title and device.
 
-[Official site](https://idroid.run/) · [Project source](https://github.com/tiann/iDroid)
+[Source](https://github.com/thebcd69/bcd-games)
 
 ### Binary translation and userspace emulation
 
@@ -657,6 +657,14 @@ SteamOSforAlioth boots Valve's ARM64 SteamOS on the 2021 Redmi K40 / POCO F3, wi
 
 [Source](https://github.com/ShouChenICU/SteamOSforAlioth)
 
+#### krun-gaming
+
+**Route:** Steam Windows games → Apple silicon Macs · **Status:** See upstream · **Type:** Linux gaming VM
+
+Runs Steam and Proton inside a local Linux microVM. Upstream has tested Banished on M1 Pro.
+
+[Source](https://michaellocher.github.io/krun-gaming/) · [Source](https://github.com/michaellocher/krun-gaming)
+
 #### VirtualBox
 
 **Route:** x86/x64 guests → Windows, Linux, and Intel macOS; Arm guests → macOS on Apple silicon and Windows on Arm (7.2+) · **Status:** Mature · **Type:** Hypervisor
@@ -688,14 +696,6 @@ VMware Fusion Pro runs Arm guests on Apple silicon and x86/x64 guests on Intel M
 SteamOS 3 is Valve's Arch-based Linux distribution for Steam Deck, Steam Machine, and AMD-powered handhelds and desktops. As a host it runs Windows games through Proton, Linux games natively, and emulators; as a guest it can be installed in QEMU/KVM, VirtualBox, or VMware on x86 hosts. SteamOS 3.9 added improved VM-guest support with accelerated virtio-gpu and venus graphics, but Valve does not provide a general-purpose VM image. Official installation targets AMD hardware; Intel and NVIDIA support is still being developed.
 
 [Website](https://store.steampowered.com/steamos/) · [Installation FAQ](https://help.steampowered.com/en/faqs/view/65B4-2AA3-5F37-4227) · [SteamOS 3.9 notes](https://steamcommunity.com/games/1675200/announcements/detail/687519694976975288)
-
-#### krun-gaming
-
-**Route:** Steam Windows games → Apple silicon Macs · **Status:** See upstream · **Type:** Linux gaming VM
-
-Runs Steam and Proton inside a local Linux microVM. Upstream has tested Banished on M1 Pro.
-
-[Source](https://michaellocher.github.io/krun-gaming/) · [Source](https://github.com/michaellocher/krun-gaming)
 
 #### Apple Virtualization (Linux)
 
@@ -757,14 +757,6 @@ JSLinux is Fabrice Bellard's collection of emulated systems that run entirely in
 
 ### Game console and computer emulators
 
-#### RPCS3
-
-**Route:** PlayStation 3 → Windows, Linux, macOS, and FreeBSD · **Status:** Mature · **Type:** Console emulator and debugger
-
-RPCS3 is the leading open-source PS3 emulator, with PPU and SPU recompilers and a Vulkan renderer. It is CPU-intensive and compatibility varies by title, but the compatibility list is extensive. It requires PS3 firmware and legally obtained game dumps.
-
-[Source](https://github.com/RPCS3/rpcs3) · [Website](https://rpcs3.net/)
-
 #### PCSX2
 
 **Route:** PlayStation 2 → Windows, Linux, and macOS · **Status:** Mature · **Type:** Console emulator
@@ -773,13 +765,21 @@ PCSX2 has more than 20 years of development and runs most PS2 games at full spee
 
 [Source](https://github.com/PCSX2/pcsx2) · [Website](https://pcsx2.net/) · [Compatibility](https://pcsx2.net/compat/)
 
-#### shadPS4
+#### RetroArch
 
-**Route:** PlayStation 4 → Windows, Linux, and macOS on Apple silicon · **Status:** Active · **Type:** Console emulator
+**Route:** Many classic consoles and computers → Windows, Linux, macOS, Android, iOS, Switch, PS5 homebrew, and more · **Status:** Mature · **Type:** libretro frontend
 
-shadPS4 is an early PS4 emulator written in C++. It executes the PS4's x86-64 code and uses Vulkan for graphics, with a community compatibility list. Many games still fail to boot or render correctly. The macOS build requires macOS 26.0 or later and does not support Intel Macs.
+RetroArch is the main frontend for the libretro API, with cores for NES, SNES, GB/GBC/GBA, DS, N64, PlayStation, PS2, PSP, arcade, DOS, and other systems. It provides shaders, netplay, rewind, and a consistent controller interface. Core quality varies, some cores need BIOS/firmware, and iOS App Store builds are constrained by JIT rules. The PS5 port is an alpha homebrew project. The App Store iPhone/iPad release has its own core list; PS2, 3DS, GameCube, Wii and Dreamcast are not listed for that build.
 
-[Source](https://github.com/shadps4-emu/shadPS4) · [Compatibility](https://github.com/shadps4-compatibility/shadps4-game-compatibility)
+[Source](https://github.com/libretro/RetroArch) · [Website](https://www.retroarch.com/) · [Cores](https://docs.libretro.com/) · [iPhone / iPad core list](https://apps.apple.com/us/app/retroarch/id6499539433)
+
+#### RPCS3
+
+**Route:** PlayStation 3 → Windows, Linux, macOS, and FreeBSD · **Status:** Mature · **Type:** Console emulator and debugger
+
+RPCS3 is the leading open-source PS3 emulator, with PPU and SPU recompilers and a Vulkan renderer. It is CPU-intensive and compatibility varies by title, but the compatibility list is extensive. It requires PS3 firmware and legally obtained game dumps.
+
+[Source](https://github.com/RPCS3/rpcs3) · [Website](https://rpcs3.net/)
 
 #### PPSSPP
 
@@ -789,13 +789,13 @@ PPSSPP is a high-level PSP emulator that does not require a BIOS. It supports Vu
 
 [Source](https://github.com/hrydgard/ppsspp) · [Website](https://www.ppsspp.org/) · [Compatibility](https://report.ppsspp.org/games) · [Official iOS downloads](https://www.ppsspp.org/download/)
 
-#### RetroArch
+#### shadPS4
 
-**Route:** Many classic consoles and computers → Windows, Linux, macOS, Android, iOS, Switch, PS5 homebrew, and more · **Status:** Mature · **Type:** libretro frontend
+**Route:** PlayStation 4 → Windows, Linux, and macOS on Apple silicon · **Status:** Active · **Type:** Console emulator
 
-RetroArch is the main frontend for the libretro API, with cores for NES, SNES, GB/GBC/GBA, DS, N64, PlayStation, PS2, PSP, arcade, DOS, and other systems. It provides shaders, netplay, rewind, and a consistent controller interface. Core quality varies, some cores need BIOS/firmware, and iOS App Store builds are constrained by JIT rules. The PS5 port is an alpha homebrew project. The App Store iPhone/iPad release has its own core list; PS2, 3DS, GameCube, Wii and Dreamcast are not listed for that build.
+shadPS4 is an early PS4 emulator written in C++. It executes the PS4's x86-64 code and uses Vulkan for graphics, with a community compatibility list. Many games still fail to boot or render correctly. The macOS build requires macOS 26.0 or later and does not support Intel Macs.
 
-[Source](https://github.com/libretro/RetroArch) · [Website](https://www.retroarch.com/) · [Cores](https://docs.libretro.com/) · [iPhone / iPad core list](https://apps.apple.com/us/app/retroarch/id6499539433)
+[Source](https://github.com/shadps4-emu/shadPS4) · [Compatibility](https://github.com/shadps4-compatibility/shadps4-game-compatibility)
 
 #### Dolphin
 
@@ -813,6 +813,14 @@ DuckStation is a PS1 emulator focused on accuracy, speed, and a modern frontend.
 
 [Source](https://github.com/stenzek/duckstation)
 
+#### Cemu
+
+**Route:** Wii U → Windows, Linux, and macOS (experimental) · **Status:** Active · **Type:** Console emulator
+
+Cemu emulates the Wii U and supports Vulkan and OpenGL rendering. The native macOS build is experimental and is known to have performance issues due to MoltenVK and Rosetta on Apple silicon. It requires legally dumped game files and keys, and online functionality is not a priority.
+
+[Source](https://github.com/cemu-project/Cemu) · [Website](https://cemu.info/)
+
 #### mGBA
 
 **Route:** Game Boy, Game Boy Color, and Game Boy Advance → Windows, macOS, Linux, Android, Switch, 3DS, Vita, Wii, and PS5 through RetroArch · **Status:** Mature · **Type:** Console emulator
@@ -820,6 +828,14 @@ DuckStation is a PS1 emulator focused on accuracy, speed, and a modern frontend.
 mGBA is an accurate GBA emulator that also supports GB and GBC games. It includes link cable support, real-time clock, solar sensor, Game Boy Camera/Printer, e-Reader, Lua scripting, and GDB debugging. A few mappers are only partially supported. It is the recommended GBA core for RetroArch, which is how GBA games reach the Switch and PS5.
 
 [Source](https://github.com/mgba-emu/mgba) · [Website](https://mgba.io/) · [Downloads](https://mgba.io/downloads.html)
+
+#### Azahar
+
+**Route:** Nintendo 3DS → Windows, Linux, macOS, and Android · **Status:** Active · **Type:** Console emulator
+
+Azahar is a community continuation of Citra and emulates the Nintendo 3DS with higher resolutions, modern controllers, and save states. It is available for Windows, Linux, macOS (universal, Arm64, and x86-64 builds), and Android. It requires 3DS game dumps and, in some cases, system files. Compatibility varies by title, and it is not affiliated with Nintendo.
+
+[Source](https://github.com/azahar-emu/azahar) · [Website](https://azahar-emu.org/)
 
 #### Provenance
 
@@ -837,14 +853,6 @@ Experimental C# PS5 emulator on Windows and Linux using Vulkan. Upstream documen
 
 [Source](https://github.com/sharpemu/sharpemu) · [Compatibility](https://sharpemu.app/compatibility/)
 
-#### Cemu
-
-**Route:** Wii U → Windows, Linux, and macOS (experimental) · **Status:** Active · **Type:** Console emulator
-
-Cemu emulates the Wii U and supports Vulkan and OpenGL rendering. The native macOS build is experimental and is known to have performance issues due to MoltenVK and Rosetta on Apple silicon. It requires legally dumped game files and keys, and online functionality is not a priority.
-
-[Source](https://github.com/cemu-project/Cemu) · [Website](https://cemu.info/)
-
 #### Vita3K
 
 **Route:** PlayStation Vita → Windows, Linux, macOS, and Android · **Status:** Active · **Type:** Console emulator
@@ -852,14 +860,6 @@ Cemu emulates the Wii U and supports Vulkan and OpenGL rendering. The native mac
 Vita3K is an experimental PS Vita emulator that runs most homebrew and many commercial games. It supports Windows, Linux, macOS, and Android, and maintains separate homebrew and commercial compatibility lists. It requires Vita firmware and legally obtained game dumps. Performance and compatibility vary significantly by title and GPU.
 
 [Source](https://github.com/Vita3K/Vita3K) · [Website](https://vita3k.org/)
-
-#### Azahar
-
-**Route:** Nintendo 3DS → Windows, Linux, macOS, and Android · **Status:** Active · **Type:** Console emulator
-
-Azahar is a community continuation of Citra and emulates the Nintendo 3DS with higher resolutions, modern controllers, and save states. It is available for Windows, Linux, macOS (universal, Arm64, and x86-64 builds), and Android. It requires 3DS game dumps and, in some cases, system files. Compatibility varies by title, and it is not affiliated with Nintendo.
-
-[Source](https://github.com/azahar-emu/azahar) · [Website](https://azahar-emu.org/)
 
 #### xemu
 
@@ -925,6 +925,14 @@ PS5 RetroArch is a native RetroArch homebrew title for jailbroken PS5 consoles, 
 
 [Source](https://github.com/mihawk-99/PS5_RetroArch) · [Mirror](https://github.com/SocialMDev/ps5_retroarch)
 
+#### SharpEmu Mac
+
+**Route:** PlayStation 5 → macOS · **Status:** Active · **Type:** PS5 emulator with direct Metal
+
+Experimental PS5-only Mac fork with direct Metal V2 (no Vulkan or MoltenVK); its x86-64 build uses Rosetta 2 on Apple silicon. This is not a PS4 host.
+
+[Source](https://github.com/sharpemu/sharpemu-mac)
+
 #### MAME4iOS
 
 **Route:** Supported arcade boards and games → iPhone / iPad · **Status:** Active · **Type:** Arcade emulator
@@ -956,6 +964,16 @@ Xenia is an experimental Xbox 360 emulator with Windows and Linux builds. It run
 The project publishes a GameCube and Wii port for iOS and iPadOS. It's a separate project from desktop Dolphin. It requires JIT on supported system and device combinations; compatibility and performance vary by game.
 
 [Project](https://dolphinios.oatmealdome.me/about) · [Official beta releases](https://github.com/OatmealDome/dolphin-ios/releases)
+
+[Source](https://github.com/OatmealDome/dolphin-ios)
+
+#### OpenEmu
+
+**Route:** Classic consoles and handhelds → macOS · **Status:** See upstream · **Type:** Multi-system emulator
+
+A Mac game library with integrated emulator cores. Supported systems depend on the installed core.
+
+[Source](https://github.com/OpenEmu/OpenEmu/wiki#supported-systems) · [Source](https://github.com/OpenEmu/OpenEmu)
 
 #### Folium
 
@@ -1005,22 +1023,6 @@ Lakka is a lightweight LibreELEC-based distribution built around RetroArch. On S
 
 [Website](https://www.lakka.tv/) · [Switch guide](https://www.lakka.tv/doc/Nintendo-Switch/) · [Switchroot FAQ](https://wiki.switchroot.org/wiki/faq)
 
-#### OpenEmu
-
-**Route:** Classic consoles and handhelds → macOS · **Status:** See upstream · **Type:** Multi-system emulator
-
-A Mac game library with integrated emulator cores. Supported systems depend on the installed core.
-
-[Source](https://github.com/OpenEmu/OpenEmu/wiki#supported-systems) · [Source](https://github.com/OpenEmu/OpenEmu)
-
-#### SharpEmu Mac
-
-**Route:** PlayStation 5 → macOS · **Status:** Experimental · **Type:** PS5 emulator with direct Metal
-
-Experimental PS5-only Mac fork with direct Metal V2 (no Vulkan or MoltenVK); its x86-64 build uses Rosetta 2 on Apple silicon. This is not a PS4 host.
-
-[Source](https://github.com/sharpemu/sharpemu-mac)
-
 ### Game engine reimplementations
 
 #### OpenMW
@@ -1049,14 +1051,6 @@ nxnative runs selected Switch games natively on Apple silicon. Its tested-games 
 
 [Source](https://github.com/seedds/nxnative) · [Tested games](https://github.com/seedds/nxnative#games)
 
-#### NX2Apple
-
-**Route:** Tested Nintendo Switch 1 and Switch 2 games → native Apple silicon Mac apps; selected titles → iPhone/iPad · **Status:** Active · **Type:** Native port builder (nxnative fork)
-
-NX2Apple adds a graphical Mac builder and launcher to nxnative. Its compatibility list documents actual Mac gameplay, including Switch 1 Hades II and the opening and first save of Tears of the Kingdom – Nintendo Switch 2 Edition. An available profile does not imply gameplay was tested; phone and tablet results are recorded separately. The Switch 2 Donkey Kong Bananza was also played on iPhone and iPad; Fire Emblem Fortune’s Weave has an iPhone report.
-
-[Source](https://github.com/LNPANDY/NX2Apple) · [Game compatibility](https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md)
-
 #### MacNativeGames
 
 **Route:** Selected Nintendo Switch 1 games and Switch 2 games → Apple silicon Mac; Breath of the Wild 1.6 and Tears of the Kingdom → iPhone/iPad · **Status:** Active · **Type:** Native port builder
@@ -1065,13 +1059,13 @@ MacNativeGames provides native Apple silicon builds for Breath of the Wild 1.6.0
 
 [Source](https://github.com/ly05010419/MacNativeGames) · [Ocarina of Time on Mac](https://github.com/ly05010419/MacNativeGames/blob/main/games/oot/README.md) · [Experimental Switch 2 tests](https://github.com/ly05010419/MacNativeGames/blob/main/README.md#switch-2-games-experimental)
 
-#### SavageWindRecomp
+#### NX2Apple
 
-**Route:** The Legend of Zelda: Breath of the Wild (Switch 1.8.2) → native Windows and Linux · **Status:** Active · **Type:** Static recompilation port
+**Route:** Tested Nintendo Switch 1 and Switch 2 games → native Apple silicon Mac apps; selected titles → iPhone/iPad · **Status:** Active · **Type:** Native port builder (nxnative fork)
 
-Savage Wind Recomp is a work-in-progress static recompilation of Breath of the Wild (Switch 1.8.2) into a native Windows/Linux application. It recompiles the game's AArch64 code locally from your own extracted ExeFS and RomFS, translates NVN graphics to Vulkan, and adds PC options such as 60/120 fps, internal resolution up to 4K, FSR 1, keyboard and mouse, and controller support. The opening and Great Plateau are playable; the rest of the game is untested. It requires Windows 10+ with AVX2 or Linux x86-64, Vulkan 1.3, about 35 GB of free space, and your own 1.8.2 game files. The project states that nearly all of its code, tooling, reverse engineering, and documentation were written by an AI under human direction, testing, and review; treat it as an alpha.
+NX2Apple adds a graphical Mac builder and launcher to nxnative. Its compatibility list documents actual Mac gameplay, including Switch 1 Hades II and the opening and first save of Tears of the Kingdom – Nintendo Switch 2 Edition. An available profile does not imply gameplay was tested; phone and tablet results are recorded separately. The Switch 2 Donkey Kong Bananza was also played on iPhone and iPad; Fire Emblem Fortune’s Weave has an iPhone report.
 
-[Source](https://github.com/Revivedx/SavageWindRecomp)
+[Source](https://github.com/LNPANDY/NX2Apple) · [Game compatibility](https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md)
 
 #### S2Arm
 
@@ -1081,6 +1075,14 @@ S2Arm rewrites game code to ARM64 ahead of time, translates graphics directly to
 
 [Source](https://github.com/jhaizhou-ops/S2Arm) · [Releases](https://github.com/jhaizhou-ops/S2Arm/releases) · [Validation evidence](https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/validation/EVIDENCE.md)
 
+#### SavageWindRecomp
+
+**Route:** The Legend of Zelda: Breath of the Wild (Switch 1.8.2) → native Windows and Linux · **Status:** Active · **Type:** Static recompilation port
+
+Savage Wind Recomp is a work-in-progress static recompilation of Breath of the Wild (Switch 1.8.2) into a native Windows/Linux application. It recompiles the game's AArch64 code locally from your own extracted ExeFS and RomFS, translates NVN graphics to Vulkan, and adds PC options such as 60/120 fps, internal resolution up to 4K, FSR 1, keyboard and mouse, and controller support. The opening and Great Plateau are playable; the rest of the game is untested. It requires Windows 10+ with AVX2 or Linux x86-64, Vulkan 1.3, about 35 GB of free space, and your own 1.8.2 game files. The project states that nearly all of its code, tooling, reverse engineering, and documentation were written by an AI under human direction, testing, and review; treat it as an alpha.
+
+[Source](https://github.com/Revivedx/SavageWindRecomp)
+
 #### OPPO Pad Mini macOS
 
 **Route:** ARM64e macOS 27.3 → OPPO Pad Mini (OPD2515, Snapdragon 8 Gen 5) · **Status:** Active · **Type:** Bare-metal OS port
@@ -1088,6 +1090,54 @@ S2Arm rewrites game code to ARM64 ahead of time, translates graphics directly to
 The project boots macOS directly on the tablet using the UniXNU boot chain and device-specific drivers, with Android dual boot. Its authors demonstrate high-refresh OLED, touch, and stylus input on hardware. Public validation covers only OPD2515; setup requires an unlocked bootloader and dedicated storage, and the project boot package does not include the full macOS system.
 
 [Project](https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release)
+
+#### SpartanPort
+
+**Route:** PS4 → Windows / Linux · **Status:** Active · **Type:** Same-architecture native port
+
+Single-title PC port of the PS4 God of War III Remastered for x86-64 Windows, with experimental Linux AppImage. Not an Arm recompiler.
+
+[Source](https://github.com/FelipePrado0/SpartanPort)
+
+#### TotK PC Recomp
+
+**Route:** Switch 1 → Windows, Linux · **Status:** Active · **Type:** Static recompilation
+
+Native x86-64 Windows and Linux builds of Tears of the Kingdom, supporting game updates 1.1.0, 1.2.1 and 1.4.3. Maintainers describe it as playable, with graphics bugs and crashes still expected.
+
+[Source](https://github.com/valentderah/totk-pc-recomp)
+
+#### DriveClub Native Port
+
+**Route:** PlayStation 4 → Windows, Linux, Apple silicon macOS (experimental) · **Status:** Active · **Type:** Native port
+
+The v0.5.0 release lists native Windows and Linux builds plus experimental Apple silicon macOS support. The release notes lower performance on base M1 and omitted geometry-shader effects; it does not establish a uniform translation method across hosts.
+
+[Source](https://github.com/OverkillLabs3/driveclub-recomp) · [Release notes](https://github.com/OverkillLabs3/driveclub-recomp/releases/tag/v0.5.0)
+
+#### Super Odyssey PC Recomp
+
+**Route:** Switch 1 → Windows, Linux, SteamOS, Apple silicon macOS (experimental) · **Status:** Active · **Type:** Static recompilation
+
+Targets Super Mario Odyssey 1.0.0 and 1.4.1 on Windows and Linux including Steam Deck. The release gate explicitly checks the Windows build reaches the first kingdom; the Apple silicon macOS build is experimental.
+
+[Source](https://github.com/Simon3Sarkis/super-odyssey-pc-recomp)
+
+#### Gravity Rush 2 Native Port
+
+**Route:** PlayStation 4 → Windows x86-64, Linux x86-64/ARM64, macOS ARM64, Android ARM64 · **Status:** Active · **Type:** Native port with ARM64 static recompilation
+
+Uses direct x86-64 execution with a runtime on Windows and Linux x86-64, and ahead-of-time translation for Linux, macOS and Android ARM64 builds. The ARM64 project notes a small runtime fallback; this is not the same method on every host.
+
+[Source](https://github.com/junminlee2004/GR2port)
+
+#### Bloodborne-Android
+
+**Route:** PS4 → Android · **Status:** Active · **Type:** Single-game AOT port
+
+Experimental AOT port of Bloodborne PS4 v1.09 for Snapdragon/Adreno Android devices. The app and rebuild tool are separate; Mali is not supported.
+
+[Source](https://github.com/ducvd89/Bloodborne-Android) · [Rebuild tool](https://github.com/ducvd89/Bloodborne-android-rebuild-tool)
 
 #### UnleashedRecomp
 
@@ -1097,6 +1147,30 @@ Unleashed Recompiled is an unofficial PC port of the Xbox 360 version of Sonic U
 
 [Source](https://github.com/hedge-dev/UnleashedRecomp)
 
+#### Xenoblade Chronicles 3 Recomp
+
+**Route:** Switch 1 → Windows · **Status:** Active · **Type:** Static recompilation
+
+Native Windows x86-64 gameplay is reported, including story scenes and battles. Linux builds and boots in the test setup; gameplay on a real Linux GPU and Steam Deck remains unverified.
+
+[Source](https://github.com/jmars125/xc3-recomp)
+
+#### PCRecomp
+
+**Route:** Legacy DOS / Windows → C and per-port runtimes · **Status:** Active · **Type:** Static recompilation toolkit
+
+A shared toolchain and runtime for statically translating legacy DOS and Windows programs to C. It is used by game-specific ports such as Red Alert 2 Recomp; host support depends on the individual port.
+
+[Source](https://github.com/sp00nznet/pcrecomp)
+
+#### Liftoff · Orbitals PC Recomp
+
+**Route:** Switch 2 → Windows, Linux, SteamOS · **Status:** Active · **Type:** Static recompilation
+
+Unofficial native Orbitals port based on SwitchRecomp for Windows and Linux, including Steam Deck. Version 0.1.6 documents remaining renderer issues on some GPUs; desktop and handheld validation is not identical.
+
+[Source](https://github.com/Dimi-Sama/OrbitalsPCRecomp) · [Release notes](https://github.com/Dimi-Sama/OrbitalsPCRecomp/blob/main/docs/RELEASE_NOTES_v0.1.6.md)
+
 #### N64Recomp
 
 **Route:** Nintendo 64 binaries → C code → native executables on any platform · **Status:** Active · **Type:** Static recompiler
@@ -1104,6 +1178,118 @@ Unleashed Recompiled is an unofficial PC port of the Xbox 360 version of Sonic U
 N64Recomp translates N64 machine code into C that can be compiled for modern platforms. It supports relocatable overlays and RSP microcode, and it is the foundation of Zelda 64: Recompiled. It is a tool for producing ports, not a general-purpose emulator: each game needs metadata, analysis, and often runtime work.
 
 [Source](https://github.com/N64Recomp/N64Recomp)
+
+#### CyPort
+
+**Route:** macOS → iOS / iPadOS · **Status:** Active · **Type:** Same-architecture compatibility port
+
+Runs selected GOG releases of the existing Arm64 Mac Cyberpunk 2077 build on iPhone/iPad using a title-specific compatibility layer, without x86 translation or streaming. Does not take the Windows game.
+
+[Source](https://github.com/Thijs2004/CyPort)
+
+#### Batman: Arkham City Recomp
+
+**Route:** Windows x86/x64 → Android ARM64 · **Status:** Active · **Type:** Static recompilation
+
+The Windows GOTY build is statically recompiled to Android ARM64. The developer tested menus, new game, cutscenes, gameplay and saves on Retroid Pocket 5, with performance still an open issue.
+
+[Source](https://github.com/Plastiquewind/BatmanArkhamCityRecomp)
+
+#### GoldenPad
+
+**Route:** Nintendo 64 → iPhone, iPad; separate Apple silicon Mac alpha · **Status:** Active · **Type:** Game-specific port
+
+Native ARM64 port of the US GoldenEye 007 with Metal. Mobile needs iOS/iPadOS 17+. The separate Mac alpha has reached gameplay and requires a source build.
+
+[Source](https://github.com/chrissotraidis/goldenpad) · [Source](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0)
+
+#### Bloodborne Native for Mac
+
+**Route:** PlayStation 4 → Apple silicon macOS · **Status:** Active · **Type:** Native gameplay port with optional static recompilation
+
+Apple silicon Bloodborne port with CPU AOT and direct Metal by default; the older Vulkan → MoltenVK backend remains selectable. Upstream reports gameplay, including an M3 Pro test in Iosefka’s Clinic.
+
+[Source](https://github.com/bloodborne-native/bloodborne-mac) · [Recompiler](https://github.com/bloodborne-native/bloodborne-recomp) · [PS4 runtime and graphics](https://github.com/bloodborne-native/bloodborne-runtime)
+
+#### PS4Recomp
+
+**Route:** PlayStation 4 → macOS · **Status:** Active · **Type:** Multi-game static recompilation toolkit
+
+Experimental Apple silicon toolkit with static PS4 x86-64 → ARM64 recompilation, no runtime JIT, and direct Metal 3/4 graphics without MoltenVK. Upstream records limited tests such as the first mission of Yakuza 0 and Drake’s Fortune in The Nathan Drake Collection.
+
+[Source](https://github.com/wie-project/PS4Recomp)
+
+#### iPadOS on Switch OLED
+
+**Route:** iPadOS 26 / 27 → Nintendo Switch OLED only · **Status:** Active · **Type:** Bare-metal OS port
+
+Runs iPadOS 26 and 27 directly on a Nintendo Switch OLED; no other Switch model is supported. Upstream documents touch, the built-in display and Metal, but the App Store is unavailable and no game FPS is established.
+
+[Project source](https://github.com/brunostjohn/ios-on-switch-lmao) · [Hardware and feature support](https://github.com/brunostjohn/ios-on-switch-lmao/blob/main/docs/what-works.mdx)
+
+#### HaloPad
+
+**Route:** Original Xbox Halo and Windows Custom Edition → iPhone, iPad, Apple silicon Macs · **Status:** Active · **Type:** Game-specific port
+
+The original Xbox edition uses the OpenCE native source port; Windows Custom Edition 1.10 uses ahead-of-time x86-to-ARM64 translation. No MCC or Anniversary support.
+
+[Source](https://github.com/chrissotraidis/projectreach) · [Source](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.18)
+
+#### Bloodborne Mac Port (Rosetta 2)
+
+**Route:** PlayStation 4 → macOS · **Status:** Active · **Type:** Rosetta-based single-game port
+
+The original PS4 x86-64 code runs under Rosetta 2 on Apple silicon, with direct Metal graphics since 0.5.0. Earlier versions used MoltenVK. This is separate from the ARM64 AOT port.
+
+[Source](https://github.com/Wooloomooloo2/bloodborne_mac_port)
+
+#### Rise of the Tomb Raider Android AOT
+
+**Route:** Windows x86-64 → Android Arm64 · **Status:** Active · **Type:** Single-game AOT port
+
+Compiles the PC game code to native Arm64 on the device before gameplay, with no gameplay JIT. Author gameplay screenshots on Redmi Turbo 4 Pro (Adreno 825) show Mountain Peak HUD readings of 38 and 40 FPS. Exact build, settings and frame generation state are not confirmed; these are snapshots, not a benchmark.
+
+[Source](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot) · [Release](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot/releases/tag/v0.2.0) · [Author evidence](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot#gameplay-evidence)
+
+#### Red Alert 2 Recomp
+
+**Route:** Windows x86/x64 → Windows, Linux, macOS · **Status:** Active · **Type:** Static recompilation
+
+PCRecomp-based native port of Red Alert 2 and Yuri’s Revenge. Version 0.1.0 reports menus, skirmishes and both campaigns working; the project lists installers for Windows/Linux x64 and Apple silicon macOS.
+
+[Source](https://github.com/sp00nznet/redalert2-recomp)
+
+#### Shadow of the Tomb Raider Android AOT
+
+**Route:** Windows x86-64 → Android Arm64 · **Status:** Active · **Type:** Single-game AOT port
+
+Compiles the PC game code to native Arm64 on the device before gameplay, with no gameplay JIT. The author reports roughly 12–25 rendered FPS in pre-release CI #127 on a Redmi Turbo 4 Pro (Adreno 825), at 1560×720 Balanced/TAA using imported Turnip, with SGSR1 and frame generation active. The range excludes generated frames and is not a result for the final release.
+
+[Source](https://github.com/Rinto02/shadow-of-the-tomb-raider-android) · [Release](https://github.com/Rinto02/shadow-of-the-tomb-raider-android/releases/tag/v1.2.0) · [Author evidence](https://github.com/Rinto02/shadow-of-the-tomb-raider-android#readme)
+
+#### God of War III — Daedalus Android Fork
+
+**Route:** PS4 → Android · **Status:** Active · **Type:** Single-game AOT port
+
+The Android/Bionic 3.0 fork for PS4 God of War III Remastered replaces the earlier FEX path with ahead-of-time Arm64 compilation. It is a single-title port.
+
+[Source](https://github.com/erickmendes22/gow3_android_daedalus_fork)
+
+#### Apple Silicon Port Factory (ASPF)
+
+**Route:** Windows x86-64 → macOS (Apple silicon) · **Status:** Active · **Type:** Experimental runtime and porting toolkit
+
+Arm64 runtime with interpreter, block JIT and AOT paths. Alan Wake 2 has an opt-in research target; this does not establish gameplay support.
+
+[Source](https://github.com/mweinbach/apple-silicon-port-factory)
+
+#### AgePad
+
+**Route:** macOS (Steam, Apple silicon) → iPad · **Status:** Active · **Type:** Game-specific port
+
+Runs the Steam macOS build of Age of Empires II: Definitive Edition locally on iPad. Developer preview; tested on one M2 iPad Pro.
+
+[Source](https://github.com/chrissotraidis/agepad) · [Source](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.4)
 
 #### Zelda64Recomp
 
@@ -1121,6 +1307,22 @@ Touchable adapts specific Switch games into native iOS/iPadOS apps with Liquid G
 
 [Source](https://github.com/MZhao-ouo/Touchable)
 
+#### recomp-kit
+
+**Route:** Windows x86 (32-bit) → macOS (Apple silicon) / iPad · **Status:** Active · **Type:** 32-bit static recompilation toolkit
+
+Toolkit for porting 32-bit x86 Windows games without runtime JIT. The title-specific Populous Recomp demonstrates macOS and iPad hosts; the toolkit alone does not make other games playable.
+
+[Source](https://github.com/veritr1x/recomp-kit)
+
+#### God of War III Remastered for macOS
+
+**Route:** PS4 → macOS · **Status:** Active · **Type:** Single-game AOT port
+
+PS4 God of War III Remastered on Apple silicon: ARM64 CPU AOT, no CPU JIT or Rosetta; graphics use the shadPS4-derived Vulkan backend through MoltenVK, with spatial MetalFX optional. Does not target the original PS3 edition.
+
+[Source](https://github.com/xPXavierx/gow3-macos-arm64)
+
 #### mina-recomp
 
 **Route:** Mina the Hollower (macOS ARM64) → PS Vita · **Status:** Active · **Type:** static recompilation and graphics translation
@@ -1128,6 +1330,38 @@ Touchable adapts specific Switch games into native iOS/iPadOS apps with Liquid G
 Recompiles the ARM64 game executable to C and maps Metal calls to OpenGL ES via vitaGL. The author shows it running on a real PS Vita. It only targets the October 2026 Steam macOS build specified by the project. Bring your own game copy and build the port yourself.
 
 [Source](https://github.com/HenryKun55/mina-recomp)
+
+#### Olympus (God of War III)
+
+**Route:** PS4 → iPhone · **Status:** Active · **Type:** Single-game JIT port
+
+The PS4 Remastered edition runs via FEXCore x86-64 JIT and a shadPS4-derived Vulkan renderer using MoltenVK. The author reports gameplay through the Poseidon boss fight on an iPhone 17; iPad is not verified.
+
+[Source](https://github.com/MohinShaikh5689/god-of-war-3-ios)
+
+#### Populous Recomp
+
+**Route:** Windows x86 (32-bit) → macOS (Apple silicon) / iPad · **Status:** Active · **Type:** Single-game static recompilation
+
+A recomp-kit-based native build of Populous: The Beginning for macOS and iPad, with Metal rendering and touch input.
+
+[Source](https://github.com/veritr1x/populous-recomp)
+
+#### PS4 Native
+
+**Route:** PlayStation 4 → Apple silicon macOS · **Status:** Active · **Type:** ARM64 static recompilation with Metal
+
+Early PS4Recomp-derived app for Apple silicon: native ARM64 static recompilation with direct Metal 3/4. Requires M1 or newer and macOS 26+. Direct Metal 3 validations cover scoped The Last of Us Remastered gameplay, Sonic 1 / Sonic CD in Sonic Origins Plus, and early offline Bloodborne GOTY. Uncharted 4 remains in progress.
+
+[Source](https://github.com/manjarqo/ps4-native-mac) · [Compatibility and test conditions](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)
+
+#### Pokémon Legends: Arceus Recomp
+
+**Route:** Switch 1 → Windows · **Status:** Active · **Type:** Static recompilation
+
+A game-specific static recompilation of Pokémon Legends: Arceus to Windows x86-64. The project documents a playable Windows build; it does not establish Linux support.
+
+[Source](https://github.com/artesanalintelligence/PLARecomp)
 
 #### XenonRecomp
 
@@ -1145,6 +1379,22 @@ Recompiles the game's PS3 PPU and SPU code for native ARM64 execution with a Met
 
 [Source](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp) · [Release v1.0.18](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp/releases/tag/v1.0.18)
 
+#### Decanter (arnavbonigala)
+
+**Route:** Windows x86-64 → macOS (Apple silicon) · **Status:** Active · **Type:** Static recompilation
+
+Experimental per-game Windows x86-64 recompilation to native Arm64. On Apple M3 the author reports Yakuza 0 free roam at 75–95 FPS and UE5 title Meccha Chameleon online matches at 20–35 FPS on Epic settings. These are individual test results, not general compatibility.
+
+[Source](https://github.com/arnavbonigala/decanter)
+
+#### Need for Speed Underground 2 Recompiled
+
+**Route:** Windows x86/x64 → Windows, Android ARM64 · **Status:** Active · **Type:** Static recompilation
+
+The PC game is statically translated through PCRecomp. The project documents quick races on Windows and ARM64 Android; that is not a full-career test.
+
+[Source](https://github.com/sasky828373/nfsu2-recompiled)
+
 #### Hookshot
 
 **Route:** The Legend of Zelda: Ocarina of Time (Nintendo Switch 2 remake) → native Windows and Linux (including SteamOS) on x86-64 · **Status:** Experimental · **Type:** Static recompilation port
@@ -1152,214 +1402,6 @@ Recompiles the game's PS3 PPU and SPU code for native ARM64 execution with a Met
 Hookshot recompiles the game's ARM64 code to C on your PC, reimplements the console's system services, and translates NVN2 graphics to Vulkan. It is a single-game native port, not a general Switch 2 emulator. The upstream project reports gameplay in Kokiri Forest, sound, input, and saves on one Ryzen 5 7600X / RTX 4060 Ti PC; Hyrule Field and the rest of the game, plus AMD and Intel GPUs, remain untested. It requires your own game at update v131072 (build `e0f3ccfa`), 64-bit Windows 10/11 or x86-64 Linux with glibc 2.35+, Vulkan 1.3 with mesh shaders, at least 16 GB RAM, and about 60 GB free while building. A Windows builder and Linux AppImage workflow are available; no game data, keys, or ready-made game executable are included.
 
 [Source](https://github.com/NotRexed/Hookshot)
-
-#### TotK PC Recomp
-
-**Route:** Switch 1 → Windows, Linux · **Status:** Experimental · **Type:** Static recompilation
-
-Native x86-64 Windows and Linux builds of Tears of the Kingdom, supporting game updates 1.1.0, 1.2.1 and 1.4.3. Maintainers describe it as playable, with graphics bugs and crashes still expected.
-
-[Source](https://github.com/valentderah/totk-pc-recomp)
-
-#### PCRecomp
-
-**Route:** Legacy DOS / Windows → C and per-port runtimes · **Status:** Active · **Type:** Static recompilation toolkit
-
-A shared toolchain and runtime for statically translating legacy DOS and Windows programs to C. It is used by game-specific ports such as Red Alert 2 Recomp; host support depends on the individual port.
-
-[Source](https://github.com/sp00nznet/pcrecomp)
-
-#### Red Alert 2 Recomp
-
-**Route:** Windows x86/x64 → Windows, Linux, macOS · **Status:** Active · **Type:** Static recompilation
-
-PCRecomp-based native port of Red Alert 2 and Yuri’s Revenge. Version 0.1.0 reports menus, skirmishes and both campaigns working; the project lists installers for Windows/Linux x64 and Apple silicon macOS.
-
-[Source](https://github.com/sp00nznet/redalert2-recomp)
-
-#### Need for Speed Underground 2 Recompiled
-
-**Route:** Windows x86/x64 → Windows, Android ARM64 · **Status:** Experimental · **Type:** Static recompilation
-
-The PC game is statically translated through PCRecomp. The project documents quick races on Windows and ARM64 Android; that is not a full-career test.
-
-[Source](https://github.com/sasky828373/nfsu2-recompiled)
-
-#### Bloodborne Native for Mac
-
-**Route:** PlayStation 4 → Apple silicon macOS · **Status:** Experimental · **Type:** Native gameplay port with optional static recompilation
-
-Apple silicon Bloodborne port with CPU AOT and direct Metal by default; the older Vulkan → MoltenVK backend remains selectable. Upstream reports gameplay, including an M3 Pro test in Iosefka’s Clinic.
-
-[Source](https://github.com/bloodborne-native/bloodborne-mac) · [Recompiler](https://github.com/bloodborne-native/bloodborne-recomp) · [PS4 runtime and graphics](https://github.com/bloodborne-native/bloodborne-runtime)
-
-#### PS4Recomp
-
-**Route:** PlayStation 4 → macOS · **Status:** Experimental · **Type:** Multi-game static recompilation toolkit
-
-Experimental Apple silicon toolkit with static PS4 x86-64 → ARM64 recompilation, no runtime JIT, and direct Metal 3/4 graphics without MoltenVK. Upstream records limited tests such as the first mission of Yakuza 0 and Drake’s Fortune in The Nathan Drake Collection.
-
-[Source](https://github.com/wie-project/PS4Recomp)
-
-#### PS4 Native
-
-**Route:** PlayStation 4 → Apple silicon macOS · **Status:** Experimental · **Type:** ARM64 static recompilation with Metal
-
-Early PS4Recomp-derived app for Apple silicon: native ARM64 static recompilation with direct Metal 3/4. Requires M1 or newer and macOS 26+. Direct Metal 3 validations cover scoped The Last of Us Remastered gameplay, Sonic 1 / Sonic CD in Sonic Origins Plus, and early offline Bloodborne GOTY. Uncharted 4 remains in progress.
-
-[Source](https://github.com/manjarqo/ps4-native-mac) · [Compatibility and test conditions](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)
-
-#### Gravity Rush 2 Native Port
-
-**Route:** PlayStation 4 → Windows x86-64, Linux x86-64/ARM64, macOS ARM64, Android ARM64 · **Status:** Experimental · **Type:** Native port with ARM64 static recompilation
-
-Uses direct x86-64 execution with a runtime on Windows and Linux x86-64, and ahead-of-time translation for Linux, macOS and Android ARM64 builds. The ARM64 project notes a small runtime fallback; this is not the same method on every host.
-
-[Source](https://github.com/junminlee2004/GR2port)
-
-#### DriveClub Native Port
-
-**Route:** PlayStation 4 → Windows, Linux, Apple silicon macOS (experimental) · **Status:** Experimental · **Type:** Native port
-
-The v0.5.0 release lists native Windows and Linux builds plus experimental Apple silicon macOS support. The release notes lower performance on base M1 and omitted geometry-shader effects; it does not establish a uniform translation method across hosts.
-
-[Source](https://github.com/OverkillLabs3/driveclub-recomp) · [Release notes](https://github.com/OverkillLabs3/driveclub-recomp/releases/tag/v0.5.0)
-
-#### Liftoff · Orbitals PC Recomp
-
-**Route:** Switch 2 → Windows, Linux, SteamOS · **Status:** Experimental · **Type:** Static recompilation
-
-Unofficial native Orbitals port based on SwitchRecomp for Windows and Linux, including Steam Deck. Version 0.1.6 documents remaining renderer issues on some GPUs; desktop and handheld validation is not identical.
-
-[Source](https://github.com/Dimi-Sama/OrbitalsPCRecomp) · [Release notes](https://github.com/Dimi-Sama/OrbitalsPCRecomp/blob/main/docs/RELEASE_NOTES_v0.1.6.md)
-
-#### Batman: Arkham City Recomp
-
-**Route:** Windows x86/x64 → Android ARM64 · **Status:** Experimental · **Type:** Static recompilation
-
-The Windows GOTY build is statically recompiled to Android ARM64. The developer tested menus, new game, cutscenes, gameplay and saves on Retroid Pocket 5, with performance still an open issue.
-
-[Source](https://github.com/Plastiquewind/BatmanArkhamCityRecomp)
-
-#### Super Odyssey PC Recomp
-
-**Route:** Switch 1 → Windows, Linux, SteamOS, Apple silicon macOS (experimental) · **Status:** Experimental · **Type:** Static recompilation
-
-Targets Super Mario Odyssey 1.0.0 and 1.4.1 on Windows and Linux including Steam Deck. The release gate explicitly checks the Windows build reaches the first kingdom; the Apple silicon macOS build is experimental.
-
-[Source](https://github.com/Simon3Sarkis/super-odyssey-pc-recomp)
-
-#### Xenoblade Chronicles 3 Recomp
-
-**Route:** Switch 1 → Windows · **Status:** Experimental · **Type:** Static recompilation
-
-Native Windows x86-64 gameplay is reported, including story scenes and battles. Linux builds and boots in the test setup; gameplay on a real Linux GPU and Steam Deck remains unverified.
-
-[Source](https://github.com/jmars125/xc3-recomp)
-
-#### Pokémon Legends: Arceus Recomp
-
-**Route:** Switch 1 → Windows · **Status:** Experimental · **Type:** Static recompilation
-
-A game-specific static recompilation of Pokémon Legends: Arceus to Windows x86-64. The project documents a playable Windows build; it does not establish Linux support.
-
-[Source](https://github.com/artesanalintelligence/PLARecomp)
-
-#### Decanter (arnavbonigala)
-
-**Route:** Windows x86-64 → macOS (Apple silicon) · **Status:** Experimental · **Type:** Static recompilation
-
-Experimental per-game Windows x86-64 recompilation to native Arm64. On Apple M3 the author reports Yakuza 0 free roam at 75–95 FPS and UE5 title Meccha Chameleon online matches at 20–35 FPS on Epic settings. These are individual test results, not general compatibility.
-
-[Source](https://github.com/arnavbonigala/decanter)
-
-#### Apple Silicon Port Factory (ASPF)
-
-**Route:** Windows x86-64 → macOS (Apple silicon) · **Status:** Experimental · **Type:** Experimental runtime and porting toolkit
-
-Arm64 runtime with interpreter, block JIT and AOT paths. Alan Wake 2 has an opt-in research target; this does not establish gameplay support.
-
-[Source](https://github.com/mweinbach/apple-silicon-port-factory)
-
-#### recomp-kit
-
-**Route:** Windows x86 (32-bit) → macOS (Apple silicon) / iPad · **Status:** Experimental · **Type:** 32-bit static recompilation toolkit
-
-Toolkit for porting 32-bit x86 Windows games without runtime JIT. The title-specific Populous Recomp demonstrates macOS and iPad hosts; the toolkit alone does not make other games playable.
-
-[Source](https://github.com/veritr1x/recomp-kit)
-
-#### Populous Recomp
-
-**Route:** Windows x86 (32-bit) → macOS (Apple silicon) / iPad · **Status:** Experimental · **Type:** Single-game static recompilation
-
-A recomp-kit-based native build of Populous: The Beginning for macOS and iPad, with Metal rendering and touch input.
-
-[Source](https://github.com/veritr1x/populous-recomp)
-
-#### God of War III Remastered for macOS
-
-**Route:** PS4 → macOS · **Status:** Experimental · **Type:** Single-game AOT port
-
-PS4 God of War III Remastered on Apple silicon: ARM64 CPU AOT, no CPU JIT or Rosetta; graphics use the shadPS4-derived Vulkan backend through MoltenVK, with spatial MetalFX optional. Does not target the original PS3 edition.
-
-[Source](https://github.com/xPXavierx/gow3-macos-arm64)
-
-#### God of War III — Daedalus Android Fork
-
-**Route:** PS4 → Android · **Status:** Experimental · **Type:** Single-game AOT port
-
-The Android/Bionic 3.0 fork for PS4 God of War III Remastered replaces the earlier FEX path with ahead-of-time Arm64 compilation. It is a single-title port.
-
-[Source](https://github.com/erickmendes22/gow3_android_daedalus_fork)
-
-#### Bloodborne-Android
-
-**Route:** PS4 → Android · **Status:** Experimental · **Type:** Single-game AOT port
-
-Experimental AOT port of Bloodborne PS4 v1.09 for Snapdragon/Adreno Android devices. The app and rebuild tool are separate; Mali is not supported.
-
-[Source](https://github.com/ducvd89/Bloodborne-Android) · [Rebuild tool](https://github.com/ducvd89/Bloodborne-android-rebuild-tool)
-
-#### Olympus (God of War III)
-
-**Route:** PS4 → iPhone · **Status:** Experimental · **Type:** Single-game JIT port
-
-The PS4 Remastered edition runs via FEXCore x86-64 JIT and a shadPS4-derived Vulkan renderer using MoltenVK. The author reports gameplay through the Poseidon boss fight on an iPhone 17; iPad is not verified.
-
-[Source](https://github.com/MohinShaikh5689/god-of-war-3-ios)
-
-#### SpartanPort
-
-**Route:** PS4 → Windows / Linux · **Status:** Experimental · **Type:** Same-architecture native port
-
-Single-title PC port of the PS4 God of War III Remastered for x86-64 Windows, with experimental Linux AppImage. Not an Arm recompiler.
-
-[Source](https://github.com/FelipePrado0/SpartanPort)
-
-#### CyPort
-
-**Route:** macOS → iOS / iPadOS · **Status:** Experimental · **Type:** Same-architecture compatibility port
-
-Runs selected GOG releases of the existing Arm64 Mac Cyberpunk 2077 build on iPhone/iPad using a title-specific compatibility layer, without x86 translation or streaming. Does not take the Windows game.
-
-[Source](https://github.com/Thijs2004/CyPort)
-
-#### Rise of the Tomb Raider Android AOT
-
-**Route:** Windows x86-64 → Android Arm64 · **Status:** Experimental · **Type:** Single-game AOT port
-
-Compiles the PC game code to native Arm64 on the device before gameplay, with no gameplay JIT. Author gameplay screenshots on Redmi Turbo 4 Pro (Adreno 825) show Mountain Peak HUD readings of 38 and 40 FPS. Exact build, settings and frame generation state are not confirmed; these are snapshots, not a benchmark.
-
-[Source](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot) · [Release](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot/releases/tag/v0.2.0) · [Author evidence](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot#gameplay-evidence)
-
-#### Shadow of the Tomb Raider Android AOT
-
-**Route:** Windows x86-64 → Android Arm64 · **Status:** Experimental · **Type:** Single-game AOT port
-
-Compiles the PC game code to native Arm64 on the device before gameplay, with no gameplay JIT. The author reports roughly 12–25 rendered FPS in pre-release CI #127 on a Redmi Turbo 4 Pro (Adreno 825), at 1560×720 Balanced/TAA using imported Turnip, with SGSR1 and frame generation active. The range excludes generated frames and is not a result for the final release.
-
-[Source](https://github.com/Rinto02/shadow-of-the-tomb-raider-android) · [Release](https://github.com/Rinto02/shadow-of-the-tomb-raider-android/releases/tag/v1.2.0) · [Author evidence](https://github.com/Rinto02/shadow-of-the-tomb-raider-android#readme)
 
 #### Native iOS Ports
 
@@ -1369,38 +1411,6 @@ The author uses ReXGlue to recompile Xbox 360 PowerPC code ahead of time for nat
 
 [Project index](https://github.com/ibuhs/nativeiosports)
 
-#### AgePad
-
-**Route:** macOS (Steam, Apple silicon) → iPad · **Status:** Experimental · **Type:** Game-specific port
-
-Runs the Steam macOS build of Age of Empires II: Definitive Edition locally on iPad. Developer preview; tested on one M2 iPad Pro.
-
-[Source](https://github.com/chrissotraidis/agepad) · [Source](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.4)
-
-#### HaloPad
-
-**Route:** Original Xbox Halo and Windows Custom Edition → iPhone, iPad, Apple silicon Macs · **Status:** Experimental · **Type:** Game-specific port
-
-The original Xbox edition uses the OpenCE native source port; Windows Custom Edition 1.10 uses ahead-of-time x86-to-ARM64 translation. No MCC or Anniversary support.
-
-[Source](https://github.com/chrissotraidis/projectreach) · [Source](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.18)
-
-#### GoldenPad
-
-**Route:** Nintendo 64 → iPhone, iPad; separate Apple silicon Mac alpha · **Status:** Experimental · **Type:** Game-specific port
-
-Native ARM64 port of the US GoldenEye 007 with Metal. Mobile needs iOS/iPadOS 17+. The separate Mac alpha has reached gameplay and requires a source build.
-
-[Source](https://github.com/chrissotraidis/goldenpad) · [Source](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0)
-
-#### Bloodborne Mac Port (Rosetta 2)
-
-**Route:** PlayStation 4 → macOS · **Status:** Experimental · **Type:** Rosetta-based single-game port
-
-The original PS4 x86-64 code runs under Rosetta 2 on Apple silicon, with direct Metal graphics since 0.5.0. Earlier versions used MoltenVK. This is separate from the ARM64 AOT port.
-
-[Source](https://github.com/Wooloomooloo2/bloodborne_mac_port)
-
 #### Aurora Silicon
 
 **Route:** ARM64 Linux → Apple Silicon Macs (native boot) · **Status:** Beta · **Type:** Bare-metal OS port
@@ -1408,14 +1418,6 @@ The original PS4 x86-64 code runs under Rosetta 2 on Apple silicon, with direct 
 Boots ARM64 Linux directly on supported Apple Silicon Macs, with an installer, kernel and graphics drivers. Hardware support varies by Mac model and software revision. The separate Windows effort is still in development and is not part of this Linux route.
 
 [Official site](https://aurorasilicon.org/) · [Project source](https://github.com/aurora-silicon) · [Linux support](https://aurorasilicon.org/docs/linux/)
-
-#### iPadOS on Switch OLED
-
-**Route:** iPadOS 26 / 27 → Nintendo Switch OLED only · **Status:** Experimental · **Type:** Bare-metal OS port
-
-Runs iPadOS 26 and 27 directly on a Nintendo Switch OLED; no other Switch model is supported. Upstream documents touch, the built-in display and Metal, but the App Store is unavailable and no game FPS is established.
-
-[Project source](https://github.com/brunostjohn/ios-on-switch-lmao) · [Hardware and feature support](https://github.com/brunostjohn/ios-on-switch-lmao/blob/main/docs/what-works.mdx)
 
 ## Legal and practical notes
 

@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,renameSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 export function canonical(p){
- const links=[...p.en.paragraphs.join('\n').matchAll(/\[(Source|Project)\]\(https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\/?\)/g)].map(m=>m[2]);
+ const links=[...p.en.paragraphs.join('\n').matchAll(/\[(Source|Project(?: source)?)\]\(https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\/?\)/g)].map(m=>m[2]);
  // Its repository only carries the maintainer's withdrawal notice.
  if(p.id==='wxa-runner'&&p.en.paragraphs.some(x=>x.includes('https://github.com/open-wxa/wxa-runner/blob/main/README.md')))links.push('open-wxa/wxa-runner');
  return new Set(links).size===1?links[0]:null;

@@ -1866,7 +1866,8 @@
         "type": "Dolphin-based console emulator",
         "paragraphs": [
           "The project publishes a GameCube and Wii port for iOS and iPadOS. It's a separate project from desktop Dolphin. It requires JIT on supported system and device combinations; compatibility and performance vary by game.",
-          "[Project](https://dolphinios.oatmealdome.me/about) · [Official beta releases](https://github.com/OatmealDome/dolphin-ios/releases)"
+          "[Project](https://dolphinios.oatmealdome.me/about) · [Official beta releases](https://github.com/OatmealDome/dolphin-ios/releases)",
+          "[Source](https://github.com/OatmealDome/dolphin-ios)"
         ]
       },
       "zh": {
@@ -1876,7 +1877,8 @@
         "type": "基于 Dolphin 的主机模拟器",
         "paragraphs": [
           "iOS 和 iPadOS 的 GameCube、Wii 模拟器，和桌面 Dolphin 是两个项目。运行依赖受支持的系统和设备组合提供 JIT；不同游戏的兼容性和性能不一。",
-          "[项目](https://dolphinios.oatmealdome.me/about) · [官方测试版](https://github.com/OatmealDome/dolphin-ios/releases)"
+          "[项目](https://dolphinios.oatmealdome.me/about) · [官方测试版](https://github.com/OatmealDome/dolphin-ios/releases)",
+          "[源码](https://github.com/OatmealDome/dolphin-ios)"
         ]
       }
     },
@@ -9072,66 +9074,66 @@
     }
   ],
   "activity": {
-    "asOf": "2026-12-21",
+    "asOf": "2026-12-23",
     "records": {
       "wine": {
         "repo": "wine-mirror/wine",
-        "stars": 4334,
-        "lastCommit": "2026-12-18T20:46:11Z"
+        "stars": 4336,
+        "lastCommit": "2026-12-21T19:12:46Z"
       },
       "proton": {
         "repo": "ValveSoftware/Proton",
-        "stars": 33551,
+        "stars": 33567,
         "lastCommit": "2026-11-20T13:01:11Z"
       },
       "boxedwine": {
         "repo": "danoon2/Boxedwine",
-        "stars": 1123,
-        "lastCommit": "2026-12-21T05:03:02Z"
+        "stars": 1124,
+        "lastCommit": "2026-12-23T02:28:48Z"
       },
       "winlator": {
         "repo": "brunodev85/winlator",
-        "stars": 20664,
+        "stars": 20690,
         "lastCommit": "2026-12-10T20:11:48Z"
       },
       "droiddeck": {
         "repo": "Droid-Deck/DroidDeck",
-        "stars": 25414,
-        "lastCommit": "2026-12-21T11:34:12Z"
+        "stars": 25604,
+        "lastCommit": "2026-12-23T08:11:07Z"
       },
       "hangover": {
         "repo": "AndreRH/hangover",
-        "stars": 2088,
+        "stars": 2092,
         "lastCommit": "2026-12-20T14:31:15Z"
       },
       "darling": {
         "repo": "darlinghq/darling",
-        "stars": 14072,
-        "lastCommit": "2026-12-21T11:05:31Z",
+        "stars": 14083,
+        "lastCommit": "2026-12-23T08:09:55Z",
         "activity90": {
           "commits": 40,
-          "days": 2,
+          "days": 1,
           "stableRelease": null
         }
       },
       "playcover": {
         "repo": "PlayCover/PlayCover",
-        "stars": 12310,
+        "stars": 12320,
         "lastCommit": "2026-10-22T14:31:08Z"
       },
       "touchhle": {
         "repo": "touchHLE/touchHLE",
-        "stars": 4144,
+        "stars": 4146,
         "lastCommit": "2026-10-13T17:23:37Z"
       },
       "wsl": {
         "repo": "microsoft/WSL",
-        "stars": 34668,
-        "lastCommit": "2026-12-21T02:08:18Z"
+        "stars": 34708,
+        "lastCommit": "2026-12-23T02:29:15Z"
       },
       "linpad-os": {
         "repo": "fspecii/LinPad",
-        "stars": 368,
+        "stars": 371,
         "lastCommit": "2026-12-12T12:27:35Z",
         "activity90": {
           "commits": 40,
@@ -9141,32 +9143,32 @@
       },
       "waydroid": {
         "repo": "waydroid/waydroid",
-        "stars": 12720,
+        "stars": 12725,
         "lastCommit": "2026-12-19T10:35:29Z"
       },
       "macapk": {
         "repo": "kksimp/Mac.apk",
-        "stars": 4716,
-        "lastCommit": "2026-12-06T07:57:25Z",
+        "stars": 4727,
+        "lastCommit": "2026-12-22T16:23:58Z",
         "activity90": {
-          "commits": 31,
-          "days": 7,
+          "commits": 32,
+          "days": 8,
           "stableRelease": "2026-11-26T00:13:43Z"
         }
       },
       "apksim": {
         "repo": "aglose/apksim",
-        "stars": 682,
-        "lastCommit": "2026-12-21T07:45:34Z"
+        "stars": 1197,
+        "lastCommit": "2026-12-23T08:08:04Z"
       },
       "husk": {
         "repo": "Leviidev/Husk",
-        "stars": 3840,
+        "stars": 3849,
         "lastCommit": "2026-12-11T16:48:27Z"
       },
       "hydroid": {
         "repo": "ZiZc3/Hydroid",
-        "stars": 54,
+        "stars": 55,
         "lastCommit": "2026-11-26T02:47:47Z",
         "activity90": {
           "commits": 40,
@@ -9181,67 +9183,67 @@
       },
       "redroid": {
         "repo": "remote-android/redroid-doc",
-        "stars": 7359,
+        "stars": 7370,
         "lastCommit": "2026-05-17T08:10:46Z"
       },
       "fex": {
         "repo": "FEX-Emu/FEX",
-        "stars": 8561,
+        "stars": 8565,
         "lastCommit": "2026-12-20T06:37:29Z"
       },
       "box64": {
         "repo": "ptitSeb/box64",
         "stars": 5754,
-        "lastCommit": "2026-12-21T07:34:19Z"
+        "lastCommit": "2026-12-22T17:36:29Z"
       },
       "box86": {
         "repo": "ptitSeb/box86",
-        "stars": 3830,
+        "stars": 3829,
         "lastCommit": "2026-10-20T13:45:11Z"
       },
       "blink": {
         "repo": "jart/blink",
-        "stars": 7627,
+        "stars": 7628,
         "lastCommit": "2026-12-19T22:33:12Z"
       },
       "ish": {
         "repo": "ish-app/ish",
-        "stars": 20921,
+        "stars": 20927,
         "lastCommit": "2026-12-06T07:59:30Z"
       },
       "dxvk": {
         "repo": "doitsujin/dxvk",
-        "stars": 18778,
+        "stars": 18800,
         "lastCommit": "2026-12-20T11:21:26Z"
       },
       "vkd3d-proton": {
         "repo": "HansKristian-Work/vkd3d-proton",
-        "stars": 3112,
+        "stars": 3113,
         "lastCommit": "2026-12-16T17:44:25Z"
       },
       "moltenvk": {
         "repo": "KhronosGroup/MoltenVK",
-        "stars": 5963,
+        "stars": 5966,
         "lastCommit": "2026-10-13T17:33:32Z"
       },
       "angle": {
         "repo": "google/angle",
-        "stars": 4146,
-        "lastCommit": "2026-12-21T11:26:49Z"
+        "stars": 4147,
+        "lastCommit": "2026-12-23T07:39:29Z"
       },
       "qemu": {
         "repo": "qemu/qemu",
-        "stars": 14261,
-        "lastCommit": "2026-12-21T05:01:46Z"
+        "stars": 14271,
+        "lastCommit": "2026-12-22T07:48:38Z"
       },
       "utm": {
         "repo": "utmapp/UTM",
-        "stars": 37421,
+        "stars": 37491,
         "lastCommit": "2026-11-18T09:02:51Z"
       },
       "henge": {
         "repo": "Leviidev/Henge",
-        "stars": 3046,
+        "stars": 3061,
         "lastCommit": "2026-12-12T01:32:15Z",
         "activity90": {
           "commits": 40,
@@ -9251,7 +9253,7 @@
       },
       "vphone-aio": {
         "repo": "34306/vphone-aio",
-        "stars": 8529,
+        "stars": 8525,
         "lastCommit": "2026-08-27T09:22:49Z",
         "activity90": {
           "commits": 0,
@@ -9261,12 +9263,12 @@
       },
       "lima": {
         "repo": "lima-vm/lima",
-        "stars": 22696,
-        "lastCommit": "2026-12-21T11:40:51Z"
+        "stars": 22706,
+        "lastCommit": "2026-12-23T07:22:21Z"
       },
       "ps5-linux": {
         "repo": "ps5-linux/ps5-linux-loader",
-        "stars": 687,
+        "stars": 692,
         "lastCommit": "2026-11-28T13:40:21Z",
         "activity90": {
           "commits": 22,
@@ -9276,8 +9278,8 @@
       },
       "steamac": {
         "repo": "fxgl/steamac",
-        "stars": 3755,
-        "lastCommit": "2026-12-19T21:55:12Z"
+        "stars": 3771,
+        "lastCommit": "2026-12-20T10:14:48Z"
       },
       "steamosforalioth": {
         "repo": "ShouChenICU/SteamOSforAlioth",
@@ -9291,7 +9293,7 @@
       },
       "v86": {
         "repo": "copy/v86",
-        "stars": 23852,
+        "stars": 23859,
         "lastCommit": "2026-11-27T22:45:41Z"
       },
       "cheerpx": {
@@ -9301,8 +9303,8 @@
       },
       "wasmdroid": {
         "repo": "Aditya1404Sal/wasmdroid",
-        "stars": 2267,
-        "lastCommit": "2026-12-21T06:32:20Z",
+        "stars": 2328,
+        "lastCommit": "2026-12-21T13:54:22Z",
         "activity90": {
           "commits": 40,
           "days": 6,
@@ -9311,47 +9313,47 @@
       },
       "wxa-runner": {
         "repo": "open-wxa/wxa-runner",
-        "stars": 1242,
+        "stars": 1243,
         "lastCommit": "2026-11-16T05:09:58Z"
       },
       "wasmtime": {
         "repo": "bytecodealliance/wasmtime",
-        "stars": 19023,
-        "lastCommit": "2026-12-20T21:27:36Z"
+        "stars": 19033,
+        "lastCommit": "2026-12-22T23:22:45Z"
       },
       "dolphin": {
         "repo": "dolphin-emu/dolphin",
-        "stars": 15995,
-        "lastCommit": "2026-12-19T23:55:58Z"
+        "stars": 16003,
+        "lastCommit": "2026-12-21T17:43:50Z"
       },
       "duckstation": {
         "repo": "stenzek/duckstation",
-        "stars": 11175,
-        "lastCommit": "2026-12-21T10:36:26Z"
+        "stars": 11181,
+        "lastCommit": "2026-12-23T05:39:39Z"
       },
       "pcsx2": {
         "repo": "PCSX2/pcsx2",
-        "stars": 16309,
-        "lastCommit": "2026-12-21T06:17:17Z"
+        "stars": 16311,
+        "lastCommit": "2026-12-23T07:44:24Z"
       },
       "nethersx2-classic": {
         "repo": "Trixarian/NetherSX2-classic",
-        "stars": 1272,
+        "stars": 1275,
         "lastCommit": "2026-06-29T12:00:46Z"
       },
       "rpcs3": {
         "repo": "RPCS3/rpcs3",
-        "stars": 20668,
-        "lastCommit": "2026-12-20T09:10:56Z"
+        "stars": 20673,
+        "lastCommit": "2026-12-21T18:03:49Z"
       },
       "shadps4": {
         "repo": "shadps4-emu/shadPS4",
-        "stars": 34539,
+        "stars": 34553,
         "lastCommit": "2026-12-17T16:13:23Z"
       },
       "kytyps5": {
         "repo": "KytyPS5/KytyPS5",
-        "stars": 13157,
+        "stars": 13162,
         "lastCommit": "2026-12-04T00:48:50Z",
         "activity90": {
           "commits": 40,
@@ -9362,31 +9364,31 @@
       "sharpemu": {
         "repo": "sharpemu/sharpemu",
         "stars": 6768,
-        "lastCommit": "2026-12-20T11:46:18Z",
+        "lastCommit": "2026-12-22T16:39:45Z",
         "activity90": {
           "commits": 40,
-          "days": 12,
+          "days": 13,
           "stableRelease": "2026-12-20T11:54:07Z"
         }
       },
       "vita3k": {
         "repo": "Vita3K/Vita3K",
-        "stars": 6100,
-        "lastCommit": "2026-12-20T15:06:49Z",
+        "stars": 6108,
+        "lastCommit": "2026-12-22T15:50:05Z",
         "activity90": {
           "commits": 40,
-          "days": 4,
-          "stableRelease": "2026-12-20T15:27:01Z"
+          "days": 6,
+          "stableRelease": "2026-12-22T16:49:03Z"
         }
       },
       "xemu": {
         "repo": "xemu-project/xemu",
-        "stars": 4371,
+        "stars": 4374,
         "lastCommit": "2026-12-21T07:42:34Z"
       },
       "xenia": {
         "repo": "xenia-project/xenia",
-        "stars": 9906,
+        "stars": 9911,
         "lastCommit": "2026-02-18T19:40:20Z",
         "activity90": {
           "commits": 0,
@@ -9396,48 +9398,73 @@
       },
       "ppsspp": {
         "repo": "hrydgard/ppsspp",
-        "stars": 15346,
-        "lastCommit": "2026-12-21T11:05:11Z"
+        "stars": 15376,
+        "lastCommit": "2026-12-22T18:05:20Z"
       },
       "flycast": {
         "repo": "flyinghead/flycast",
-        "stars": 2734,
-        "lastCommit": "2026-12-19T01:14:31Z"
+        "stars": 2741,
+        "lastCommit": "2026-12-22T08:32:11Z"
       },
       "melonds": {
         "repo": "melonDS-emu/melonDS",
-        "stars": 5314,
+        "stars": 5319,
         "lastCommit": "2026-12-10T15:34:00Z"
       },
       "azahar": {
         "repo": "azahar-emu/azahar",
-        "stars": 9021,
-        "lastCommit": "2026-12-17T19:06:46Z"
+        "stars": 9037,
+        "lastCommit": "2026-12-21T22:26:21Z"
       },
       "mgba": {
         "repo": "mgba-emu/mgba",
-        "stars": 7699,
-        "lastCommit": "2026-12-20T22:49:09Z"
+        "stars": 7702,
+        "lastCommit": "2026-12-22T23:51:10Z"
       },
       "dosbox-x": {
         "repo": "joncampbell123/dosbox-x",
-        "stars": 3854,
-        "lastCommit": "2026-12-20T17:33:30Z"
+        "stars": 3858,
+        "lastCommit": "2026-12-21T21:40:55Z"
       },
       "cemu": {
         "repo": "cemu-project/Cemu",
-        "stars": 10345,
-        "lastCommit": "2026-12-17T11:40:11Z"
+        "stars": 10355,
+        "lastCommit": "2026-12-22T22:27:45Z"
       },
       "retroarch": {
         "repo": "libretro/RetroArch",
-        "stars": 14889,
-        "lastCommit": "2026-12-21T07:46:49Z"
+        "stars": 14898,
+        "lastCommit": "2026-12-23T07:32:38Z"
       },
       "delta": {
         "repo": "rileytestut/Delta",
-        "stars": 6330,
+        "stars": 6331,
         "lastCommit": "2026-11-19T21:30:35Z"
+      },
+      "provenance": {
+        "repo": "Provenance-Emu/Provenance",
+        "stars": 6445,
+        "lastCommit": "2026-12-23T07:12:10Z"
+      },
+      "mame4ios": {
+        "repo": "yoshisuga/MAME4iOS",
+        "stars": 781,
+        "lastCommit": "2026-08-07T22:09:15Z"
+      },
+      "dolphinios": {
+        "repo": "OatmealDome/dolphin-ios",
+        "stars": 609,
+        "lastCommit": "2026-06-19T23:29:15Z",
+        "activity90": {
+          "commits": 0,
+          "days": 0,
+          "stableRelease": null
+        }
+      },
+      "play-ps2": {
+        "repo": "jpd002/Play-",
+        "stars": 2748,
+        "lastCommit": "2026-12-17T21:19:55Z"
       },
       "ps5-retroarch": {
         "repo": "mihawk-99/PS5_RetroArch",
@@ -9451,31 +9478,31 @@
       },
       "scummvm": {
         "repo": "scummvm/scummvm",
-        "stars": 2946,
-        "lastCommit": "2026-12-21T09:57:07Z"
+        "stars": 2948,
+        "lastCommit": "2026-12-23T06:42:31Z"
       },
       "openmw": {
         "repo": "OpenMW/openmw",
-        "stars": 6852,
-        "lastCommit": "2026-12-21T11:30:30Z"
+        "stars": 6860,
+        "lastCommit": "2026-12-22T15:10:36Z"
       },
       "oppo-pad-mini-macos": {
         "repo": "GuangYiDing/OPPO-Pad-Mini-macOS-Release",
-        "stars": 2054,
-        "lastCommit": "2026-12-21T10:58:07Z",
+        "stars": 3427,
+        "lastCommit": "2026-12-23T03:28:17Z",
         "activity90": {
-          "commits": 24,
-          "days": 2,
-          "stableRelease": "2026-12-21T09:56:25Z"
+          "commits": 33,
+          "days": 3,
+          "stableRelease": "2026-12-23T02:49:15Z"
         }
       },
       "mina-recomp": {
         "repo": "HenryKun55/mina-recomp",
         "stars": 3,
-        "lastCommit": "2026-12-18T06:55:03Z",
+        "lastCommit": "2026-12-22T19:16:04Z",
         "activity90": {
           "commits": 40,
-          "days": 2,
+          "days": 3,
           "stableRelease": null
         }
       },
@@ -9496,22 +9523,22 @@
       },
       "zelda64recomp": {
         "repo": "Zelda64Recomp/Zelda64Recomp",
-        "stars": 7833,
+        "stars": 7840,
         "lastCommit": "2026-09-25T17:45:11Z"
       },
       "xenonrecomp": {
         "repo": "hedge-dev/XenonRecomp",
-        "stars": 6821,
+        "stars": 6824,
         "lastCommit": "2025-08-04T13:56:26Z"
       },
       "unleashedrecomp": {
         "repo": "hedge-dev/UnleashedRecomp",
-        "stars": 5502,
+        "stars": 5507,
         "lastCommit": "2026-11-28T11:50:56Z"
       },
       "savagewindrecomp": {
         "repo": "Revivedx/SavageWindRecomp",
-        "stars": 6141,
+        "stars": 6182,
         "lastCommit": "2026-12-21T01:24:58Z",
         "activity90": {
           "commits": 40,
@@ -9521,27 +9548,27 @@
       },
       "nxnative": {
         "repo": "seedds/nxnative",
-        "stars": 17951,
-        "lastCommit": "2026-12-21T10:02:24Z",
+        "stars": 18051,
+        "lastCommit": "2026-12-23T06:07:35Z",
         "activity90": {
           "commits": 40,
           "days": 2,
-          "stableRelease": "2026-12-21T10:06:52Z"
+          "stableRelease": "2026-12-23T05:52:46Z"
         }
       },
       "nx2apple": {
         "repo": "LNPANDY/NX2Apple",
-        "stars": 10718,
+        "stars": 10829,
         "lastCommit": "2026-12-20T11:03:16Z"
       },
       "s2arm": {
         "repo": "jhaizhou-ops/S2Arm",
-        "stars": 5191,
-        "lastCommit": "2026-12-21T10:49:06Z",
+        "stars": 5241,
+        "lastCommit": "2026-12-23T07:59:58Z",
         "activity90": {
-          "commits": 23,
+          "commits": 25,
           "days": 1,
-          "stableRelease": "2026-12-14T04:29:05Z"
+          "stableRelease": "2026-12-22T21:36:17Z"
         }
       },
       "touchable": {
@@ -9551,28 +9578,403 @@
       },
       "macnativegames": {
         "repo": "ly05010419/MacNativeGames",
-        "stars": 8785,
-        "lastCommit": "2026-12-21T11:27:50Z"
+        "stars": 8808,
+        "lastCommit": "2026-12-23T03:46:15Z"
       },
-      "provenance": {
-        "repo": "Provenance-Emu/Provenance",
-        "stars": 6444,
-        "lastCommit": "2026-12-21T09:24:33Z"
+      "totk-pc-recomp": {
+        "repo": "valentderah/totk-pc-recomp",
+        "stars": 9386,
+        "lastCommit": "2026-12-14T20:05:34Z",
+        "activity90": {
+          "commits": 40,
+          "days": 3,
+          "stableRelease": "2026-12-14T19:56:12Z"
+        }
       },
-      "dolphinios": {
-        "repo": "OatmealDome/dolphin-ios",
-        "stars": 609,
-        "lastCommit": "2026-06-19T23:29:15Z"
+      "pcrecomp": {
+        "repo": "sp00nznet/pcrecomp",
+        "stars": 226,
+        "lastCommit": "2026-12-23T07:49:01Z"
       },
-      "play-ps2": {
-        "repo": "jpd002/Play-",
-        "stars": 2747,
-        "lastCommit": "2026-12-17T21:19:55Z"
+      "redalert2-recomp": {
+        "repo": "sp00nznet/redalert2-recomp",
+        "stars": 293,
+        "lastCommit": "2026-11-21T21:23:32Z"
       },
-      "mame4ios": {
-        "repo": "yoshisuga/MAME4iOS",
-        "stars": 781,
-        "lastCommit": "2026-08-07T22:09:15Z"
+      "nfsu2-recompiled": {
+        "repo": "Sasky828373/nfsu2-recompiled",
+        "stars": 0,
+        "lastCommit": "2026-10-08T21:34:48Z",
+        "activity90": {
+          "commits": 32,
+          "days": 3,
+          "stableRelease": null
+        }
+      },
+      "bloodborne-mac": {
+        "repo": "bloodborne-native/bloodborne-mac",
+        "stars": 106,
+        "lastCommit": "2026-12-15T11:08:17Z",
+        "activity90": {
+          "commits": 40,
+          "days": 12,
+          "stableRelease": "2026-12-04T16:55:03Z"
+        }
+      },
+      "ps4recomp": {
+        "repo": "wie-project/PS4Recomp",
+        "stars": 104,
+        "lastCommit": "2026-12-14T15:33:06Z",
+        "activity90": {
+          "commits": 40,
+          "days": 5,
+          "stableRelease": "2026-11-26T16:05:17Z"
+        }
+      },
+      "ps4-native-mac": {
+        "repo": "manjarqo/ps4-native-mac",
+        "stars": 12,
+        "lastCommit": "2026-11-01T17:57:31Z",
+        "activity90": {
+          "commits": 40,
+          "days": 7,
+          "stableRelease": "2026-11-01T15:27:03Z"
+        }
+      },
+      "gr2port": {
+        "repo": "junminlee2004/GR2port",
+        "stars": 455,
+        "lastCommit": "2026-12-23T02:07:49Z",
+        "activity90": {
+          "commits": 40,
+          "days": 3,
+          "stableRelease": "2026-12-20T07:57:44Z"
+        }
+      },
+      "driveclub-recomp": {
+        "repo": "OverkillLabs3/driveclub-recomp",
+        "stars": 1228,
+        "lastCommit": "2026-12-23T02:34:48Z",
+        "activity90": {
+          "commits": 40,
+          "days": 7,
+          "stableRelease": "2026-12-13T04:59:53Z"
+        }
+      },
+      "orbitals-pc-recomp": {
+        "repo": "Dimi-Sama/OrbitalsPCRecomp",
+        "stars": 277,
+        "lastCommit": "2026-12-18T07:30:06Z",
+        "activity90": {
+          "commits": 32,
+          "days": 9,
+          "stableRelease": "2026-12-18T07:13:31Z"
+        }
+      },
+      "batman-arkham-city-recomp": {
+        "repo": "Plastiquewind/BatmanArkhamCityRecomp",
+        "stars": 86,
+        "lastCommit": "2026-12-22T19:18:24Z",
+        "activity90": {
+          "commits": 40,
+          "days": 7,
+          "stableRelease": "2026-12-22T19:17:54Z"
+        }
+      },
+      "super-odyssey-pc-recomp": {
+        "repo": "Simon3Sarkis/super-odyssey-pc-recomp",
+        "stars": 997,
+        "lastCommit": "2026-12-22T00:04:39Z",
+        "activity90": {
+          "commits": 40,
+          "days": 4,
+          "stableRelease": "2026-12-22T00:05:03Z"
+        }
+      },
+      "xc3-recomp": {
+        "repo": "jmars125/xc3-recomp",
+        "stars": 315,
+        "lastCommit": "2026-12-22T18:35:39Z",
+        "activity90": {
+          "commits": 40,
+          "days": 9,
+          "stableRelease": "2026-12-22T18:45:36Z"
+        }
+      },
+      "pla-recomp": {
+        "repo": "artesanalintelligence/PLARecomp",
+        "stars": 8,
+        "lastCommit": "2026-11-09T15:43:17Z",
+        "activity90": {
+          "commits": 9,
+          "days": 4,
+          "stableRelease": "2026-11-09T05:16:24Z"
+        }
+      },
+      "madeira": {
+        "repo": "willfaust/Madeira",
+        "stars": 3547,
+        "lastCommit": "2026-11-12T06:06:23Z",
+        "activity90": {
+          "commits": 38,
+          "days": 5,
+          "stableRelease": "2026-11-04T03:29:04Z"
+        }
+      },
+      "ideck": {
+        "repo": "kuscholar/iDeck",
+        "stars": 597,
+        "lastCommit": "2026-11-06T05:39:52Z",
+        "activity90": {
+          "commits": 40,
+          "days": 8,
+          "stableRelease": null
+        }
+      },
+      "playport": {
+        "repo": "playportdev/playport",
+        "stars": 938,
+        "lastCommit": "2026-11-13T16:58:18Z",
+        "activity90": {
+          "commits": 40,
+          "days": 1,
+          "stableRelease": "2026-11-02T10:13:17Z"
+        }
+      },
+      "porthole": {
+        "repo": "tylerkaska112/Porthole",
+        "stars": 96,
+        "lastCommit": "2026-11-22T03:57:06Z",
+        "activity90": {
+          "commits": 9,
+          "days": 7,
+          "stableRelease": "2026-11-22T03:57:34Z"
+        }
+      },
+      "openemu": {
+        "repo": "OpenEmu/OpenEmu",
+        "stars": 17908,
+        "lastCommit": "2025-10-22T21:39:10Z"
+      },
+      "whisky": {
+        "repo": "Whisky-App/Whisky",
+        "stars": 15021,
+        "lastCommit": "2025-04-09T04:37:19Z"
+      },
+      "krun-gaming": {
+        "repo": "michaellocher/krun-gaming",
+        "stars": 1,
+        "lastCommit": "2026-11-09T09:06:04Z"
+      },
+      "decanter": {
+        "repo": "arnavbonigala/decanter",
+        "stars": 0,
+        "lastCommit": "2026-12-10T20:06:45Z",
+        "activity90": {
+          "commits": 40,
+          "days": 2,
+          "stableRelease": null
+        }
+      },
+      "apple-silicon-port-factory": {
+        "repo": "mweinbach/apple-silicon-port-factory",
+        "stars": 24,
+        "lastCommit": "2026-12-23T04:52:11Z",
+        "activity90": {
+          "commits": 40,
+          "days": 2,
+          "stableRelease": null
+        }
+      },
+      "recomp-kit": {
+        "repo": "veritr1x/recomp-kit",
+        "stars": 35,
+        "lastCommit": "2026-11-10T12:05:04Z",
+        "activity90": {
+          "commits": 40,
+          "days": 8,
+          "stableRelease": null
+        }
+      },
+      "populous-recomp": {
+        "repo": "veritr1x/populous-recomp",
+        "stars": 12,
+        "lastCommit": "2026-11-08T09:53:26Z",
+        "activity90": {
+          "commits": 7,
+          "days": 4,
+          "stableRelease": null
+        }
+      },
+      "wineglass": {
+        "repo": "Contonion/WineGlass",
+        "stars": 6,
+        "lastCommit": "2026-06-29T05:28:35Z",
+        "activity90": {
+          "commits": 0,
+          "days": 0,
+          "stableRelease": null
+        }
+      },
+      "gow3-macos-arm64": {
+        "repo": "xPXavierx/gow3-macos-arm64",
+        "stars": 30,
+        "lastCommit": "2026-11-08T20:18:53Z",
+        "activity90": {
+          "commits": 40,
+          "days": 8,
+          "stableRelease": "2026-11-01T20:46:42Z"
+        }
+      },
+      "gow3-daedalus": {
+        "repo": "erickmendes22/gow3_android_daedalus_fork",
+        "stars": 104,
+        "lastCommit": "2026-11-30T03:39:10Z",
+        "activity90": {
+          "commits": 40,
+          "days": 3,
+          "stableRelease": "2026-11-30T03:47:15Z"
+        }
+      },
+      "bloodborne-android": {
+        "repo": "ducvd89/Bloodborne-Android",
+        "stars": 475,
+        "lastCommit": "2026-12-22T15:39:58Z",
+        "activity90": {
+          "commits": 40,
+          "days": 2,
+          "stableRelease": "2026-12-22T15:42:43Z"
+        }
+      },
+      "olympus-gow3": {
+        "repo": "MohinShaikh5689/god-of-war-3-ios",
+        "stars": 22,
+        "lastCommit": "2026-10-25T07:56:24Z",
+        "activity90": {
+          "commits": 40,
+          "days": 3,
+          "stableRelease": "2026-10-25T08:10:46Z"
+        }
+      },
+      "spartanport": {
+        "repo": "FelipePrado0/SpartanPort",
+        "stars": 5217,
+        "lastCommit": "2026-12-19T22:46:46Z",
+        "activity90": {
+          "commits": 40,
+          "days": 4,
+          "stableRelease": "2026-12-15T03:07:43Z"
+        }
+      },
+      "cyport": {
+        "repo": "Thijs2004/CyPort",
+        "stars": 163,
+        "lastCommit": "2026-12-14T11:02:05Z",
+        "activity90": {
+          "commits": 40,
+          "days": 3,
+          "stableRelease": "2026-12-14T10:50:17Z"
+        }
+      },
+      "rise-tomb-raider-android-aot": {
+        "repo": "Rinto02/rise-of-the-tomb-raider-android-aot",
+        "stars": 40,
+        "lastCommit": "2026-12-22T04:06:52Z",
+        "activity90": {
+          "commits": 39,
+          "days": 6,
+          "stableRelease": "2026-12-15T13:31:54Z"
+        }
+      },
+      "shadow-tomb-raider-android-aot": {
+        "repo": "Rinto02/shadow-of-the-tomb-raider-android",
+        "stars": 31,
+        "lastCommit": "2026-12-23T00:56:52Z",
+        "activity90": {
+          "commits": 11,
+          "days": 5,
+          "stableRelease": "2026-12-16T03:08:51Z"
+        }
+      },
+      "agepad": {
+        "repo": "chrissotraidis/agepad",
+        "stars": 41,
+        "lastCommit": "2026-12-11T14:36:41Z",
+        "activity90": {
+          "commits": 40,
+          "days": 19,
+          "stableRelease": "2026-12-11T14:36:48Z"
+        }
+      },
+      "halopad": {
+        "repo": "chrissotraidis/projectreach",
+        "stars": 147,
+        "lastCommit": "2026-12-05T09:10:42Z",
+        "activity90": {
+          "commits": 40,
+          "days": 11,
+          "stableRelease": "2026-12-01T10:35:43Z"
+        }
+      },
+      "goldenpad": {
+        "repo": "chrissotraidis/goldenpad",
+        "stars": 197,
+        "lastCommit": "2026-12-11T14:30:32Z",
+        "activity90": {
+          "commits": 40,
+          "days": 15,
+          "stableRelease": "2026-11-15T23:49:36Z"
+        }
+      },
+      "bloodborne-mac-rosetta": {
+        "repo": "Wooloomooloo2/bloodborne_mac_port",
+        "stars": 355,
+        "lastCommit": "2026-11-23T10:08:11Z",
+        "activity90": {
+          "commits": 38,
+          "days": 8,
+          "stableRelease": "2026-11-17T12:07:08Z"
+        }
+      },
+      "sharpemu-mac": {
+        "repo": "sharpemu/sharpemu-mac",
+        "stars": 31,
+        "lastCommit": "2026-12-23T07:39:49Z",
+        "activity90": {
+          "commits": 40,
+          "days": 1,
+          "stableRelease": "2026-11-01T11:06:07Z"
+        }
+      },
+      "xnulinux": {
+        "repo": "AFK-surf/xnulinux",
+        "stars": 6888,
+        "lastCommit": "2026-12-22T02:32:10Z",
+        "activity90": {
+          "commits": 40,
+          "days": 16,
+          "stableRelease": "2026-12-16T16:44:51Z"
+        }
+      },
+      "idroid": {
+        "repo": "tiann/iDroid",
+        "stars": 19355,
+        "lastCommit": "2026-12-23T06:05:20Z",
+        "activity90": {
+          "commits": 40,
+          "days": 2,
+          "stableRelease": "2026-12-22T16:41:53Z"
+        }
+      },
+      "ipados-switch-oled": {
+        "repo": "brunostjohn/ios-on-switch-lmao",
+        "stars": 119,
+        "lastCommit": "2026-12-10T00:32:20Z",
+        "activity90": {
+          "commits": 40,
+          "days": 2,
+          "stableRelease": null
+        }
       }
     }
   }

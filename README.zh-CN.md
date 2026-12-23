@@ -267,9 +267,17 @@ DroidDeck 在 Android 本地运行 Valve 的 Steam 客户端及 Big Picture，�
 
 [源码](https://github.com/Droid-Deck/DroidDeck)
 
+#### iDroid
+
+**路线：** iOS / iPadOS 27.2.1 → ARM64 Android · **状态：** 活跃 · **类型：** ARM64 内核兼容层
+
+通过 ARM64 原生执行和内核兼容层，在 Android 应用中运行 iOS 和 iPadOS 27.2.1。项目称 iOS 支持较成熟，应用兼容性不一。界面刷新率不等于游戏帧率。
+
+[官网](https://idroid.run/) · [项目源码](https://github.com/tiann/iDroid)
+
 #### Darling
 
-**路线：** macOS 应用 → Linux · **状态：** 活跃 · **类型：** Darwin/macOS 兼容层
+**路线：** macOS 应用 → Linux · **状态：** 实验性 · **类型：** Darwin/macOS 兼容层
 
 Darling 在 Linux 之上实现 macOS 的 Mach IPC、POSIX 与 Darwin 系统调用接口，并重新实现 Apple 框架。它使用类似 Wine prefix 的 DPREFIX。命令行工具是目前最可用的目标；GUI、AppKit 与 Metal-on-Vulkan 后端仍在开发中。它尚不支持 `.mpkg` 安装包，且 prefix 需要 overlayfs。
 
@@ -283,13 +291,21 @@ Waydroid 使用命名空间在 Linux 容器中启动完整 Android 系统镜像�
 
 [源码](https://github.com/waydroid/waydroid)
 
-#### Winlator
+#### xnulinux
 
-**路线：** Windows x86/x64 应用 → Arm Android · **状态：** 活跃 · **类型：** 打包 Wine 与 Box86/Box64 的 Android 应用
+**路线：** macOS 用户空间 → ARM64 Linux · **状态：** 活跃 · **类型：** 托管式 XNU 内核
 
-Winlator 将 Wine、Box86/Box64 与图形驱动打包成 Android 应用，用于运行 Windows 游戏与工具。它在 Snapdragon/Adreno 设备上效果最好，更适合较旧或较简单的游戏。需要预期散热限制、驱动相关错误、不支持内核反作弊，以及并不轻松的配置过程。
+通过托管式 XNU 内核模块，在 ARM64 Linux 上并行运行 macOS 用户空间。作者分别在裸机 NVIDIA DGX Spark 和 Apple 芯片 Mac 上的 ARM64 Linux 虚拟机中展示了 macOS 桌面与应用。未公布游戏兼容性或帧率数据。
 
-[源码](https://github.com/brunodev85/winlator)
+[项目源码](https://github.com/AFK-surf/xnulinux)
+
+#### Mac.apk
+
+**路线：** Android 应用 → Apple silicon 上的 macOS 26.4+ · **状态：** 活跃 · **类型：** Android 应用环境
+
+Mac.apk 直接在 macOS 上实现 Android 应用环境，而不是在模拟器或虚拟机中启动 Android。应用以普通 Mac 进程运行，使用 Mac 的 GPU，arm64 代码原生执行；旧式 32 位 ARM 原生库由重编译器处理。它需要 macOS 26.4 或更高版本与 Apple silicon；按其兼容性列表，71 款测试应用中 58 款可完整运行（2026 年 10 月）。它仍是 alpha 软件，且应用以你的 macOS 用户权限运行，没有手机式沙箱。
+
+[源码](https://github.com/kksimp/Mac.apk) · [兼容性](https://github.com/kksimp/Mac.apk/blob/main/COMPATIBILITY.md)
 
 #### Wine
 
@@ -299,6 +315,14 @@ Wine 把 Windows NT 的用户态与内核接口重新实现为 Unix 库，使 Wi
 
 [官网](https://www.winehq.org/) · [源码](https://github.com/wine-mirror/wine)
 
+#### Winlator
+
+**路线：** Windows x86/x64 应用 → Arm Android · **状态：** 活跃 · **类型：** 打包 Wine 与 Box86/Box64 的 Android 应用
+
+Winlator 将 Wine、Box86/Box64 与图形驱动打包成 Android 应用，用于运行 Windows 游戏与工具。它在 Snapdragon/Adreno 设备上效果最好，更适合较旧或较简单的游戏。需要预期散热限制、驱动相关错误、不支持内核反作弊，以及并不轻松的配置过程。
+
+[源码](https://github.com/brunodev85/winlator)
+
 #### Hangover
 
 **路线：** Windows x86/x64 应用 → Arm64 Linux · **状态：** 活跃 · **类型：** 使用 ARM64EC 与 FEX 的 Wine WoW64
@@ -306,6 +330,14 @@ Wine 把 Windows NT 的用户态与内核接口重新实现为 Unix 库，使 Wi
 Hangover 使用 ARM64EC 与模拟器 DLL，在 Arm64 Wine 上运行 x86 与 x86-64 Windows 应用。只有应用代码被模拟；Windows 与 Unix 调用在模拟器之外原生执行。它也能运行原生 Arm64 Windows 二进制。仅支持 Arm64 Linux，DXVK 需要 Vulkan 1.3 驱动，且项目明确处于实验阶段。
 
 [源码](https://github.com/AndreRH/hangover)
+
+#### apksim
+
+**路线：** Android APK → Apple 芯片 Mac（交互窗口）；Linux x86_64 / arm64（Docker 无界面 UI 测试） · **状态：** 活跃 · **类型：** Android 兼容层与测试运行器
+
+apksim 用单个进程运行兼容的 APK，在 Apple 芯片 Mac 上可打开交互窗口。Linux 路线用于在 x86_64 和 arm64 上通过 Docker 运行无界面的 Android UI 测试，不需要 KVM。运行环境不含 Google Play 服务，暂不支持 Flutter，原生库须匹配宿主的 ABI。上游兼容看板只记录部分公开 APK 在 Linux arm64 上的启动结果。
+
+[源码](https://github.com/aglose/apksim) · [Linux 与 Docker](https://apksim.dev/latest/linux-and-docker/) · [Linux arm64 启动结果](https://apksim.dev/compatibility/)
 
 #### Boxedwine
 
@@ -323,22 +355,6 @@ Husk 在 iOS 上运行 Android APK。其翻译层直接在 iPhone CPU 上执行�
 
 [源码](https://github.com/Leviidev/Husk)
 
-#### Mac.apk
-
-**路线：** Android 应用 → Apple silicon 上的 macOS 26.4+ · **状态：** 活跃 · **类型：** Android 应用环境
-
-Mac.apk 直接在 macOS 上实现 Android 应用环境，而不是在模拟器或虚拟机中启动 Android。应用以普通 Mac 进程运行，使用 Mac 的 GPU，arm64 代码原生执行；旧式 32 位 ARM 原生库由重编译器处理。它需要 macOS 26.4 或更高版本与 Apple silicon；按其兼容性列表，71 款测试应用中 58 款可完整运行（2026 年 10 月）。它仍是 alpha 软件，且应用以你的 macOS 用户权限运行，没有手机式沙箱。
-
-[源码](https://github.com/kksimp/Mac.apk) · [兼容性](https://github.com/kksimp/Mac.apk/blob/main/COMPATIBILITY.md)
-
-#### apksim
-
-**路线：** Android APK → Apple 芯片 Mac（交互窗口）；Linux x86_64 / arm64（Docker 无界面 UI 测试） · **状态：** 活跃 · **类型：** Android 兼容层与测试运行器
-
-apksim 用单个进程运行兼容的 APK，在 Apple 芯片 Mac 上可打开交互窗口。Linux 路线用于在 x86_64 和 arm64 上通过 Docker 运行无界面的 Android UI 测试，不需要 KVM。运行环境不含 Google Play 服务，暂不支持 Flutter，原生库须匹配宿主的 ABI。上游兼容看板只记录部分公开 APK 在 Linux arm64 上的启动结果。
-
-[源码](https://github.com/aglose/apksim) · [Linux 与 Docker](https://apksim.dev/latest/linux-and-docker/) · [Linux arm64 启动结果](https://apksim.dev/compatibility/)
-
 #### Proton
 
 **路线：** Windows 游戏 → Linux（Steam Deck 与桌面 Steam） · **状态：** 成熟 · **类型：** 带图形翻译的 Wine 发行版
@@ -355,6 +371,14 @@ LinPad OS 是面向 iPad 的预发布 Linux 桌面环境，基于 Alpine Linux�
 
 [官网](https://linpados.com/) · [源码](https://github.com/fspecii/LinPad)
 
+#### Madeira
+
+**路线：** Windows PC 游戏 → iPhone 与 iPad 本地运行 · **状态：** 活跃 · **类型：** 本地兼容运行时
+
+用 Wine、FEX 和 Metal 在 iPhone 与 iPad 本地运行兼容的 Windows 游戏。需要 Steam 客户端的游戏可通过 Madeira Dock 使用 Valve 的 Windows Steam 客户端，游戏不靠另一台电脑串流。
+
+[源码](https://github.com/willfaust/Madeira)
+
 #### PlayCover
 
 **路线：** iOS 应用与游戏 → Apple silicon 上的 macOS 12+ · **状态：** 活跃 · **类型：** 原生应用兼容封装
@@ -363,6 +387,22 @@ PlayCover 将 iOS 应用放入模拟 iPad 环境的兼容封装中，让它们�
 
 [源码](https://github.com/PlayCover/PlayCover) · [文档](https://docs.playcover.io/)
 
+#### Playport
+
+**路线：** Windows PC 游戏 → iPhone 本地运行 · **状态：** 活跃 · **类型：** Windows 游戏启动器及运行时
+
+使用基于 Madeira 的运行时在 iPhone 本地运行部分 Windows 游戏。开发者记录了多个商店的游戏库与《传送门 2》游玩测试；商店登录和下载不代表支持 Valve 的 Steam 大屏模式。
+
+[源码](https://github.com/playportdev/playport) · [发行说明](https://playport.dev/releases/)
+
+#### iDeck
+
+**路线：** Windows PC 游戏 → iPhone 本地运行 · **状态：** 活跃 · **类型：** 基于 Madeira 的 Steam 大屏启动器
+
+通过 Madeira 在设备本地运行 Windows 游戏，并提供真正的 Valve Steam 大屏模式。项目记录了一台 iPhone 上的 Steam 互动登录和本地游玩；iPad 是目标平台，仍待实测。
+
+[源码](https://github.com/kuscholar/iDeck)
+
 #### touchHLE
 
 **路线：** 早期 iOS 应用（iPhone OS 2.x–4.0） → Windows、macOS、Android 与 Linux 构建 · **状态：** 活跃 · **类型：** 高级模拟器
@@ -370,6 +410,14 @@ PlayCover 将 iOS 应用放入模拟 iPad 环境的兼容封装中，让它们�
 touchHLE 不模拟 iPhone 硬件。它取代 iOS 的位置，自行实现 Foundation、UIKit、OpenGL ES 与 OpenAL，由 Dynarmic 执行 32 位应用代码。它面向早期游戏而非现代应用。兼容性由社区数据库跟踪，但该时期的大多数应用仍无法运行，64 位 iOS 明确不在范围内。
 
 [源码](https://github.com/touchHLE/touchHLE) · [兼容性数据库](https://appdb.touchhle.org/)
+
+#### Porthole
+
+**路线：** Windows PC 游戏 → iPhone 与 iPad 本地运行 · **状态：** 活跃 · **类型：** 基于 Madeira 的多商店启动器
+
+基于 Madeira 的 iPhone／iPad 本地游戏启动器。作者报告《异星工厂》在 M4 iPad Pro 约 57 FPS。公开版文档仍列出 JIT，另有 AOT 实验，不代表公开版已普遍支持免 JIT。
+
+[源码](https://github.com/tylerkaska112/Porthole)
 
 #### Hydroid
 
@@ -395,54 +443,6 @@ libhybris 让 glibc 系统加载并使用基于 bionic 的 Android 硬件适配�
 
 [源码](https://github.com/libhybris/libhybris)
 
-#### CrossOver
-
-**路线：** Windows 应用与游戏 → macOS（Intel 与 Apple silicon）及 Linux · **状态：** 专有 · **类型：** 商业 Wine 发行版
-
-CrossOver 是 CodeWeavers 提供支持的 Wine 版本，带有安装器、完善界面与针对应用的修复。在 Apple silicon 上，它通过 Rosetta 2 运行 x86 Windows 二进制，并可使用 Apple 的 D3DMetal 或基于 Vulkan 的图形路径。它是在 Mac 上运行许多 Windows 生产力应用最省心的方式，但属于付费软件，也无法解决反作弊或驱动级依赖。
-
-[官网](https://www.codeweavers.com/crossover)
-
-#### Madeira
-
-**路线：** Windows PC 游戏 → iPhone 与 iPad 本地运行 · **状态：** 实验性 · **类型：** 本地兼容运行时
-
-用 Wine、FEX 和 Metal 在 iPhone 与 iPad 本地运行兼容的 Windows 游戏。需要 Steam 客户端的游戏可通过 Madeira Dock 使用 Valve 的 Windows Steam 客户端，游戏不靠另一台电脑串流。
-
-[源码](https://github.com/willfaust/Madeira)
-
-#### iDeck
-
-**路线：** Windows PC 游戏 → iPhone 本地运行 · **状态：** 实验性 · **类型：** 基于 Madeira 的 Steam 大屏启动器
-
-通过 Madeira 在设备本地运行 Windows 游戏，并提供真正的 Valve Steam 大屏模式。项目记录了一台 iPhone 上的 Steam 互动登录和本地游玩；iPad 是目标平台，仍待实测。
-
-[源码](https://github.com/kuscholar/iDeck)
-
-#### BCD Games
-
-**路线：** Windows PC 游戏 → iPhone 与 iPad 本地运行 · **状态：** 实验性 · **类型：** 基于 Madeira 的兼容应用
-
-iPhone 与 iPad 本地运行 Windows 游戏的应用。项目记录 Steam 游戏库下载，以及用 BCD Dock 通过 Valve 的 Windows Steam 客户端启动游戏。兼容情况取决于游戏和设备。
-
-[源码](https://github.com/thebcd69/bcd-games)
-
-#### Playport
-
-**路线：** Windows PC 游戏 → iPhone 本地运行 · **状态：** 实验性 · **类型：** Windows 游戏启动器及运行时
-
-使用基于 Madeira 的运行时在 iPhone 本地运行部分 Windows 游戏。开发者记录了多个商店的游戏库与《传送门 2》游玩测试；商店登录和下载不代表支持 Valve 的 Steam 大屏模式。
-
-[源码](https://github.com/playportdev/playport) · [发行说明](https://playport.dev/releases/)
-
-#### Porthole
-
-**路线：** Windows PC 游戏 → iPhone 与 iPad 本地运行 · **状态：** 实验性 · **类型：** 基于 Madeira 的多商店启动器
-
-基于 Madeira 的 iPhone／iPad 本地游戏启动器。作者报告《异星工厂》在 M4 iPad Pro 约 57 FPS。公开版文档仍列出 JIT，另有 AOT 实验，不代表公开版已普遍支持免 JIT。
-
-[源码](https://github.com/tylerkaska112/Porthole)
-
 #### Whisky
 
 **路线：** Windows 游戏 → Apple 芯片 Mac · **状态：** 见项目说明 · **类型：** Wine 封装
@@ -459,21 +459,21 @@ iPhone 与 iPad 本地运行 Windows 游戏的应用。项目记录 Steam 游戏
 
 [源码](https://github.com/Contonion/WineGlass)
 
-#### xnulinux
+#### CrossOver
 
-**路线：** macOS 用户空间 → ARM64 Linux · **状态：** 实验性 · **类型：** 托管式 XNU 内核
+**路线：** Windows 应用与游戏 → macOS（Intel 与 Apple silicon）及 Linux · **状态：** 专有 · **类型：** 商业 Wine 发行版
 
-通过托管式 XNU 内核模块，在 ARM64 Linux 上并行运行 macOS 用户空间。作者分别在裸机 NVIDIA DGX Spark 和 Apple 芯片 Mac 上的 ARM64 Linux 虚拟机中展示了 macOS 桌面与应用。未公布游戏兼容性或帧率数据。
+CrossOver 是 CodeWeavers 提供支持的 Wine 版本，带有安装器、完善界面与针对应用的修复。在 Apple silicon 上，它通过 Rosetta 2 运行 x86 Windows 二进制，并可使用 Apple 的 D3DMetal 或基于 Vulkan 的图形路径。它是在 Mac 上运行许多 Windows 生产力应用最省心的方式，但属于付费软件，也无法解决反作弊或驱动级依赖。
 
-[项目源码](https://github.com/AFK-surf/xnulinux)
+[官网](https://www.codeweavers.com/crossover)
 
-#### iDroid
+#### BCD Games
 
-**路线：** iOS / iPadOS 27.2.1 → ARM64 Android · **状态：** 实验性 · **类型：** ARM64 内核兼容层
+**路线：** Windows PC 游戏 → iPhone 与 iPad 本地运行 · **状态：** 实验性 · **类型：** 基于 Madeira 的兼容应用
 
-通过 ARM64 原生执行和内核兼容层，在 Android 应用中运行 iOS 和 iPadOS 27.2.1。项目称 iOS 支持较成熟，应用兼容性不一。界面刷新率不等于游戏帧率。
+iPhone 与 iPad 本地运行 Windows 游戏的应用。项目记录 Steam 游戏库下载，以及用 BCD Dock 通过 Valve 的 Windows Steam 客户端启动游戏。兼容情况取决于游戏和设备。
 
-[官网](https://idroid.run/) · [项目源码](https://github.com/tiann/iDroid)
+[源码](https://github.com/thebcd69/bcd-games)
 
 ### 二进制翻译与用户态模拟
 
@@ -657,6 +657,14 @@ SteamOSforAlioth 在 2021 年的 Redmi K40 / POCO F3 上启动 Valve 的 ARM64 S
 
 [源码](https://github.com/ShouChenICU/SteamOSforAlioth)
 
+#### krun-gaming
+
+**路线：** Steam Windows 游戏 → Apple 芯片 Mac · **状态：** 见项目说明 · **类型：** Linux 游戏虚拟机
+
+在本地 Linux 微型虚拟机运行 Steam 和 Proton；上游已在 M1 Pro 实测《放逐之城》。
+
+[来源](https://michaellocher.github.io/krun-gaming/) · [来源](https://github.com/michaellocher/krun-gaming)
+
 #### VirtualBox
 
 **路线：** x86/x64 Guest → Windows、Linux 与 Intel macOS；Arm Guest → Apple silicon macOS 与 Windows on Arm（7.2+） · **状态：** 成熟 · **类型：** Hypervisor
@@ -688,14 +696,6 @@ VMware Fusion Pro 在 Apple silicon 上运行 Arm Guest，在 Intel Mac 上运�
 SteamOS 3 是 Valve 面向 Steam Deck、Steam Machine 以及 AMD 掌机与台式机的 Arch Linux 发行版。作为宿主，它通过 Proton 运行 Windows 游戏、原生运行 Linux 游戏与模拟器；作为 Guest，它可以安装到 x86 宿主上的 QEMU/KVM、VirtualBox 或 VMware 中。SteamOS 3.9 改进了虚拟机 Guest 的 virtio-gpu 与 venus 图形加速支持，但 Valve 并不提供通用虚拟机镜像。官方安装面向 AMD 硬件，Intel 与 NVIDIA 支持仍在开发中。
 
 [官网](https://store.steampowered.com/steamos/) · [安装 FAQ](https://help.steampowered.com/en/faqs/view/65B4-2AA3-5F37-4227) · [SteamOS 3.9 说明](https://steamcommunity.com/games/1675200/announcements/detail/687519694976975288)
-
-#### krun-gaming
-
-**路线：** Steam Windows 游戏 → Apple 芯片 Mac · **状态：** 见项目说明 · **类型：** Linux 游戏虚拟机
-
-在本地 Linux 微型虚拟机运行 Steam 和 Proton；上游已在 M1 Pro 实测《放逐之城》。
-
-[来源](https://michaellocher.github.io/krun-gaming/) · [来源](https://github.com/michaellocher/krun-gaming)
 
 #### Apple Virtualization (Linux)
 
@@ -757,14 +757,6 @@ JSLinux 是 Fabrice Bellard 的浏览器内模拟系统合集。它包括支持 
 
 ### 游戏主机与电脑模拟器
 
-#### RPCS3
-
-**路线：** PlayStation 3 → Windows、Linux、macOS 与 FreeBSD · **状态：** 成熟 · **类型：** 主机模拟器与调试器
-
-RPCS3 是领先的开源 PS3 模拟器，带有 PPU 与 SPU 重编译器以及 Vulkan 渲染器。它对 CPU 要求较高，兼容性因作品而异，但兼容性列表非常庞大。它需要 PS3 固件与合法获取的游戏转储。
-
-[源码](https://github.com/RPCS3/rpcs3) · [官网](https://rpcs3.net/)
-
 #### PCSX2
 
 **路线：** PlayStation 2 → Windows、Linux 与 macOS · **状态：** 成熟 · **类型：** 主机模拟器
@@ -773,13 +765,21 @@ PCSX2 已有 20 多年开发历史，能以全速运行大多数 PS2 游戏，�
 
 [源码](https://github.com/PCSX2/pcsx2) · [官网](https://pcsx2.net/) · [兼容性](https://pcsx2.net/compat/)
 
-#### shadPS4
+#### RetroArch
 
-**路线：** PlayStation 4 → Windows、Linux 与 Apple silicon macOS · **状态：** 活跃 · **类型：** 主机模拟器
+**路线：** 多种经典主机与电脑 → Windows、Linux、macOS、Android、iOS、Switch、PS5 自制系统等 · **状态：** 成熟 · **类型：** libretro 前端
 
-shadPS4 是一个用 C++ 编写的早期 PS4 模拟器。它执行 PS4 的 x86-64 代码，并使用 Vulkan 渲染，配有社区兼容性列表。许多游戏仍无法启动或正确渲染。macOS 构建需要 macOS 26.0 或更高，且不支持 Intel Mac。
+RetroArch 是 libretro API 的主要前端，拥有 NES、SNES、GB/GBC/GBA、DS、N64、PlayStation、PS2、PSP、街机、DOS 等核心。它提供着色器、联机、倒带与统一的控制器界面。核心质量参差不齐，部分核心需要 BIOS/固件，iOS App Store 版本受 JIT 规则限制。PS5 移植是 alpha 自制项目。 App Store 的 iPhone/iPad 版另有核心清单，没有列出 PS2、3DS、GameCube、Wii 或 Dreamcast。
 
-[源码](https://github.com/shadps4-emu/shadPS4) · [兼容性](https://github.com/shadps4-compatibility/shadps4-game-compatibility)
+[源码](https://github.com/libretro/RetroArch) · [官网](https://www.retroarch.com/) · [核心](https://docs.libretro.com/) · [iPhone / iPad 核心列表](https://apps.apple.com/us/app/retroarch/id6499539433)
+
+#### RPCS3
+
+**路线：** PlayStation 3 → Windows、Linux、macOS 与 FreeBSD · **状态：** 成熟 · **类型：** 主机模拟器与调试器
+
+RPCS3 是领先的开源 PS3 模拟器，带有 PPU 与 SPU 重编译器以及 Vulkan 渲染器。它对 CPU 要求较高，兼容性因作品而异，但兼容性列表非常庞大。它需要 PS3 固件与合法获取的游戏转储。
+
+[源码](https://github.com/RPCS3/rpcs3) · [官网](https://rpcs3.net/)
 
 #### PPSSPP
 
@@ -789,13 +789,13 @@ PPSSPP 是高级 PSP 模拟器，不需要 BIOS。它支持 Vulkan、OpenGL 与 
 
 [源码](https://github.com/hrydgard/ppsspp) · [官网](https://www.ppsspp.org/) · [兼容性](https://report.ppsspp.org/games) · [官方 iOS 下载](https://www.ppsspp.org/download/)
 
-#### RetroArch
+#### shadPS4
 
-**路线：** 多种经典主机与电脑 → Windows、Linux、macOS、Android、iOS、Switch、PS5 自制系统等 · **状态：** 成熟 · **类型：** libretro 前端
+**路线：** PlayStation 4 → Windows、Linux 与 Apple silicon macOS · **状态：** 活跃 · **类型：** 主机模拟器
 
-RetroArch 是 libretro API 的主要前端，拥有 NES、SNES、GB/GBC/GBA、DS、N64、PlayStation、PS2、PSP、街机、DOS 等核心。它提供着色器、联机、倒带与统一的控制器界面。核心质量参差不齐，部分核心需要 BIOS/固件，iOS App Store 版本受 JIT 规则限制。PS5 移植是 alpha 自制项目。 App Store 的 iPhone/iPad 版另有核心清单，没有列出 PS2、3DS、GameCube、Wii 或 Dreamcast。
+shadPS4 是一个用 C++ 编写的早期 PS4 模拟器。它执行 PS4 的 x86-64 代码，并使用 Vulkan 渲染，配有社区兼容性列表。许多游戏仍无法启动或正确渲染。macOS 构建需要 macOS 26.0 或更高，且不支持 Intel Mac。
 
-[源码](https://github.com/libretro/RetroArch) · [官网](https://www.retroarch.com/) · [核心](https://docs.libretro.com/) · [iPhone / iPad 核心列表](https://apps.apple.com/us/app/retroarch/id6499539433)
+[源码](https://github.com/shadps4-emu/shadPS4) · [兼容性](https://github.com/shadps4-compatibility/shadps4-game-compatibility)
 
 #### Dolphin
 
@@ -813,6 +813,14 @@ DuckStation 是注重准确性、速度与现代前端的 PS1 模拟器。它带
 
 [源码](https://github.com/stenzek/duckstation)
 
+#### Cemu
+
+**路线：** Wii U → Windows、Linux 与 macOS（实验性） · **状态：** 活跃 · **类型：** 主机模拟器
+
+Cemu 模拟 Wii U，支持 Vulkan 与 OpenGL 渲染。原生 macOS 构建仍是实验性的，已知在 Apple silicon 上因 MoltenVK 与 Rosetta 存在性能问题。它需要合法转储的游戏文件与密钥，在线功能不是优先事项。
+
+[源码](https://github.com/cemu-project/Cemu) · [官网](https://cemu.info/)
+
 #### mGBA
 
 **路线：** Game Boy、Game Boy Color 与 Game Boy Advance → Windows、macOS、Linux、Android、Switch、3DS、Vita、Wii，以及通过 RetroArch 到 PS5 · **状态：** 成熟 · **类型：** 主机模拟器
@@ -820,6 +828,14 @@ DuckStation 是注重准确性、速度与现代前端的 PS1 模拟器。它带
 mGBA 是精确的 GBA 模拟器，也支持 GB 与 GBC 游戏。它提供联机线、实时时钟、太阳能传感器、Game Boy Camera/Printer、e-Reader、Lua 脚本与 GDB 调试。少数 mapper 仅部分支持。它是 RetroArch 推荐的 GBA 核心，也是 GBA 游戏进入 Switch 与 PS5 的方式。
 
 [源码](https://github.com/mgba-emu/mgba) · [官网](https://mgba.io/) · [下载](https://mgba.io/downloads.html)
+
+#### Azahar
+
+**路线：** Nintendo 3DS → Windows、Linux、macOS 与 Android · **状态：** 活跃 · **类型：** 主机模拟器
+
+Azahar 是 Citra 的社区延续，模拟 Nintendo 3DS，并提供更高分辨率、现代控制器与即时存档。它提供 Windows、Linux、macOS（universal、Arm64 与 x86-64 构建）与 Android 版本。它需要 3DS 游戏转储，部分场景需要系统文件。兼容性因作品而异，且与任天堂无关。
+
+[源码](https://github.com/azahar-emu/azahar) · [官网](https://azahar-emu.org/)
 
 #### Provenance
 
@@ -837,14 +853,6 @@ iPhone 和 iPad 的 App Store 页面列出了支持的系统。运行效果及�
 
 [源码](https://github.com/sharpemu/sharpemu) · [兼容性](https://sharpemu.app/compatibility/)
 
-#### Cemu
-
-**路线：** Wii U → Windows、Linux 与 macOS（实验性） · **状态：** 活跃 · **类型：** 主机模拟器
-
-Cemu 模拟 Wii U，支持 Vulkan 与 OpenGL 渲染。原生 macOS 构建仍是实验性的，已知在 Apple silicon 上因 MoltenVK 与 Rosetta 存在性能问题。它需要合法转储的游戏文件与密钥，在线功能不是优先事项。
-
-[源码](https://github.com/cemu-project/Cemu) · [官网](https://cemu.info/)
-
 #### Vita3K
 
 **路线：** PlayStation Vita → Windows、Linux、macOS 与 Android · **状态：** 活跃 · **类型：** 主机模拟器
@@ -852,14 +860,6 @@ Cemu 模拟 Wii U，支持 Vulkan 与 OpenGL 渲染。原生 macOS 构建仍是�
 Vita3K 是实验性 PS Vita 模拟器，可运行大多数自制程序与许多商业游戏。它支持 Windows、Linux、macOS 与 Android，并维护自制与商业兼容性列表。它需要 Vita 固件与合法获取的游戏转储。性能与兼容性因作品和 GPU 差异很大。
 
 [源码](https://github.com/Vita3K/Vita3K) · [官网](https://vita3k.org/)
-
-#### Azahar
-
-**路线：** Nintendo 3DS → Windows、Linux、macOS 与 Android · **状态：** 活跃 · **类型：** 主机模拟器
-
-Azahar 是 Citra 的社区延续，模拟 Nintendo 3DS，并提供更高分辨率、现代控制器与即时存档。它提供 Windows、Linux、macOS（universal、Arm64 与 x86-64 构建）与 Android 版本。它需要 3DS 游戏转储，部分场景需要系统文件。兼容性因作品而异，且与任天堂无关。
-
-[源码](https://github.com/azahar-emu/azahar) · [官网](https://azahar-emu.org/)
 
 #### xemu
 
@@ -925,6 +925,14 @@ PS5 RetroArch 是面向已破解 PS5 的原生 RetroArch 自制应用，带原�
 
 [源码](https://github.com/mihawk-99/PS5_RetroArch) · [镜像](https://github.com/SocialMDev/ps5_retroarch)
 
+#### SharpEmu Mac
+
+**路线：** PlayStation 5 → macOS · **状态：** 活跃 · **类型：** 直连 Metal 的 PS5 模拟器
+
+实验性 PS5 Mac 分支，图形直连 Metal V2（不经 Vulkan 或 MoltenVK），Apple 芯片通过 Rosetta 2 运行 x86-64 版。该分支不支持 PS4。
+
+[源码](https://github.com/sharpemu/sharpemu-mac)
+
 #### MAME4iOS
 
 **路线：** 受支持的街机硬件及游戏 → iPhone / iPad · **状态：** 活跃 · **类型：** 街机模拟器
@@ -956,6 +964,16 @@ Xenia 是实验性 Xbox 360 模拟器，提供 Windows 与 Linux 构建。它可
 iOS 和 iPadOS 的 GameCube、Wii 模拟器，和桌面 Dolphin 是两个项目。运行依赖受支持的系统和设备组合提供 JIT；不同游戏的兼容性和性能不一。
 
 [项目](https://dolphinios.oatmealdome.me/about) · [官方测试版](https://github.com/OatmealDome/dolphin-ios/releases)
+
+[源码](https://github.com/OatmealDome/dolphin-ios)
+
+#### OpenEmu
+
+**路线：** 经典主机及掌机 → macOS · **状态：** 见项目说明 · **类型：** 多系统模拟器
+
+在 Mac 游戏库中管理和运行经典主机及掌机游戏，每种机型使用相应的模拟核心。
+
+[来源](https://github.com/OpenEmu/OpenEmu/wiki#supported-systems) · [来源](https://github.com/OpenEmu/OpenEmu)
 
 #### Folium
 
@@ -1005,22 +1023,6 @@ Lakka 是围绕 RetroArch 构建的轻量 LibreELEC 发行版。在 Switch 1 上
 
 [官网](https://www.lakka.tv/) · [Switch 指南](https://www.lakka.tv/doc/Nintendo-Switch/) · [Switchroot FAQ](https://wiki.switchroot.org/wiki/faq)
 
-#### OpenEmu
-
-**路线：** 经典主机及掌机 → macOS · **状态：** 见项目说明 · **类型：** 多系统模拟器
-
-在 Mac 游戏库中管理和运行经典主机及掌机游戏，每种机型使用相应的模拟核心。
-
-[来源](https://github.com/OpenEmu/OpenEmu/wiki#supported-systems) · [来源](https://github.com/OpenEmu/OpenEmu)
-
-#### SharpEmu Mac
-
-**路线：** PlayStation 5 → macOS · **状态：** 实验性 · **类型：** 直连 Metal 的 PS5 模拟器
-
-实验性 PS5 Mac 分支，图形直连 Metal V2（不经 Vulkan 或 MoltenVK），Apple 芯片通过 Rosetta 2 运行 x86-64 版。该分支不支持 PS4。
-
-[源码](https://github.com/sharpemu/sharpemu-mac)
-
 ### 游戏引擎重实现
 
 #### OpenMW
@@ -1049,14 +1051,6 @@ nxnative 可在 Apple 芯片设备上原生运行部分 Switch 游戏。上游�
 
 [源码](https://github.com/seedds/nxnative) · [实测游戏](https://github.com/seedds/nxnative#games)
 
-#### NX2Apple
-
-**路线：** 已测 Nintendo Switch 1 与 Switch 2 游戏 → Apple 芯片 Mac 原生应用；部分作品 → iPhone/iPad · **状态：** 活跃 · **类型：** 原生移植构建器（nxnative 分支）
-
-NX2Apple 为 nxnative 提供 Mac 图形构建器和启动器。兼容表记录了实际 Mac 游玩，包括 Switch 初代《黑帝斯 II》，以及 Switch 2 版《王国之泪》的开场与首次存档。有配置不等于实测可玩，手机和平板结果单独记录。 Switch 2《咚奇刚 蕉力全开》另有 iPhone 和 iPad 游玩记录；《火焰之纹章 万紫千红》有 iPhone 记录。
-
-[源码](https://github.com/LNPANDY/NX2Apple) · [游戏兼容表](https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md)
-
 #### MacNativeGames
 
 **路线：** 部分 Nintendo Switch 1 游戏与 Switch 2 游戏→ Apple 芯片 Mac；《旷野之息》1.6 和《王国之泪》→ iPhone/iPad · **状态：** 活跃 · **类型：** 原生移植构建器
@@ -1065,13 +1059,13 @@ MacNativeGames 支持在 Apple 芯片 Mac 上原生运行《旷野之息》1.6.0
 
 [源码](https://github.com/ly05010419/MacNativeGames) · [《时之笛》Mac 实测](https://github.com/ly05010419/MacNativeGames/blob/main/games/oot/README.md) · [Switch 2 实验记录](https://github.com/ly05010419/MacNativeGames/blob/main/README.md#switch-2-games-experimental)
 
-#### SavageWindRecomp
+#### NX2Apple
 
-**路线：** The Legend of Zelda: Breath of the Wild（Switch 1.8.2）→ Windows 与 Linux 原生应用 · **状态：** 活跃 · **类型：** 静态重编译移植
+**路线：** 已测 Nintendo Switch 1 与 Switch 2 游戏 → Apple 芯片 Mac 原生应用；部分作品 → iPhone/iPad · **状态：** 活跃 · **类型：** 原生移植构建器（nxnative 分支）
 
-Savage Wind Recomp 是 Breath of the Wild（Switch 1.8.2）的进行中静态重编译项目，目标平台为 Windows/Linux 原生应用。它在本地从你自行提取的 ExeFS 与 RomFS 重编译游戏的 AArch64 代码，将 NVN 图形翻译为 Vulkan，并加入 60/120 fps、最高 4K 内部分辨率、FSR 1、键鼠与控制器等 PC 选项。目前开局与初始台地可玩，游戏其余部分尚未测试。它需要 Windows 10+（支持 AVX2）或 Linux x86-64、Vulkan 1.3、约 35 GB 可用空间，以及你自己的 1.8.2 游戏文件。项目声明其几乎全部代码、工具、逆向工程与文档均在人类指导、测试与审查下由 AI 编写；请将其视为 alpha 版本。
+NX2Apple 为 nxnative 提供 Mac 图形构建器和启动器。兼容表记录了实际 Mac 游玩，包括 Switch 初代《黑帝斯 II》，以及 Switch 2 版《王国之泪》的开场与首次存档。有配置不等于实测可玩，手机和平板结果单独记录。 Switch 2《咚奇刚 蕉力全开》另有 iPhone 和 iPad 游玩记录；《火焰之纹章 万紫千红》有 iPhone 记录。
 
-[源码](https://github.com/Revivedx/SavageWindRecomp)
+[源码](https://github.com/LNPANDY/NX2Apple) · [游戏兼容表](https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md)
 
 #### S2Arm
 
@@ -1081,6 +1075,14 @@ S2Arm 在构建时将游戏代码重写为 ARM64，把图形直接翻译为 Meta
 
 [源码](https://github.com/jhaizhou-ops/S2Arm) · [发行版](https://github.com/jhaizhou-ops/S2Arm/releases) · [验证依据](https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/validation/EVIDENCE.md)
 
+#### SavageWindRecomp
+
+**路线：** The Legend of Zelda: Breath of the Wild（Switch 1.8.2）→ Windows 与 Linux 原生应用 · **状态：** 活跃 · **类型：** 静态重编译移植
+
+Savage Wind Recomp 是 Breath of the Wild（Switch 1.8.2）的进行中静态重编译项目，目标平台为 Windows/Linux 原生应用。它在本地从你自行提取的 ExeFS 与 RomFS 重编译游戏的 AArch64 代码，将 NVN 图形翻译为 Vulkan，并加入 60/120 fps、最高 4K 内部分辨率、FSR 1、键鼠与控制器等 PC 选项。目前开局与初始台地可玩，游戏其余部分尚未测试。它需要 Windows 10+（支持 AVX2）或 Linux x86-64、Vulkan 1.3、约 35 GB 可用空间，以及你自己的 1.8.2 游戏文件。项目声明其几乎全部代码、工具、逆向工程与文档均在人类指导、测试与审查下由 AI 编写；请将其视为 alpha 版本。
+
+[源码](https://github.com/Revivedx/SavageWindRecomp)
+
 #### OPPO Pad Mini macOS
 
 **路线：** ARM64e macOS 27.3 → OPPO Pad Mini（OPD2515，骁龙 8 Gen 5） · **状态：** 活跃 · **类型：** 裸机系统移植
@@ -1088,6 +1090,54 @@ S2Arm 在构建时将游戏代码重写为 ARM64，把图形直接翻译为 Meta
 项目用 UniXNU 引导和机型专用驱动在平板上直接启动 macOS，可与 Android 双启动。作者在真机展示了高刷新率 OLED、触控和手写笔。公开验证仅覆盖 OPD2515；部署需要解锁的引导程序与专用分区，项目启动包不包含完整 macOS。
 
 [项目](https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release)
+
+#### SpartanPort
+
+**路线：** PS4 → Windows / Linux · **状态：** 活跃 · **类型：** 同架构原生移植
+
+PS4《战神 III 重制版》的 x86-64 PC 移植，支持 Windows，另有实验性 Linux AppImage。不是 Arm 重编译器。
+
+[源码](https://github.com/FelipePrado0/SpartanPort)
+
+#### TotK PC Recomp
+
+**路线：** Switch 1 → Windows, Linux · **状态：** 活跃 · **类型：** 静态重编译
+
+《王国之泪》的 Windows 和 Linux x86-64 原生版，支持 1.1.0、1.2.1 和 1.4.3。维护者报告可玩，但仍可能出现画面错误和崩溃。
+
+[源码](https://github.com/valentderah/totk-pc-recomp)
+
+#### DriveClub Native Port
+
+**路线：** PlayStation 4 → Windows, Linux, Apple 芯片 macOS (实验性) · **状态：** 活跃 · **类型：** 原生移植
+
+v0.5.0 提供 Windows、Linux 原生构建，以及实验性的 Apple 芯片 macOS 构建。发行说明指出基础款 M1 表现较低，并省略依赖几何着色器的效果；不将各主机的运行方式都归为静态重编译。
+
+[源码](https://github.com/OverkillLabs3/driveclub-recomp) · [发行说明](https://github.com/OverkillLabs3/driveclub-recomp/releases/tag/v0.5.0)
+
+#### Super Odyssey PC Recomp
+
+**路线：** Switch 1 → Windows, Linux, SteamOS, Apple 芯片 macOS (实验性) · **状态：** 活跃 · **类型：** 静态重编译
+
+针对《超级马力欧 奥德赛》1.0.0 和 1.4.1，面向 Windows、Linux 及 Steam Deck。发布检查记录 Windows 版到达首个国度；Apple 芯片 macOS 版仍属实验。
+
+[源码](https://github.com/Simon3Sarkis/super-odyssey-pc-recomp)
+
+#### Gravity Rush 2 Native Port
+
+**路线：** PlayStation 4 → Windows x86-64, Linux x86-64/ARM64, macOS ARM64, Android ARM64 · **状态：** 活跃 · **类型：** 原生移植，ARM64 路径为静态重编译
+
+Windows 和 Linux x86-64 路径通过运行时直接执行原指令；Linux、macOS 和 Android ARM64 版提前翻译，仍有少量运行时回退。各平台的执行方式并不相同。
+
+[源码](https://github.com/junminlee2004/GR2port)
+
+#### Bloodborne-Android
+
+**路线：** PS4 → Android · **状态：** 活跃 · **类型：** 单作 AOT 移植
+
+PS4《血源诅咒》1.09 的实验性 AOT 移植，面向骁龙／Adreno Android 设备。游戏运行端与重建工具分开，Mali 未获支持。
+
+[源码](https://github.com/ducvd89/Bloodborne-Android) · [重建工具](https://github.com/ducvd89/Bloodborne-android-rebuild-tool)
 
 #### UnleashedRecomp
 
@@ -1097,6 +1147,30 @@ Unleashed Recompiled 是 Xbox 360 版 Sonic Unleashed 的非官方 PC 移植，�
 
 [源码](https://github.com/hedge-dev/UnleashedRecomp)
 
+#### Xenoblade Chronicles 3 Recomp
+
+**路线：** Switch 1 → Windows · **状态：** 活跃 · **类型：** 静态重编译
+
+Windows x86-64 原生版有剧情片段及战斗的游玩记录。Linux 可构建，测试环境可启动；真实 Linux GPU 和 Steam Deck 游玩未验证。
+
+[源码](https://github.com/jmars125/xc3-recomp)
+
+#### PCRecomp
+
+**路线：** 旧 DOS / Windows 程序 → C 与各项目运行时 · **状态：** 活跃 · **类型：** 静态重编译工具链
+
+将旧 DOS 和 Windows 程序静态翻译为 C 的共用工具和运行时。《红色警戒 2 重编译版》等单作移植使用这套工具；能在哪个平台运行取决于具体移植项目。
+
+[源码](https://github.com/sp00nznet/pcrecomp)
+
+#### Liftoff · Orbitals PC Recomp
+
+**路线：** Switch 2 → Windows, Linux, SteamOS · **状态：** 活跃 · **类型：** 静态重编译
+
+基于 SwitchRecomp 的《Orbitals》非官方原生移植，面向 Windows 和 Linux，含 Steam Deck。0.1.6 仍记录了部分 GPU 的渲染问题；桌面与掌机的测试范围不同。
+
+[源码](https://github.com/Dimi-Sama/OrbitalsPCRecomp) · [发行说明](https://github.com/Dimi-Sama/OrbitalsPCRecomp/blob/main/docs/RELEASE_NOTES_v0.1.6.md)
+
 #### N64Recomp
 
 **路线：** Nintendo 64 二进制 → C 代码 → 任意平台的原生可执行文件 · **状态：** 活跃 · **类型：** 静态重编译器
@@ -1104,6 +1178,118 @@ Unleashed Recompiled 是 Xbox 360 版 Sonic Unleashed 的非官方 PC 移植，�
 N64Recomp 将 N64 机器码翻译为可编译到现代平台的 C 代码。它支持可重定位 overlay 与 RSP 微码，是 Zelda 64: Recompiled 的基础。它是用于制作移植的工具，而不是通用模拟器：每款游戏都需要元数据、分析，通常还需要运行时工作。
 
 [源码](https://github.com/N64Recomp/N64Recomp)
+
+#### CyPort
+
+**路线：** macOS → iOS / iPadOS · **状态：** 活跃 · **类型：** 同架构兼容移植
+
+用单作兼容层在 iPhone／iPad 上运行《赛博朋克 2077》现有 Arm64 Mac 版（指定 GOG 版本），无需 x86 转译或串流，不接收 Windows 版。
+
+[源码](https://github.com/Thijs2004/CyPort)
+
+#### Batman: Arkham City Recomp
+
+**路线：** Windows x86/x64 → Android ARM64 · **状态：** 活跃 · **类型：** 静态重编译
+
+将 Windows 年度版静态重编译为 Android ARM64。开发者在 Retroid Pocket 5 验证了菜单、新游戏、过场、游玩与存档，性能仍待优化。
+
+[源码](https://github.com/Plastiquewind/BatmanArkhamCityRecomp)
+
+#### GoldenPad
+
+**路线：** Nintendo 64 → iPhone、iPad；另有 Apple 芯片 Mac alpha · **状态：** 活跃 · **类型：** 单游戏移植
+
+《黄金眼 007》美版的 ARM64 原生移植，使用 Metal。移动端需 iOS/iPadOS 17+；独立 Mac alpha 需要从源码构建，已能进入游玩。
+
+[Source](https://github.com/chrissotraidis/goldenpad) · [Source](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0)
+
+#### Bloodborne Native for Mac
+
+**路线：** PlayStation 4 → Apple 芯片 macOS · **状态：** 活跃 · **类型：** 原生移植，可选静态重编译
+
+Apple 芯片《血源诅咒》移植，可使用 CPU AOT，默认直连 Metal，仍可选 Vulkan → MoltenVK。上游报告过实战，包括 M3 Pro 在约瑟夫卡诊所的测试。
+
+[源码](https://github.com/bloodborne-native/bloodborne-mac) · [重编译器](https://github.com/bloodborne-native/bloodborne-recomp) · [PS4 运行层与图形](https://github.com/bloodborne-native/bloodborne-runtime)
+
+#### PS4Recomp
+
+**路线：** PlayStation 4 → macOS · **状态：** 活跃 · **类型：** 多游戏静态重编译工具链
+
+面向 Apple 芯片的实验工具：PS4 x86-64 静态重编译到 ARM64，运行时无 JIT；Metal 3／4 直连，不经 MoltenVK。兼容表只验证了《如龙 0》首个任务和合集中的《德雷克船长的宝藏》等有限场景。
+
+[源码](https://github.com/wie-project/PS4Recomp)
+
+#### iPadOS on Switch OLED
+
+**路线：** iPadOS 26 / 27 → 仅 Nintendo Switch OLED · **状态：** 活跃 · **类型：** 裸机系统移植
+
+在 Nintendo Switch OLED 上直接运行 iPadOS 26 和 27，不支持其他 Switch 机型。上游列出了触屏、内置屏幕和 Metal；App Store 不可用，未提供可核实的游戏帧率。
+
+[项目源码](https://github.com/brunostjohn/ios-on-switch-lmao) · [硬件与功能支持](https://github.com/brunostjohn/ios-on-switch-lmao/blob/main/docs/what-works.mdx)
+
+#### HaloPad
+
+**路线：** 初代 Xbox《光环》及 Windows 自定义版 → iPhone、iPad、Apple 芯片 Mac · **状态：** 活跃 · **类型：** 单游戏移植
+
+初代 Xbox 版走 OpenCE 原生移植；Windows 自定义版 1.10 提前将 x86 转为 ARM64。未收录士官长合集或周年纪念版。
+
+[Source](https://github.com/chrissotraidis/projectreach) · [Source](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.18)
+
+#### Bloodborne Mac Port (Rosetta 2)
+
+**路线：** PlayStation 4 → macOS · **状态：** 活跃 · **类型：** Rosetta 单作移植
+
+PS4 x86-64 游戏代码通过 Rosetta 2 运行，0.5.0 起图形直连 Metal。更早版本通过 MoltenVK，与 ARM64 AOT 项目分开。
+
+[源码](https://github.com/Wooloomooloo2/bloodborne_mac_port)
+
+#### Rise of the Tomb Raider Android AOT
+
+**路线：** Windows x86-64 → Android Arm64 · **状态：** 活跃 · **类型：** 单作 AOT 移植
+
+在设备上预先将 PC 版游戏代码编译为 Arm64，游玩时无需 JIT。作者在 Redmi Turbo 4 Pro（Adreno 825）拍摄的山峰关卡两张游玩截图，HUD 分别为 38 和 40 FPS。构建、设置及补帧状态未确认，仅为截图读数。
+
+[源码](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot) · [发行版](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot/releases/tag/v0.2.0) · [作者实测](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot#gameplay-evidence)
+
+#### Red Alert 2 Recomp
+
+**路线：** Windows x86/x64 → Windows, Linux, macOS · **状态：** 活跃 · **类型：** 静态重编译
+
+基于 PCRecomp 的《红色警戒 2》和《尤里的复仇》原生移植。0.1.0 报告菜单、遭遇战与两套战役可运行，项目提供 Windows/Linux x64 和 Apple 芯片 macOS 安装程序。
+
+[源码](https://github.com/sp00nznet/redalert2-recomp)
+
+#### Shadow of the Tomb Raider Android AOT
+
+**路线：** Windows x86-64 → Android Arm64 · **状态：** 活跃 · **类型：** 单作 AOT 移植
+
+在设备上预先将 PC 版游戏代码编译为 Arm64，游玩时无需 JIT。作者在 Redmi Turbo 4 Pro（Adreno 825）上用发布前 CI #127 测得约 12–25 渲染 FPS。采用 1560×720、Balanced／TAA、导入的 Turnip，开启 SGSR1 和补帧；数字不含生成帧，也不代表正式版。
+
+[源码](https://github.com/Rinto02/shadow-of-the-tomb-raider-android) · [发行版](https://github.com/Rinto02/shadow-of-the-tomb-raider-android/releases/tag/v1.2.0) · [作者实测](https://github.com/Rinto02/shadow-of-the-tomb-raider-android#readme)
+
+#### God of War III — Daedalus Android Fork
+
+**路线：** PS4 → Android · **状态：** 活跃 · **类型：** 单作 AOT 移植
+
+安卓版 3.0 Bionic 分支把 PS4《战神 III 重制版》的 CPU 路线改成 Arm64 AOT，取代早期 FEX 路线，仅适用于该作。
+
+[源码](https://github.com/erickmendes22/gow3_android_daedalus_fork)
+
+#### Apple Silicon Port Factory (ASPF)
+
+**路线：** Windows x86-64 → macOS (Apple silicon) · **状态：** 活跃 · **类型：** 实验性运行时与移植工具
+
+Arm64 运行时支持解释执行、分块 JIT 与 AOT。《心灵杀手 2》有单独的研究目标，尚不能据此认定可玩。
+
+[源码](https://github.com/mweinbach/apple-silicon-port-factory)
+
+#### AgePad
+
+**路线：** macOS（Steam，Apple 芯片）→ iPad · **状态：** 活跃 · **类型：** 单游戏移植
+
+把《帝国时代 II：决定版》的 Steam macOS 版带到 iPad 本机运行。开发预览，仅在一台 M2 iPad Pro 上测试。
+
+[Source](https://github.com/chrissotraidis/agepad) · [Source](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.4)
 
 #### Zelda64Recomp
 
@@ -1121,6 +1307,22 @@ Touchable 将特定 Switch 游戏适配为原生 iOS/iPadOS 应用，提供 Liqu
 
 [源码](https://github.com/MZhao-ouo/Touchable)
 
+#### recomp-kit
+
+**路线：** Windows x86（32 位） → macOS (Apple silicon) / iPad · **状态：** 活跃 · **类型：** 32 位静态重编译工具
+
+面向 32 位 x86 Windows 游戏的静态重编译工具，运行时无需 JIT。macOS 和 iPad 路线由《上帝也疯狂：开端》的单作项目展示，不代表其他游戏可直接运行。
+
+[源码](https://github.com/veritr1x/recomp-kit)
+
+#### God of War III Remastered for macOS
+
+**路线：** PS4 → macOS · **状态：** 活跃 · **类型：** 单作 AOT 移植
+
+Apple 芯片运行 PS4《战神 III 重制版》：CPU 用 ARM64 AOT，无 JIT 或 Rosetta；图形走 shadPS4 衍生的 Vulkan 后端，经 MoltenVK 接入 Metal，可选空间 MetalFX。不适用于 PS3 原版。
+
+[源码](https://github.com/xPXavierx/gow3-macos-arm64)
+
 #### mina-recomp
 
 **路线：** 《Mina the Hollower》（macOS ARM64）→ PS Vita · **状态：** 活跃 · **类型：** 静态重编译与图形 API 翻译
@@ -1128,6 +1330,38 @@ Touchable 将特定 Switch 游戏适配为原生 iOS/iPadOS 应用，提供 Liqu
 将游戏的 ARM64 可执行文件静态重编译为 C，用 vitaGL 把 Metal 调用映射到 OpenGL ES。作者展示过 PS Vita 真机运行。仅面向项目指定的 2026 年 10 月 Steam macOS 构建，需自备游戏并自行编译移植版。
 
 [源码](https://github.com/HenryKun55/mina-recomp)
+
+#### Olympus (God of War III)
+
+**路线：** PS4 → iPhone · **状态：** 活跃 · **类型：** 单作 JIT 移植
+
+PS4《战神 III 重制版》通过 FEXCore x86-64 JIT 运行，图形走 shadPS4 衍生的 Vulkan 后端，经 MoltenVK 接入 Metal。作者报告在 iPhone 17 进入实战并打到波塞冬，未验证 iPad。
+
+[源码](https://github.com/MohinShaikh5689/god-of-war-3-ios)
+
+#### Populous Recomp
+
+**路线：** Windows x86（32 位） → macOS (Apple silicon) / iPad · **状态：** 活跃 · **类型：** 单作静态重编译
+
+基于 recomp-kit 将《上帝也疯狂：开端》原生移植到 macOS 和 iPad，使用 Metal 渲染并支持触屏。
+
+[源码](https://github.com/veritr1x/populous-recomp)
+
+#### PS4 Native
+
+**路线：** PlayStation 4 → Apple 芯片 macOS · **状态：** 活跃 · **类型：** ARM64 静态重编译与 Metal 渲染
+
+基于 PS4Recomp 的早期 Apple 芯片 Mac 应用，CPU 静态重编译为 ARM64，图形直连 Metal 3／4。M1 起，macOS 26+；上游在 Metal 3 验证过《最后生还者 重制版》、Sonic Origins Plus 的 Sonic 1／CD 及《血源诅咒》年度版早期离线场景。《神秘海域 4》仍在开发。
+
+[源码](https://github.com/manjarqo/ps4-native-mac) · [兼容记录与测试条件](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)
+
+#### Pokémon Legends: Arceus Recomp
+
+**路线：** Switch 1 → Windows · **状态：** 活跃 · **类型：** 静态重编译
+
+《宝可梦传说 阿尔宙斯》的单作静态重编译，目标为 Windows x86-64。项目记录了可玩的 Windows 版，没有确立 Linux 支持。
+
+[源码](https://github.com/artesanalintelligence/PLARecomp)
 
 #### XenonRecomp
 
@@ -1145,6 +1379,22 @@ XenonRecomp 将 Xbox 360 PowerPC 可执行文件转换为可编译到现代平�
 
 [源码](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp) · [v1.0.18 版本](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp/releases/tag/v1.0.18)
 
+#### Decanter (arnavbonigala)
+
+**路线：** Windows x86-64 → macOS (Apple silicon) · **状态：** 活跃 · **类型：** 静态重编译
+
+按游戏将 Windows x86-64 代码静态重编译为 Arm64。作者在 Apple M3 上报告《如龙 0》自由探索 75–95 FPS，《Meccha Chameleon》（UE5）Epic 画质联机对战 20–35 FPS，仅代表上述场景。
+
+[源码](https://github.com/arnavbonigala/decanter)
+
+#### Need for Speed Underground 2 Recompiled
+
+**路线：** Windows x86/x64 → Windows, Android ARM64 · **状态：** 活跃 · **类型：** 静态重编译
+
+使用 PCRecomp 将 PC 原版提前翻译，项目记录 Windows 和 ARM64 Android 进入快速比赛；不代表已验证完整生涯。
+
+[源码](https://github.com/sasky828373/nfsu2-recompiled)
+
 #### Hookshot
 
 **路线：** The Legend of Zelda: Ocarina of Time（Nintendo Switch 2 重制版）→ x86-64 上的 Windows 与 Linux（包括 SteamOS）原生应用 · **状态：** 实验性 · **类型：** 静态重编译移植
@@ -1152,214 +1402,6 @@ XenonRecomp 将 Xbox 360 PowerPC 可执行文件转换为可编译到现代平�
 Hookshot 在你的 PC 上将游戏的 ARM64 代码重编译为 C，重新实现主机系统服务，并将 NVN2 图形翻译为 Vulkan。它是单款游戏的原生移植，不是通用 Switch 2 模拟器。上游报告已在一台 Ryzen 5 7600X / RTX 4060 Ti PC 上验证科奇里森林的游戏过程、音频、输入与存档；海拉鲁平原及游戏其余部分，以及 AMD、Intel GPU 均尚未测试。它需要你自己的 v131072 更新版游戏（构建 `e0f3ccfa`）、64 位 Windows 10/11 或 glibc 2.35+ 的 x86-64 Linux、支持网格着色器的 Vulkan 1.3 GPU、至少 16 GB 内存，以及构建时约 60 GB 可用空间。项目提供 Windows 构建器与 Linux AppImage 构建工作流，不包含游戏数据、密钥或现成游戏可执行文件。
 
 [源码](https://github.com/NotRexed/Hookshot)
-
-#### TotK PC Recomp
-
-**路线：** Switch 1 → Windows, Linux · **状态：** 实验性 · **类型：** 静态重编译
-
-《王国之泪》的 Windows 和 Linux x86-64 原生版，支持 1.1.0、1.2.1 和 1.4.3。维护者报告可玩，但仍可能出现画面错误和崩溃。
-
-[源码](https://github.com/valentderah/totk-pc-recomp)
-
-#### PCRecomp
-
-**路线：** 旧 DOS / Windows 程序 → C 与各项目运行时 · **状态：** 活跃 · **类型：** 静态重编译工具链
-
-将旧 DOS 和 Windows 程序静态翻译为 C 的共用工具和运行时。《红色警戒 2 重编译版》等单作移植使用这套工具；能在哪个平台运行取决于具体移植项目。
-
-[源码](https://github.com/sp00nznet/pcrecomp)
-
-#### Red Alert 2 Recomp
-
-**路线：** Windows x86/x64 → Windows, Linux, macOS · **状态：** 活跃 · **类型：** 静态重编译
-
-基于 PCRecomp 的《红色警戒 2》和《尤里的复仇》原生移植。0.1.0 报告菜单、遭遇战与两套战役可运行，项目提供 Windows/Linux x64 和 Apple 芯片 macOS 安装程序。
-
-[源码](https://github.com/sp00nznet/redalert2-recomp)
-
-#### Need for Speed Underground 2 Recompiled
-
-**路线：** Windows x86/x64 → Windows, Android ARM64 · **状态：** 实验性 · **类型：** 静态重编译
-
-使用 PCRecomp 将 PC 原版提前翻译，项目记录 Windows 和 ARM64 Android 进入快速比赛；不代表已验证完整生涯。
-
-[源码](https://github.com/sasky828373/nfsu2-recompiled)
-
-#### Bloodborne Native for Mac
-
-**路线：** PlayStation 4 → Apple 芯片 macOS · **状态：** 实验性 · **类型：** 原生移植，可选静态重编译
-
-Apple 芯片《血源诅咒》移植，可使用 CPU AOT，默认直连 Metal，仍可选 Vulkan → MoltenVK。上游报告过实战，包括 M3 Pro 在约瑟夫卡诊所的测试。
-
-[源码](https://github.com/bloodborne-native/bloodborne-mac) · [重编译器](https://github.com/bloodborne-native/bloodborne-recomp) · [PS4 运行层与图形](https://github.com/bloodborne-native/bloodborne-runtime)
-
-#### PS4Recomp
-
-**路线：** PlayStation 4 → macOS · **状态：** 实验性 · **类型：** 多游戏静态重编译工具链
-
-面向 Apple 芯片的实验工具：PS4 x86-64 静态重编译到 ARM64，运行时无 JIT；Metal 3／4 直连，不经 MoltenVK。兼容表只验证了《如龙 0》首个任务和合集中的《德雷克船长的宝藏》等有限场景。
-
-[源码](https://github.com/wie-project/PS4Recomp)
-
-#### PS4 Native
-
-**路线：** PlayStation 4 → Apple 芯片 macOS · **状态：** 实验性 · **类型：** ARM64 静态重编译与 Metal 渲染
-
-基于 PS4Recomp 的早期 Apple 芯片 Mac 应用，CPU 静态重编译为 ARM64，图形直连 Metal 3／4。M1 起，macOS 26+；上游在 Metal 3 验证过《最后生还者 重制版》、Sonic Origins Plus 的 Sonic 1／CD 及《血源诅咒》年度版早期离线场景。《神秘海域 4》仍在开发。
-
-[源码](https://github.com/manjarqo/ps4-native-mac) · [兼容记录与测试条件](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)
-
-#### Gravity Rush 2 Native Port
-
-**路线：** PlayStation 4 → Windows x86-64, Linux x86-64/ARM64, macOS ARM64, Android ARM64 · **状态：** 实验性 · **类型：** 原生移植，ARM64 路径为静态重编译
-
-Windows 和 Linux x86-64 路径通过运行时直接执行原指令；Linux、macOS 和 Android ARM64 版提前翻译，仍有少量运行时回退。各平台的执行方式并不相同。
-
-[源码](https://github.com/junminlee2004/GR2port)
-
-#### DriveClub Native Port
-
-**路线：** PlayStation 4 → Windows, Linux, Apple 芯片 macOS (实验性) · **状态：** 实验性 · **类型：** 原生移植
-
-v0.5.0 提供 Windows、Linux 原生构建，以及实验性的 Apple 芯片 macOS 构建。发行说明指出基础款 M1 表现较低，并省略依赖几何着色器的效果；不将各主机的运行方式都归为静态重编译。
-
-[源码](https://github.com/OverkillLabs3/driveclub-recomp) · [发行说明](https://github.com/OverkillLabs3/driveclub-recomp/releases/tag/v0.5.0)
-
-#### Liftoff · Orbitals PC Recomp
-
-**路线：** Switch 2 → Windows, Linux, SteamOS · **状态：** 实验性 · **类型：** 静态重编译
-
-基于 SwitchRecomp 的《Orbitals》非官方原生移植，面向 Windows 和 Linux，含 Steam Deck。0.1.6 仍记录了部分 GPU 的渲染问题；桌面与掌机的测试范围不同。
-
-[源码](https://github.com/Dimi-Sama/OrbitalsPCRecomp) · [发行说明](https://github.com/Dimi-Sama/OrbitalsPCRecomp/blob/main/docs/RELEASE_NOTES_v0.1.6.md)
-
-#### Batman: Arkham City Recomp
-
-**路线：** Windows x86/x64 → Android ARM64 · **状态：** 实验性 · **类型：** 静态重编译
-
-将 Windows 年度版静态重编译为 Android ARM64。开发者在 Retroid Pocket 5 验证了菜单、新游戏、过场、游玩与存档，性能仍待优化。
-
-[源码](https://github.com/Plastiquewind/BatmanArkhamCityRecomp)
-
-#### Super Odyssey PC Recomp
-
-**路线：** Switch 1 → Windows, Linux, SteamOS, Apple 芯片 macOS (实验性) · **状态：** 实验性 · **类型：** 静态重编译
-
-针对《超级马力欧 奥德赛》1.0.0 和 1.4.1，面向 Windows、Linux 及 Steam Deck。发布检查记录 Windows 版到达首个国度；Apple 芯片 macOS 版仍属实验。
-
-[源码](https://github.com/Simon3Sarkis/super-odyssey-pc-recomp)
-
-#### Xenoblade Chronicles 3 Recomp
-
-**路线：** Switch 1 → Windows · **状态：** 实验性 · **类型：** 静态重编译
-
-Windows x86-64 原生版有剧情片段及战斗的游玩记录。Linux 可构建，测试环境可启动；真实 Linux GPU 和 Steam Deck 游玩未验证。
-
-[源码](https://github.com/jmars125/xc3-recomp)
-
-#### Pokémon Legends: Arceus Recomp
-
-**路线：** Switch 1 → Windows · **状态：** 实验性 · **类型：** 静态重编译
-
-《宝可梦传说 阿尔宙斯》的单作静态重编译，目标为 Windows x86-64。项目记录了可玩的 Windows 版，没有确立 Linux 支持。
-
-[源码](https://github.com/artesanalintelligence/PLARecomp)
-
-#### Decanter (arnavbonigala)
-
-**路线：** Windows x86-64 → macOS (Apple silicon) · **状态：** 实验性 · **类型：** 静态重编译
-
-按游戏将 Windows x86-64 代码静态重编译为 Arm64。作者在 Apple M3 上报告《如龙 0》自由探索 75–95 FPS，《Meccha Chameleon》（UE5）Epic 画质联机对战 20–35 FPS，仅代表上述场景。
-
-[源码](https://github.com/arnavbonigala/decanter)
-
-#### Apple Silicon Port Factory (ASPF)
-
-**路线：** Windows x86-64 → macOS (Apple silicon) · **状态：** 实验性 · **类型：** 实验性运行时与移植工具
-
-Arm64 运行时支持解释执行、分块 JIT 与 AOT。《心灵杀手 2》有单独的研究目标，尚不能据此认定可玩。
-
-[源码](https://github.com/mweinbach/apple-silicon-port-factory)
-
-#### recomp-kit
-
-**路线：** Windows x86（32 位） → macOS (Apple silicon) / iPad · **状态：** 实验性 · **类型：** 32 位静态重编译工具
-
-面向 32 位 x86 Windows 游戏的静态重编译工具，运行时无需 JIT。macOS 和 iPad 路线由《上帝也疯狂：开端》的单作项目展示，不代表其他游戏可直接运行。
-
-[源码](https://github.com/veritr1x/recomp-kit)
-
-#### Populous Recomp
-
-**路线：** Windows x86（32 位） → macOS (Apple silicon) / iPad · **状态：** 实验性 · **类型：** 单作静态重编译
-
-基于 recomp-kit 将《上帝也疯狂：开端》原生移植到 macOS 和 iPad，使用 Metal 渲染并支持触屏。
-
-[源码](https://github.com/veritr1x/populous-recomp)
-
-#### God of War III Remastered for macOS
-
-**路线：** PS4 → macOS · **状态：** 实验性 · **类型：** 单作 AOT 移植
-
-Apple 芯片运行 PS4《战神 III 重制版》：CPU 用 ARM64 AOT，无 JIT 或 Rosetta；图形走 shadPS4 衍生的 Vulkan 后端，经 MoltenVK 接入 Metal，可选空间 MetalFX。不适用于 PS3 原版。
-
-[源码](https://github.com/xPXavierx/gow3-macos-arm64)
-
-#### God of War III — Daedalus Android Fork
-
-**路线：** PS4 → Android · **状态：** 实验性 · **类型：** 单作 AOT 移植
-
-安卓版 3.0 Bionic 分支把 PS4《战神 III 重制版》的 CPU 路线改成 Arm64 AOT，取代早期 FEX 路线，仅适用于该作。
-
-[源码](https://github.com/erickmendes22/gow3_android_daedalus_fork)
-
-#### Bloodborne-Android
-
-**路线：** PS4 → Android · **状态：** 实验性 · **类型：** 单作 AOT 移植
-
-PS4《血源诅咒》1.09 的实验性 AOT 移植，面向骁龙／Adreno Android 设备。游戏运行端与重建工具分开，Mali 未获支持。
-
-[源码](https://github.com/ducvd89/Bloodborne-Android) · [重建工具](https://github.com/ducvd89/Bloodborne-android-rebuild-tool)
-
-#### Olympus (God of War III)
-
-**路线：** PS4 → iPhone · **状态：** 实验性 · **类型：** 单作 JIT 移植
-
-PS4《战神 III 重制版》通过 FEXCore x86-64 JIT 运行，图形走 shadPS4 衍生的 Vulkan 后端，经 MoltenVK 接入 Metal。作者报告在 iPhone 17 进入实战并打到波塞冬，未验证 iPad。
-
-[源码](https://github.com/MohinShaikh5689/god-of-war-3-ios)
-
-#### SpartanPort
-
-**路线：** PS4 → Windows / Linux · **状态：** 实验性 · **类型：** 同架构原生移植
-
-PS4《战神 III 重制版》的 x86-64 PC 移植，支持 Windows，另有实验性 Linux AppImage。不是 Arm 重编译器。
-
-[源码](https://github.com/FelipePrado0/SpartanPort)
-
-#### CyPort
-
-**路线：** macOS → iOS / iPadOS · **状态：** 实验性 · **类型：** 同架构兼容移植
-
-用单作兼容层在 iPhone／iPad 上运行《赛博朋克 2077》现有 Arm64 Mac 版（指定 GOG 版本），无需 x86 转译或串流，不接收 Windows 版。
-
-[源码](https://github.com/Thijs2004/CyPort)
-
-#### Rise of the Tomb Raider Android AOT
-
-**路线：** Windows x86-64 → Android Arm64 · **状态：** 实验性 · **类型：** 单作 AOT 移植
-
-在设备上预先将 PC 版游戏代码编译为 Arm64，游玩时无需 JIT。作者在 Redmi Turbo 4 Pro（Adreno 825）拍摄的山峰关卡两张游玩截图，HUD 分别为 38 和 40 FPS。构建、设置及补帧状态未确认，仅为截图读数。
-
-[源码](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot) · [发行版](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot/releases/tag/v0.2.0) · [作者实测](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot#gameplay-evidence)
-
-#### Shadow of the Tomb Raider Android AOT
-
-**路线：** Windows x86-64 → Android Arm64 · **状态：** 实验性 · **类型：** 单作 AOT 移植
-
-在设备上预先将 PC 版游戏代码编译为 Arm64，游玩时无需 JIT。作者在 Redmi Turbo 4 Pro（Adreno 825）上用发布前 CI #127 测得约 12–25 渲染 FPS。采用 1560×720、Balanced／TAA、导入的 Turnip，开启 SGSR1 和补帧；数字不含生成帧，也不代表正式版。
-
-[源码](https://github.com/Rinto02/shadow-of-the-tomb-raider-android) · [发行版](https://github.com/Rinto02/shadow-of-the-tomb-raider-android/releases/tag/v1.2.0) · [作者实测](https://github.com/Rinto02/shadow-of-the-tomb-raider-android#readme)
 
 #### Native iOS Ports
 
@@ -1369,38 +1411,6 @@ PS4《战神 III 重制版》的 x86-64 PC 移植，支持 Windows，另有实�
 
 [项目索引](https://github.com/ibuhs/nativeiosports)
 
-#### AgePad
-
-**路线：** macOS（Steam，Apple 芯片）→ iPad · **状态：** 实验性 · **类型：** 单游戏移植
-
-把《帝国时代 II：决定版》的 Steam macOS 版带到 iPad 本机运行。开发预览，仅在一台 M2 iPad Pro 上测试。
-
-[Source](https://github.com/chrissotraidis/agepad) · [Source](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.4)
-
-#### HaloPad
-
-**路线：** 初代 Xbox《光环》及 Windows 自定义版 → iPhone、iPad、Apple 芯片 Mac · **状态：** 实验性 · **类型：** 单游戏移植
-
-初代 Xbox 版走 OpenCE 原生移植；Windows 自定义版 1.10 提前将 x86 转为 ARM64。未收录士官长合集或周年纪念版。
-
-[Source](https://github.com/chrissotraidis/projectreach) · [Source](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.18)
-
-#### GoldenPad
-
-**路线：** Nintendo 64 → iPhone、iPad；另有 Apple 芯片 Mac alpha · **状态：** 实验性 · **类型：** 单游戏移植
-
-《黄金眼 007》美版的 ARM64 原生移植，使用 Metal。移动端需 iOS/iPadOS 17+；独立 Mac alpha 需要从源码构建，已能进入游玩。
-
-[Source](https://github.com/chrissotraidis/goldenpad) · [Source](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0)
-
-#### Bloodborne Mac Port (Rosetta 2)
-
-**路线：** PlayStation 4 → macOS · **状态：** 实验性 · **类型：** Rosetta 单作移植
-
-PS4 x86-64 游戏代码通过 Rosetta 2 运行，0.5.0 起图形直连 Metal。更早版本通过 MoltenVK，与 ARM64 AOT 项目分开。
-
-[源码](https://github.com/Wooloomooloo2/bloodborne_mac_port)
-
 #### Aurora Silicon
 
 **路线：** ARM64 Linux → Apple 芯片 Mac（原生启动） · **状态：** 测试版 · **类型：** 裸机系统移植
@@ -1408,14 +1418,6 @@ PS4 x86-64 游戏代码通过 Rosetta 2 运行，0.5.0 起图形直连 Metal。�
 在受支持的 Apple 芯片 Mac 上直接启动 ARM64 Linux，提供安装器、内核和图形驱动。硬件支持因机型和软件版本而异。Windows 移植仍在开发，不属于这条 Linux 路线。
 
 [官网](https://aurorasilicon.org/) · [项目源码](https://github.com/aurora-silicon) · [Linux 支持说明](https://aurorasilicon.org/docs/linux/)
-
-#### iPadOS on Switch OLED
-
-**路线：** iPadOS 26 / 27 → 仅 Nintendo Switch OLED · **状态：** 实验性 · **类型：** 裸机系统移植
-
-在 Nintendo Switch OLED 上直接运行 iPadOS 26 和 27，不支持其他 Switch 机型。上游列出了触屏、内置屏幕和 Metal；App Store 不可用，未提供可核实的游戏帧率。
-
-[项目源码](https://github.com/brunostjohn/ios-on-switch-lmao) · [硬件与功能支持](https://github.com/brunostjohn/ios-on-switch-lmao/blob/main/docs/what-works.mdx)
 
 ## 法律与实践说明
 

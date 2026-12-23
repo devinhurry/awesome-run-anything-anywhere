@@ -415,6 +415,33 @@ try{
     assert.equal(await page.locator('#machines [data-host][aria-pressed=true]').getAttribute('data-host'),to);
    }
   }
+  if(width!==320){
+   const lang=width===390?'zh':'en';
+   const records=JSON.parse(await readFile(new URL('../../catalog.json',import.meta.url))).activity.records;
+   for(const [id,name] of [
+    ['xnulinux','xnulinux'],['idroid','iDroid'],['ipados-switch-oled','iPadOS on Switch OLED'],
+    ['ps4-native-mac','PS4 Native'],['aurora-silicon','Aurora Silicon']
+   ]){
+    await page.goto(base+'/?'+new URLSearchParams({lang,q:name}));
+    const card=page.locator('#cards article').filter({has:page.getByText(name,{exact:true})}).first();
+    await card.waitFor();
+    const record=records[id];
+    if(!record){
+     assert.equal(id,'aurora-silicon');
+     assert.equal(await card.locator('.project-stars,.project-updated').count(),0);
+     continue;
+    }
+    assert.equal(await card.locator('.project-stars').innerText(),'★ '+new Intl.NumberFormat(lang==='zh'?'zh-CN':'en').format(record.stars));
+    assert.equal(await card.locator('.project-updated').getAttribute('datetime'),record.lastCommit);
+    assert(await card.evaluate(el=>{
+     const box=el.getBoundingClientRect();
+     return ['.project-stars','.project-updated'].every(selector=>{
+      const r=el.querySelector(selector).getBoundingClientRect();
+      return r.width>0&&r.height>0&&r.left>=box.left&&r.right<=box.right&&r.bottom<=box.bottom;
+     });
+    }));
+   }
+  }
   // The public snapshot is separate from repository activity, including unknown coverage.
   if(width!==320){
    const lang=width===390?'zh':'en';
