@@ -165,7 +165,7 @@ try{
   await gameRow.click();
   const comparison=dialog.locator('.game-comparison');
   const mngTab=comparison.getByRole('tab',{name:'MacNativeGames',exact:true});
-  await mngTab.click(); await dialog.locator('.compat-report').getByText('95 FPS',{exact:true}).waitFor();
+  await mngTab.click(); await dialog.locator('.compat-report').getByText('≈95 FPS',{exact:true}).waitFor();
   assert.match(await comparison.innerText(),/39 FPS/);
   assert.equal(new URL(page.url()).searchParams.get('report'),'macnativegames');
   await comparison.getByRole('tab',{name:'nxnative',exact:true}).click();
