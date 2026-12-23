@@ -5112,6 +5112,19 @@
           "projects": [
             "rpcs3"
           ]
+        },
+        {
+          "label": {
+            "en": "FreeBSD",
+            "zh": "FreeBSD"
+          },
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          },
+          "projects": [
+            "rpcs3"
+          ]
         }
       ]
     },
@@ -7496,6 +7509,27 @@
             "ps4-native-mac",
             "gr2port",
             "driveclub-recomp"
+          ]
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "FreeBSD",
+        "zh": "FreeBSD"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "PS3",
+            "zh": "PS3"
+          },
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          },
+          "projects": [
+            "rpcs3"
           ]
         }
       ]

@@ -117,6 +117,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS3 | Windows / Linux / macOS | [RPCS3](README.md#rpcs3) |
 | PS3 | iOS / iPadOS (one title) | *[Bakugan Recomp](README.md#bakugan-battle-brawlers-ios-recomp)* |
 | PS3 | SteamOS | [RPCS3](README.md#rpcs3) |
+| PS3 | FreeBSD | [RPCS3](README.md#rpcs3) |
 | PS4 | Windows / Linux / macOS | [shadPS4](README.md#shadps4) |
 | PS4 | iOS / iPadOS (experimental) | *[Husk](README.md#husk)* |
 | PS4 | SteamOS | [shadPS4](README.md#shadps4) |
@@ -399,6 +400,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows / Linux / SteamOS | Switch 2 | *[Hookshot](README.md#hookshot) (Ocarina of Time native port)* |
 | iOS / Switch (PS1) | PS1 / PS2 | [RetroArch](README.md#retroarch) |
 | iOS / iPadOS (one title) | PS3 | *[Bakugan Recomp](README.md#bakugan-battle-brawlers-ios-recomp)* |
+| FreeBSD | PS3 | [RPCS3](README.md#rpcs3) |
 | iOS / iPadOS (experimental) | PS4 | *[Husk](README.md#husk)* |
 | Windows / Linux / macOS / Android / Switch / Xbox | Sega Dreamcast | [Flycast](README.md#flycast) |
 | Windows / Linux (native ports) | Xbox / Xbox 360 | [XenonRecomp](README.md#xenonrecomp), [UnleashedRecomp](README.md#unleashedrecomp) |

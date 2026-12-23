@@ -5,6 +5,9 @@ import {library,localizeRoute,visibleCatalog} from '../arcade/catalog.mjs';
 const c=visibleCatalog(JSON.parse(readFileSync(new URL('../catalog.json',import.meta.url))));
 for(const l of ['en','zh'])test('PlayStation 3 and 4 routes do not leak in '+l,()=>{
  const {ways,data}=library(c,l), originals=Object.fromEntries(c.projects.map((p,i)=>[p.id,data[i].id]));
+ assert.deepEqual(ways.get('PS3').get('FreeBSD'),[originals.rpcs3]);
+ assert.deepEqual(localizeRoute(c,'PS3','FreeBSD',l),['PS3','FreeBSD']);
+ assert.ok(!ways.get('PS4').has('FreeBSD'));
  const targets=(n)=>[...new Set([...ways.get(n).values()].flat())].sort();
  assert.deepEqual(targets('PS3'),[originals.rpcs3,originals['bakugan-battle-brawlers-ios-recomp']].sort());
  assert.deepEqual(targets('PS4'),[originals.shadps4,originals.husk,...['bloodborne-mac','ps4recomp','ps4-native-mac','gr2port','driveclub-recomp','gow3-macos-arm64','gow3-daedalus','bloodborne-android','olympus-gow3','spartanport'].map(id=>originals[id])].sort());

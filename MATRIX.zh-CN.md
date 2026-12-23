@@ -117,6 +117,7 @@
 | PS3 | Windows / Linux / macOS | [RPCS3](README.zh-CN.md#rpcs3) |
 | PS3 | iOS / iPadOS（仅单作） | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
 | PS3 | SteamOS | [RPCS3](README.zh-CN.md#rpcs3) |
+| PS3 | FreeBSD | [RPCS3](README.zh-CN.md#rpcs3) |
 | PS4 | Windows / Linux / macOS | [shadPS4](README.zh-CN.md#shadps4) |
 | PS4 | iOS / iPadOS（实验性） | *[Husk](README.zh-CN.md#husk)* |
 | PS4 | SteamOS | [shadPS4](README.zh-CN.md#shadps4) |
@@ -399,6 +400,7 @@
 | Windows / Linux / SteamOS | Switch 2 | *[Hookshot](README.zh-CN.md#hookshot)（时之笛原生移植）* |
 | iOS / Switch（PS1） | PS1 / PS2 | [RetroArch](README.zh-CN.md#retroarch) |
 | iOS / iPadOS（仅单作） | PS3 | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
+| FreeBSD | PS3 | [RPCS3](README.zh-CN.md#rpcs3) |
 | iOS / iPadOS（实验性） | PS4 | *[Husk](README.zh-CN.md#husk)* |
 | Windows / Linux / macOS / Android / Switch / Xbox | Sega Dreamcast | [Flycast](README.zh-CN.md#flycast) |
 | Windows / Linux（原生移植） | Xbox / Xbox 360 | [XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |

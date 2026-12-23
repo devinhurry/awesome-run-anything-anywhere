@@ -295,6 +295,16 @@ try{
    await page.goto(base+route+'&view=games&q=CUSA04529&game='+encodeURIComponent(JSON.stringify(['CUSA04529',null,'PS4']))+'&project=ps4-native');
    await dialog.getByText(cn?'适配中':'Work in progress',{exact:true}).waitFor();
   }
+  if(width!==320){
+   const lang=width===390?'zh':'en';
+   await page.goto(base+'/?lang='+lang+'&from=PS3');
+   await page.locator('#machines').getByRole('button',{name:/FreeBSD/}).click();
+   assert.equal(new URL(page.url()).searchParams.get('to'),'FreeBSD');
+   const rpc=page.locator('#cards .art').filter({hasText:'RPCS3'});
+   await rpc.click();
+   await dialog.getByRole('heading',{name:'RPCS3',exact:true}).waitFor();
+   assert.match(await dialog.locator('.detail-scope').innerText(),/FreeBSD/);
+  }
   await page.close();
   console.log(width+'px: catalog routes, title deep links and evidence');
  }
