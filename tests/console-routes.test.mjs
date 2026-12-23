@@ -10,7 +10,7 @@ for(const l of ['en','zh'])test('PlayStation 3 and 4 routes do not leak in '+l,(
  assert.ok(!ways.get('PS4').has('FreeBSD'));
  const targets=(n)=>[...new Set([...ways.get(n).values()].flat())].sort();
  assert.deepEqual(targets('PS3'),[originals.rpcs3,originals['bakugan-battle-brawlers-ios-recomp']].sort());
- assert.deepEqual(targets('PS4'),[originals.shadps4,originals.husk,...['bloodborne-mac','ps4recomp','ps4-native-mac','gr2port','driveclub-recomp','gow3-macos-arm64','gow3-daedalus','bloodborne-android','olympus-gow3','spartanport'].map(id=>originals[id])].sort());
+ assert.deepEqual(targets('PS4'),[originals.shadps4,originals.husk,...['bloodborne-mac','bloodborne-mac-rosetta','ps4recomp','ps4-native-mac','gr2port','driveclub-recomp','gow3-macos-arm64','gow3-daedalus','bloodborne-android','olympus-gow3','spartanport'].map(id=>originals[id])].sort());
  assert.deepEqual(localizeRoute(c,'PS3 / PS4','Windows / Linux / macOS',l),['','']);
  assert.equal(localizeRoute(c,'PS3 / PS4','iOS / iPadOS（PS3，仅单作）',l)[0],'PS3');
  assert.equal(localizeRoute(c,'PS3 / PS4','iOS / iPadOS (PS4)',l)[0],'PS4');
@@ -67,4 +67,15 @@ test('Native iOS Ports shows iPhone-only Xbox 360 tested titles without inventin
   }
  }
  assert.deepEqual(snapshot.games.map(row=>row.observations[0].fps),[30,30,60]);
+});
+
+for(const l of ['en','zh']) test('PS4 and PS5 graphics variants retain true host and console edges in '+l,()=>{
+ const {ways,data}=library(c,l), ids=Object.fromEntries(data.map(p=>[p.sourceId,p.id]));
+ assert.ok(ways.get('PS4').get('macOS').includes(ids['bloodborne-mac-rosetta']));
+ assert.ok(ways.get('PS5').get('macOS').includes(ids['sharpemu-mac']));
+ assert.ok(ways.get('PS5').get('Windows / Linux').includes(ids.sharpemu));
+ assert.ok(!ways.get('PS4').get('macOS').includes(ids['sharpemu-mac']));
+ assert.ok(!ways.get('PS5').get('macOS').includes(ids.sharpemu));
+ assert.ok(!c.projects.some(p=>p.id==='bloodborne-runtime'));
+ for(const id of ['gow3-macos-arm64','olympus-gow3']) assert.match(c.projects.find(p=>p.id===id)[l].paragraphs[0],/Vulkan.*MoltenVK/);
 });

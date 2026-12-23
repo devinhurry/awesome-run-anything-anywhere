@@ -158,8 +158,8 @@
 | Switch 2 | **Windows / Linux / SteamOS：** *[Hookshot](#hookshot)（时之笛原生移植）*<br>**iPhone：** *[S2Arm](#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](#nx2apple)（部分作品）*<br>**macOS：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（部分作品，实验性）*<br>**iPad：** *[NX2Apple](#nx2apple)（咚奇刚 蕉力全开）*<br>**Windows：** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**Linux：** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**SteamOS：** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp) |
 | PS1 / PS2 | **Windows / Linux / macOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / Switch（PS1）：** [RetroArch](#retroarch)<br>**Android：** [NetherSX2-classic](#nethersx2-classic)、[RetroArch](#retroarch)（PS1）<br>**PS5：** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium)（仅 PS1）；*[Play!](#play)（PS2，依赖 JIT，非 App Store 发行）* |
 | PS3 | **Windows / Linux / macOS：** [RPCS3](#rpcs3)<br>**iOS / iPadOS（仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS：** [RPCS3](#rpcs3)<br>**FreeBSD：** [RPCS3](#rpcs3) |
-| PS4 | **Windows / Linux / macOS：** [shadPS4](#shadps4)<br>**iOS / iPadOS（实验性）：** *[Husk](#husk)*<br>**SteamOS：** [shadPS4](#shadps4)<br>**macOS：** [Bloodborne Native for Mac](#bloodborne-native-for-mac)、[PS4Recomp](#ps4recomp)、[PS4 Native](#ps4-native)、[Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[God of War III Remastered for macOS](#god-of-war-iii-remastered-for-macos)<br>**Windows：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[SpartanPort](#spartanport)<br>**Linux：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[SpartanPort](#spartanport)<br>**Android：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[God of War III — Daedalus Android Fork](#god-of-war-iii--daedalus-android-fork)、[Bloodborne-Android](#bloodborne-android)<br>**iPhone：** [Olympus (God of War III)](#olympus-god-of-war-iii) |
-| PS5 | **Windows / Linux / macOS：** [KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)（实验性）<br>**SteamOS：** *[KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)* |
+| PS4 | **Windows / Linux / macOS：** [shadPS4](#shadps4)<br>**iOS / iPadOS（实验性）：** *[Husk](#husk)*<br>**SteamOS：** [shadPS4](#shadps4)<br>**macOS：** [Bloodborne Native for Mac](#bloodborne-native-for-mac)、[PS4Recomp](#ps4recomp)、[PS4 Native](#ps4-native)、[Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[God of War III Remastered for macOS](#god-of-war-iii-remastered-for-macos)、[Bloodborne Mac Port (Rosetta 2)](#bloodborne-mac-port-rosetta-2)<br>**Windows：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[SpartanPort](#spartanport)<br>**Linux：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[SpartanPort](#spartanport)<br>**Android：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[God of War III — Daedalus Android Fork](#god-of-war-iii--daedalus-android-fork)、[Bloodborne-Android](#bloodborne-android)<br>**iPhone：** [Olympus (God of War III)](#olympus-god-of-war-iii) |
+| PS5 | **Windows / Linux / macOS：** [KytyPS5](#kytyps5)（实验性）<br>**SteamOS：** *[KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)*<br>**Windows / Linux：** *[SharpEmu](#sharpemu)*<br>**macOS：** *[SharpEmu Mac](#sharpemu-mac)* |
 | PlayStation Vita | **Windows / Linux / macOS / Android：** [Vita3K](#vita3k)<br>**SteamOS：** [Vita3K](#vita3k) |
 | Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox：** [Flycast](#flycast)<br>**SteamOS：** [Flycast](#flycast)<br>**iOS / iPadOS：** [Provenance](#provenance)；*[iFly](#ifly)（基于 Flycast 的 iOS 测试版）* |
 | Xbox / Xbox 360 | **Windows / Linux / macOS：** [xemu](#xemu)<br>**Windows / Linux：** [Xenia](#xenia)<br>**Windows / Linux（原生移植）：** [XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp)<br>**SteamOS：** [xemu](#xemu)、[Xenia](#xenia)、[XenonRecomp](#xenonrecomp)、[UnleashedRecomp](#unleashedrecomp) |
@@ -811,9 +811,9 @@ iPhone 和 iPad 的 App Store 页面列出了支持的系统。运行效果及�
 
 #### SharpEmu
 
-**路线：** PlayStation 5 → Windows、Linux 与 macOS（x86-64，Apple silicon 上经 Rosetta 2） · **状态：** 活跃 · **类型：** PS5 模拟器
+**路线：** PlayStation 5 → Windows、Linux · **状态：** 活跃 · **类型：** PS5 模拟器
 
-SharpEmu 是一个用 C# 从零编写的实验性 PS5 模拟器。它可以加载 `eboot.bin`、执行原生 CPU 指令并部分处理 GPU 工作，Windows/Linux 使用 Vulkan，macOS 使用 MoltenVK。兼容性有限，项目重点在准确性与基础设施，而不是完成度高的游戏体验。
+实验性 C# PS5 模拟器，Windows 与 Linux 使用 Vulkan。上游有实验性 PS4 向下兼容模式，暂无广泛可玩结论。独立 Mac 分支使用不同的图形后端，聚焦 PS5。
 
 [源码](https://github.com/sharpemu/sharpemu) · [兼容性](https://sharpemu.app/compatibility/)
 
@@ -993,6 +993,14 @@ Lakka 是围绕 RetroArch 构建的轻量 LibreELEC 发行版。在 Switch 1 上
 
 [来源](https://github.com/OpenEmu/OpenEmu/wiki#supported-systems) · [来源](https://github.com/OpenEmu/OpenEmu)
 
+#### SharpEmu Mac
+
+**路线：** PlayStation 5 → macOS · **状态：** 实验性 · **类型：** 直连 Metal 的 PS5 模拟器
+
+实验性 Mac 分支：Metal V2 直连，不经 Vulkan 或 MoltenVK。发布版为 x86-64，Apple 芯片通过 Rosetta 2 运行。该分支明确聚焦 PS5，不支持 PS4。
+
+[源码](https://github.com/sharpemu/sharpemu-mac)
+
 ### 游戏引擎重实现
 
 #### OpenMW
@@ -1161,15 +1169,15 @@ Hookshot 在你的 PC 上将游戏的 ARM64 代码重编译为 C，重新实现�
 
 **路线：** PlayStation 4 → Apple 芯片 macOS · **状态：** 实验性 · **类型：** 原生移植，可选静态重编译
 
-Apple 芯片 macOS 应用由针对《血源诅咒》的运行时及可选静态重编译器组成。项目有实际游玩记录，包括 M3 Pro 在约瑟夫卡诊所的测试，不代表其他机型已验证。
+Apple 芯片单作移植，可使用 CPU AOT，不依赖 Rosetta 2。默认直连 Metal，仍可切换旧版 Vulkan → MoltenVK 后端。上游报告过实战，包括 M3 Pro 在约瑟夫卡诊所的测试。
 
-[源码](https://github.com/bloodborne-native/bloodborne-mac) · [重编译器](https://github.com/bloodborne-native/bloodborne-recomp)
+[源码](https://github.com/bloodborne-native/bloodborne-mac) · [重编译器](https://github.com/bloodborne-native/bloodborne-recomp) · [PS4 运行层与图形](https://github.com/bloodborne-native/bloodborne-runtime)
 
 #### PS4Recomp
 
 **路线：** PlayStation 4 → macOS · **状态：** 实验性 · **类型：** 多游戏静态重编译工具链
 
-面向 Apple 芯片 macOS 的实验性 PS4 工具。兼容表记录《如龙 0》首个任务及《德雷克合集》中的第一部等有限测试，不代表整个 PS4 游戏库都能运行。
+面向 Apple 芯片的实验工具：PS4 x86-64 静态重编译到 ARM64，运行时无 JIT；Metal 3／4 直连，不经 MoltenVK。兼容表只验证了《如龙 0》首个任务和合集中的《德雷克船长的宝藏》等有限场景。
 
 [源码](https://github.com/wie-project/PS4Recomp)
 
@@ -1177,7 +1185,7 @@ Apple 芯片 macOS 应用由针对《血源诅咒》的运行时及可选静态�
 
 **路线：** PlayStation 4 → Apple 芯片 macOS · **状态：** 实验性 · **类型：** ARM64 静态重编译与 Metal 渲染
 
-基于 PS4Recomp 的早期 Mac 应用，要求 M1 或更新芯片、macOS 26 或更新版本。上游实测《最后生还者 重制版》、合集里的《索尼克 1》和《索尼克 CD》，以及《血源诅咒 年度版》的早期离线区域。《神秘海域 4》仍在适配。
+基于 PS4Recomp 的早期 Apple 芯片 Mac 应用（M1 起，macOS 26+），CPU 静态重编译为 ARM64。支持直连 Metal 3／4；上游在 Metal 3 验证过《最后生还者 重制版》、Sonic Origins Plus 的 Sonic 1／CD 及《血源诅咒》年度版早期离线场景。《神秘海域 4》仍在开发。
 
 [源码](https://github.com/manjarqo/ps4-native-mac) · [兼容记录与测试条件](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)
 
@@ -1273,7 +1281,7 @@ Arm64 运行时支持解释执行、分块 JIT 与 AOT。《心灵杀手 2》有
 
 **路线：** PS4 → macOS · **状态：** 实验性 · **类型：** 单作 AOT 移植
 
-面向 PS4《战神 III 重制版》的 Apple 芯片 Mac 移植，采用 CPU AOT，图形准备单独进行。不支持把 PS3 原版当作输入。
+Apple 芯片运行 PS4《战神 III 重制版》：CPU 用 ARM64 AOT，无 JIT 或 Rosetta；图形走 shadPS4 衍生的 Vulkan 后端，经 MoltenVK 接入 Metal，可选空间 MetalFX。不适用于 PS3 原版。
 
 [源码](https://github.com/xPXavierx/gow3-macos-arm64)
 
@@ -1297,7 +1305,7 @@ PS4《血源诅咒》1.09 的实验性 AOT 移植，面向骁龙／Adreno Androi
 
 **路线：** PS4 → iPhone · **状态：** 实验性 · **类型：** 单作 JIT 移植
 
-通过 FEX JIT 运行 PS4《战神 III 重制版》。作者报告在 iPhone 17 上进入实战并打到波塞冬；不属于无 JIT 移植，也不等同于已验证 iPad。
+PS4《战神 III 重制版》通过 FEXCore x86-64 JIT 运行，图形走 shadPS4 衍生的 Vulkan 后端，经 MoltenVK 接入 Metal。作者报告在 iPhone 17 进入实战并打到波塞冬，未验证 iPad。
 
 [源码](https://github.com/MohinShaikh5689/god-of-war-3-ios)
 
@@ -1364,6 +1372,14 @@ PS4《战神 III 重制版》的 x86-64 PC 移植，支持 Windows，另有实�
 《黄金眼 007》美版的 ARM64 原生移植，使用 Metal。移动端需 iOS/iPadOS 17+；独立 Mac alpha 需要从源码构建，已能进入游玩。
 
 [Source](https://github.com/chrissotraidis/goldenpad) · [Source](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0)
+
+#### Bloodborne Mac Port (Rosetta 2)
+
+**路线：** PlayStation 4 → macOS · **状态：** 实验性 · **类型：** Rosetta 单作移植
+
+独立的开发中移植。PS4 x86-64 游戏代码通过 Rosetta 2 运行；0.5.0 起改为直连 Metal，更早版本通过 MoltenVK。与 ARM64 AOT 项目分开。
+
+[源码](https://github.com/Wooloomooloo2/bloodborne_mac_port)
 
 ## 法律与实践说明
 

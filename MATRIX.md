@@ -121,13 +121,15 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS4 | Windows / Linux / macOS | [shadPS4](README.md#shadps4) |
 | PS4 | iOS / iPadOS (experimental) | *[Husk](README.md#husk)* |
 | PS4 | SteamOS | [shadPS4](README.md#shadps4) |
-| PS4 | macOS | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [PS4 Native](README.md#ps4-native), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [God of War III Remastered for macOS](README.md#god-of-war-iii-remastered-for-macos) |
+| PS4 | macOS | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [PS4 Native](README.md#ps4-native), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [God of War III Remastered for macOS](README.md#god-of-war-iii-remastered-for-macos), [Bloodborne Mac Port (Rosetta 2)](README.md#bloodborne-mac-port-rosetta-2) |
 | PS4 | Windows | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
 | PS4 | Linux | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
 | PS4 | Android | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [God of War III — Daedalus Android Fork](README.md#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](README.md#bloodborne-android) |
 | PS4 | iPhone | [Olympus (God of War III)](README.md#olympus-god-of-war-iii) |
-| PS5 | Windows / Linux / macOS | [KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu) (experimental) |
+| PS5 | Windows / Linux / macOS | [KytyPS5](README.md#kytyps5) (experimental) |
 | PS5 | SteamOS | *[KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu)* |
+| PS5 | Windows / Linux | *[SharpEmu](README.md#sharpemu)* |
+| PS5 | macOS | *[SharpEmu Mac](README.md#sharpemu-mac)* |
 | PlayStation Vita | Windows / Linux / macOS / Android | [Vita3K](README.md#vita3k) |
 | PlayStation Vita | SteamOS | [Vita3K](README.md#vita3k) |
 | Sega Dreamcast | Windows / Linux / macOS / Android / Switch / Xbox | [Flycast](README.md#flycast) |
@@ -231,7 +233,8 @@ Compound platform labels and title/device restrictions retain their documented m
 | macOS | Wii U | [Cemu](README.md#cemu) (experimental) |
 | macOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)*, [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp) |
 | macOS | Switch 2 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (selected experimental titles)* |
-| macOS | PS4 | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [PS4 Native](README.md#ps4-native), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [God of War III Remastered for macOS](README.md#god-of-war-iii-remastered-for-macos) |
+| macOS | PS4 | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [PS4 Native](README.md#ps4-native), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [God of War III Remastered for macOS](README.md#god-of-war-iii-remastered-for-macos), [Bloodborne Mac Port (Rosetta 2)](README.md#bloodborne-mac-port-rosetta-2) |
+| macOS | PS5 | *[SharpEmu Mac](README.md#sharpemu-mac)* |
 | macOS | NES / Famicom | [OpenEmu](README.md#openemu) |
 | macOS | SNES / Super Famicom | [OpenEmu](README.md#openemu) |
 | macOS | Virtual Boy | [OpenEmu](README.md#openemu) |
@@ -387,7 +390,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows / Linux / macOS | PS1 / PS2 | [DuckStation](README.md#duckstation), [PCSX2](README.md#pcsx2), [RetroArch](README.md#retroarch) |
 | Windows / Linux / macOS | PS3 | [RPCS3](README.md#rpcs3) |
 | Windows / Linux / macOS | PS4 | [shadPS4](README.md#shadps4) |
-| Windows / Linux / macOS | PS5 | [KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu) (experimental) |
+| Windows / Linux / macOS | PS5 | [KytyPS5](README.md#kytyps5) (experimental) |
 | Windows / Linux / macOS | Xbox / Xbox 360 | [xemu](README.md#xemu) |
 | Windows / Linux / macOS | WebAssembly | [Wasmtime](README.md#wasmtime) |
 | Windows / Linux / macOS / Android | Nintendo 3DS | [Azahar](README.md#azahar) |
@@ -395,6 +398,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows / Linux / macOS (native ports) | Nintendo 64 | [N64Recomp](README.md#n64recomp), [Zelda64Recomp](README.md#zelda64recomp) |
 | Windows / Linux | Wii U | [Cemu](README.md#cemu) |
 | Windows / Linux | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), *[SavageWindRecomp](README.md#savagewindrecomp) (BOTW)* |
+| Windows / Linux | PS5 | *[SharpEmu](README.md#sharpemu)* |
 | Windows / Linux | Xbox / Xbox 360 | [Xenia](README.md#xenia) |
 | iPhone / iPad | Switch 1 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [Touchable](README.md#touchable), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)* |
 | Windows / Linux / SteamOS | Switch 2 | *[Hookshot](README.md#hookshot) (Ocarina of Time native port)* |

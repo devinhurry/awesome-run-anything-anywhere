@@ -158,8 +158,8 @@ Start from the software you want to run. Each host is followed by the projects t
 | Switch 2 | **Windows / Linux / SteamOS:** *[Hookshot](#hookshot) (Ocarina of Time native port)*<br>**iPhone:** *[S2Arm](#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](#nx2apple) (selected titles)*<br>**macOS:** [nxnative](#nxnative), [NX2Apple](#nx2apple), *[MacNativeGames](#macnativegames) (selected experimental titles)*<br>**iPad:** *[NX2Apple](#nx2apple) (Donkey Kong Bananza)*<br>**Windows:** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**Linux:** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**SteamOS:** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp) |
 | PS1 / PS2 | **Windows / Linux / macOS:** [DuckStation](#duckstation), [PCSX2](#pcsx2), [RetroArch](#retroarch)<br>**iOS / Switch (PS1):** [RetroArch](#retroarch)<br>**Android:** [NetherSX2-classic](#nethersx2-classic), [RetroArch](#retroarch) (PS1)<br>**PS5:** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS:** [DuckStation](#duckstation), [PCSX2](#pcsx2), [RetroArch](#retroarch)<br>**iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium) (PS1 only); *[Play!](#play) (PS2, JIT, outside the App Store)* |
 | PS3 | **Windows / Linux / macOS:** [RPCS3](#rpcs3)<br>**iOS / iPadOS (one title):** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS:** [RPCS3](#rpcs3)<br>**FreeBSD:** [RPCS3](#rpcs3) |
-| PS4 | **Windows / Linux / macOS:** [shadPS4](#shadps4)<br>**iOS / iPadOS (experimental):** *[Husk](#husk)*<br>**SteamOS:** [shadPS4](#shadps4)<br>**macOS:** [Bloodborne Native for Mac](#bloodborne-native-for-mac), [PS4Recomp](#ps4recomp), [PS4 Native](#ps4-native), [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port), [God of War III Remastered for macOS](#god-of-war-iii-remastered-for-macos)<br>**Windows:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port), [SpartanPort](#spartanport)<br>**Linux:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port), [SpartanPort](#spartanport)<br>**Android:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [God of War III — Daedalus Android Fork](#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](#bloodborne-android)<br>**iPhone:** [Olympus (God of War III)](#olympus-god-of-war-iii) |
-| PS5 | **Windows / Linux / macOS:** [KytyPS5](#kytyps5), [SharpEmu](#sharpemu) (experimental)<br>**SteamOS:** *[KytyPS5](#kytyps5), [SharpEmu](#sharpemu)* |
+| PS4 | **Windows / Linux / macOS:** [shadPS4](#shadps4)<br>**iOS / iPadOS (experimental):** *[Husk](#husk)*<br>**SteamOS:** [shadPS4](#shadps4)<br>**macOS:** [Bloodborne Native for Mac](#bloodborne-native-for-mac), [PS4Recomp](#ps4recomp), [PS4 Native](#ps4-native), [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port), [God of War III Remastered for macOS](#god-of-war-iii-remastered-for-macos), [Bloodborne Mac Port (Rosetta 2)](#bloodborne-mac-port-rosetta-2)<br>**Windows:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port), [SpartanPort](#spartanport)<br>**Linux:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port), [SpartanPort](#spartanport)<br>**Android:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [God of War III — Daedalus Android Fork](#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](#bloodborne-android)<br>**iPhone:** [Olympus (God of War III)](#olympus-god-of-war-iii) |
+| PS5 | **Windows / Linux / macOS:** [KytyPS5](#kytyps5) (experimental)<br>**SteamOS:** *[KytyPS5](#kytyps5), [SharpEmu](#sharpemu)*<br>**Windows / Linux:** *[SharpEmu](#sharpemu)*<br>**macOS:** *[SharpEmu Mac](#sharpemu-mac)* |
 | PlayStation Vita | **Windows / Linux / macOS / Android:** [Vita3K](#vita3k)<br>**SteamOS:** [Vita3K](#vita3k) |
 | Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox:** [Flycast](#flycast)<br>**SteamOS:** [Flycast](#flycast)<br>**iOS / iPadOS:** [Provenance](#provenance); *[iFly](#ifly) (Flycast-based iOS beta)* |
 | Xbox / Xbox 360 | **Windows / Linux / macOS:** [xemu](#xemu)<br>**Windows / Linux:** [Xenia](#xenia)<br>**Windows / Linux (native ports):** [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**SteamOS:** [xemu](#xemu), [Xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp) |
@@ -811,9 +811,9 @@ The iPhone and iPad App Store release enumerates supported systems. Emulation, f
 
 #### SharpEmu
 
-**Route:** PlayStation 5 → Windows, Linux, and macOS on x86-64 (Rosetta 2 on Apple silicon) · **Status:** Active · **Type:** PS5 emulator
+**Route:** PlayStation 5 → Windows and Linux · **Status:** Active · **Type:** PS5 emulator
 
-SharpEmu is an experimental PS5 emulator written from scratch in C#. It can load `eboot.bin`, execute native CPU instructions, and partially handle GPU work, with Vulkan on Windows/Linux and MoltenVK on macOS. Compatibility is limited and the project is focused on accuracy and infrastructure rather than finished games.
+Experimental C# PS5 emulator on Windows and Linux using Vulkan. Upstream documents an experimental PS4 backward-compatibility mode, without a general playable claim. The separately maintained Mac fork uses a different graphics backend and focuses on PS5.
 
 [Source](https://github.com/sharpemu/sharpemu) · [Compatibility](https://sharpemu.app/compatibility/)
 
@@ -993,6 +993,14 @@ A Mac game library with integrated emulator cores. Supported systems depend on t
 
 [Source](https://github.com/OpenEmu/OpenEmu/wiki#supported-systems) · [Source](https://github.com/OpenEmu/OpenEmu)
 
+#### SharpEmu Mac
+
+**Route:** PlayStation 5 → macOS · **Status:** Experimental · **Type:** PS5 emulator with direct Metal
+
+Experimental Mac fork: direct Metal V2, no Vulkan or MoltenVK. The shipped build is x86-64 and runs under Rosetta 2 on Apple silicon. This fork explicitly focuses on PS5, not PS4.
+
+[Source](https://github.com/sharpemu/sharpemu-mac)
+
 ### Game engine reimplementations
 
 #### OpenMW
@@ -1161,15 +1169,15 @@ The PC game is statically translated through PCRecomp. The project documents qui
 
 **Route:** PlayStation 4 → Apple silicon macOS · **Status:** Experimental · **Type:** Native gameplay port with optional static recompilation
 
-The Apple silicon macOS app combines a title-specific runtime with an optional ahead-of-time game-code recompiler. The project reports gameplay, including an M3 Pro test in Iosefka’s Clinic; other hardware is not implied.
+Title-specific Apple silicon port with ahead-of-time CPU recompilation available, no Rosetta 2. Direct Metal is the default; the older Vulkan → MoltenVK renderer remains selectable. Upstream reports gameplay, including an M3 Pro test in Iosefka’s Clinic.
 
-[Source](https://github.com/bloodborne-native/bloodborne-mac) · [Recompiler](https://github.com/bloodborne-native/bloodborne-recomp)
+[Source](https://github.com/bloodborne-native/bloodborne-mac) · [Recompiler](https://github.com/bloodborne-native/bloodborne-recomp) · [PS4 runtime and graphics](https://github.com/bloodborne-native/bloodborne-runtime)
 
 #### PS4Recomp
 
 **Route:** PlayStation 4 → macOS · **Status:** Experimental · **Type:** Multi-game static recompilation toolkit
 
-Experimental PS4-to-Apple-silicon toolkit. The compatibility table documents scoped tests such as Yakuza 0’s first mission and Drake’s Fortune within The Nathan Drake Collection; this is not platform-wide compatibility.
+Experimental Apple silicon toolkit with static PS4 x86-64 → ARM64 recompilation, no runtime JIT, and direct Metal 3/4 graphics without MoltenVK. Upstream records limited tests such as the first mission of Yakuza 0 and Drake’s Fortune in The Nathan Drake Collection.
 
 [Source](https://github.com/wie-project/PS4Recomp)
 
@@ -1177,7 +1185,7 @@ Experimental PS4-to-Apple-silicon toolkit. The compatibility table documents sco
 
 **Route:** PlayStation 4 → Apple silicon macOS · **Status:** Experimental · **Type:** ARM64 static recompilation with Metal
 
-Early PS4Recomp-derived Mac app for Apple silicon (M1 or newer, macOS 26+). Upstream tested gameplay in The Last of Us Remastered, Sonic 1 / Sonic CD in Sonic Origins Plus, and early offline areas in Bloodborne GOTY. Uncharted 4 remains in progress.
+Early PS4Recomp-derived ARM64 static recompilation app for Apple silicon (M1 or newer, macOS 26+). Direct Metal 3 and 4 are documented; upstream validates scoped gameplay on Metal 3 in The Last of Us Remastered, Sonic 1 / Sonic CD in Sonic Origins Plus, and early offline Bloodborne GOTY. Uncharted 4 remains in progress.
 
 [Source](https://github.com/manjarqo/ps4-native-mac) · [Compatibility and test conditions](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)
 
@@ -1273,7 +1281,7 @@ A recomp-kit-based native build of Populous: The Beginning for macOS and iPad, w
 
 **Route:** PS4 → macOS · **Status:** Experimental · **Type:** Single-game AOT port
 
-Native Arm64 port of the PS4 Remastered edition with CPU AOT and separate graphics preparation. It does not target the original PS3 edition.
+PS4 God of War III Remastered on Apple silicon: ARM64 CPU AOT, no CPU JIT or Rosetta; graphics use the shadPS4-derived Vulkan backend through MoltenVK, with spatial MetalFX optional. Does not target the original PS3 edition.
 
 [Source](https://github.com/xPXavierx/gow3-macos-arm64)
 
@@ -1297,7 +1305,7 @@ Experimental AOT port of Bloodborne PS4 v1.09 for Snapdragon/Adreno Android devi
 
 **Route:** PS4 → iPhone · **Status:** Experimental · **Type:** Single-game JIT port
 
-Uses FEX JIT for the PS4 Remastered edition. The project reports gameplay and the Poseidon boss fight on iPhone 17; this is not a JIT-free port or iPad validation.
+The PS4 Remastered edition runs via FEXCore x86-64 JIT and a shadPS4-derived Vulkan renderer using MoltenVK. The author reports gameplay through the Poseidon boss fight on an iPhone 17; iPad is not verified.
 
 [Source](https://github.com/MohinShaikh5689/god-of-war-3-ios)
 
@@ -1364,6 +1372,14 @@ The original Xbox edition uses the OpenCE native source port; Windows Custom Edi
 Native ARM64 port of the US GoldenEye 007 with Metal. Mobile needs iOS/iPadOS 17+. The separate Mac alpha has reached gameplay and requires a source build.
 
 [Source](https://github.com/chrissotraidis/goldenpad) · [Source](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0)
+
+#### Bloodborne Mac Port (Rosetta 2)
+
+**Route:** PlayStation 4 → macOS · **Status:** Experimental · **Type:** Rosetta-based single-game port
+
+Separate work-in-progress port. The original PS4 x86-64 CPU code runs under Rosetta 2; rendering uses direct Metal since 0.5.0, with MoltenVK in earlier versions. Not the ARM64 AOT project.
+
+[Source](https://github.com/Wooloomooloo2/bloodborne_mac_port)
 
 ## Legal and practical notes
 
