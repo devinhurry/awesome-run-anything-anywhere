@@ -209,6 +209,8 @@ Start from the software you want to run. Each host is followed by the projects t
 | SG-1000 | **macOS:** [OpenEmu](#openemu) |
 | Odyssey² / Videopac+ | **macOS:** [OpenEmu](#openemu) |
 | Xbox | **iPhone:** [HaloPad](#halopad)<br>**iPad:** [HaloPad](#halopad)<br>**macOS (Apple silicon):** [HaloPad](#halopad) |
+| iOS | **Android:** [iDroid](#idroid) (ARM64 only) |
+| iPadOS | **Android:** [iDroid](#idroid) (ARM64 only)<br>**Switch OLED:** [iPadOS on Switch OLED](#ipados-on-switch-oled) (OLED model only) |
 
 ## By host
 
@@ -233,7 +235,7 @@ Start from the machine you have. Each guest is followed by the projects that pro
 | iOS / iPadOS (one title) | **PS3:** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)* |
 | iOS / iPadOS (experimental) | **PS4:** *[Husk](#husk)* |
 | FreeBSD | **PS3:** [RPCS3](#rpcs3) |
-| Android | **Windows:** [Winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Linux:** [DroidDeck](#droiddeck)<br>**Android:** native<br>**Classic consoles:** [mGBA](#mgba), [melonDS](#melonds), [Dolphin](#dolphin), [PPSSPP](#ppsspp), [Azahar](#azahar), [Vita3K](#vita3k), [Flycast](#flycast)<br>**PS1 / PS2:** [RetroArch](#retroarch), [NetherSX2-classic](#nethersx2-classic)<br>**Switch:** [Eden](#eden)<br>**PS4:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port) |
+| Android | **Windows:** [Winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Linux:** [DroidDeck](#droiddeck)<br>**Android:** native<br>**Classic consoles:** [mGBA](#mgba), [melonDS](#melonds), [Dolphin](#dolphin), [PPSSPP](#ppsspp), [Azahar](#azahar), [Vita3K](#vita3k), [Flycast](#flycast)<br>**PS1 / PS2:** [RetroArch](#retroarch), [NetherSX2-classic](#nethersx2-classic)<br>**Switch:** [Eden](#eden)<br>**PS4:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)<br>**iOS:** [iDroid](#idroid) (ARM64 only)<br>**iPadOS:** [iDroid](#idroid) (ARM64 only) |
 | OPPO Pad Mini (OPD2515) | **macOS 27.3:** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos) (bare-metal dual boot)* |
 | Redmi K40 / POCO F3 (alioth) | **SteamOS:** *[SteamOSforAlioth](#steamosforalioth)* (replaces Android)<br>**Windows:** [Proton](#proton), [FEX](#fex)<br>**Linux:** native |
 | Browser | **DOS:** [v86](#v86), [JSLinux](#jslinux)<br>**Older Windows:** [v86](#v86), [JSLinux](#jslinux)<br>**Linux:** [v86](#v86), [JSLinux](#jslinux), [CheerpX](#cheerpx)<br>**Android:** *[wasmdroid](#wasmdroid)*<br>**WebAssembly:** native |
@@ -241,6 +243,7 @@ Start from the machine you have. Each guest is followed by the projects that pro
 | PS5 (jailbroken) | **GBA / GBC / GB / PS2:** [PS5 RetroArch](#ps5-retroarch)<br>**Switch:** [ProsperoEden](#prosperoeden)<br>**Android (arm64 games):** *[Hydroid](#hydroid)*<br>**Linux:** [ps5-linux](#ps5-linux)<br>**Windows via Linux:** [ps5-linux](#ps5-linux), [Proton](#proton) |
 | PS Vita (homebrew) | **macOS (ARM64, one title):** *[mina-recomp](#mina-recomp)* |
 | Apple Silicon Macs | **Linux arm64:** [Aurora Silicon](#aurora-silicon) (native boot; beta) |
+| Switch OLED | **iPadOS:** [iPadOS on Switch OLED](#ipados-on-switch-oled) (OLED model only) |
 
 ## Technology routes
 
@@ -463,6 +466,14 @@ Experimental x86/x64 Windows program support on iPhone using blink JIT and a Win
 Runs macOS userspace alongside ARM64 Linux through a hosted XNU kernel module. The author shows a macOS desktop and apps on a bare-metal NVIDIA DGX Spark and separately inside an ARM64 Linux VM on Apple Silicon. No game compatibility or FPS data is published.
 
 [Project source](https://github.com/AFK-surf/xnulinux)
+
+#### iDroid
+
+**Route:** iOS / iPadOS 27.2.1 → ARM64 Android · **Status:** Experimental · **Type:** ARM64 kernel compatibility layer
+
+Runs iOS and iPadOS 27.2.1 inside an Android app using native ARM64 code execution and a kernel compatibility layer. The project describes iOS as the most mature system; app compatibility varies. The published interface refresh rate is not a game benchmark.
+
+[Official site](https://idroid.run/) · [Project source](https://github.com/tiann/iDroid)
 
 ### Binary translation and userspace emulation
 
@@ -1397,6 +1408,14 @@ The original PS4 x86-64 code runs under Rosetta 2 on Apple silicon, with direct 
 Boots ARM64 Linux directly on supported Apple Silicon Macs, with an installer, kernel and graphics drivers. Hardware support varies by Mac model and software revision. The separate Windows effort is still in development and is not part of this Linux route.
 
 [Official site](https://aurorasilicon.org/) · [Project source](https://github.com/aurora-silicon) · [Linux support](https://aurorasilicon.org/docs/linux/)
+
+#### iPadOS on Switch OLED
+
+**Route:** iPadOS 26 / 27 → Nintendo Switch OLED only · **Status:** Experimental · **Type:** Bare-metal OS port
+
+Runs iPadOS 26 and 27 directly on a Nintendo Switch OLED; no other Switch model is supported. Upstream documents touch, the built-in display and Metal, but the App Store is unavailable and no game FPS is established.
+
+[Project source](https://github.com/brunostjohn/ios-on-switch-lmao) · [Hardware and feature support](https://github.com/brunostjohn/ios-on-switch-lmao/blob/main/docs/what-works.mdx)
 
 ## Legal and practical notes
 

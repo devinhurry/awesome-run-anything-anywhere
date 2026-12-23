@@ -33,9 +33,10 @@ test('translated source and host retain the same project IDs and accept old labe
  for(const [from,to,count] of [['iOS apps (early)','Windows / macOS / Android / Linux',1],['Windows x86/x64','Browser',3]]){
    const [source,host]=localizeRoute(c,from,to,'zh');
    assert(source!==from||host!==to);
-   const en=library(c,'en').ways.get(from).get(to),zh=library(c,'zh').ways.get(source).get(host);
+   const [enSource,enHost]=localizeRoute(c,from,to,'en');
+   const en=library(c,'en').ways.get(enSource).get(enHost),zh=library(c,'zh').ways.get(source).get(host);
    assert.equal(en.length,count); assert.deepEqual(zh,en);
-   assert.deepEqual(localizeRoute(c,source,host,'en'),[from,to]);
+   assert.deepEqual(localizeRoute(c,source,host,'en'),[enSource,to]);
  }
 });
 

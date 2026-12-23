@@ -78,7 +78,8 @@ export function exactGameKey(row){
 export function gameKey(row){return JSON.stringify([row.sourceId||row.source.url,row.edition,row.sourcePlatform])}
 export function matchGameRoute(row,src,dst){
  const expectedSource={"Switch 1":"Nintendo Switch","Switch 2":"Nintendo Switch 2","Windows x86/x64":"Windows"}[src]||src;
- if(src&&row.sourcePlatform!==expectedSource)return false;
+ const combined={Linux:['Linux','Linux arm64','Linux x86/x64'], 'iOS / iPadOS':['iOS','iPadOS','iPhone OS','iOS apps (early)','iOS apps (modern)','iOS system (virtual iPhone)']};
+ if(src&&!(combined[src]||[expectedSource]).includes(row.sourcePlatform))return false;
  if(/^macOS \((?:Apple silicon|Apple 芯片)\)$/i.test(dst))return row.hostPlatform==='macOS'&&(row.hostArchitecture==='arm64'||row.observations.some(o=>/\bM[1-9]\d*\b|Apple silicon/i.test(o.device||'')));
  if(!dst)return true;
  if(!row.hostPlatform)return false;

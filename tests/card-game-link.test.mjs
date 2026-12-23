@@ -10,9 +10,9 @@ test('all project title controls open in-page detail, with compatibility include
  for(const zh of [true,false]){
    const mounted=[];const nodes=new Map(),$=key=>{if(!nodes.has(key))nodes.set(key,element(key));return nodes.get(key)};
    $('project-dialog').showModal=()=>$('project-dialog').open=true;
-   const card=vm.runInNewContext(rendered+'\n'+modal+'\ncard',{hasGameProject:id=>['s2arm','nxnative'].includes(id),rememberDialogTrigger:()=>{},mountCollectionStatus:()=>{},navigateDetail:(_,render)=>render(),el:element,$,zh,t:(a,b)=>zh?b:a,URLSearchParams,mountGames:(view,id)=>mounted.push([view,id]),palettes:Array(8).fill(['','']),slug:s=>s.toLowerCase(),projectMark:()=>element("img"),ways:new Map([['Switch 1',new Map([['Windows / Linux',['savagewindrecomp']],['macOS',['nxnative']]])]]),shapes:Array(8).fill('')});
+   const card=vm.runInNewContext(rendered+'\n'+modal+'\ncard',{hasGameProject:id=>['s2arm','nxnative'].includes(id),rememberDialogTrigger:()=>{},mountCollectionStatus:()=>{},navigateDetail:(_,render)=>render(),el:element,$,zh,t:(a,b)=>zh?b:a,URLSearchParams,mountGames:(view,id)=>mounted.push([view,id]),palettes:Array(8).fill(['','']),slug:s=>s.toLowerCase(),projectMark:()=>element("img"),lang:zh?'zh':'en',catalog:{guests:[{label:{en:'Switch 1',zh:'Switch 1'},groups:[{label:{en:'Windows / Linux',zh:'Windows / Linux'},projects:['savagewindrecomp']},{label:{en:'macOS',zh:'macOS'},projects:['nxnative']}]}]},shapes:Array(8).fill('')});
    for(const id of ['s2arm','nxnative','wine','savagewindrecomp']){
-     const tile=card({id,name:id,index:0,category:'Tools',route:id==='savagewindrecomp'?'The Legend of Zelda: Breath of the Wild (Switch 1.8.2) → Windows and Linux':'A → B',status:'Active',type:'Native',body:['Description'],links:[{url:'https://example.org',label:'Source'}],stars:id==='wine'?0:id==='s2arm'?1234:undefined,lastCommit:id==='s2arm'?'2026-12-22T23:59:00Z':id==='wine'?'invalid':null});
+     const tile=card({id,sourceId:id,name:id,index:0,category:'Tools',route:id==='savagewindrecomp'?'The Legend of Zelda: Breath of the Wild (Switch 1.8.2) → Windows and Linux':'A → B',status:'Active',type:'Native',body:['Description'],links:[{url:'https://example.org',label:'Source'}],stars:id==='wine'?0:id==='s2arm'?1234:undefined,lastCommit:id==='s2arm'?'2026-12-22T23:59:00Z':id==='wine'?'invalid':null});
      const primary=tile.children[0], stars=tile.children[1].children.find(n=>n.cls==='project-stars');
      if(id==='s2arm')assert.equal(stars.textContent,'★ 1,234');
      else if(id==='wine')assert.equal(stars.textContent,'★ 0');
@@ -20,6 +20,7 @@ test('all project title controls open in-page detail, with compatibility include
      const updated=tile.children[1].children.find(n=>n.cls==='project-updated');
      if(id==='s2arm')assert.equal(updated.dateTime,'2026-12-22T23:59:00Z');
      else assert.equal(updated,undefined);
+     assert.equal(primary.children.find(n=>n.tag==='small').textContent,'001');
      assert.equal(primary.tag,'button');assert.equal(primary.type,'button');assert.equal(primary.href,undefined);
      primary.onclick(); assert.equal($('project-dialog').open,true);
      assert.equal($('project-title').textContent,id);

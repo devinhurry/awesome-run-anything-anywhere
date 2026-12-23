@@ -84,9 +84,10 @@ for(const lang of ['en','zh'])test('xnulinux and Aurora encode OS vs hardware ex
  const {ways,data}=library(c,lang), project=id=>data.find(p=>p.sourceId===id);
  const xn=project('xnulinux'), au=project('aurora-silicon'), mac=lang==='zh'?'Apple 芯片 Mac':'Apple Silicon Macs';
  assert.deepEqual([...ways.get('macOS')].filter(([,ids])=>ids.includes(xn.id)).map(([host])=>host),['Linux on Arm64']);
- assert.deepEqual([...ways.get('Linux arm64')].filter(([,ids])=>ids.includes(au.id)).map(([host])=>host),[mac]);
- assert.deepEqual(localizeRoute(c,'Linux arm64','Apple Silicon Macs',lang),['Linux arm64',mac]);
- assert.ok(!ways.get('Linux arm64').get('macOS').includes(au.id));
+ assert.deepEqual([...ways.get('Linux')].filter(([,ids])=>ids.includes(au.id)).map(([host])=>host),[mac]);
+ assert.deepEqual(localizeRoute(c,'Linux arm64','Apple Silicon Macs',lang),['Linux',mac]);
+ assert.deepEqual(au.guest,['Linux arm64']);
+ assert.ok(!ways.get('Linux').get('macOS').includes(au.id));
  assert.ok(!ways.get('macOS').get('Linux').includes(xn.id));
  const coverage=JSON.parse(readFileSync(new URL('../compat/coverage.json',import.meta.url)));
  for(const id of ['xnulinux','aurora-silicon']){
@@ -94,4 +95,18 @@ for(const lang of ['en','zh'])test('xnulinux and Aurora encode OS vs hardware ex
   assert.equal(coverage.projects[id].lastAttemptAt,null);
   assert.equal(coverage.projects[id].reviewed.withFPS,0);
  }
+});
+
+for(const lang of ['en','zh'])test('mobile Apple and Linux sidebar families preserve original scoped edges in '+lang,()=>{
+ const {ways,data}=library(c,lang), id=id=>data.find(p=>p.sourceId===id), mobile='iOS / iPadOS';
+ const legacy=['iOS apps (early)','iOS apps (modern)','iOS system (virtual iPhone)','iOS 应用（早期）','iOS 应用（现代）','iOS 系统（虚拟 iPhone）'];
+ for(const label of legacy)assert.deepEqual(localizeRoute(c,label,'',lang),[mobile,'']);
+ for(const label of ['Linux x86/x64','Linux arm64'])assert.deepEqual(localizeRoute(c,label,'',lang),['Linux','']);
+ assert.equal([...ways.keys()].filter(key=>/^iOS/.test(key)).length,1);
+ assert.deepEqual([...ways.keys()].filter(key=>/^Linux/.test(key)),['Linux']);
+ assert.ok(ways.get(mobile).get('Android').includes(id('idroid').id));
+ assert.deepEqual(ways.get(mobile).get('Switch OLED'),[id('ipados-switch-oled').id]);
+ assert.ok(![...ways.get(mobile)].filter(([h])=>h!=='Switch OLED').some(([,ids])=>ids.includes(id('ipados-switch-oled').id)));
+ assert.deepEqual(id('idroid').guest,['iOS','iPadOS']);
+ assert.deepEqual(id('ipados-switch-oled').guest,['iPadOS']);
 });

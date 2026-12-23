@@ -35,6 +35,24 @@ try{
   }
   await page.goto(base+'/?lang=zh');
   await page.locator('#cards .art').first().waitFor();
+  assert((await page.locator('#cards .art small').allTextContents()).every(label=>/^\d{3}$/.test(label)));
+  assert.match(await page.locator('.brand').innerText(),/^RAA/);
+  await page.locator('#query').fill('RPCS3');
+  const rpcs=page.locator('#cards article').filter({has:page.getByText('RPCS3',{exact:true})}).first();
+  await rpcs.waitFor();
+  const latest=JSON.parse(await readFile(new URL('../../catalog.json',import.meta.url))).activity.records.rpcs3;
+  await rpcs.locator('.project-stars').waitFor();
+  await rpcs.locator('.project-updated').waitFor();
+  assert.equal(await rpcs.locator('.project-stars').innerText(),'★ '+new Intl.NumberFormat('zh-CN').format(latest.stars));
+  assert.equal(await rpcs.locator('.project-updated').getAttribute('datetime'),latest.lastCommit);
+  assert(await rpcs.evaluate(card=>{
+   const box=card.getBoundingClientRect();
+   return ['.project-stars','.project-updated'].every(selector=>{
+    const badge=card.querySelector(selector),r=badge.getBoundingClientRect();
+    return r.width>0&&r.height>0&&r.left>=box.left&&r.right<=box.right&&r.bottom<=box.bottom;
+   });
+  }));
+
   assert(!((await page.locator('#notice').innerText()).includes('目录加载失败')));
   await page.locator('#query').fill('Windows on Arm x86/x64 Emulation');
   await page.locator('#cards .art').filter({hasText:'Windows on Arm x86/x64 模拟'}).waitFor();
@@ -382,6 +400,19 @@ try{
     assert.equal(route.get('to'),to);
     const expectedHost=lang==='zh'&&project==='aurora-silicon'?'Apple 芯片 Mac':to;
     assert.equal(await page.locator('#machines [data-host][aria-pressed=true]').getAttribute('data-host'),expectedHost);
+   }
+  }
+  if(width!==320){
+   const lang=width===390?'zh':'en';
+   for(const [from,to,project,title,scope] of [
+    ['iOS apps (modern)','Android','idroid','iDroid',/ARM64/],
+    ['iPadOS','Switch OLED','ipados-on-switch-oled','iPadOS on Switch OLED',/不支持其他 Switch 机型|no other Switch model/],
+   ]){
+    await page.goto(base+'/?'+new URLSearchParams({lang,from,to,project}));
+    await dialog.getByRole('heading',{name:title,exact:true}).waitFor();
+    assert.match(await dialog.innerText(),scope);
+    assert.equal(await page.locator('#platforms button[aria-pressed=true] .platform-name').innerText(),'iOS / iPadOS');
+    assert.equal(await page.locator('#machines [data-host][aria-pressed=true]').getAttribute('data-host'),to);
    }
   }
   // The public snapshot is separate from repository activity, including unknown coverage.

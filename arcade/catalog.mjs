@@ -13,6 +13,23 @@ export function hostIndex(c){
  const slot=existing.findIndex(row=>row.label.en==='macOS')+1;
  return [...existing.slice(0,slot),...mobile.values(),...existing.slice(slot)];
 }
+// Navigation groups only. Raw origins stay authoritative for notes, matrices and detail fields.
+function browseOrigins(c){
+ const variants=[
+  {label:{en:'iOS / iPadOS',zh:'iOS / iPadOS'},names:new Set(['iOS / iPadOS','iOS apps (early)','iOS apps (modern)','iOS system (virtual iPhone)','iOS','iPadOS'])},
+  {label:{en:'Linux',zh:'Linux'},names:new Set(['Linux','Linux x86/x64','Linux arm64'])},
+ ];
+ const rows=[],combined=new Map();
+ for(const origin of c.guests){
+  const variant=variants.find(v=>v.names.has(origin.label.en));
+  if(!variant){rows.push(origin);continue}
+  if(!combined.has(variant)){
+   const row={label:variant.label,groups:[],aliases:[]};combined.set(variant,row);rows.push(row);
+  }
+  const row=combined.get(variant);row.groups.push(...origin.groups);row.aliases.push(origin.label.en,origin.label.zh);
+ }
+ return rows;
+}
 export function library(c,lang){
  const hosts=hostIndex(c);
  const byId=new Map(c.projects.map(p=>[p.id,p])), localized=id=>slug(byId.get(id)[lang].name);
@@ -26,7 +43,7 @@ export function library(c,lang){
    return {id:localized(p.id),sourceId:p.id,execution:p.execution,icon:p.icon?.url,name,route,status,type,body,links,category:c.categories[p.category][lang],guest:facets(c.guests,p.id),host:facets(hosts,p.id)};
  });
  const ways=new Map();
- for(const row of c.guests){
+ for(const row of browseOrigins(c)){
    const group=new Map();
    for(const g of row.groups){const k=g.label[lang];if(!k||!g.projects.length)continue;
      group.set(k,[...new Set([...(group.get(k)||[]),...g.projects.map(localized)])]);}
@@ -75,7 +92,7 @@ export function localizeRoute(c,from,to,lang){
  const oldPS=/^iOS \/ iPadOS[ (（]+(PS[34])(?:[ ,，)）]|$)/.exec(to??'');
  const legacyPS=from==='PS3 / PS4'&&oldPS;
  if(legacyPS){from=oldPS[1];to=c.guests.find(r=>r.label.en===from)?.groups.find(g=>g.label.en.startsWith('iOS / iPadOS'))?.label[lang];}
- const row=from&&c.guests.find(r=>labels(r.label).includes(from));
+ const row=from&&browseOrigins(c).find(r=>labels(r.label).includes(from)||r.aliases?.includes(from));
  if(!row)return ['', ''];
  const host=to&&row.groups.find(g=>g.projects.length&&labels(g.label).includes(to));
  return [row.label[lang],host?host.label[lang]:''];

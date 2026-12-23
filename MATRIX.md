@@ -207,6 +207,9 @@ Compound platform labels and title/device restrictions retain their documented m
 | Xbox | iPhone | [HaloPad](README.md#halopad) |
 | Xbox | iPad | [HaloPad](README.md#halopad) |
 | Xbox | macOS (Apple silicon) | [HaloPad](README.md#halopad) |
+| iOS | Android | [iDroid](README.md#idroid) (ARM64 only) |
+| iPadOS | Android | [iDroid](README.md#idroid) (ARM64 only) |
+| iPadOS | Switch OLED | [iPadOS on Switch OLED](README.md#ipados-on-switch-oled) (OLED model only) |
 
 ## By destination
 
@@ -266,6 +269,8 @@ Compound platform labels and title/device restrictions retain their documented m
 | Android | Switch 1 | [Eden](README.md#eden) |
 | Android | PS1 / PS2 | [NetherSX2-classic](README.md#nethersx2-classic), [RetroArch](README.md#retroarch) (PS1) |
 | Android | PS4 | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [God of War III — Daedalus Android Fork](README.md#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](README.md#bloodborne-android) |
+| Android | iOS | [iDroid](README.md#idroid) (ARM64 only) |
+| Android | iPadOS | [iDroid](README.md#idroid) (ARM64 only) |
 | Browser | Windows x86/x64 | [v86](README.md#v86), [CheerpX](README.md#cheerpx), [JSLinux](README.md#jslinux) |
 | Browser | Linux x86/x64 | [v86](README.md#v86), [JSLinux](README.md#jslinux), [CheerpX](README.md#cheerpx) |
 | Browser | Android | *[wasmdroid](README.md#wasmdroid)* |
@@ -412,3 +417,4 @@ Compound platform labels and title/device restrictions retain their documented m
 | iOS / iPadOS (experimental) | PS4 | *[Husk](README.md#husk)* |
 | Windows / Linux / macOS / Android / Switch / Xbox | Sega Dreamcast | [Flycast](README.md#flycast) |
 | Windows / Linux (native ports) | Xbox / Xbox 360 | [XenonRecomp](README.md#xenonrecomp), [UnleashedRecomp](README.md#unleashedrecomp) |
+| Switch OLED | iPadOS | [iPadOS on Switch OLED](README.md#ipados-on-switch-oled) (OLED model only) |

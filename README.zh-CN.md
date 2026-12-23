@@ -209,6 +209,8 @@
 | SG-1000 | **macOS：** [OpenEmu](#openemu) |
 | Odyssey² / Videopac+ | **macOS：** [OpenEmu](#openemu) |
 | Xbox | **iPhone：** [HaloPad](#halopad)<br>**iPad：** [HaloPad](#halopad)<br>**macOS (Apple 芯片)：** [HaloPad](#halopad) |
+| iOS | **Android：** [iDroid](#idroid)（仅 ARM64） |
+| iPadOS | **Android：** [iDroid](#idroid)（仅 ARM64）<br>**Switch OLED：** [iPadOS on Switch OLED](#ipados-on-switch-oled)（仅 OLED 机型） |
 
 ## 按 Host 分类
 
@@ -233,7 +235,7 @@
 | iOS / iPadOS（仅单作） | **PS3：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)* |
 | iOS / iPadOS（实验性） | **PS4：** *[Husk](#husk)* |
 | FreeBSD | **PS3：** [RPCS3](#rpcs3) |
-| Android | **Windows：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Linux：** [DroidDeck](#droiddeck)<br>**Android：** 原生<br>**经典主机：** [mGBA](#mgba)、[melonDS](#melonds)、[Dolphin](#dolphin)、[PPSSPP](#ppsspp)、[Azahar](#azahar)、[Vita3K](#vita3k)、[Flycast](#flycast)<br>**PS1 / PS2：** [RetroArch](#retroarch)、[NetherSX2-classic](#nethersx2-classic)<br>**Switch：** [Eden](#eden)<br>**PS4：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port) |
+| Android | **Windows：** [Winlator](#winlator)、[Boxedwine](#boxedwine)、[DroidDeck](#droiddeck)、[Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Linux：** [DroidDeck](#droiddeck)<br>**Android：** 原生<br>**经典主机：** [mGBA](#mgba)、[melonDS](#melonds)、[Dolphin](#dolphin)、[PPSSPP](#ppsspp)、[Azahar](#azahar)、[Vita3K](#vita3k)、[Flycast](#flycast)<br>**PS1 / PS2：** [RetroArch](#retroarch)、[NetherSX2-classic](#nethersx2-classic)<br>**Switch：** [Eden](#eden)<br>**PS4：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)<br>**iOS：** [iDroid](#idroid)（仅 ARM64）<br>**iPadOS：** [iDroid](#idroid)（仅 ARM64） |
 | OPPO Pad Mini (OPD2515) | **macOS 27.3：** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos)（裸机双启动）* |
 | Redmi K40 / POCO F3（alioth） | **SteamOS：** *[SteamOSforAlioth](#steamosforalioth)*（替换 Android）<br>**Windows：** [Proton](#proton)、[FEX](#fex)<br>**Linux：** 原生 |
 | 浏览器 | **DOS：** [v86](#v86)、[JSLinux](#jslinux)<br>**旧版 Windows：** [v86](#v86)、[JSLinux](#jslinux)<br>**Linux：** [v86](#v86)、[JSLinux](#jslinux)、[CheerpX](#cheerpx)<br>**Android：** *[wasmdroid](#wasmdroid)*<br>**WebAssembly：** 原生 |
@@ -241,6 +243,7 @@
 | PS5（已破解） | **GBA / GBC / GB / PS2：** [PS5 RetroArch](#ps5-retroarch)<br>**Switch：** [ProsperoEden](#prosperoeden)<br>**Android（arm64 游戏）：** *[Hydroid](#hydroid)*<br>**Linux：** [ps5-linux](#ps5-linux)<br>**通过 Linux 运行 Windows：** [ps5-linux](#ps5-linux)、[Proton](#proton) |
 | PS Vita（自制软件） | **macOS（ARM64，仅单作）：** *[mina-recomp](#mina-recomp)* |
 | Apple 芯片 Mac | **Linux arm64：** [Aurora Silicon](#aurora-silicon)（原生启动；测试版） |
+| Switch OLED | **iPadOS：** [iPadOS on Switch OLED](#ipados-on-switch-oled)（仅 OLED 机型） |
 
 ## 技术路线
 
@@ -463,6 +466,14 @@ iPhone 与 iPad 本地运行 Windows 游戏的应用。项目记录 Steam 游戏
 通过托管式 XNU 内核模块，在 ARM64 Linux 上并行运行 macOS 用户空间。作者分别在裸机 NVIDIA DGX Spark 和 Apple 芯片 Mac 上的 ARM64 Linux 虚拟机中展示了 macOS 桌面与应用。未公布游戏兼容性或帧率数据。
 
 [项目源码](https://github.com/AFK-surf/xnulinux)
+
+#### iDroid
+
+**路线：** iOS / iPadOS 27.2.1 → ARM64 Android · **状态：** 实验性 · **类型：** ARM64 内核兼容层
+
+通过 ARM64 原生执行和内核兼容层，在 Android 应用中运行 iOS 和 iPadOS 27.2.1。项目称 iOS 支持较成熟，应用兼容性不一。界面刷新率不等于游戏帧率。
+
+[官网](https://idroid.run/) · [项目源码](https://github.com/tiann/iDroid)
 
 ### 二进制翻译与用户态模拟
 
@@ -1397,6 +1408,14 @@ PS4 x86-64 游戏代码通过 Rosetta 2 运行，0.5.0 起图形直连 Metal。�
 在受支持的 Apple 芯片 Mac 上直接启动 ARM64 Linux，提供安装器、内核和图形驱动。硬件支持因机型和软件版本而异。Windows 移植仍在开发，不属于这条 Linux 路线。
 
 [官网](https://aurorasilicon.org/) · [项目源码](https://github.com/aurora-silicon) · [Linux 支持说明](https://aurorasilicon.org/docs/linux/)
+
+#### iPadOS on Switch OLED
+
+**路线：** iPadOS 26 / 27 → 仅 Nintendo Switch OLED · **状态：** 实验性 · **类型：** 裸机系统移植
+
+在 Nintendo Switch OLED 上直接运行 iPadOS 26 和 27，不支持其他 Switch 机型。上游列出了触屏、内置屏幕和 Metal；App Store 不可用，未提供可核实的游戏帧率。
+
+[项目源码](https://github.com/brunostjohn/ios-on-switch-lmao) · [硬件与功能支持](https://github.com/brunostjohn/ios-on-switch-lmao/blob/main/docs/what-works.mdx)
 
 ## 法律与实践说明
 

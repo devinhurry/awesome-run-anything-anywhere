@@ -207,6 +207,9 @@
 | Xbox | iPhone | [HaloPad](README.zh-CN.md#halopad) |
 | Xbox | iPad | [HaloPad](README.zh-CN.md#halopad) |
 | Xbox | macOS (Apple 芯片) | [HaloPad](README.zh-CN.md#halopad) |
+| iOS | Android | [iDroid](README.zh-CN.md#idroid)（仅 ARM64） |
+| iPadOS | Android | [iDroid](README.zh-CN.md#idroid)（仅 ARM64） |
+| iPadOS | Switch OLED | [iPadOS on Switch OLED](README.zh-CN.md#ipados-on-switch-oled)（仅 OLED 机型） |
 
 ## 按目标平台
 
@@ -266,6 +269,8 @@
 | Android | Switch 1 | [Eden](README.zh-CN.md#eden) |
 | Android | PS1 / PS2 | [NetherSX2-classic](README.zh-CN.md#nethersx2-classic)、[RetroArch](README.zh-CN.md#retroarch)（PS1） |
 | Android | PS4 | [Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port)、[God of War III — Daedalus Android Fork](README.zh-CN.md#god-of-war-iii--daedalus-android-fork)、[Bloodborne-Android](README.zh-CN.md#bloodborne-android) |
+| Android | iOS | [iDroid](README.zh-CN.md#idroid)（仅 ARM64） |
+| Android | iPadOS | [iDroid](README.zh-CN.md#idroid)（仅 ARM64） |
 | 浏览器 | Windows x86/x64 | [v86](README.zh-CN.md#v86)、[CheerpX](README.zh-CN.md#cheerpx)、[JSLinux](README.zh-CN.md#jslinux) |
 | 浏览器 | Linux x86/x64 | [v86](README.zh-CN.md#v86)、[JSLinux](README.zh-CN.md#jslinux)、[CheerpX](README.zh-CN.md#cheerpx) |
 | 浏览器 | Android | *[wasmdroid](README.zh-CN.md#wasmdroid)* |
@@ -412,3 +417,4 @@
 | iOS / iPadOS（实验性） | PS4 | *[Husk](README.zh-CN.md#husk)* |
 | Windows / Linux / macOS / Android / Switch / Xbox | Sega Dreamcast | [Flycast](README.zh-CN.md#flycast) |
 | Windows / Linux（原生移植） | Xbox / Xbox 360 | [XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
+| Switch OLED | iPadOS | [iPadOS on Switch OLED](README.zh-CN.md#ipados-on-switch-oled)（仅 OLED 机型） |

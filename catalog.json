@@ -3527,6 +3527,56 @@
           "[官网](https://aurorasilicon.org/) · [项目源码](https://github.com/aurora-silicon) · [Linux 支持说明](https://aurorasilicon.org/docs/linux/)"
         ]
       }
+    },
+    {
+      "id": "idroid",
+      "category": 0,
+      "repository": "https://github.com/tiann/iDroid",
+      "en": {
+        "name": "iDroid",
+        "route": "iOS / iPadOS 27.2.1 → ARM64 Android",
+        "status": "Experimental",
+        "type": "ARM64 kernel compatibility layer",
+        "paragraphs": [
+          "Runs iOS and iPadOS 27.2.1 inside an Android app using native ARM64 code execution and a kernel compatibility layer. The project describes iOS as the most mature system; app compatibility varies. The published interface refresh rate is not a game benchmark.",
+          "[Official site](https://idroid.run/) · [Project source](https://github.com/tiann/iDroid)"
+        ]
+      },
+      "zh": {
+        "name": "iDroid",
+        "route": "iOS / iPadOS 27.2.1 → ARM64 Android",
+        "status": "实验性",
+        "type": "ARM64 内核兼容层",
+        "paragraphs": [
+          "通过 ARM64 原生执行和内核兼容层，在 Android 应用中运行 iOS 和 iPadOS 27.2.1。项目称 iOS 支持较成熟，应用兼容性不一。界面刷新率不等于游戏帧率。",
+          "[官网](https://idroid.run/) · [项目源码](https://github.com/tiann/iDroid)"
+        ]
+      }
+    },
+    {
+      "id": "ipados-switch-oled",
+      "category": 7,
+      "repository": "https://github.com/brunostjohn/ios-on-switch-lmao",
+      "en": {
+        "name": "iPadOS on Switch OLED",
+        "route": "iPadOS 26 / 27 → Nintendo Switch OLED only",
+        "status": "Experimental",
+        "type": "Bare-metal OS port",
+        "paragraphs": [
+          "Runs iPadOS 26 and 27 directly on a Nintendo Switch OLED; no other Switch model is supported. Upstream documents touch, the built-in display and Metal, but the App Store is unavailable and no game FPS is established.",
+          "[Project source](https://github.com/brunostjohn/ios-on-switch-lmao) · [Hardware and feature support](https://github.com/brunostjohn/ios-on-switch-lmao/blob/main/docs/what-works.mdx)"
+        ]
+      },
+      "zh": {
+        "name": "iPadOS on Switch OLED",
+        "route": "iPadOS 26 / 27 → 仅 Nintendo Switch OLED",
+        "status": "实验性",
+        "type": "裸机系统移植",
+        "paragraphs": [
+          "在 Nintendo Switch OLED 上直接运行 iPadOS 26 和 27，不支持其他 Switch 机型。上游列出了触屏、内置屏幕和 Metal；App Store 不可用，未提供可核实的游戏帧率。",
+          "[项目源码](https://github.com/brunostjohn/ios-on-switch-lmao) · [硬件与功能支持](https://github.com/brunostjohn/ios-on-switch-lmao/blob/main/docs/what-works.mdx)"
+        ]
+      }
     }
   ],
   "guests": [
@@ -6762,6 +6812,61 @@
           ]
         }
       ]
+    },
+    {
+      "label": {
+        "en": "iOS",
+        "zh": "iOS"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "Android",
+            "zh": "Android"
+          },
+          "description": {
+            "en": "{1} (ARM64 only)",
+            "zh": "{1}（仅 ARM64）"
+          },
+          "projects": [
+            "idroid"
+          ]
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "iPadOS",
+        "zh": "iPadOS"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "Android",
+            "zh": "Android"
+          },
+          "description": {
+            "en": "{1} (ARM64 only)",
+            "zh": "{1}（仅 ARM64）"
+          },
+          "projects": [
+            "idroid"
+          ]
+        },
+        {
+          "label": {
+            "en": "Switch OLED",
+            "zh": "Switch OLED"
+          },
+          "description": {
+            "en": "{1} (OLED model only)",
+            "zh": "{1}（仅 OLED 机型）"
+          },
+          "projects": [
+            "ipados-switch-oled"
+          ]
+        }
+      ]
     }
   ],
   "hostIndex": [
@@ -7802,6 +7907,32 @@
           "projects": [
             "gr2port"
           ]
+        },
+        {
+          "label": {
+            "en": "iOS",
+            "zh": "iOS"
+          },
+          "description": {
+            "en": "{1} (ARM64 only)",
+            "zh": "{1}（仅 ARM64）"
+          },
+          "projects": [
+            "idroid"
+          ]
+        },
+        {
+          "label": {
+            "en": "iPadOS",
+            "zh": "iPadOS"
+          },
+          "description": {
+            "en": "{1} (ARM64 only)",
+            "zh": "{1}（仅 ARM64）"
+          },
+          "projects": [
+            "idroid"
+          ]
         }
       ]
     },
@@ -8134,6 +8265,27 @@
           },
           "projects": [
             "aurora-silicon"
+          ]
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Switch OLED",
+        "zh": "Switch OLED"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iPadOS",
+            "zh": "iPadOS"
+          },
+          "description": {
+            "en": "{1} (OLED model only)",
+            "zh": "{1}（仅 OLED 机型）"
+          },
+          "projects": [
+            "ipados-switch-oled"
           ]
         }
       ]
