@@ -253,6 +253,17 @@ try{
   }
   assert.deepEqual(errors,[]);
   await page.close();
+  await page.goto(base+'/?'+new URLSearchParams({lang:'zh',view:'games',from:'PS4',to:'Android',q:'战神3'}));
+  const gow=page.locator('#cards .compat-game').filter({hasText:'战神 III 重制版'});
+  await gow.waitFor();assert.equal(await gow.count(),1);
+  await gow.click();await dialog.waitFor({state:'visible'});
+  const gowTabs=dialog.locator('.game-comparison').getByRole('tab');
+  assert.equal(await gowTabs.count(),4);
+  assert.match(await dialog.locator('.detail-runtime').innerText(),/不推定地区/);
+  assert(!/CUSA01623/.test(await dialog.locator('.detail-runtime').innerText()));
+  await page.goto(base+'/?'+new URLSearchParams({lang:'en',from:'PS4',to:'Linux',project:'spartanport',game:JSON.stringify(['ps4:god-of-war-iii-remastered',null,'PS4'])}));
+  await dialog.locator('.detail-runtime').getByText(/Experimental x86-64 AppImage/).waitFor();
+  assert.match(await dialog.locator('#project-title').innerText(),/God of War III Remastered/);
   console.log(width+'px: macOS route, project drawer, exact Switch 2 game and evidence');
  }
 }finally{await browser?.close();server.close();}

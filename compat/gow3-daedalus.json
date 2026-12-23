@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "project": "gow3-daedalus",
+  "games": [
+    {
+      "sourceId": "ps4:god-of-war-iii-remastered",
+      "title": "God of War III Remastered",
+      "titleZh": "战神 III 重制版",
+      "titleAliases": [
+        "God of War 3 Remastered",
+        "GOW3",
+        "战神3",
+        "战神3重制版",
+        "战神 III Remastered"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Android",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Bionic 3.0 Android fork, native ARM64 AOT. Upstream mentions regional patch detection without an exact supported-CUSA list; no region is assumed here.",
+      "notesZh": "Bionic 3.0 Android 分支，使用 ARM64 AOT。上游提到地区补丁识别，未列清楚支持的 CUSA，不推定地区。",
+      "source": {
+        "url": "https://github.com/erickmendes22/gow3_android_daedalus_fork",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

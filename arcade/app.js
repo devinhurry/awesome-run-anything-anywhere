@@ -1,7 +1,7 @@
 import {normalizeFPS,evidenceHistory,normalizeHardware} from './evidence.mjs?v=d22fe58d';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 import {restoreTrigger,activateTab,wireTablist} from './keyboard.mjs?v=40b6edf0';
-import {hasGameProject,mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=f7df41ff';
+import {hasGameProject,mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=329e1494';
 import {projectMark} from './project-mark.mjs?v=da40f890';
 import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=67353353';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -180,7 +180,7 @@ async function drawGameShelf(){
       const exact=exactGameKey(row);
       if(exact){if(!availableForKey.has(exact))availableForKey.set(exact,new Map());const known=availableForKey.get(exact);if(!known.has(project.id))known.set(project.id,{project,row,id:gameKey(row)});}
       if(!matchGameRoute(row,src,'')||measured&&!row.observations.some(o=>o.device))continue;
-      if(!matchesSearch(term,[row.title,row.titleZh,row.hostPlatform,project.name,row.titleIds,...row.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])],row.titleIds))continue;
+      if(!matchesSearch(term,[row.title,row.titleZh,row.titleAliases,row.hostPlatform,project.name,row.titleIds,...row.observations.flatMap(o=>[o.device,deviceDisplayName(o.device)])],row.titleIds))continue;
       const id=gameKey(row),canonical=exactGameKey(row)||JSON.stringify([project.id,id]);
       for(const [host,keys] of hostGroups)if(matchGameRoute(row,src,host))keys.add(canonical);
       if(!matchGameRoute(row,src,dst))continue;
