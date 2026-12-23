@@ -13,8 +13,8 @@
       "build": null,
       "compatibility": "declared",
       "frameRatePatch": null,
-      "notes": "Upstream reports runs on A14, A15 and M2; no FPS given.",
-      "notesZh": "上游提及 A14、A15 和 M2 已运行，未给出帧率。",
+      "notes": "Upstream lists iOS and iPadOS 17 or later; the chip reports do not identify device models or FPS.",
+      "notesZh": "上游列出 iOS/iPadOS 17 或更新版本；芯片级记录未注明具体设备型号或帧率。",
       "source": {
         "url": "https://github.com/chrissotraidis/goldenpad",
         "scope": "upstream"
@@ -32,8 +32,8 @@
       "build": null,
       "compatibility": "declared",
       "frameRatePatch": null,
-      "notes": "Upstream reports runs on A14, A15 and M2; no FPS given.",
-      "notesZh": "上游提及 A14、A15 和 M2 已运行，未给出帧率。",
+      "notes": "Upstream lists iOS and iPadOS 17 or later; the chip reports do not identify device models or FPS.",
+      "notesZh": "上游列出 iOS/iPadOS 17 或更新版本；芯片级记录未注明具体设备型号或帧率。",
       "source": {
         "url": "https://github.com/chrissotraidis/goldenpad",
         "scope": "upstream"

@@ -97,7 +97,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
  const link=s=>{const a=node('a',t('Source','来源')+' ↗');a.href=s.url;return a};
  const states={'upstream-playable':t('Playable in upstream testing','上游标为可玩'),'upstream-in-game':t('In-game in upstream testing','上游标为进入游戏'),declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Gameplay tested','已测试游玩'),'Mac opening tested':t('Opening tested only','仅测试开场'),'Mac boot only':t('Startup tested only','仅测试启动'),'Mac playtest (provisional)':t('Preliminary play test','已初步测试游玩'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
  const attribution={upstream:t('Upstream test','上游测试'),individual:t('Individual report','个人测试'),'community-aggregate':t('Community aggregate','社区汇总')};
- const metric={'upstream-reported-fps':t('Upstream report','上游报告'),'botw-178s-average':t('Approx. 178-second capture average','约 178 秒采样平均'),'issue-reported':t('Reported in issue','Issue 报告值'),'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
+ const metric={'approximate-session-reported':t('Upstream report','上游报告'),'upstream-reported-fps':t('Upstream report','上游报告'),'botw-178s-average':t('Approx. 178-second capture average','约 178 秒采样平均'),'issue-reported':t('Reported in issue','Issue 报告值'),'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
  if(!projects[project])return;
  const marker={};activeViews.set(root,marker);
  const notice=node('p',t('Loading compatibility…','正在读取兼容数据…'));notice.setAttribute('role','status');
@@ -130,7 +130,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
         if(profileOnly)line.append(node('strong',t('Profile only; runtime device unspecified','仅有配置，未注明运行设备')));
         else {
           if(item.hostPlatform)line.append(node('strong',item.hostPlatform));
-          const status=item.compatibility==='declared'?t('Supported','支持')
+          const status=item.compatibility==='declared'?states.declared
             :item.compatibility==='observed-gameplay'&&item.observations.length?t('Supported (device test recorded)','支持（有实测记录）')
             :item.compatibility==='Mac gameplay tested'?t('Supported (play tested)','支持（已测试游玩）')
             :item.compatibility==='Profile listed; see source for test scope'&&item.observations.length?t('Device test recorded','有实测记录')
@@ -155,12 +155,12 @@ export async function mountGames(root,project,zh,selected='',options={}){
        if(fps){
          const reading=node('div');reading.className='test-reading';
          const type=metric[fps.metric]||fps.metric;
-         reading.append(node('strong',(fps.kind==='range'?fps.min+'–'+fps.max:fps.value)+' FPS'));if(type)reading.append(node('small',type));if(fps.mode==='unspecified-output'&&o.method==='developer-benchmark')reading.append(node('small',t('Interpolation not specified','未注明插帧状态')));if(fps.mode!=='unspecified-output')reading.append(node('small',({'rendered-game':t('Rendered game frames','游戏渲染帧'),'displayed-output':t('Displayed output','显示输出'),'interpolated-output':t('Includes generated frames','含生成帧')})[fps.mode]));summary.append(reading)
+         reading.append(node('strong',(fps.kind==='range'?fps.min+'–'+fps.max:(fps.metric==='approximate-session-reported'?t('≈','约 '):'')+fps.value)+' FPS'));if(type)reading.append(node('small',type));if(fps.mode==='unspecified-output'&&o.method==='developer-benchmark')reading.append(node('small',t('Interpolation not specified','未注明插帧状态')));if(fps.mode!=='unspecified-output')reading.append(node('small',({'rendered-game':t('Rendered game frames','游戏渲染帧'),'displayed-output':t('Displayed output','显示输出'),'interpolated-output':t('Includes generated frames','含生成帧')})[fps.mode]));summary.append(reading)
        }
        article.append(summary);
        if(o.method&&method)article.append(node('small',({'developer-benchmark':t('Developer benchmark','开发者实测'),'individual-self-report':t('Individual self-report','玩家自报'),'configuration':t('Settings only','仅配置'),'report-without-number':t('No numeric measurement','未给出量化结果')})[method]));
        if(history){const label=history.state==='retested'?t('Retest of earlier report','后续复测'):t('Historical report; see retest','历史报告，见后续复测');const related=history.supersedes||history.supersededBy;const detail=node('p',label+' ');if(related)detail.append(link({url:related}));article.append(detail)}
-       const scene=reportScene(o.conditions);
+       const scene=reportScene(zh&&o.conditionsZh?o.conditionsZh:o.conditions);
        if(scene){const context=node('details');context.className='test-context';context.append(node('summary',t('Test conditions','测试条件')),node('p',scene));article.append(context)}
        const origin=node('div');origin.className='test-source';
        origin.append(node('small',attribution[o.source.scope]||t('Source','来源')),link(o.source));article.append(origin);

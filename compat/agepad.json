@@ -13,13 +13,28 @@
       "build": "AgePad 0.1.4",
       "compatibility": "observed-gameplay",
       "frameRatePatch": null,
-      "notes": "Only one M2 iPad Pro tested. The author reports about 120 FPS in skirmish; resolution unstated.",
-      "notesZh": "仅测一台 M2 iPad Pro；作者报告遭遇战约 120 FPS，未写分辨率。",
+      "notes": "Developer preview; tested on one iPad.",
+      "notesZh": "开发预览；仅测试过一台 iPad。",
       "source": {
         "url": "https://github.com/chrissotraidis/agepad/blob/main/README.md",
         "scope": "upstream"
       },
-      "observations": []
+      "observations": [
+        {
+          "device": "iPad Pro 12.9-inch (M2, 8 GB)",
+          "os": null,
+          "build": "AgePad 0.1.4",
+          "testDate": null,
+          "fps": 120,
+          "metric": "approximate-session-reported",
+          "conditions": "Skirmish. The author did not state resolution, graphics settings or measurement method.",
+          "conditionsZh": "遭遇战。作者未注明分辨率、画质设置或测量方法。",
+          "source": {
+            "url": "https://github.com/chrissotraidis/agepad/blob/v0.1.4/README.md#current-status",
+            "scope": "upstream"
+          }
+        }
+      ]
     }
   ]
 }

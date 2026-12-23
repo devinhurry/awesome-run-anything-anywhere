@@ -32,13 +32,27 @@
       "build": null,
       "compatibility": "observed-gameplay",
       "frameRatePatch": null,
-      "notes": "Upstream reached campaign gameplay on a 12.9-inch iPad Pro (6th generation); does not cover Custom Edition.",
-      "notesZh": "上游在 12.9 英寸 iPad Pro（第 6 代）进入战役游玩；不适用于自定义版。",
+      "notes": "Original Xbox edition; this does not cover Custom Edition.",
+      "notesZh": "仅限初代 Xbox 版，不适用于自定义版。",
       "source": {
         "url": "https://github.com/chrissotraidis/projectreach",
         "scope": "upstream"
       },
-      "observations": []
+      "observations": [
+        {
+          "device": "iPad Pro 12.9-inch (6th generation)",
+          "os": null,
+          "build": null,
+          "testDate": null,
+          "fps": null,
+          "conditions": "The author reached campaign gameplay in the original Xbox edition.",
+          "conditionsZh": "作者在初代 Xbox 版中进入战役游玩。",
+          "source": {
+            "url": "https://github.com/chrissotraidis/projectreach/blob/v0.3.18/README.md",
+            "scope": "upstream"
+          }
+        }
+      ]
     },
     {
       "sourceId": "halo-ce-xbox",

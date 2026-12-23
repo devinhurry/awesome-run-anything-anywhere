@@ -26,6 +26,6 @@ test('actual snapshot loader keeps Windows and Xbox evidence apart',async()=>{
   assert.notEqual(gameKey(xbox),gameKey(windows));assert.equal(xbox.compatibility,'observed-gameplay');
   assert.equal(windows.compatibility,'declared');assert.equal(windows.observations.length,0);
   assert.equal(gold.find(r=>matchGameRoute(r,'Nintendo 64','macOS (Apple silicon)')).compatibility,'observed-gameplay');
-  assert(![age,...halo,...gold].some(r=>r.observations.some(o=>o.fps===120)));
+  assert.equal(age.observations[0].metric,'approximate-session-reported'); assert(![...halo,...gold].some(r=>r.observations.some(o=>o.fps===120)));
  }finally{globalThis.fetch=original;}
 });

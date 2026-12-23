@@ -113,7 +113,7 @@ test('host scope filters both runtime rows and device reports without unknown-ho
  await mount(root,'s2arm',true,key('s2arm'),{reportOnly:true});
  assert.equal(root.children[0].children[0].textContent,'兼容情况');
  assert(rows().some(n=>n.children[0].textContent==='HarmonyOS'&&n.children[1].textContent==='支持（有实测记录）'));
- assert(rows().some(n=>n.children[0].textContent==='iPhone'&&n.children[1].textContent==='支持'));assert.equal(reports().length,1);
+ assert(rows().some(n=>n.children[0].textContent==='iPhone'&&n.children[1].textContent==='仅官方声明'));assert.equal(reports().length,1);
  await mount(root,'nxnative',true,key('nxnative'),{reportOnly:true,host:'iPhone'});
  assert.equal(rows().length,0);assert.equal(reports().length,0);assert(root.children[0].children.some(n=>n.textContent==='该平台暂无记录。'));
 });
@@ -181,4 +181,25 @@ test('reviewed Nintendo storefront artwork preserves source console and error fa
  assert.equal(wrong.children.length,0);
  const spoof=element('div');install(spoof,row,{[id]:{...data.icons[id],url:data.icons[id].url.replace('assets.nintendo.com','assets.nintendo.com.example.org')}});
  assert.equal(spoof.children.length,0);
+});
+
+test('approximation and iPad evidence remain distinct from project declarations',async()=>{
+ const api=vm.runInNewContext(src+';({loadGames,gameKey,mountGames})',{
+   document:{getElementById:()=>null,createElement:element},
+   fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+url.slice(2).split('?')[0],import.meta.url),'utf8'))})
+ });
+ const [age]=await api.loadGames('agepad'),halo=await api.loadGames('halopad');
+ const xbox=halo.find(x=>x.sourcePlatform==='Xbox'&&x.hostPlatform==='iPad');
+ const ce=halo.find(x=>x.sourcePlatform==='Windows'&&x.hostPlatform==='iPad');
+ for(const zh of [false,true]){
+  const render=async (p,row,host)=>{const root=element('section');await api.mountGames(root,p,zh,api.gameKey(row),{reportOnly:true,host});return textNodes(root).join('\n')};
+  assert.match(await render('agepad',age,'iPad'),zh?/约 120 FPS/:/≈120 FPS/);
+  assert(!/120 FPS/.test(await render('agepad',age,'iPhone')));
+  const match=await render('halopad',xbox,'iPad');assert.match(match,/6th generation/);assert(!/\d+ FPS/.test(match));
+  for(const [row,host] of [[ce,'iPad'],[xbox,'iPhone']]){
+   const declaration=await render('halopad',row,host);
+   assert(declaration.includes(zh?'仅官方声明':'Declared only'));assert(!declaration.includes('6th generation'));
+  }
+ }
+ const [record]=age.observations;assert.equal(record.testDate,null);assert.equal(record.os,null);
 });
