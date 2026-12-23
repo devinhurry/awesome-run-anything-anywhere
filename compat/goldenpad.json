@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "project": "goldenpad",
+  "games": [
+    {
+      "sourceId": "goldeneye-007-us",
+      "title": "GoldenEye 007",
+      "titleZh": "黄金眼 007",
+      "sourcePlatform": "Nintendo 64",
+      "hostPlatform": "iPhone",
+      "hostArchitecture": null,
+      "edition": "US",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Upstream reports runs on A14, A15 and M2; no FPS given.",
+      "notesZh": "上游提及 A14、A15 和 M2 已运行，未给出帧率。",
+      "source": {
+        "url": "https://github.com/chrissotraidis/goldenpad",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "goldeneye-007-us",
+      "title": "GoldenEye 007",
+      "titleZh": "黄金眼 007",
+      "sourcePlatform": "Nintendo 64",
+      "hostPlatform": "iPad",
+      "hostArchitecture": null,
+      "edition": "US",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Upstream reports runs on A14, A15 and M2; no FPS given.",
+      "notesZh": "上游提及 A14、A15 和 M2 已运行，未给出帧率。",
+      "source": {
+        "url": "https://github.com/chrissotraidis/goldenpad",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "goldeneye-007-us",
+      "title": "GoldenEye 007",
+      "titleZh": "黄金眼 007",
+      "sourcePlatform": "Nintendo 64",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": "US",
+      "build": null,
+      "compatibility": "observed-gameplay",
+      "frameRatePatch": null,
+      "notes": "Separate source-build Mac alpha reached gameplay.",
+      "notesZh": "独立 Mac alpha 需源码构建，已能进入游玩。",
+      "source": {
+        "url": "https://github.com/chrissotraidis/goldenpad",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

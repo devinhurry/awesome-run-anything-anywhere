@@ -13,9 +13,9 @@
 | Windows x86/x64 | Android | [Winlator](README.zh-CN.md#winlator)、[Boxedwine](README.zh-CN.md#boxedwine)、[DroidDeck](README.zh-CN.md#droiddeck)；*[Rise of the Tomb Raider Android AOT](README.zh-CN.md#rise-of-the-tomb-raider-android-aot)（单作）*；*[Shadow of the Tomb Raider Android AOT](README.zh-CN.md#shadow-of-the-tomb-raider-android-aot)（单作）*、[Need for Speed Underground 2 Recompiled](README.zh-CN.md#need-for-speed-underground-2-recompiled)、[Batman: Arkham City Recomp](README.zh-CN.md#batman-arkham-city-recomp) |
 | Windows x86/x64 | 浏览器 | [v86](README.zh-CN.md#v86)、[CheerpX](README.zh-CN.md#cheerpx)、[JSLinux](README.zh-CN.md#jslinux) |
 | Windows x86/x64 | SteamOS | [Proton](README.zh-CN.md#proton)、[Wine](README.zh-CN.md#wine) |
-| Windows x86/x64 | iPhone | [Madeira](README.zh-CN.md#madeira)、[iDeck](README.zh-CN.md#ideck)、[BCD Games](README.zh-CN.md#bcd-games)、[Playport](README.zh-CN.md#playport)、[Porthole](README.zh-CN.md#porthole)；*[WineGlass](README.zh-CN.md#wineglass)（范围有限）* |
-| Windows x86/x64 | iPad | [Madeira](README.zh-CN.md#madeira)、[BCD Games](README.zh-CN.md#bcd-games)、[Porthole](README.zh-CN.md#porthole)；*[recomp-kit](README.zh-CN.md#recomp-kit)（范围有限）*；*[Populous Recomp](README.zh-CN.md#populous-recomp)（范围有限）* |
-| Windows x86/x64 | macOS (Apple 芯片) | [Whisky](README.zh-CN.md#whisky)、[krun-gaming](README.zh-CN.md#krun-gaming)、[Decanter (arnavbonigala)](README.zh-CN.md#decanter-arnavbonigala)、[Apple Silicon Port Factory (ASPF)](README.zh-CN.md#apple-silicon-port-factory-aspf)、[recomp-kit](README.zh-CN.md#recomp-kit)、[Populous Recomp](README.zh-CN.md#populous-recomp) |
+| Windows x86/x64 | iPhone | [Madeira](README.zh-CN.md#madeira)、[iDeck](README.zh-CN.md#ideck)、[BCD Games](README.zh-CN.md#bcd-games)、[Playport](README.zh-CN.md#playport)、[Porthole](README.zh-CN.md#porthole)；*[WineGlass](README.zh-CN.md#wineglass)（范围有限）*、[HaloPad](README.zh-CN.md#halopad) |
+| Windows x86/x64 | iPad | [Madeira](README.zh-CN.md#madeira)、[BCD Games](README.zh-CN.md#bcd-games)、[Porthole](README.zh-CN.md#porthole)；*[recomp-kit](README.zh-CN.md#recomp-kit)（范围有限）*；*[Populous Recomp](README.zh-CN.md#populous-recomp)（范围有限）*、[HaloPad](README.zh-CN.md#halopad) |
+| Windows x86/x64 | macOS (Apple 芯片) | [Whisky](README.zh-CN.md#whisky)、[krun-gaming](README.zh-CN.md#krun-gaming)、[Decanter (arnavbonigala)](README.zh-CN.md#decanter-arnavbonigala)、[Apple Silicon Port Factory (ASPF)](README.zh-CN.md#apple-silicon-port-factory-aspf)、[recomp-kit](README.zh-CN.md#recomp-kit)、[Populous Recomp](README.zh-CN.md#populous-recomp)、[HaloPad](README.zh-CN.md#halopad) |
 | Linux x86/x64 | Windows | [WSL](README.zh-CN.md#wsl)、[VirtualBox](README.zh-CN.md#virtualbox) |
 | Linux x86/x64 | macOS | [UTM](README.zh-CN.md#utm)、[Lima](README.zh-CN.md#lima)、[VirtualBox](README.zh-CN.md#virtualbox)、[QEMU](README.zh-CN.md#qemu)、[steamac](README.zh-CN.md#steamac)（游戏经 FEX） |
 | Linux x86/x64 | iOS | [iSH](README.zh-CN.md#ish)、[UTM](README.zh-CN.md#utm) |
@@ -45,6 +45,7 @@
 | macOS | SteamOS | — |
 | macOS | PS Vita（自制软件，仅单作） | *[mina-recomp](README.zh-CN.md#mina-recomp)* |
 | macOS | OPPO Pad Mini (OPD2515) | *[OPPO Pad Mini macOS](README.zh-CN.md#oppo-pad-mini-macos)* |
+| macOS | iPad | [AgePad](README.zh-CN.md#agepad) |
 | iOS 应用（早期） | Windows / macOS / Android / Linux | [touchHLE](README.zh-CN.md#touchhle) |
 | iOS 应用（早期） | iOS | 原生（仅旧应用） |
 | iOS 应用（早期） | SteamOS | — |
@@ -82,6 +83,9 @@
 | Nintendo 64 | Switch | [RetroArch](README.zh-CN.md#retroarch) |
 | Nintendo 64 | Windows / Linux / macOS（原生移植） | [N64Recomp](README.zh-CN.md#n64recomp)、[Zelda64Recomp](README.zh-CN.md#zelda64recomp) |
 | Nintendo 64 | SteamOS | [RetroArch](README.zh-CN.md#retroarch)、[Zelda64Recomp](README.zh-CN.md#zelda64recomp) |
+| Nintendo 64 | iPhone | [GoldenPad](README.zh-CN.md#goldenpad) |
+| Nintendo 64 | iPad | [GoldenPad](README.zh-CN.md#goldenpad) |
+| Nintendo 64 | macOS (Apple 芯片) | [GoldenPad](README.zh-CN.md#goldenpad) |
 | GameCube / Wii | Windows / Linux / macOS | [Dolphin](README.zh-CN.md#dolphin) |
 | GameCube / Wii | Android | [Dolphin](README.zh-CN.md#dolphin) |
 | GameCube / Wii | SteamOS | [Dolphin](README.zh-CN.md#dolphin) |
@@ -195,6 +199,9 @@
 | Famicom Disk System | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | SG-1000 | macOS | [OpenEmu](README.zh-CN.md#openemu) |
 | Odyssey² / Videopac+ | macOS | [OpenEmu](README.zh-CN.md#openemu) |
+| Xbox | iPhone | [HaloPad](README.zh-CN.md#halopad) |
+| Xbox | iPad | [HaloPad](README.zh-CN.md#halopad) |
+| Xbox | macOS (Apple 芯片) | [HaloPad](README.zh-CN.md#halopad) |
 
 ## 按目标平台
 
@@ -282,16 +289,23 @@
 | SteamOS | Sega Dreamcast | [Flycast](README.zh-CN.md#flycast) |
 | SteamOS | Xbox / Xbox 360 | [xemu](README.zh-CN.md#xemu)、[Xenia](README.zh-CN.md#xenia)、[XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
 | SteamOS | WebAssembly | [Wasmtime](README.zh-CN.md#wasmtime) |
-| iPhone | Windows x86/x64 | [Madeira](README.zh-CN.md#madeira)、[iDeck](README.zh-CN.md#ideck)、[BCD Games](README.zh-CN.md#bcd-games)、[Playport](README.zh-CN.md#playport)、[Porthole](README.zh-CN.md#porthole)；*[WineGlass](README.zh-CN.md#wineglass)（范围有限）* |
+| iPhone | Windows x86/x64 | [Madeira](README.zh-CN.md#madeira)、[iDeck](README.zh-CN.md#ideck)、[BCD Games](README.zh-CN.md#bcd-games)、[Playport](README.zh-CN.md#playport)、[Porthole](README.zh-CN.md#porthole)；*[WineGlass](README.zh-CN.md#wineglass)（范围有限）*、[HaloPad](README.zh-CN.md#halopad) |
+| iPhone | Nintendo 64 | [GoldenPad](README.zh-CN.md#goldenpad) |
 | iPhone | Switch 2 | *[S2Arm](README.zh-CN.md#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](README.zh-CN.md#nx2apple)（部分作品）* |
 | iPhone | PS4 | [Olympus (God of War III)](README.zh-CN.md#olympus-god-of-war-iii) |
 | iPhone | Xbox 360 | *[Native iOS Ports](README.zh-CN.md#native-ios-ports)（部分作品）* |
-| iPad | Windows x86/x64 | [Madeira](README.zh-CN.md#madeira)、[BCD Games](README.zh-CN.md#bcd-games)、[Porthole](README.zh-CN.md#porthole)；*[recomp-kit](README.zh-CN.md#recomp-kit)（范围有限）*；*[Populous Recomp](README.zh-CN.md#populous-recomp)（范围有限）* |
+| iPhone | Xbox | [HaloPad](README.zh-CN.md#halopad) |
+| iPad | Windows x86/x64 | [Madeira](README.zh-CN.md#madeira)、[BCD Games](README.zh-CN.md#bcd-games)、[Porthole](README.zh-CN.md#porthole)；*[recomp-kit](README.zh-CN.md#recomp-kit)（范围有限）*；*[Populous Recomp](README.zh-CN.md#populous-recomp)（范围有限）*、[HaloPad](README.zh-CN.md#halopad) |
 | iPad | Linux arm64 | *[LinPad OS](README.zh-CN.md#linpad-os)（仅 iPadOS，预发布）* |
+| iPad | macOS | [AgePad](README.zh-CN.md#agepad) |
+| iPad | Nintendo 64 | [GoldenPad](README.zh-CN.md#goldenpad) |
 | iPad | Switch 2 | *[NX2Apple](README.zh-CN.md#nx2apple)（咚奇刚 蕉力全开）* |
-| macOS (Apple 芯片) | Windows x86/x64 | [Whisky](README.zh-CN.md#whisky)、[krun-gaming](README.zh-CN.md#krun-gaming)、[Decanter (arnavbonigala)](README.zh-CN.md#decanter-arnavbonigala)、[Apple Silicon Port Factory (ASPF)](README.zh-CN.md#apple-silicon-port-factory-aspf)、[recomp-kit](README.zh-CN.md#recomp-kit)、[Populous Recomp](README.zh-CN.md#populous-recomp) |
+| iPad | Xbox | [HaloPad](README.zh-CN.md#halopad) |
+| macOS (Apple 芯片) | Windows x86/x64 | [Whisky](README.zh-CN.md#whisky)、[krun-gaming](README.zh-CN.md#krun-gaming)、[Decanter (arnavbonigala)](README.zh-CN.md#decanter-arnavbonigala)、[Apple Silicon Port Factory (ASPF)](README.zh-CN.md#apple-silicon-port-factory-aspf)、[recomp-kit](README.zh-CN.md#recomp-kit)、[Populous Recomp](README.zh-CN.md#populous-recomp)、[HaloPad](README.zh-CN.md#halopad) |
 | macOS (Apple 芯片) | Linux x86/x64 | [Apple Virtualization (Linux)](README.zh-CN.md#apple-virtualization-linux)：Arm Linux 客机中的 x86-64 用户程序，未声明支持 32 位程序。 |
 | macOS (Apple 芯片) | Linux arm64 | [Apple Virtualization (Linux)](README.zh-CN.md#apple-virtualization-linux) |
+| macOS (Apple 芯片) | Nintendo 64 | [GoldenPad](README.zh-CN.md#goldenpad) |
+| macOS (Apple 芯片) | Xbox | [HaloPad](README.zh-CN.md#halopad) |
 | iOS | Linux x86/x64 | [iSH](README.zh-CN.md#ish)、[UTM](README.zh-CN.md#utm) |
 | iOS | Linux arm64 | [UTM](README.zh-CN.md#utm) |
 | iOS | iOS 应用（早期） | 原生（仅旧应用） |

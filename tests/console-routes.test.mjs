@@ -28,8 +28,8 @@ for(const l of ['en','zh'])test('curated single-title recompilation routes stay 
 for(const l of ['en','zh'])test('Windows games on Apple mobile are scoped local routes in '+l,()=>{
  const {ways,data}=library(c,l), id=Object.fromEntries(data.map(p=>[p.sourceId,p.id]));
  const targets=ways.get('Windows x86/x64');
- assert.deepEqual(targets.get('iPhone'),['madeira','ideck','bcd-games','playport','porthole','wineglass'].map(p=>id[p]));
- assert.deepEqual(targets.get('iPad'),['madeira','bcd-games','porthole','recomp-kit','populous-recomp'].map(p=>id[p]));
+ assert.deepEqual(targets.get('iPhone'),['madeira','ideck','bcd-games','playport','porthole','wineglass','halopad'].map(p=>id[p]));
+ assert.deepEqual(targets.get('iPad'),['madeira','bcd-games','porthole','recomp-kit','populous-recomp','halopad'].map(p=>id[p]));
  assert.ok(!targets.get('iPad').includes(id.ideck));
 });
 

@@ -3318,6 +3318,93 @@
           "[项目索引](https://github.com/ibuhs/nativeiosports)"
         ]
       }
+    },
+    {
+      "id": "agepad",
+      "category": 7,
+      "repository": "https://github.com/chrissotraidis/agepad",
+      "execution": {
+        "kind": "local",
+        "source": "https://github.com/chrissotraidis/agepad"
+      },
+      "en": {
+        "name": "AgePad",
+        "route": "macOS (Steam, Apple silicon) → iPad",
+        "status": "Experimental",
+        "type": "Game-specific port",
+        "paragraphs": [
+          "Runs the Steam macOS build of Age of Empires II: Definitive Edition locally on iPad. Developer preview; tested on one M2 iPad Pro.",
+          "[Source](https://github.com/chrissotraidis/agepad) · [Source](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.4)"
+        ]
+      },
+      "zh": {
+        "name": "AgePad",
+        "route": "macOS（Steam，Apple 芯片）→ iPad",
+        "status": "实验性",
+        "type": "单游戏移植",
+        "paragraphs": [
+          "把《帝国时代 II：决定版》的 Steam macOS 版带到 iPad 本机运行。开发预览，仅在一台 M2 iPad Pro 上测试。",
+          "[Source](https://github.com/chrissotraidis/agepad) · [Source](https://github.com/chrissotraidis/agepad/releases/tag/v0.1.4)"
+        ]
+      }
+    },
+    {
+      "id": "halopad",
+      "category": 7,
+      "repository": "https://github.com/chrissotraidis/projectreach",
+      "execution": {
+        "kind": "local",
+        "source": "https://github.com/chrissotraidis/projectreach"
+      },
+      "en": {
+        "name": "HaloPad",
+        "route": "Original Xbox Halo and Windows Custom Edition → iPhone, iPad, Apple silicon Macs",
+        "status": "Experimental",
+        "type": "Game-specific port",
+        "paragraphs": [
+          "The original Xbox edition uses the OpenCE native source port; Windows Custom Edition 1.10 uses ahead-of-time x86-to-ARM64 translation. No MCC or Anniversary support.",
+          "[Source](https://github.com/chrissotraidis/projectreach) · [Source](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.18)"
+        ]
+      },
+      "zh": {
+        "name": "HaloPad",
+        "route": "初代 Xbox《光环》及 Windows 自定义版 → iPhone、iPad、Apple 芯片 Mac",
+        "status": "实验性",
+        "type": "单游戏移植",
+        "paragraphs": [
+          "初代 Xbox 版走 OpenCE 原生移植；Windows 自定义版 1.10 提前将 x86 转为 ARM64。未收录士官长合集或周年纪念版。",
+          "[Source](https://github.com/chrissotraidis/projectreach) · [Source](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.18)"
+        ]
+      }
+    },
+    {
+      "id": "goldenpad",
+      "category": 7,
+      "repository": "https://github.com/chrissotraidis/goldenpad",
+      "execution": {
+        "kind": "local",
+        "source": "https://github.com/chrissotraidis/goldenpad"
+      },
+      "en": {
+        "name": "GoldenPad",
+        "route": "Nintendo 64 → iPhone, iPad; separate Apple silicon Mac alpha",
+        "status": "Experimental",
+        "type": "Game-specific port",
+        "paragraphs": [
+          "Native ARM64 port of the US GoldenEye 007 with Metal. Mobile needs iOS/iPadOS 17+. The separate Mac alpha has reached gameplay and requires a source build.",
+          "[Source](https://github.com/chrissotraidis/goldenpad) · [Source](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0)"
+        ]
+      },
+      "zh": {
+        "name": "GoldenPad",
+        "route": "Nintendo 64 → iPhone、iPad；另有 Apple 芯片 Mac alpha",
+        "status": "实验性",
+        "type": "单游戏移植",
+        "paragraphs": [
+          "《黄金眼 007》美版的 ARM64 原生移植，使用 Metal。移动端需 iOS/iPadOS 17+；独立 Mac alpha 需要从源码构建，已能进入游玩。",
+          "[Source](https://github.com/chrissotraidis/goldenpad) · [Source](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0)"
+        ]
+      }
     }
   ],
   "guests": [
@@ -3445,7 +3532,8 @@
             "bcd-games",
             "playport",
             "porthole",
-            "wineglass"
+            "wineglass",
+            "halopad"
           ]
         },
         {
@@ -3462,7 +3550,8 @@
             "bcd-games",
             "porthole",
             "recomp-kit",
-            "populous-recomp"
+            "populous-recomp",
+            "halopad"
           ]
         },
         {
@@ -3476,7 +3565,8 @@
             "decanter",
             "apple-silicon-port-factory",
             "recomp-kit",
-            "populous-recomp"
+            "populous-recomp",
+            "halopad"
           ]
         }
       ]
@@ -3889,6 +3979,15 @@
           },
           "projects": [
             "oppo-pad-mini-macos"
+          ]
+        },
+        {
+          "label": {
+            "en": "iPad",
+            "zh": "iPad"
+          },
+          "projects": [
+            "agepad"
           ]
         }
       ]
@@ -4481,6 +4580,33 @@
           "projects": [
             "retroarch",
             "zelda64recomp"
+          ]
+        },
+        {
+          "label": {
+            "en": "iPhone",
+            "zh": "iPhone"
+          },
+          "projects": [
+            "goldenpad"
+          ]
+        },
+        {
+          "label": {
+            "en": "iPad",
+            "zh": "iPad"
+          },
+          "projects": [
+            "goldenpad"
+          ]
+        },
+        {
+          "label": {
+            "en": "macOS (Apple silicon)",
+            "zh": "macOS (Apple 芯片)"
+          },
+          "projects": [
+            "goldenpad"
           ]
         }
       ]
@@ -6410,6 +6536,41 @@
           },
           "projects": [
             "openemu"
+          ]
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Xbox",
+        "zh": "Xbox"
+      },
+      "groups": [
+        {
+          "label": {
+            "en": "iPhone",
+            "zh": "iPhone"
+          },
+          "projects": [
+            "halopad"
+          ]
+        },
+        {
+          "label": {
+            "en": "iPad",
+            "zh": "iPad"
+          },
+          "projects": [
+            "halopad"
+          ]
+        },
+        {
+          "label": {
+            "en": "macOS (Apple silicon)",
+            "zh": "macOS (Apple 芯片)"
+          },
+          "projects": [
+            "halopad"
           ]
         }
       ]

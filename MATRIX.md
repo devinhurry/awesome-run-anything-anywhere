@@ -13,9 +13,9 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows x86/x64 | Android | [Winlator](README.md#winlator), [Boxedwine](README.md#boxedwine), [DroidDeck](README.md#droiddeck); *[Rise of the Tomb Raider Android AOT](README.md#rise-of-the-tomb-raider-android-aot) (one title)*; *[Shadow of the Tomb Raider Android AOT](README.md#shadow-of-the-tomb-raider-android-aot) (one title)*, [Need for Speed Underground 2 Recompiled](README.md#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](README.md#batman-arkham-city-recomp) |
 | Windows x86/x64 | Browser | [v86](README.md#v86), [CheerpX](README.md#cheerpx), [JSLinux](README.md#jslinux) |
 | Windows x86/x64 | SteamOS | [Proton](README.md#proton), [Wine](README.md#wine) |
-| Windows x86/x64 | iPhone | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole); *[WineGlass](README.md#wineglass) (limited scope)* |
-| Windows x86/x64 | iPad | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole); *[recomp-kit](README.md#recomp-kit) (limited scope)*; *[Populous Recomp](README.md#populous-recomp) (limited scope)* |
-| Windows x86/x64 | macOS (Apple silicon) | [Whisky](README.md#whisky), [krun-gaming](README.md#krun-gaming), [Decanter (arnavbonigala)](README.md#decanter-arnavbonigala), [Apple Silicon Port Factory (ASPF)](README.md#apple-silicon-port-factory-aspf), [recomp-kit](README.md#recomp-kit), [Populous Recomp](README.md#populous-recomp) |
+| Windows x86/x64 | iPhone | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole); *[WineGlass](README.md#wineglass) (limited scope)*, [HaloPad](README.md#halopad) |
+| Windows x86/x64 | iPad | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole); *[recomp-kit](README.md#recomp-kit) (limited scope)*; *[Populous Recomp](README.md#populous-recomp) (limited scope)*, [HaloPad](README.md#halopad) |
+| Windows x86/x64 | macOS (Apple silicon) | [Whisky](README.md#whisky), [krun-gaming](README.md#krun-gaming), [Decanter (arnavbonigala)](README.md#decanter-arnavbonigala), [Apple Silicon Port Factory (ASPF)](README.md#apple-silicon-port-factory-aspf), [recomp-kit](README.md#recomp-kit), [Populous Recomp](README.md#populous-recomp), [HaloPad](README.md#halopad) |
 | Linux x86/x64 | Windows | [WSL](README.md#wsl), [VirtualBox](README.md#virtualbox) |
 | Linux x86/x64 | macOS | [UTM](README.md#utm), [Lima](README.md#lima), [VirtualBox](README.md#virtualbox), [QEMU](README.md#qemu), [steamac](README.md#steamac) (games via FEX) |
 | Linux x86/x64 | iOS | [iSH](README.md#ish), [UTM](README.md#utm) |
@@ -45,6 +45,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | macOS | SteamOS | — |
 | macOS | PS Vita (homebrew, one title) | *[mina-recomp](README.md#mina-recomp)* |
 | macOS | OPPO Pad Mini (OPD2515) | *[OPPO Pad Mini macOS](README.md#oppo-pad-mini-macos)* |
+| macOS | iPad | [AgePad](README.md#agepad) |
 | iOS apps (early) | Windows / macOS / Android / Linux | [touchHLE](README.md#touchhle) |
 | iOS apps (early) | iOS | native (old apps only) |
 | iOS apps (early) | SteamOS | — |
@@ -82,6 +83,9 @@ Compound platform labels and title/device restrictions retain their documented m
 | Nintendo 64 | Switch | [RetroArch](README.md#retroarch) |
 | Nintendo 64 | Windows / Linux / macOS (native ports) | [N64Recomp](README.md#n64recomp), [Zelda64Recomp](README.md#zelda64recomp) |
 | Nintendo 64 | SteamOS | [RetroArch](README.md#retroarch), [Zelda64Recomp](README.md#zelda64recomp) |
+| Nintendo 64 | iPhone | [GoldenPad](README.md#goldenpad) |
+| Nintendo 64 | iPad | [GoldenPad](README.md#goldenpad) |
+| Nintendo 64 | macOS (Apple silicon) | [GoldenPad](README.md#goldenpad) |
 | GameCube / Wii | Windows / Linux / macOS | [Dolphin](README.md#dolphin) |
 | GameCube / Wii | Android | [Dolphin](README.md#dolphin) |
 | GameCube / Wii | SteamOS | [Dolphin](README.md#dolphin) |
@@ -195,6 +199,9 @@ Compound platform labels and title/device restrictions retain their documented m
 | Famicom Disk System | macOS | [OpenEmu](README.md#openemu) |
 | SG-1000 | macOS | [OpenEmu](README.md#openemu) |
 | Odyssey² / Videopac+ | macOS | [OpenEmu](README.md#openemu) |
+| Xbox | iPhone | [HaloPad](README.md#halopad) |
+| Xbox | iPad | [HaloPad](README.md#halopad) |
+| Xbox | macOS (Apple silicon) | [HaloPad](README.md#halopad) |
 
 ## By destination
 
@@ -282,18 +289,25 @@ Compound platform labels and title/device restrictions retain their documented m
 | SteamOS | Sega Dreamcast | [Flycast](README.md#flycast) |
 | SteamOS | Xbox / Xbox 360 | [xemu](README.md#xemu), [Xenia](README.md#xenia), [XenonRecomp](README.md#xenonrecomp), [UnleashedRecomp](README.md#unleashedrecomp) |
 | SteamOS | WebAssembly | [Wasmtime](README.md#wasmtime) |
-| iPhone | Windows x86/x64 | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole); *[WineGlass](README.md#wineglass) (limited scope)* |
+| iPhone | Windows x86/x64 | [Madeira](README.md#madeira), [iDeck](README.md#ideck), [BCD Games](README.md#bcd-games), [Playport](README.md#playport), [Porthole](README.md#porthole); *[WineGlass](README.md#wineglass) (limited scope)*, [HaloPad](README.md#halopad) |
+| iPhone | Nintendo 64 | [GoldenPad](README.md#goldenpad) |
 | iPhone | Switch 2 | *[S2Arm](README.md#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](README.md#nx2apple) (selected titles)* |
 | iPhone | PS4 | [Olympus (God of War III)](README.md#olympus-god-of-war-iii) |
 | iPhone | Xbox 360 | *[Native iOS Ports](README.md#native-ios-ports) (selected titles)* |
-| iPad | Windows x86/x64 | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole); *[recomp-kit](README.md#recomp-kit) (limited scope)*; *[Populous Recomp](README.md#populous-recomp) (limited scope)* |
+| iPhone | Xbox | [HaloPad](README.md#halopad) |
+| iPad | Windows x86/x64 | [Madeira](README.md#madeira), [BCD Games](README.md#bcd-games), [Porthole](README.md#porthole); *[recomp-kit](README.md#recomp-kit) (limited scope)*; *[Populous Recomp](README.md#populous-recomp) (limited scope)*, [HaloPad](README.md#halopad) |
 | iPad | Linux arm64 | *[LinPad OS](README.md#linpad-os) (iPadOS-only pre-release)* |
+| iPad | macOS | [AgePad](README.md#agepad) |
+| iPad | Nintendo 64 | [GoldenPad](README.md#goldenpad) |
 | iPad | Switch 2 | *[NX2Apple](README.md#nx2apple) (Donkey Kong Bananza)* |
-| macOS (Apple silicon) | Windows x86/x64 | [Whisky](README.md#whisky), [krun-gaming](README.md#krun-gaming), [Decanter (arnavbonigala)](README.md#decanter-arnavbonigala), [Apple Silicon Port Factory (ASPF)](README.md#apple-silicon-port-factory-aspf), [recomp-kit](README.md#recomp-kit), [Populous Recomp](README.md#populous-recomp) |
+| iPad | Xbox | [HaloPad](README.md#halopad) |
+| macOS (Apple silicon) | Windows x86/x64 | [Whisky](README.md#whisky), [krun-gaming](README.md#krun-gaming), [Decanter (arnavbonigala)](README.md#decanter-arnavbonigala), [Apple Silicon Port Factory (ASPF)](README.md#apple-silicon-port-factory-aspf), [recomp-kit](README.md#recomp-kit), [Populous Recomp](README.md#populous-recomp), [HaloPad](README.md#halopad) |
 | macOS (Apple silicon) | Linux x86/x64 | [Apple Virtualization (Linux)](README.md#apple-virtualization-linux): x86-64 user programs in Arm Linux; no 32-bit support claimed. |
 | macOS (Apple silicon) | Linux arm64 | [Apple Virtualization (Linux)](README.md#apple-virtualization-linux) |
 | macOS (Apple silicon) | iOS apps (modern) | [PlayCover](README.md#playcover) |
 | macOS (Apple silicon) | iOS system (virtual iPhone) | *[vphone-aio](README.md#vphone-aio)* |
+| macOS (Apple silicon) | Nintendo 64 | [GoldenPad](README.md#goldenpad) |
+| macOS (Apple silicon) | Xbox | [HaloPad](README.md#halopad) |
 | iOS | Linux x86/x64 | [iSH](README.md#ish), [UTM](README.md#utm) |
 | iOS | Linux arm64 | [UTM](README.md#utm) |
 | iOS | iOS apps (early) | native (old apps only) |

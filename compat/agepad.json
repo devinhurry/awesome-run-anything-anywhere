@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "project": "agepad",
+  "games": [
+    {
+      "sourceId": "steam:813780:macos",
+      "title": "Age of Empires II: Definitive Edition",
+      "titleZh": "帝国时代 II：决定版",
+      "sourcePlatform": "macOS",
+      "hostPlatform": "iPad",
+      "hostArchitecture": null,
+      "edition": "Steam macOS",
+      "build": "AgePad 0.1.4",
+      "compatibility": "observed-gameplay",
+      "frameRatePatch": null,
+      "notes": "Only one M2 iPad Pro tested. The author reports about 120 FPS in skirmish; resolution unstated.",
+      "notesZh": "仅测一台 M2 iPad Pro；作者报告遭遇战约 120 FPS，未写分辨率。",
+      "source": {
+        "url": "https://github.com/chrissotraidis/agepad/blob/main/README.md",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

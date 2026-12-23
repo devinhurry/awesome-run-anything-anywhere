@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "project": "halopad",
+  "games": [
+    {
+      "sourceId": "halo-ce-xbox",
+      "title": "Halo: Combat Evolved",
+      "titleZh": "光环：战斗进化",
+      "sourcePlatform": "Xbox",
+      "hostPlatform": "iPhone",
+      "hostArchitecture": null,
+      "edition": "Original Xbox",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Original Xbox edition via OpenCE.",
+      "notesZh": "初代 Xbox 版，走 OpenCE。",
+      "source": {
+        "url": "https://github.com/chrissotraidis/projectreach",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "halo-ce-xbox",
+      "title": "Halo: Combat Evolved",
+      "titleZh": "光环：战斗进化",
+      "sourcePlatform": "Xbox",
+      "hostPlatform": "iPad",
+      "hostArchitecture": null,
+      "edition": "Original Xbox",
+      "build": null,
+      "compatibility": "observed-gameplay",
+      "frameRatePatch": null,
+      "notes": "Upstream reached campaign gameplay on a 12.9-inch iPad Pro (6th generation); does not cover Custom Edition.",
+      "notesZh": "上游在 12.9 英寸 iPad Pro（第 6 代）进入战役游玩；不适用于自定义版。",
+      "source": {
+        "url": "https://github.com/chrissotraidis/projectreach",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "halo-ce-xbox",
+      "title": "Halo: Combat Evolved",
+      "titleZh": "光环：战斗进化",
+      "sourcePlatform": "Xbox",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": "Original Xbox",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Original Xbox edition via OpenCE.",
+      "notesZh": "初代 Xbox 版，走 OpenCE。",
+      "source": {
+        "url": "https://github.com/chrissotraidis/projectreach",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "halo-custom-edition-1.10",
+      "title": "Halo: Custom Edition",
+      "titleZh": "光环：自定义版",
+      "sourcePlatform": "Windows",
+      "hostPlatform": "iPhone",
+      "hostArchitecture": null,
+      "edition": "Windows 1.10",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Windows 1.10 AOT. No Xbox edition measurements copied.",
+      "notesZh": "Windows 1.10 提前编译；不套用 Xbox 版的实测。",
+      "source": {
+        "url": "https://github.com/chrissotraidis/projectreach",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "halo-custom-edition-1.10",
+      "title": "Halo: Custom Edition",
+      "titleZh": "光环：自定义版",
+      "sourcePlatform": "Windows",
+      "hostPlatform": "iPad",
+      "hostArchitecture": null,
+      "edition": "Windows 1.10",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Windows 1.10 AOT. No Xbox edition measurements copied.",
+      "notesZh": "Windows 1.10 提前编译；不套用 Xbox 版的实测。",
+      "source": {
+        "url": "https://github.com/chrissotraidis/projectreach",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "halo-custom-edition-1.10",
+      "title": "Halo: Custom Edition",
+      "titleZh": "光环：自定义版",
+      "sourcePlatform": "Windows",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": "Windows 1.10",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Windows 1.10 AOT. No Xbox edition measurements copied.",
+      "notesZh": "Windows 1.10 提前编译；不套用 Xbox 版的实测。",
+      "source": {
+        "url": "https://github.com/chrissotraidis/projectreach",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}
