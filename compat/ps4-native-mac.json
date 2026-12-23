@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "project": "ps4-native-mac",
+  "games": [
+    {
+      "sourceId": "CUSA00557",
+      "title": "The Last of Us Remastered",
+      "titleZh": "最后生还者 重制版",
+      "titleAliases": [
+        "TLOU Remastered",
+        "美国末日 重制版"
+      ],
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "observed-gameplay",
+      "notes": "PS4 v1.00; upstream verified gameplay, menus, cutscenes and saves. A separate brief combat check reported 84.5–85.6 FPS; daylight lighting remains imperfect.",
+      "notesZh": "PS4 v1.00；上游验证了游玩、菜单、过场和存档。另一次短战斗记录为 84.5–85.6 FPS；日间光照仍有瑕疵。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md#supported-games-on-mac"
+      },
+      "observations": [
+        {
+          "device": "M1 Pro Mac (16 GB)",
+          "os": "macOS 27.0.1",
+          "build": "8bdffe7",
+          "fps": 98.9,
+          "metric": "upstream-reported-fps",
+          "testDate": null,
+          "conditions": "Historical 300-second scripted chapter 1 courtyard route; 1920×1080, Metal 3, base PS4 mode, MetalFX off. This predates v0.3.0 colour fixes and is not a release benchmark.",
+          "conditionsZh": "旧版第 1 章庭院脚本路线，300 秒；1920×1080、Metal 3、基础 PS4 模式、关闭 MetalFX。测试早于 v0.3.0 色彩修复，不是正式发布版跑分。",
+          "source": {
+            "scope": "upstream",
+            "url": "https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md#supported-games-on-mac"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "CUSA30448",
+      "title": "Sonic Origins Plus",
+      "titleZh": "索尼克 起源 Plus",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "observed-gameplay",
+      "notes": "PS4 update 02.00; gameplay and input verified in Sonic 1 and Sonic CD only. Sonic 2 selection only; Sonic 2/3 gameplay and campaign save/reload unverified. Metal 4 flickers.",
+      "notesZh": "PS4 更新 02.00；仅验证《索尼克 1》和《索尼克 CD》的游玩及输入。《索尼克 2》只验证了选中；2、3 代游玩及战役存档重载未验。Metal 4 会闪烁。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md#supported-games-on-mac"
+      },
+      "observations": [
+        {
+          "device": "M1 Pro Mac (16 GB)",
+          "os": "macOS 27.2",
+          "build": null,
+          "fps": 54.7,
+          "metric": "gameplay-median",
+          "testDate": null,
+          "conditions": "Sonic 1 idle in Green Hill; 280–320 s telemetry window, 1920×1080, Metal 3, base PS4 mode, MetalFX off, existing shader cache. Historical benchmark; not rerun for 0.5.0.",
+          "conditionsZh": "《索尼克 1》绿丘静止，取 280–320 秒的跑分；1920×1080、Metal 3、基础 PS4 模式、关闭 MetalFX、已有着色器缓存。旧版测试，未用 0.5.0 重测。",
+          "source": {
+            "scope": "upstream",
+            "url": "https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md#sonic-origins-plus"
+          }
+        }
+      ]
+    },
+    {
+      "sourceId": "CUSA03173",
+      "title": "Bloodborne: Game of the Year Edition",
+      "titleZh": "血源诅咒 年度版",
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "observed-gameplay",
+      "notes": "PS4 v1.09: offline gameplay confirmed in early areas only. 49.4–58.8 FPS was recorded on a locally modified 60 FPS candidate at 1080p with Metal 3 and Pro mode. The published 0.5.0 build does not include that modification; stock remains capped at 30 FPS.",
+      "notesZh": "PS4 v1.09：仅验证早期区域离线游玩。49.4–58.8 FPS 来自带 60 FPS 修改的本地候选版，1080p、Metal 3、Pro 模式。发布版 0.5.0 未包含该修改，原版上限 30 FPS。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md#supported-games-on-mac"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA04529",
+      "title": "Uncharted 4: A Thief's End",
+      "titleZh": "神秘海域 4：盗贼末路",
+      "titleAliases": [
+        "Uncharted 4",
+        "神秘海域4"
+      ],
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "edition": null,
+      "build": null,
+      "frameRatePatch": null,
+      "compatibility": "upstream-in-progress",
+      "notes": "PS4 v1.32; reaches the opening boat sequence, with incorrect water, foam and sky rendering. Earlier base-mode 1080p tests reported about 20–21 FPS while other work was running. In progress, not verified playable.",
+      "notesZh": "PS4 v1.32；能进入开场驾船段，但水面、浪花和天空渲染不正确。早期基础模式 1080p 约 20–21 FPS，测试时同时有其他任务在跑。仍在适配，未验证可玩。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md#supported-games-on-mac"
+      },
+      "observations": []
+    }
+  ]
+}

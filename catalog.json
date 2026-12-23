@@ -2581,6 +2581,30 @@
       }
     },
     {
+      "id": "ps4-native-mac",
+      "category": 7,
+      "en": {
+        "name": "PS4 Native",
+        "route": "PlayStation 4 → Apple silicon macOS",
+        "status": "Experimental",
+        "type": "ARM64 static recompilation with Metal",
+        "paragraphs": [
+          "Early PS4Recomp-derived Mac app for Apple silicon (M1 or newer, macOS 26+). Upstream tested gameplay in The Last of Us Remastered, Sonic 1 / Sonic CD in Sonic Origins Plus, and early offline areas in Bloodborne GOTY. Uncharted 4 remains in progress.",
+          "[Source](https://github.com/manjarqo/ps4-native-mac) · [Compatibility and test conditions](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)"
+        ]
+      },
+      "zh": {
+        "name": "PS4 Native",
+        "route": "PlayStation 4 → Apple 芯片 macOS",
+        "status": "实验性",
+        "type": "ARM64 静态重编译与 Metal 渲染",
+        "paragraphs": [
+          "基于 PS4Recomp 的早期 Mac 应用，要求 M1 或更新芯片、macOS 26 或更新版本。上游实测《最后生还者 重制版》、合集里的《索尼克 1》和《索尼克 CD》，以及《血源诅咒 年度版》的早期离线区域。《神秘海域 4》仍在适配。",
+          "[源码](https://github.com/manjarqo/ps4-native-mac) · [兼容记录与测试条件](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)"
+        ]
+      }
+    },
+    {
       "id": "gr2port",
       "category": 7,
       "en": {
@@ -5148,6 +5172,7 @@
           "projects": [
             "bloodborne-mac",
             "ps4recomp",
+            "ps4-native-mac",
             "gr2port",
             "driveclub-recomp",
             "gow3-macos-arm64"
@@ -7468,6 +7493,7 @@
           "projects": [
             "bloodborne-mac",
             "ps4recomp",
+            "ps4-native-mac",
             "gr2port",
             "driveclub-recomp"
           ]

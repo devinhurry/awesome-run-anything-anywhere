@@ -3,7 +3,7 @@ import primaryEvidence from './primary-evidence.mjs?v=d601ba40';
 import issueEvidence from './issue-evidence.mjs?v=3f878724';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
-const snapshotProjects={"agepad":"AgePad","goldenpad":"GoldenPad","gow3-daedalus":"God of War III — Daedalus Android Fork","gow3-macos-arm64":"God of War III Remastered for macOS","halopad":"HaloPad","krun-gaming":"krun-gaming","nativeiosports":"Native iOS Ports","nx2apple":"NX2Apple","nxnative":"nxnative","olympus-gow3":"Olympus (God of War III)","ps4recomp":"PS4Recomp","s2arm":"S2Arm","spartanport":"SpartanPort"}; // generated compatibility registry
+const snapshotProjects={"agepad":"AgePad","goldenpad":"GoldenPad","gow3-daedalus":"God of War III — Daedalus Android Fork","gow3-macos-arm64":"God of War III Remastered for macOS","halopad":"HaloPad","krun-gaming":"krun-gaming","nativeiosports":"Native iOS Ports","nx2apple":"NX2Apple","nxnative":"nxnative","olympus-gow3":"Olympus (God of War III)","ps4-native-mac":"PS4 Native","ps4recomp":"PS4Recomp","s2arm":"S2Arm","spartanport":"SpartanPort"}; // generated compatibility registry
 const projects={...snapshotProjects,macnativegames:'MacNativeGames'};
 export const hasGameProject=id=>Object.hasOwn(projects,id);
 const snapshots=new Map(),activeViews=new WeakMap();
@@ -11,7 +11,7 @@ const reviewedEvidence=[...issueEvidence,...primaryEvidence];
 let gameIcons;
 export function loadGameIcons(){
  if(!gameIcons)gameIcons=(async()=>{
-   try{const r=await fetch('./compat/game-icons.json?v=dda62c47');if(!r.ok)return {};const d=await r.json();return d.version===1&&d.region==='US'&&d.icons&&typeof d.icons==='object'?d.icons:{}}catch{return {}}
+   try{const r=await fetch('./compat/game-icons.json?v=58c4fe9d');if(!r.ok)return {};const d=await r.json();return d.version===1&&d.region==='US'&&d.icons&&typeof d.icons==='object'?d.icons:{}}catch{return {}}
  })();
  return gameIcons
 }
@@ -69,7 +69,7 @@ export function gameIdentity(row){
 export function exactGameKey(row){
  // Reviewed title-level identity across PS4 release IDs; each project's supported
  // regions and versions remain separate and are never inferred from this key.
- if(row.sourcePlatform==='PS4'&&row.sourceId==='ps4:god-of-war-iii-remastered')return JSON.stringify(['PS4',row.sourceId,null]);
+ if(row.sourcePlatform==='PS4'&&/^(?:CUSA[0-9]{5}|ps4:god-of-war-iii-remastered)$/.test(row.sourceId||''))return JSON.stringify(['PS4',row.sourceId,null]);
  const r=gameIdentity(row);
  const normalized=normalizedGameEdition(r,r.titleId);
  const edition=['Switch','Switch 2',null,undefined].includes(normalized)?null:normalized;
@@ -105,7 +105,7 @@ export async function loadGames(project){
 export async function mountGames(root,project,zh,selected='',options={}){
  const t=(en,cn)=>zh?cn:en;
  const link=s=>{const a=node('a',t('Source','来源')+' ↗');a.href=s.url;return a};
- const states={'upstream-playable':t('Playable in upstream testing','上游标为可玩'),'upstream-in-game':t('In-game in upstream testing','上游标为进入游戏'),declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Gameplay tested','已测试游玩'),'Mac opening tested':t('Opening tested only','仅测试开场'),'Mac boot only':t('Startup tested only','仅测试启动'),'Mac playtest (provisional)':t('Preliminary play test','已初步测试游玩'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
+ const states={'upstream-playable':t('Playable in upstream testing','上游标为可玩'),'upstream-in-game':t('In-game in upstream testing','上游标为进入游戏'),'upstream-in-progress':t('Work in progress','适配中'),declared:t('Declared only','仅官方声明'),untested:t('Untested','未验'),'observed-gameplay':t('Gameplay observed','已进入游玩'),'Mac gameplay tested':t('Gameplay tested','已测试游玩'),'Mac opening tested':t('Opening tested only','仅测试开场'),'Mac boot only':t('Startup tested only','仅测试启动'),'Mac playtest (provisional)':t('Preliminary play test','已初步测试游玩'),'Profile listed; see source for test scope':t('Profile only; see source','有配置，验证范围见来源')};
  const attribution={upstream:t('Upstream test','上游测试'),individual:t('Individual report','个人测试'),'community-aggregate':t('Community aggregate','社区汇总')};
  const metric={'approximate-session-reported':t('Upstream report','上游报告'),'upstream-reported-fps':t('Upstream report','上游报告'),'botw-178s-average':t('Approx. 178-second capture average','约 178 秒采样平均'),'issue-reported':t('Reported in issue','Issue 报告值'),'submitted-game-fps':t('game-submitted frames','游戏提交帧'),'whole-run-average':t('whole-run average','整局平均'),'gameplay-median':t('gameplay median','游玩段中位数')};
  if(!projects[project])return;
@@ -128,7 +128,7 @@ export async function mountGames(root,project,zh,selected='',options={}){
    function reports(games,backButton){
      const g=games[0], hero=node('div'), gameTitle=node('h3',name(g)), back=node('button',t('← All games','← 返回游戏列表'));
      back.type='button';back.onclick=()=>{if(backButton){root.replaceChildren(find,count,list);backButton.focus()}else{showList();find.focus()}};
-     hero.className='compat-game-hero';hero.append(gameTitle,node('p',[...gameLabels(g),g.titleIds.join(', ')].filter(Boolean).join(' · ')));
+     hero.className='compat-game-hero';hero.append(gameTitle,node('p',[...gameLabels(g),(g.sourcePlatform==='PS4'&&/^CUSA[0-9]{5}$/.test(g.sourceId||'')?g.sourceId:g.titleIds.join(', '))].filter(Boolean).join(' · ')));
      if(!options.reportOnly)hydrateGameIcon(hero,g,iconTask);
      const runtime=options.host?games.filter(row=>matchGameRoute(row,'',options.host)):games;
      const heading=options.host?t(options.host+' compatibility',options.host+' 兼容情况'):t('Compatibility','兼容情况');

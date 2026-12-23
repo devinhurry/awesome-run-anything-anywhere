@@ -7,7 +7,7 @@ for(const l of ['en','zh'])test('PlayStation 3 and 4 routes do not leak in '+l,(
  const {ways,data}=library(c,l), originals=Object.fromEntries(c.projects.map((p,i)=>[p.id,data[i].id]));
  const targets=(n)=>[...new Set([...ways.get(n).values()].flat())].sort();
  assert.deepEqual(targets('PS3'),[originals.rpcs3,originals['bakugan-battle-brawlers-ios-recomp']].sort());
- assert.deepEqual(targets('PS4'),[originals.shadps4,originals.husk,...['bloodborne-mac','ps4recomp','gr2port','driveclub-recomp','gow3-macos-arm64','gow3-daedalus','bloodborne-android','olympus-gow3','spartanport'].map(id=>originals[id])].sort());
+ assert.deepEqual(targets('PS4'),[originals.shadps4,originals.husk,...['bloodborne-mac','ps4recomp','ps4-native-mac','gr2port','driveclub-recomp','gow3-macos-arm64','gow3-daedalus','bloodborne-android','olympus-gow3','spartanport'].map(id=>originals[id])].sort());
  assert.deepEqual(localizeRoute(c,'PS3 / PS4','Windows / Linux / macOS',l),['','']);
  assert.equal(localizeRoute(c,'PS3 / PS4','iOS / iPadOS（PS3，仅单作）',l)[0],'PS3');
  assert.equal(localizeRoute(c,'PS3 / PS4','iOS / iPadOS (PS4)',l)[0],'PS4');
@@ -23,6 +23,7 @@ for(const l of ['en','zh'])test('curated single-title recompilation routes stay 
  assert.ok(!ways.get('Switch 1').get('Linux').includes(id['pla-recomp']));
  assert.ok(!ways.get('Switch 1').get('Linux').includes(id['xc3-recomp']));
  assert.ok(!ways.get('PS4').get('Windows').includes(id['bloodborne-mac']));
+ assert.ok(!ways.get('PS4').get('Windows').includes(id['ps4-native-mac']));
  assert.equal(data.find(p=>p.sourceId==='pcrecomp').guest.length,0);
 });
 for(const l of ['en','zh'])test('Windows games on Apple mobile are scoped local routes in '+l,()=>{

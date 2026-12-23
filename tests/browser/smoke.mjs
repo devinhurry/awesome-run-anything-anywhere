@@ -278,6 +278,23 @@ try{
     assert.equal(await drawerIcon.getAttribute('src'),await cardIcon.getAttribute('src'));
   }
   await page.unroute(ps4Cdn);
+  if(width!==320){
+   const cn=width===390;
+   const route='/?lang='+(cn?'zh':'en')+'&from=PS4&to=macOS';
+   await page.goto(base+route+'&q=PS4+Native');
+   await page.locator('#cards .art').filter({hasText:'PS4 Native'}).click();
+   await dialog.getByRole('heading',{name:'PS4 Native',exact:true}).waitFor();
+   await dialog.locator('.compat-game').filter({hasText:/Sonic Origins Plus|索尼克 起源 Plus/}).waitFor();
+   await page.goto(base+route+'&view=games&q=CUSA03173');
+   const bloodborne=page.locator('#cards .compat-game').filter({hasText:/Bloodborne: Game of the Year Edition|血源诅咒 年度版/});
+   await bloodborne.waitFor();
+   assert.equal(await bloodborne.count(),1);
+   await bloodborne.click();
+   await dialog.getByRole('tab',{name:'PS4 Native',exact:true}).waitFor();
+   await dialog.getByRole('tab',{name:'PS4Recomp',exact:true}).waitFor();
+   await page.goto(base+route+'&view=games&q=CUSA04529&game='+encodeURIComponent(JSON.stringify(['CUSA04529',null,'PS4']))+'&project=ps4-native');
+   await dialog.getByText(cn?'适配中':'Work in progress',{exact:true}).waitFor();
+  }
   await page.close();
   console.log(width+'px: catalog routes, title deep links and evidence');
  }

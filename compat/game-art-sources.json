@@ -89,6 +89,12 @@
     "url": "https://image.api.playstation.com/vulcan/img/rnd/202010/2318/3jnbbEumNaIlpdlyrq7pQUXe.png",
     "source": "https://store.playstation.com/en-us/product/UP9000-CUSA03627_00-LASTGUARDIANUS00"
   },
+  "CUSA04529": {
+    "platform": "PS4",
+    "kind": "storefront-artwork",
+    "url": "https://image.api.playstation.com/vulcan/img/rnd/202011/1018/SGqMZHd7WWmN4XIcLfYMxJsc.png",
+    "source": "https://store.playstation.com/en-us/product/UP9000-CUSA00341_00-UNCHARTED0000000"
+  },
   "CUSA05070": {
     "platform": "PS4",
     "kind": "storefront-artwork",
@@ -112,6 +118,12 @@
     "kind": "storefront-artwork",
     "url": "https://image.api.playstation.com/cdn/UP2611/CUSA14836_00/Ibf5t8Fwi9IgemaZbVjD6z6724XuNHK8.png",
     "source": "https://store.playstation.com/en-us/product/UP2611-CUSA14836_00-CATHERINEFBUS009"
+  },
+  "CUSA30448": {
+    "platform": "PS4",
+    "kind": "storefront-artwork",
+    "url": "https://image.api.playstation.com/vulcan/ap/rnd/202305/3115/8c2693773976d99c58998f9d1749e610f975d3047dc22cad.png",
+    "source": "https://store.playstation.com/en-us/product/UP0177-PPSA05324_00-SONICORIGINSPLUS"
   },
   "CUSA39420": {
     "platform": "PS4",

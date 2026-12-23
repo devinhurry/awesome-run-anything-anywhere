@@ -20,6 +20,8 @@ PS4_STORE = re.compile(r'https://store[.]playstation[.]com/[a-z]{2}-[a-z]{2}/pro
 # regions or platforms supported by the listed runtime projects.
 PS4_SHARED = {
     'CUSA02343': ('https://store.playstation.com/en-us/product/UP9000-CUSA02320_00-UNCHARTEDTRILOGY', 'CUSA02320'),
+    'CUSA04529': ('https://store.playstation.com/en-us/product/UP9000-CUSA00341_00-UNCHARTED0000000', 'CUSA00341'),
+    'CUSA30448': ('https://store.playstation.com/en-us/product/UP0177-PPSA05324_00-SONICORIGINSPLUS', None),
     'CUSA39420': ('https://store.playstation.com/en-us/product/EP1805-PPSA12544_00-HKSILKSONGPS5000', None),
 }
 PS4_PUBLISHER = {

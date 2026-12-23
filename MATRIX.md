@@ -120,7 +120,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS4 | Windows / Linux / macOS | [shadPS4](README.md#shadps4) |
 | PS4 | iOS / iPadOS (experimental) | *[Husk](README.md#husk)* |
 | PS4 | SteamOS | [shadPS4](README.md#shadps4) |
-| PS4 | macOS | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [God of War III Remastered for macOS](README.md#god-of-war-iii-remastered-for-macos) |
+| PS4 | macOS | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [PS4 Native](README.md#ps4-native), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [God of War III Remastered for macOS](README.md#god-of-war-iii-remastered-for-macos) |
 | PS4 | Windows | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
 | PS4 | Linux | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
 | PS4 | Android | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [God of War III — Daedalus Android Fork](README.md#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](README.md#bloodborne-android) |
@@ -230,7 +230,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | macOS | Wii U | [Cemu](README.md#cemu) (experimental) |
 | macOS | Switch 1 | [Ryujinx](README.md#ryujinx), [Eden](README.md#eden), [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), [MacNativeGames](README.md#macnativegames), *[S2Arm](README.md#s2arm)*, [Super Odyssey PC Recomp](README.md#super-odyssey-pc-recomp) |
 | macOS | Switch 2 | [nxnative](README.md#nxnative), [NX2Apple](README.md#nx2apple), *[MacNativeGames](README.md#macnativegames) (selected experimental titles)* |
-| macOS | PS4 | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [God of War III Remastered for macOS](README.md#god-of-war-iii-remastered-for-macos) |
+| macOS | PS4 | [Bloodborne Native for Mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [PS4 Native](README.md#ps4-native), [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [God of War III Remastered for macOS](README.md#god-of-war-iii-remastered-for-macos) |
 | macOS | NES / Famicom | [OpenEmu](README.md#openemu) |
 | macOS | SNES / Super Famicom | [OpenEmu](README.md#openemu) |
 | macOS | Virtual Boy | [OpenEmu](README.md#openemu) |
