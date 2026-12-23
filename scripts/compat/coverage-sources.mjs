@@ -1,3 +1,4 @@
+import {documents as officialYAML} from './official-yaml.mjs';
 // Only primary compatibility feeds/sections. Adding an ordinary project link is
 // not an enrollment: review its scope and exact public source here first.
 const github=(repo,ref,path,marker)=>({
@@ -8,6 +9,7 @@ const readme=(repo,ref,marker)=>github(repo,ref,'README.md',marker);
 const site=(url,marker)=>({url,source:url,marker});
 const feed=(adapter,...documents)=>({kind:'structured',adapter,documents});
 const refs=(...documents)=>({kind:'reference',documents});
+const yamlFeed=id=>({...feed(id,{...officialYAML[id],marker:/^[A-Z0-9][A-Z0-9_-]+:\s*(?:#.*)?$/mi}),ratedSerialsOnly:true});
 export const sources={
  nxnative:feed('nxnative',
   github('seedds/nxnative','main','dm/games/README.md',/^## Games\s*$/m),
@@ -34,7 +36,8 @@ export const sources={
  touchhle:refs(site('https://appdb.touchhle.org/',/touchHLE[\s\S]*(?:compatibility|app database)/i)),
  macapk:refs(github('kksimp/Mac.apk','main','COMPATIBILITY.md',/compatibility/i)),
  box64:refs(site('https://box86.org/app/',/Compatibility/i)),
- pcsx2:refs(site('https://pcsx2.net/compat/',/compatibility/i)),
+ duckstation:yamlFeed('duckstation'),
+ pcsx2:yamlFeed('pcsx2'),
  rpcs3:refs(site('https://rpcs3.net/compatibility',/compatibility/i)),
  vita3k:refs(site('https://vita3k.org/compatibility.html',/compatibility/i)),
  sharpemu:refs(site('https://sharpemu.app/compatibility/',/compatibility/i)),

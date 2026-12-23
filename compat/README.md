@@ -43,3 +43,14 @@ The existing **Collect upstream issue evidence** workflow runs the read-only col
 - Add an upstream compatibility adapter or an explicit primary compatibility reference in `scripts/compat/coverage-sources.mjs`. References are checked for accessibility and expected schema/section; new claims still require manual review. Do not turn a repository homepage into a compatibility source without identifying its documented tests or compatibility section.
 - `node scripts/compat/coverage.mjs --state-dir=/tmp/raa-compat` writes the status, conditional fetch cache, and official adapter candidates without changing the site. No raw documents, issue text or unreviewed user information are written. Existing issue approval rules still apply.
 - A maintainer can run with `--publish-baseline`, review `compat/coverage.json`, and run `node scripts/catalog.mjs` to publish current timestamps. This does not refresh or replace any existing game records.
+
+DuckStation and PCSX2 read their official serial databases on the existing
+compatibility collection workflow. Review artifacts include only ratings
+published in those databases; index entries without a grade contribute to the
+unknown/indexed counts, not to rated candidates. Their status is not host
+specific or an FPS measurement. DuckStation's optional tested emulator build
+is not a test date, device, or game version. The initial ledger records a local
+verification of the pinned upstream blobs for these two projects, not a new
+scheduled scan of the entire catalog. The isolated YAML reader uses the
+hash-pinned PyYAML dependency in `scripts/compat/official-yaml.requirements.txt`;
+it never evaluates YAML tags or emits ignored configuration.

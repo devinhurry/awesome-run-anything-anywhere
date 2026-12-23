@@ -137,7 +137,7 @@ function platformMark(s){
 
 let collectionStatus;
 function loadCollectionStatus(){
- if(!collectionStatus)collectionStatus=fetch('./compat/coverage.json?v=58d7c4fe').then(r=>{
+ if(!collectionStatus)collectionStatus=fetch('./compat/coverage.json?v=d99c75a5').then(r=>{
    if(!r.ok)throw Error('Collection status unavailable');return r.json();
  }).then(r=>{if(r.version!==1||!r.projects||typeof r.projects!=='object')throw Error('Invalid collection snapshot');return r})
  .catch(()=>{collectionStatus=null;return null});
@@ -164,6 +164,7 @@ function mountCollectionStatus(panel,project){
     'needs-review':t('Source format changed or could not be validated','来源格式有变化或未通过校验')
    }[row.status]||t('Status unknown','状态未知');
    panel.append(el('p','',status));
+   if(row.reason==='official-data-drop')panel.append(el('p','',t('Upstream inventory shrank unexpectedly; previous records were kept.','上游条目数量异常下降，已保留此前记录。')));
    if(row.reviewed?.rows)panel.append(el('p','',t(row.reviewed.rows+' published compatibility entries · '+row.reviewed.observations+' device observations','已收录 '+row.reviewed.rows+' 条兼容记录 · '+row.reviewed.observations+' 条设备实测')));
    const times=el('dl','collection-times');
    for(const [label,value] of [[t('Last attempt','最近尝试'),row.lastAttemptAt],[t('Last successful source read','最近成功读取'),row.lastSuccessAt],[t('Inventory snapshot','采集快照'),details.generatedAt]]){

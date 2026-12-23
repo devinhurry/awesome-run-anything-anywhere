@@ -83,3 +83,24 @@ test('transport is anonymous and allowlisted; cap of one origin does not stop an
  const out=await net(alternate.url,stamp('old'));assert.equal(out.text,null);
  assert.deepEqual(reportedSettings('peak of 75 fps in scene'),{});
 });
+
+test('official YAML reports only rated serial candidates and retains verified states on source regressions',async()=>{
+ const id='pcsx2', config={catalog:{projects:[{id}]},registry:{[id]:{kind:'structured',adapter:id,ratedSerialsOnly:true,documents:[doc('ps2')]}}};
+ const serial=(i, compatibility)=>({sourceId:'SLUS-'+i,title:'Fixture serial',sourcePlatform:'PlayStation 2',hostPlatform:null,edition:null,source,compatibility,observations:[]});
+ const full=[...Array.from({length:20},(_,i)=>serial(i,'playable')),serial(21,'unknown')];
+ const run=(date,prior,version,rows)=>collect({...config,prior,clock:()=>ts(date),get:async()=>body(version),parse:async()=>({project:id,games:rows})});
+ const first=await run(10,{},'v1',full);
+ assert.deepEqual(first.report.projects[id].official,{games:20,rows:20,observations:0,withFPS:0,indexedSerials:21,unknownSerials:1});
+ assert.equal(first.candidates[id].rows.length,20);
+ assert.equal(first.candidates[id].rows.some(x=>x.compatibility==='unknown'),false);
+ const fewer=await run(11,first.state,'v2',full.slice(0,18));
+ const noGrade=await run(12,first.state,'v3',full.map(x=>({...x,compatibility:'unknown'})));
+ for(const result of [fewer,noGrade]){
+  assert.equal(result.report.projects[id].status,'needs-review');
+  assert.equal(result.report.projects[id].reason,'official-data-drop');
+  assert.equal(result.report.projects[id].lastSuccessAt,ts(10));
+  assert.equal(result.state[id].stamps[doc('ps2').url].digest,'v1');
+  assert.equal(result.candidates[id].stale,true);
+  assert.deepEqual(result.candidates[id].rows,first.candidates[id].rows);
+ }
+});

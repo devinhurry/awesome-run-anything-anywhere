@@ -4,12 +4,12 @@
   "inventoryStartedAt": "2026-12-23T06:12:49.334Z",
   "totalProjects": 140,
   "totals": {
-    "no-configured-source": 116,
-    "structured": 2,
+    "no-configured-source": 115,
+    "structured": 4,
     "reference-read": 9,
     "unchanged": 0,
     "partial": 1,
-    "unavailable": 12,
+    "unavailable": 11,
     "needs-review": 0,
     "deferred": 0
   },
@@ -467,19 +467,32 @@
       "issueReview": null
     },
     "duckstation": {
-      "kind": "none",
-      "status": "no-configured-source",
-      "lastAttemptAt": null,
-      "lastSuccessAt": null,
+      "kind": "structured",
+      "status": "structured",
+      "lastAttemptAt": "2026-12-23T06:23:53.338Z",
+      "lastSuccessAt": "2026-12-23T06:26:56.423Z",
       "reviewed": {
         "games": 0,
         "rows": 0,
         "observations": 0,
         "withFPS": 0
       },
-      "official": null,
-      "changes": null,
-      "sources": [],
+      "official": {
+        "games": 1246,
+        "rows": 1246,
+        "observations": 0,
+        "withFPS": 0,
+        "indexedSerials": 10763,
+        "unknownSerials": 9517
+      },
+      "changes": {
+        "added": 1246,
+        "changed": 0,
+        "absent": 0
+      },
+      "sources": [
+        "https://github.com/stenzek/duckstation/blob/6fcf5c2885e5f104e45f77ae5e00e0f3e382602/data/resources/gamedb.yaml"
+      ],
       "issueReview": null
     },
     "dxvk": {
@@ -1307,20 +1320,31 @@
       "issueReview": null
     },
     "pcsx2": {
-      "kind": "reference",
-      "status": "unavailable",
-      "lastAttemptAt": "2026-12-23T06:13:30.543Z",
-      "lastSuccessAt": null,
+      "kind": "structured",
+      "status": "structured",
+      "lastAttemptAt": "2026-12-23T06:23:53.418Z",
+      "lastSuccessAt": "2026-12-23T06:26:57.495Z",
       "reviewed": {
         "games": 0,
         "rows": 0,
         "observations": 0,
         "withFPS": 0
       },
-      "official": null,
-      "changes": null,
+      "official": {
+        "games": 2971,
+        "rows": 2971,
+        "observations": 0,
+        "withFPS": 0,
+        "indexedSerials": 12917,
+        "unknownSerials": 9946
+      },
+      "changes": {
+        "added": 2971,
+        "changed": 0,
+        "absent": 0
+      },
       "sources": [
-        "https://pcsx2.net/compat/"
+        "https://github.com/PCSX2/pcsx2/blob/af128f3b810607ba3484184508bb4266e05be809/bin/resources/GameIndex.yaml"
       ],
       "issueReview": null
     },

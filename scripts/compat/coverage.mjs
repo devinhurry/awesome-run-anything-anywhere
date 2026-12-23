@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {refresh, validate} from './scrape.mjs';
+import {documents as officialYAML,readOfficialYAML} from './official-yaml.mjs';
 import {sources,issueProjects} from './coverage-sources.mjs';
 import reviewedIssues from '../../arcade/issue-evidence.mjs';
 import reviewedPrimary from '../../arcade/primary-evidence.mjs';
@@ -85,7 +86,8 @@ function issueStatus(id,state){
  return {scope:'review-only',state:held?'held':validTime(issue)&&validTime(comment)?'scanned':'no-confirmed-scan',
   through:validTime(issue)&&validTime(comment)?[issue,comment].sort()[0]:null};
 }
-export async function collect({catalog,snapshots={},additional=[],prior={},issueState,registry=sources,get=createFetcher({registry}),parse=refresh,clock=now,workers=4}){
+const readAdapter=(id,getText)=>Object.hasOwn(officialYAML,id)?readOfficialYAML(id,{getText}):refresh(id,getText);
+export async function collect({catalog,snapshots={},additional=[],prior={},issueState,registry=sources,get=createFetcher({registry}),parse=readAdapter,clock=now,workers=4}){
  const startedAt=clock(),ids=sorted(catalog.projects.map(p=>p.id));
  assert.equal(new Set(ids).size,ids.length,'Duplicate catalog project ID');
  const output={},state={},candidates={};
@@ -110,7 +112,7 @@ export async function collect({catalog,snapshots={},additional=[],prior={},issue
    }catch(error){if(error?.code!=='deferred')madeRequest=true;unavailable=true;}
   }
   const clean=found.size===plan.documents.length;let unchanged=clean&&old&&plan.documents.every(d=>old.stamps?.[d.url]?.digest===found.get(d.url)?.digest);
-  let official=old?.official??null,changes=old?.changes??null,proposals=old?.proposals??null;
+  let official=old?.official??null,changes=old?.changes??null,proposals=old?.proposals??null,reason=null;
   if(plan.kind==='structured'&&clean&&!unchanged){
    try{
     const normalized=await parse(plan.adapter,async url=>{
@@ -123,24 +125,31 @@ export async function collect({catalog,snapshots={},additional=[],prior={},issue
      return provided.get(url);
     });
     assert.equal(normalized.project,id);validate(normalized.games);
-    official=evidenceCounts(normalized.games);changes=diffRows(normalized.games,baseline);
+    let rows=normalized.games;
+    if(plan.ratedSerialsOnly){
+     if(old?.official?.indexedSerials&&rows.length<old.official.indexedSerials*0.95)throw Object.assign(Error('Official serial inventory substantially shrank'),{code:'official-data-drop'});
+     rows=rows.filter(r=>r.compatibility!=='unknown');
+     if(old?.official?.rows&&rows.length<old.official.rows*0.95)throw Object.assign(Error('Official rated serial inventory substantially shrank'),{code:'official-data-drop'});
+    }
+    official=plan.ratedSerialsOnly?{...evidenceCounts(rows),indexedSerials:normalized.games.length,unknownSerials:normalized.games.length-rows.length}:evidenceCounts(rows);
+    changes=diffRows(rows,baseline);
     // Review output contains only structured adapter rows, never raw documents/
     // issue bodies. First-person report prose stays out of automated artifacts.
-    proposals=normalized.games.map(r=>({
+    proposals=rows.map(r=>({
      sourceId:r.sourceId,title:r.title,titleZh:r.titleZh??null,edition:r.edition,sourcePlatform:r.sourcePlatform,hostPlatform:r.hostPlatform,
      build:r.build??null,compatibility:r.compatibility,source:r.source,
      observations:r.observations.map(({device,os,build,testDate,fps,fpsMin,fpsMax,fpsMetric,metric,conditions,source})=>({
       device,os:os??null,build:build??null,testDate,fps,fpsMin:fpsMin??null,fpsMax:fpsMax??null,metric:fpsMetric??metric??null,settings:reportedSettings(conditions),source
      }))
     }));
-   }catch{invalid=true;official=old?.official??null;changes=old?.changes??null;}
+   }catch(error){invalid=true;official=old?.official??null;changes=old?.changes??null;if(error?.code==='official-data-drop')reason='official-data-drop';}
   }
   const success=clean&&!invalid;
   const status=success?(unchanged?'unchanged':plan.kind==='structured'?'structured':'reference-read')
    :invalid?'needs-review':unavailable&&found.size?'partial':madeRequest?'unavailable':'deferred';
   const lastSuccessAt=success?clock():old?.lastSuccessAt??null;
   const lastAttemptAt=madeRequest?attemptedAt:previous?.lastAttemptAt??null;
-  output[id]={...base,status,lastAttemptAt,lastSuccessAt,official,changes};
+  output[id]={...base,status,lastAttemptAt,lastSuccessAt,official,changes,...(reason?{reason}:{})};
   if(success)state[id]={config,lastAttemptAt,lastSuccessAt,stamps:Object.fromEntries(found),official,changes,proposals};
   else state[id]={...previous,config,lastAttemptAt,lastSuccessAt}; // no advance of verified read or validators
   if(state[id].proposals)candidates[id]={lastSuccessAt,stale:!success,rows:state[id].proposals};
@@ -158,6 +167,7 @@ async function atomic(path,value){
 export function summary(report){
  return ['### Compatibility collection', '', 'Catalog projects: '+report.totalProjects,
   ...Object.entries(report.totals).map(([status,n])=>'- '+status+': '+n),
+  ...Object.entries(report.projects).filter(([,p])=>p.reason==='official-data-drop').map(([id])=>'- '+id+': official inventory shrank unexpectedly; previous reviewed state was not changed.'),
   '', 'Existing reviewed snapshots remain unchanged. Automated adapter candidates require review.', ''].join('\n');
 }
 async function main(){
