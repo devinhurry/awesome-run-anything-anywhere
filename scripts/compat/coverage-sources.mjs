@@ -1,3 +1,4 @@
+import {shadPS4Repository} from '../issue-evidence/shadps4.mjs';
 import {documents as officialYAML} from './official-yaml.mjs';
 // Only primary compatibility feeds/sections. Adding an ordinary project link is
 // not an enrollment: review its scope and exact public source here first.
@@ -38,6 +39,7 @@ export const sources={
  box64:refs(site('https://box86.org/app/',/Compatibility/i)),
  duckstation:yamlFeed('duckstation'),
  pcsx2:yamlFeed('pcsx2'),
+ shadps4:refs(readme(shadPS4Repository,'main',/shadPS4 Game Compatibility/i)),
  rpcs3:refs(site('https://rpcs3.net/compatibility',/compatibility/i)),
  vita3k:refs(site('https://vita3k.org/compatibility.html',/compatibility/i)),
  sharpemu:refs(site('https://sharpemu.app/compatibility/',/compatibility/i)),
@@ -45,5 +47,6 @@ export const sources={
  scummvm:refs(site('https://www.scummvm.org/compatibility/',/compatibility/i)),
 };
 export const issueProjects={
+ shadps4:shadPS4Repository,
  nxnative:'seedds/nxnative',s2arm:'jhaizhou-ops/S2Arm',nx2apple:'LNPANDY/NX2Apple',macnativegames:'ly05010419/MacNativeGames',
 };

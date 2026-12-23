@@ -2,7 +2,8 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile,appendFile,rename,mkdir,unlink} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-export const repositories=['seedds/nxnative','jhaizhou-ops/S2Arm','LNPANDY/NX2Apple','ly05010419/MacNativeGames'];
+import {shadPS4Repository, shadPS4Metadata, restoreShadPS4Metadata} from './shadps4.mjs';
+export const repositories=['seedds/nxnative','jhaizhou-ops/S2Arm','LNPANDY/NX2Apple','ly05010419/MacNativeGames',shadPS4Repository];
 export const issueKey=(repo,n,comment)=>repo+'#'+n+(comment?'#'+comment:'');
 const sourceLink=(repo,n,comment)=>'https://github.com/'+repo+'/issues/'+n+(comment?'#issuecomment-'+comment:'');
 const ZERO={version:1,watermark:null,reviewed:{},candidates:{},invalid:{}};
@@ -28,6 +29,10 @@ export function reviewedRecord(rule,issue,comment){
 }
 function candidate(repo,issue){
  if(!usable(issue))return null;
+ if(repo===shadPS4Repository){
+  const evidence=shadPS4Metadata(issue);
+  return evidence?{url:sourceLink(repo,issue.number),issueState:issue.state,issueUpdatedAt:issue.updated_at,review:'required',evidence}:null;
+ }
  const s=issue.title+'\n'+(issue.body||'');
  const titleIds=[...new Set([...s.matchAll(/\b[0-9A-F]{16}\b/gi)].map(x=>x[0].toUpperCase()))];
  if(!titleIds.length||!/\b(?:gameplay|played|playtest|fps|frames per second)\b|实测|游玩|遊玩/i.test(s))return null;
@@ -51,7 +56,7 @@ async function collectComments(repo,{prior,next,api,startedAt,maxPages,pinned,co
    const key=issueKey(repo,n,comment.id);
    if(pinned.has(key)||time<Math.max(seen.get(key)||0,Date.parse(next.candidates[key]?.commentUpdatedAt)||0))continue;
    seen.set(key,time);
-   if(!reportSignal.test(comment.body)){delete next.candidates[key];continue;}
+   if(!reportSignal.test(comment.body)&&!(repo===shadPS4Repository&&/\bshadps4\s+v?\d+\.\d+\.\d+\b/i.test(comment.body))){delete next.candidates[key];continue;}
    if(!parents.has(n)){
     if(parents.size>=250)throw Error('GitHub comment parent cap reached: '+repo);
     const {item}=await api('/repos/'+repo+'/issues/'+n,true);
@@ -60,7 +65,9 @@ async function collectComments(repo,{prior,next,api,startedAt,maxPages,pinned,co
    }
    const issue=parents.get(n);
    if(!usable(issue)||issue.number!==n||issue.repository_url!==base||!issue.title.trim()){delete next.candidates[key];continue;}
-   next.candidates[key]={url:sourceLink(repo,n,comment.id),issueState:issue.state,issueUpdatedAt:issue.updated_at,commentUpdatedAt:comment.updated_at,review:'required'};
+   const evidence=repo===shadPS4Repository?shadPS4Metadata(issue,comment):null;
+   if(repo===shadPS4Repository&&!evidence){delete next.candidates[key];continue;}
+   next.candidates[key]={url:sourceLink(repo,n,comment.id),issueState:issue.state,issueUpdatedAt:issue.updated_at,commentUpdatedAt:comment.updated_at,review:'required',...(evidence?{evidence}:{})};
   }
   if(!more){next.commentWatermarks[repo]=startedAt;return;}
  }
@@ -86,12 +93,13 @@ export async function synchronize({prior=ZERO,rules,api,startedAt=new Date().toI
  for(const [key,x] of Object.entries(prior.pending??prior.candidates??{})){
   const [,repo,n,comment]=key.match(/^([^#]+)#([1-9]\d*)(?:#([1-9]\d*))?$/)||[];
   if(!repositories.includes(repo)||!Number.isSafeInteger(Number(n))||!notAfterStart(x?.issueUpdatedAt)||(comment&&(!Number.isSafeInteger(Number(comment))||!notAfterStart(x.commentUpdatedAt)))||!['open','closed'].includes(x.issueState))throw Error('Invalid pending candidate checkpoint entry');
-  candidates[key]={url:sourceLink(repo,n,comment),issueState:x.issueState,issueUpdatedAt:x.issueUpdatedAt,...(comment?{commentUpdatedAt:x.commentUpdatedAt}:{}),review:'required'};
+  const evidence=repo===shadPS4Repository?restoreShadPS4Metadata(x.evidence):null;
+  candidates[key]={url:sourceLink(repo,n,comment),issueState:x.issueState,issueUpdatedAt:x.issueUpdatedAt,...(comment?{commentUpdatedAt:x.commentUpdatedAt}:{}),review:'required',...(evidence?{evidence}:{})};
  }
  const next={version:1,watermark:startedAt,sourceWatermarks:{},commentWatermarks:{},reviewed:{},candidates,invalid:{},blockedSources:{}};
  const pinned=new Set(rules.map(r=>issueKey(r.repo,r.number,r.commentId)));
  for(const repo of repositories){
-  const cursor=prior.sourceWatermarks?prior.sourceWatermarks[repo]:prior.watermark;
+  const cursor=prior.sourceWatermarks?.[repo]??(repo!==shadPS4Repository&&!prior.sourceWatermarks?prior.watermark:null);
   if(cursor&&(!validTime(cursor)||Date.parse(cursor)>Date.parse(startedAt)))throw Error('Invalid source cursor');
   const commentCursor=prior.commentWatermarks?.[repo],retry=prior.blockedSources?.[repo];
   const floor=(current,previous)=>{
