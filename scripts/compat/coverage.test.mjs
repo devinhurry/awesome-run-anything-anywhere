@@ -104,3 +104,59 @@ test('official YAML reports only rated serial candidates and retains verified st
   assert.deepEqual(result.candidates[id].rows,first.candidates[id].rows);
  }
 });
+
+test('revised review preserves upstream success, conditional validators and rated-volume floor',async()=>{
+ const id='pcsx2', d=doc('revision'), plan={kind:'structured',adapter:id,adapterSchema:1,ratedSerialsOnly:true,documents:[d]};
+ const config={catalog:{projects:[{id}]},registry:{[id]:plan},workers:1};
+ const upstream=Array.from({length:20},(_,i)=>({...good,sourceId:'REV-'+i,compatibility:'playable'}));
+ const initial=await collect({...config,clock:()=>ts(13),snapshots:{[id]:[upstream[0]]},
+  get:async()=>body('v1'),parse:async()=>({project:id,games:upstream})});
+ assert.deepEqual(initial.report.projects[id].changes,{added:19,changed:0,absent:0});
+ const snapshots={[id]:[{...upstream[0],title:'Reviewed correction'},upstream[1],{...upstream[0],sourceId:'REV-OLD'}]};
+ const outage=await collect({...config,clock:()=>ts(14),snapshots,prior:initial.state,get:async(_url,old)=>{
+  assert.equal(old.etag,'"v1"');throw Error('upstream timeout');
+ }});
+ assert.equal(outage.report.projects[id].lastSuccessAt,ts(13));
+ assert.equal(outage.report.projects[id].reviewed.rows,3);
+ assert.equal(outage.report.projects[id].official.rows,20);
+ assert.equal(outage.report.projects[id].changes,null);
+ assert.equal(outage.candidates[id].stale,true);
+ assert.deepEqual(outage.candidates[id].rows,initial.candidates[id].rows);
+ assert(!JSON.stringify(outage.state).includes('raw-private-phrase'));
+
+ const floor=await collect({...config,clock:()=>ts(15),snapshots,prior:outage.state,get:async()=>body('v2'),
+  parse:async()=>({project:id,games:upstream.slice(0,17)})});
+ assert.equal(floor.report.projects[id].reason,'official-data-drop');
+ assert.equal(floor.report.projects[id].lastSuccessAt,ts(13));
+ assert.equal(floor.state[id].stamps[d.url].etag,'"v1"');
+ assert.equal(floor.candidates[id].stale,true);
+ const confirmed=await collect({...config,clock:()=>ts(16),snapshots,prior:floor.state,
+  get:async(_url,old)=>{assert.equal(old.etag,'"v1"');return {text:null,stamp:old}},
+  parse:()=>assert.fail('304 should use the prior verified fingerprint index')});
+ assert.equal(confirmed.report.projects[id].status,'unchanged');
+ assert.equal(confirmed.report.projects[id].lastSuccessAt,ts(16));
+ assert.deepEqual(confirmed.report.projects[id].changes,{added:18,changed:1,absent:1});
+ assert.equal(confirmed.candidates[id].stale,false);
+});
+
+test('source, parser flags and version changes never inherit prior validators or successes',async()=>{
+ const id='well', d=doc('isolated'), plan={kind:'structured',adapter:id,adapterSchema:1,documents:[d]};
+ const run=(p,extra)=>collect({catalog:{projects:[{id}]},registry:{[id]:p},...extra});
+ const initial=await run(plan,{clock:()=>ts(17),get:async()=>body('v1'),parse:async()=>({project:id,games:[good]})});
+ for(const changed of [
+  {...plan,adapter:'other'},
+  {...plan,adapterSchema:2},
+  {...plan,ratedSerialsOnly:true},
+  {...plan,documents:[{...d,marker:/^catalog fixtures/i}]},
+  {...plan,documents:[{...d,source:'https://sources.example/replacement'}]},
+  {...plan,documents:[{...d,url:'https://sources.example/replacement'}]},
+ ]){
+  const result=await run(changed,{prior:initial.state,get:async(_url,old)=>{assert.equal(old,undefined);throw Error('offline')}});
+  assert.equal(result.report.projects[id].lastSuccessAt,null);
+  assert.equal(result.candidates[id],undefined);
+ }
+ const legacy=await run(plan,{prior:{[id]:{...initial.state[id],sourceKey:undefined,config:'legacy'}},
+  get:async(_url,old)=>{assert.equal(old,undefined);throw Error('offline')}});
+ assert.equal(legacy.report.projects[id].lastSuccessAt,null);
+ assert.equal(legacy.candidates[id],undefined);
+});

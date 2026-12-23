@@ -74,8 +74,9 @@ export function reportedSettings(text){
   ...(frameGeneration?{frameGeneration:frameGeneration[1].toLowerCase()}:{}),
   ...(metalFX?{metalFX:metalFX[1].toLowerCase()}:{})};
 }
+const rowIndex=rows=>rows.map(r=>[hash(rowKey(r)),hash(canonical(r))]);
 function diffRows(current,previous){
- const next=new Map(current.map(r=>[rowKey(r),hash(canonical(r))])), old=new Map(previous.map(r=>[rowKey(r),hash(canonical(r))]));
+ const next=new Map(current),old=new Map(previous);
  return {added:[...next.keys()].filter(id=>!old.has(id)).length,
   changed:[...next].filter(([id,digest])=>old.has(id)&&old.get(id)!==digest).length,
   absent:[...old.keys()].filter(id=>!next.has(id)).length};
@@ -85,6 +86,15 @@ function issueStatus(id,state){
  const issue=state?.sourceWatermarks?.[repo],comment=state?.commentWatermarks?.[repo],held=Boolean(state?.blockedSources?.[repo]);
  return {scope:'review-only',state:held?'held':validTime(issue)&&validTime(comment)?'scanned':'no-confirmed-scan',
   through:validTime(issue)&&validTime(comment)?[issue,comment].sort()[0]:null};
+}
+// Increment adapterSchema when its interpretation changes. A reviewed snapshot
+// is comparison input, not part of the identity of an upstream read.
+function sourceIdentity(plan){
+ return hash(canonical({
+  version:2,kind:plan.kind,adapter:plan.adapter??null,adapterSchema:plan.adapterSchema??1,
+  ratedSerialsOnly:plan.ratedSerialsOnly===true,
+  documents:plan.documents.map(d=>[d.url,d.source,d.marker.source,d.marker.flags]),
+ }));
 }
 const readAdapter=(id,getText)=>Object.hasOwn(officialYAML,id)?readOfficialYAML(id,{getText}):refresh(id,getText);
 export async function collect({catalog,snapshots={},additional=[],prior={},issueState,registry=sources,get=createFetcher({registry}),parse=readAdapter,clock=now,workers=4}){
@@ -99,8 +109,10 @@ export async function collect({catalog,snapshots={},additional=[],prior={},issue
   const base={kind:plan?.kind??'none',status:'no-configured-source',lastAttemptAt:null,lastSuccessAt:null,
    reviewed:counts,official:null,changes:null,sources:plan?.documents.map(d=>d.source)??[],issueReview};
   if(!plan){output[id]=base;return;}
-  const config=hash(JSON.stringify(plan.documents.map(d=>[d.url,d.source,d.marker.source]))+plan.kind+':v1:'+hash(canonical(baseline)));
-  const previous=prior[id]?.config===config?prior[id]:null;
+  const sourceKey=sourceIdentity(plan), baselineKey=hash(canonical(baseline));
+  // Legacy config omitted the adapter and regex flags, so it cannot attest
+  // to the same source definition. Require one clean read rather than reuse it.
+  const previous=prior[id]?.sourceKey===sourceKey?prior[id]:null;
   const old=validTime(previous?.lastSuccessAt)?previous:null;
   const attemptedAt=clock(),found=new Map(),provided=new Map();
   let unavailable=false,invalid=false,madeRequest=false;
@@ -112,7 +124,8 @@ export async function collect({catalog,snapshots={},additional=[],prior={},issue
    }catch(error){if(error?.code!=='deferred')madeRequest=true;unavailable=true;}
   }
   const clean=found.size===plan.documents.length;let unchanged=clean&&old&&plan.documents.every(d=>old.stamps?.[d.url]?.digest===found.get(d.url)?.digest);
-  let official=old?.official??null,changes=old?.changes??null,proposals=old?.proposals??null,reason=null;
+  const oldChanges=old?.baselineKey===baselineKey?old.changes??null:null;
+  let official=old?.official??null,changes=oldChanges,proposals=old?.proposals??null,verifiedIndex=old?.verifiedIndex??null,reason=null;
   if(plan.kind==='structured'&&clean&&!unchanged){
    try{
     const normalized=await parse(plan.adapter,async url=>{
@@ -132,7 +145,8 @@ export async function collect({catalog,snapshots={},additional=[],prior={},issue
      if(old?.official?.rows&&rows.length<old.official.rows*0.95)throw Object.assign(Error('Official rated serial inventory substantially shrank'),{code:'official-data-drop'});
     }
     official=plan.ratedSerialsOnly?{...evidenceCounts(rows),indexedSerials:normalized.games.length,unknownSerials:normalized.games.length-rows.length}:evidenceCounts(rows);
-    changes=diffRows(rows,baseline);
+    verifiedIndex=rowIndex(rows);
+    changes=diffRows(verifiedIndex,rowIndex(baseline));
     // Review output contains only structured adapter rows, never raw documents/
     // issue bodies. First-person report prose stays out of automated artifacts.
     proposals=rows.map(r=>({
@@ -142,16 +156,17 @@ export async function collect({catalog,snapshots={},additional=[],prior={},issue
       device,os:os??null,build:build??null,testDate,fps,fpsMin:fpsMin??null,fpsMax:fpsMax??null,metric:fpsMetric??metric??null,settings:reportedSettings(conditions),source
      }))
     }));
-   }catch(error){invalid=true;official=old?.official??null;changes=old?.changes??null;if(error?.code==='official-data-drop')reason='official-data-drop';}
+   }catch(error){invalid=true;official=old?.official??null;changes=oldChanges;if(error?.code==='official-data-drop')reason='official-data-drop';}
   }
   const success=clean&&!invalid;
+  if(unchanged&&success&&old?.baselineKey!==baselineKey&&verifiedIndex)changes=diffRows(verifiedIndex,rowIndex(baseline));
   const status=success?(unchanged?'unchanged':plan.kind==='structured'?'structured':'reference-read')
    :invalid?'needs-review':unavailable&&found.size?'partial':madeRequest?'unavailable':'deferred';
   const lastSuccessAt=success?clock():old?.lastSuccessAt??null;
   const lastAttemptAt=madeRequest?attemptedAt:previous?.lastAttemptAt??null;
   output[id]={...base,status,lastAttemptAt,lastSuccessAt,official,changes,...(reason?{reason}:{})};
-  if(success)state[id]={config,lastAttemptAt,lastSuccessAt,stamps:Object.fromEntries(found),official,changes,proposals};
-  else state[id]={...previous,config,lastAttemptAt,lastSuccessAt}; // no advance of verified read or validators
+  if(success)state[id]={sourceKey,baselineKey,lastAttemptAt,lastSuccessAt,stamps:Object.fromEntries(found),official,changes,proposals,verifiedIndex};
+  else state[id]={...previous,sourceKey,lastAttemptAt,lastSuccessAt}; // no advance of verified read or validators
   if(state[id].proposals)candidates[id]={lastSuccessAt,stale:!success,rows:state[id].proposals};
  }
  await Promise.all(Array.from({length:workers},async()=>{while(index<ids.length)await project(ids[index++]);}));
