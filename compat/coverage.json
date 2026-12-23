@@ -1,0 +1,2345 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T06:14:07.347Z",
+  "inventoryStartedAt": "2026-12-23T06:12:49.334Z",
+  "totalProjects": 140,
+  "totals": {
+    "no-configured-source": 116,
+    "structured": 2,
+    "reference-read": 9,
+    "unchanged": 0,
+    "partial": 1,
+    "unavailable": 12,
+    "needs-review": 0,
+    "deferred": 0
+  },
+  "projects": {
+    "agepad": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:12:49.344Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 1,
+        "rows": 1,
+        "observations": 1,
+        "withFPS": 1
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/chrissotraidis/agepad/blob/v0.1.4/README.md"
+      ],
+      "issueReview": null
+    },
+    "angle": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "apksim": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "apple-linux-vm": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "apple-silicon-port-factory": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "azahar": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "bakugan-battle-brawlers-ios-recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "batman-arkham-city-recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "bcd-games": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "blink": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "bloodborne-android": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "bloodborne-mac": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "bloodborne-mac-rosetta": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "box64": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:12:49.352Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://box86.org/app/"
+      ],
+      "issueReview": null
+    },
+    "box86": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "boxedwine": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "cemu": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "cheerpx": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "crossover": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "cyport": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "darling": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "decanter": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "delta": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "dolphin": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "dolphinios": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "dosbox-x": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "driveclub-recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "droiddeck": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "duckstation": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "dxvk": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "eden": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "fex": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "flycast": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "folium": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "game-porting-toolkit": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "goldenpad": {
+      "kind": "reference",
+      "status": "reference-read",
+      "lastAttemptAt": "2026-12-23T06:12:49.353Z",
+      "lastSuccessAt": "2026-12-23T06:13:13.451Z",
+      "reviewed": {
+        "games": 1,
+        "rows": 3,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/chrissotraidis/goldenpad/blob/main/README.md"
+      ],
+      "issueReview": null
+    },
+    "gow3-daedalus": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:12:49.353Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 1,
+        "rows": 1,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/erickmendes22/gow3_android_daedalus_fork/blob/main/README.md"
+      ],
+      "issueReview": null
+    },
+    "gow3-macos-arm64": {
+      "kind": "reference",
+      "status": "reference-read",
+      "lastAttemptAt": "2026-12-23T06:13:01.347Z",
+      "lastSuccessAt": "2026-12-23T06:13:28.759Z",
+      "reviewed": {
+        "games": 1,
+        "rows": 1,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/xPXavierx/gow3-macos-arm64/blob/macos-arm64/README.md"
+      ],
+      "issueReview": null
+    },
+    "gr2port": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "halopad": {
+      "kind": "reference",
+      "status": "reference-read",
+      "lastAttemptAt": "2026-12-23T06:13:01.352Z",
+      "lastSuccessAt": "2026-12-23T06:13:29.186Z",
+      "reviewed": {
+        "games": 2,
+        "rows": 6,
+        "observations": 1,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/chrissotraidis/projectreach/blob/v0.3.18/README.md"
+      ],
+      "issueReview": null
+    },
+    "hangover": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "henge": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "hookshot": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "husk": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "hydroid": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "ideck": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "ifly": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "ish": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "jslinux": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "kosmickrisp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "krun-gaming": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:13:13.451Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 1,
+        "rows": 1,
+        "observations": 1,
+        "withFPS": 1
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://michaellocher.github.io/krun-gaming/"
+      ],
+      "issueReview": null
+    },
+    "kytyps5": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "lakka": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "libhybris": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "lima": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "linpad-os": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "macapk": {
+      "kind": "reference",
+      "status": "reference-read",
+      "lastAttemptAt": "2026-12-23T06:13:25.521Z",
+      "lastSuccessAt": "2026-12-23T06:13:29.512Z",
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/kksimp/Mac.apk/blob/main/COMPATIBILITY.md"
+      ],
+      "issueReview": null
+    },
+    "macnativegames": {
+      "kind": "reference",
+      "status": "reference-read",
+      "lastAttemptAt": "2026-12-23T06:13:25.602Z",
+      "lastSuccessAt": "2026-12-23T06:13:29.851Z",
+      "reviewed": {
+        "games": 1,
+        "rows": 2,
+        "observations": 2,
+        "withFPS": 2
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/ly05010419/MacNativeGames/blob/main/docs/test-records.md"
+      ],
+      "issueReview": {
+        "scope": "review-only",
+        "state": "no-confirmed-scan",
+        "through": null
+      }
+    },
+    "madeira": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "mame4ios": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "melonds": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "mgba": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "mina-recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "moltenvk": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "n64recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "nativeiosports": {
+      "kind": "reference",
+      "status": "reference-read",
+      "lastAttemptAt": "2026-12-23T06:13:28.759Z",
+      "lastSuccessAt": "2026-12-23T06:13:32.378Z",
+      "reviewed": {
+        "games": 3,
+        "rows": 3,
+        "observations": 3,
+        "withFPS": 3
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/ibuhs/RivalsiOS/blob/main/README.md",
+        "https://github.com/ibuhs/CryiOS/blob/main/README.md",
+        "https://github.com/ibuhs/MVC3/blob/main/README.md"
+      ],
+      "issueReview": null
+    },
+    "nethersx2-classic": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "nfsu2-recompiled": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "nx2apple": {
+      "kind": "structured",
+      "status": "structured",
+      "lastAttemptAt": "2026-12-23T06:13:29.186Z",
+      "lastSuccessAt": "2026-12-23T06:13:30.543Z",
+      "reviewed": {
+        "games": 4,
+        "rows": 6,
+        "observations": 2,
+        "withFPS": 1
+      },
+      "official": {
+        "games": 3,
+        "rows": 5,
+        "observations": 1,
+        "withFPS": 0
+      },
+      "changes": {
+        "added": 0,
+        "changed": 0,
+        "absent": 0
+      },
+      "sources": [
+        "https://github.com/LNPANDY/NX2Apple/blob/main/GAMES.md"
+      ],
+      "issueReview": {
+        "scope": "review-only",
+        "state": "no-confirmed-scan",
+        "through": null
+      }
+    },
+    "nxnative": {
+      "kind": "structured",
+      "status": "structured",
+      "lastAttemptAt": "2026-12-23T06:13:29.513Z",
+      "lastSuccessAt": "2026-12-23T06:13:32.792Z",
+      "reviewed": {
+        "games": 706,
+        "rows": 713,
+        "observations": 16,
+        "withFPS": 15
+      },
+      "official": {
+        "games": 726,
+        "rows": 726,
+        "observations": 2,
+        "withFPS": 2
+      },
+      "changes": {
+        "added": 20,
+        "changed": 1,
+        "absent": 0
+      },
+      "sources": [
+        "https://github.com/seedds/nxnative/blob/main/dm/games/README.md",
+        "https://github.com/seedds/nxnative/blob/main/README.md",
+        "https://github.com/seedds/nxnative/blob/main/dm/games/0100F2C0115B6000/README.md"
+      ],
+      "issueReview": {
+        "scope": "review-only",
+        "state": "no-confirmed-scan",
+        "through": null
+      }
+    },
+    "olympus-gow3": {
+      "kind": "reference",
+      "status": "reference-read",
+      "lastAttemptAt": "2026-12-23T06:13:29.851Z",
+      "lastSuccessAt": "2026-12-23T06:13:31.343Z",
+      "reviewed": {
+        "games": 1,
+        "rows": 1,
+        "observations": 1,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/MohinShaikh5689/god-of-war-3-ios/blob/main/README.md"
+      ],
+      "issueReview": null
+    },
+    "openemu": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "openmw": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "oppo-pad-mini-macos": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "orbitals-pc-recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "parallels-desktop": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "pcrecomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "pcsx2": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:13:30.543Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://pcsx2.net/compat/"
+      ],
+      "issueReview": null
+    },
+    "pla-recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "play-ps2": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "playcover": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "playport": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "populous-recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "porthole": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "ppsspp": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:13:31.343Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://report.ppsspp.org/games"
+      ],
+      "issueReview": null
+    },
+    "prosperoeden": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "proton": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "provenance": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "ps4-native-mac": {
+      "kind": "reference",
+      "status": "reference-read",
+      "lastAttemptAt": "2026-12-23T06:13:32.379Z",
+      "lastSuccessAt": "2026-12-23T06:13:33.067Z",
+      "reviewed": {
+        "games": 4,
+        "rows": 4,
+        "observations": 2,
+        "withFPS": 2
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md"
+      ],
+      "issueReview": null
+    },
+    "ps4recomp": {
+      "kind": "reference",
+      "status": "reference-read",
+      "lastAttemptAt": "2026-12-23T06:13:32.792Z",
+      "lastSuccessAt": "2026-12-23T06:13:33.417Z",
+      "reviewed": {
+        "games": 15,
+        "rows": 15,
+        "observations": 1,
+        "withFPS": 1
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/wie-project/PS4Recomp/blob/main/README.md"
+      ],
+      "issueReview": null
+    },
+    "ps5-linux": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "ps5-retroarch": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "qemu": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "recomp-kit": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "redalert2-recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "redroid": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "retroarch": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "rise-tomb-raider-android-aot": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "rosetta-2": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "rpcs3": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:13:33.068Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://rpcs3.net/compatibility"
+      ],
+      "issueReview": null
+    },
+    "ryujinx": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "s2arm": {
+      "kind": "structured",
+      "status": "partial",
+      "lastAttemptAt": "2026-12-23T06:13:33.418Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 212,
+        "rows": 242,
+        "observations": 21,
+        "withFPS": 19
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://s2arm.com/en/games",
+        "https://github.com/jhaizhou-ops/S2Arm/blob/main/docs/%E5%90%8D%E5%8D%95_%E7%9C%9F%E6%9C%BA%E9%AA%8C%E8%AF%81.tsv"
+      ],
+      "issueReview": {
+        "scope": "review-only",
+        "state": "no-confirmed-scan",
+        "through": null
+      }
+    },
+    "savagewindrecomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "scummvm": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:13:42.543Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://www.scummvm.org/compatibility/"
+      ],
+      "issueReview": null
+    },
+    "shadow-tomb-raider-android-aot": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "shadps4": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "sharpemu": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:13:43.344Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://sharpemu.app/compatibility/"
+      ],
+      "issueReview": null
+    },
+    "sharpemu-mac": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "spartanport": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:13:45.069Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 1,
+        "rows": 2,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/FelipePrado0/SpartanPort/blob/main/README.md"
+      ],
+      "issueReview": null
+    },
+    "steamac": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "steamos": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "steamosforalioth": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "super-odyssey-pc-recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "totk-pc-recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "touchable": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "touchhle": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:13:54.546Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://appdb.touchhle.org/"
+      ],
+      "issueReview": null
+    },
+    "unleashedrecomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "utm": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "v86": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "virtualbox": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "vita3k": {
+      "kind": "reference",
+      "status": "unavailable",
+      "lastAttemptAt": "2026-12-23T06:13:55.346Z",
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://vita3k.org/compatibility.html"
+      ],
+      "issueReview": null
+    },
+    "vkd3d-proton": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "vmware-fusion": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "vphone-aio": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "wasmdroid": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "wasmtime": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "waydroid": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "whisky": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "windows-on-arm-x86x64-emulation": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "wine": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "wineglass": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "winlator": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "wsl": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "wxa-runner": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "xc3-recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "xemu": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "xenia": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "xenonrecomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "zelda64recomp": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    },
+    "zink": {
+      "kind": "none",
+      "status": "no-configured-source",
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "reviewed": {
+        "games": 0,
+        "rows": 0,
+        "observations": 0,
+        "withFPS": 0
+      },
+      "official": null,
+      "changes": null,
+      "sources": [],
+      "issueReview": null
+    }
+  }
+}

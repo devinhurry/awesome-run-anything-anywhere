@@ -38,3 +38,30 @@ jobs:
         with:
           path: .raa-issue-cache/state.json
           key: issue-evidence-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      # Keep the existing issue-cache path/key intact; cache versions are path-sensitive.
+      - uses: actions/cache/restore@v4
+        if: ${{ !cancelled() }}
+        with:
+          path: .raa-issue-cache/compatibility-cache.json
+          key: compatibility-collection-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            compatibility-collection-v1-
+      - name: Check upstream compatibility sources
+        id: compatibility
+        if: ${{ !cancelled() }}
+        run: node scripts/compat/coverage.mjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.compatibility.outcome == 'success' }}
+        with:
+          name: compatibility-collection
+          path: |
+            .raa-issue-cache/compatibility-status.json
+            .raa-issue-cache/compatibility-candidates.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() && steps.compatibility.outcome == 'success' }}
+        with:
+          path: .raa-issue-cache/compatibility-cache.json
+          key: compatibility-collection-v1-${{ github.run_id }}-${{ github.run_attempt }}

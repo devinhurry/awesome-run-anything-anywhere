@@ -135,6 +135,46 @@ function platformMark(s){
  span.textContent=code?code[1]:s.split(/\s+/)[0].slice(0,8);return span
 }
 
+let collectionStatus;
+function loadCollectionStatus(){
+ if(!collectionStatus)collectionStatus=fetch('./compat/coverage.json?v=58d7c4fe').then(r=>{
+   if(!r.ok)throw Error('Collection status unavailable');return r.json();
+ }).then(r=>{if(r.version!==1||!r.projects||typeof r.projects!=='object')throw Error('Invalid collection snapshot');return r})
+ .catch(()=>{collectionStatus=null;return null});
+ return collectionStatus;
+}
+function mountCollectionStatus(panel,project){
+ panel.className='project-section collection-status';
+ const summary=el('summary','',t('Compatibility collection','兼容数据采集'));
+ panel.append(summary);
+ panel.addEventListener('toggle',async()=>{
+   if(!panel.open||panel.dataset.loaded)return;
+   const details=await loadCollectionStatus(),row=details?.projects?.[project];
+   if(!panel.isConnected||panel.dataset.loaded)return;
+   panel.dataset.loaded='true';
+   if(!row){panel.append(el('p','',t('Collection status is unavailable.','暂无可读的采集记录。')));return}
+   const status={
+    'no-configured-source':t(row.issueReview?'Issue review only':'No compatibility source configured',row.issueReview?'仅人工复核 Issue':'尚未配置兼容来源'),
+    'structured':t('Official feed read; changes require review','已读取官方数据源；变更需复核'),
+    'reference-read':t('Source checked; review needed to update records','已检查来源；更新记录需复核'),
+    'unchanged':t('No upstream changes detected','未发现上游变化'),
+    'partial':t('Some sources could not be read','部分来源无法读取'),
+    'unavailable':t('Source could not be read','未能读取来源'),
+    'deferred':t('Collection deferred until the next run','本轮未请求，待下次采集'),
+    'needs-review':t('Source format changed or could not be validated','来源格式有变化或未通过校验')
+   }[row.status]||t('Status unknown','状态未知');
+   panel.append(el('p','',status));
+   if(row.reviewed?.rows)panel.append(el('p','',t(row.reviewed.rows+' published compatibility entries · '+row.reviewed.observations+' device observations','已收录 '+row.reviewed.rows+' 条兼容记录 · '+row.reviewed.observations+' 条设备实测')));
+   const times=el('dl','collection-times');
+   for(const [label,value] of [[t('Last attempt','最近尝试'),row.lastAttemptAt],[t('Last successful source read','最近成功读取'),row.lastSuccessAt],[t('Inventory snapshot','采集快照'),details.generatedAt]]){
+    if(!value||!Number.isFinite(Date.parse(value)))continue;
+    const time=el('time','',new Intl.DateTimeFormat(zh?'zh-CN':'en',{dateStyle:'medium',timeStyle:'short'}).format(Date.parse(value)));
+    time.dateTime=value;const term=el('dd','');term.append(time);times.append(el('dt','',label),term);
+   }
+   const record=el('a','',t('Open all projects’ collection status ↗','查看全部项目的采集记录 ↗'));
+   record.href='./compat/coverage.json';panel.append(times,record);
+ });
+}
 function openProject(p,selected=''){
  const modal=$('project-dialog'),content=$('project-content');rememberDialogTrigger(modal);$('copy-feedback').replaceChildren();
  modal.dataset.detail='project';$('project-title').textContent=p.name;$('detail-caption').textContent=[...new Set([p.category,p.status])].join(' · ');
@@ -182,6 +222,7 @@ function openProject(p,selected=''){
    for(const item of p.links){const link=el('a','',item.label+' ↗');link.href=item.url;sources.append(link)}
    summary.append(el('h3','',t('Sources','资料来源')),sources);content.append(summary)
  }
+ const collection=el('details','');mountCollectionStatus(collection,p.sourceId||p.id);content.append(collection);
  $('project-close').textContent=t('Close','关闭');modal.scrollTop=0;if(!modal.open)modal.showModal();else $('project-title').focus({preventScroll:true});
 }
 let drawerTrigger;

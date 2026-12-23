@@ -257,3 +257,9 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 #filters.global-device{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}
 #filters.global-device label:has(#host){display:block}
 @media(max-width:780px){#filters.global-device{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.collection-status{font-size:.84rem;color:var(--drawer-muted)}
+.collection-status summary{cursor:pointer;font-weight:650;color:var(--drawer-ink,#302516)}
+.collection-status p{margin:.6rem 0}
+.collection-times{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .5rem;margin:.6rem 0}
+.collection-times dd{margin:0;text-align:end}

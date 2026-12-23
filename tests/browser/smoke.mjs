@@ -368,6 +368,21 @@ try{
    await dialog.locator('.compat-game').filter({hasText:/Bloodborne/}).waitFor();
    assert.equal(await dialog.locator('.compat-game').count(),1);
   }
+  // The public snapshot is separate from repository activity, including unknown coverage.
+  if(width!==320){
+   const lang=width===390?'zh':'en';
+   const status=JSON.parse(await readFile(new URL('../../compat/coverage.json',import.meta.url)));
+   for(const [project,id] of [['ps4-native','ps4-native-mac'],['wine','wine']]){
+    await page.goto(base+'/?lang='+lang+'&project='+project);
+    const collection=dialog.locator('.collection-status');
+    const details=collection.locator('summary');
+    await details.click();
+    await collection.locator('time').last().waitFor();
+    const times=await collection.locator('time').evaluateAll(nodes=>nodes.map(node=>node.dateTime));
+    assert.deepEqual(times,[status.projects[id].lastAttemptAt,status.projects[id].lastSuccessAt,status.generatedAt].filter(Boolean));
+    assert.equal(await collection.locator('a').getAttribute('href'),'./compat/coverage.json');
+   }
+  }
   await page.close();
   console.log(width+'px: catalog routes, title deep links and evidence');
  }
