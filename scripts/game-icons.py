@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh links (not assets) for the catalog's exact public Switch title IDs."""
+"""Refresh links (not assets) for the catalog's reviewed public Nintendo and PlayStation titles."""
 import argparse, json, pathlib, re, tempfile, os, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'compat/game-icons.json'
@@ -13,6 +13,21 @@ HASH = re.compile(r'[0-9a-f]{64}')
 ICON = re.compile(r'https://img-eshop\.cdn\.nintendo\.net/i/[0-9a-f]{64}\.jpg')
 ART = re.compile(r'https://assets[.]nintendo[.]com/image/upload/ar_16%3A9%2C(?:b_auto%3Aborder%2Cc_lpad|c_lpad%2Cw_1240)/b_white/f_auto/q_auto(?:/dpr_2[.]0)?/store/software/switch2/[0-9]{14}/[0-9a-f]{64}')
 STORE_PAGE = re.compile(r'https://www[.]nintendo[.]com/us/store/products/[a-z0-9-]+-switch-2/')
+PS4_KEY = re.compile(r'CUSA[0-9]{5}|ps4:god-of-war-iii-remastered')
+PS4_ART = re.compile(r'https://image[.]api[.]playstation[.]com/(?:vulcan/(?:img|ap)/rnd/[0-9]{6}/[0-9]{4}/[A-Za-z0-9_-]+|cdn/[A-Z0-9]{6}/CUSA[0-9]{5}_00/[A-Za-z0-9_-]+)[.](?:png|jpe?g|webp)')
+PS4_STORE = re.compile(r'https://store[.]playstation[.]com/[a-z]{2}-[a-z]{2}/product/[A-Z0-9]{6}-(CUSA[0-9]{5})_00-[A-Z0-9]{16}')
+# The cited sources below are the same game/edition, not evidence of additional
+# regions or platforms supported by the listed runtime projects.
+PS4_SHARED = {
+    'CUSA02343': ('https://store.playstation.com/en-us/product/UP9000-CUSA02320_00-UNCHARTEDTRILOGY', 'CUSA02320'),
+    'CUSA39420': ('https://store.playstation.com/en-us/product/EP1805-PPSA12544_00-HKSILKSONGPS5000', None),
+}
+PS4_PUBLISHER = {
+    'CUSA00093': ('https://blog.playstation.com/archive/2013/08/20/driveclub-pre-order-offers-and-cover-art-revealed',
+                  'https://farm8.staticflickr.com/7384/9555518614_f0cf8512b9_b.jpg'),
+    'CUSA05070': ('https://games.sega.com/yakuza0/purchase.html',
+                  'https://games.sega.com/yakuza0/img/common/glamshot.jpg'),
+}
 CONSOLES = {'Nintendo Switch', 'Nintendo Switch 2'}
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -51,13 +66,33 @@ def collect(data, wanted):
         entries[title] = {'platform':wanted[title],'url':value}
     return {k:entries[k] for k in sorted(entries) if k not in ambiguous}
 
+def ps4_keys(rows):
+    return {g['sourceId']: 'PS4' for g in rows if g.get('sourcePlatform') == 'PS4' and PS4_KEY.fullmatch(g.get('sourceId') or '')}
+
+def valid_ps4_art(key, item):
+    source = PS4_STORE.fullmatch(item.get('source', ''))
+    serial = 'CUSA01623' if key == 'ps4:god-of-war-iii-remastered' else key
+    url = item.get('url', '')
+    source_url = item.get('source', '')
+    if PS4_PUBLISHER.get(key) == (source_url, url):
+        return True
+    shared = PS4_SHARED.get(key)
+    if shared and source_url == shared[0]:
+        serial = shared[1]
+    elif not source or source[1] != serial:
+        return False
+    return bool(PS4_KEY.fullmatch(key) and PS4_ART.fullmatch(url)
+                and ('/cdn/' not in url or serial and f'/{serial}_00/' in url))
+
 def check_storefront(wanted):
     art = json.loads(ART_SOURCES.read_text())
     if not isinstance(art,dict): raise ValueError('expected reviewed storefront links')
     for key,item in art.items():
-        if (not isinstance(item,dict) or not TITLE.fullmatch(key) or wanted.get(key)!='Nintendo Switch 2'
-            or item.get('platform')!='Nintendo Switch 2' or item.get('kind')!='storefront-artwork'
-            or not ART.fullmatch(item.get('url','')) or not STORE_PAGE.fullmatch(item.get('source',''))):
+        if (not isinstance(item, dict) or not wanted.get(key) or item.get('platform') != wanted[key]
+            or item.get('kind') != 'storefront-artwork'
+            or not (valid_ps4_art(key, item) if wanted[key] == 'PS4' else
+                    TITLE.fullmatch(key) and wanted[key] == 'Nintendo Switch 2'
+                    and ART.fullmatch(item.get('url', '')) and STORE_PAGE.fullmatch(item.get('source', '')))):
             raise ValueError('stale or unsafe storefront artwork: '+key)
     return art
 
@@ -65,7 +100,7 @@ def check(data,wanted,art=None):
     if data.get('version')!=1 or data.get('region')!='US' or data.get('metadata')!=METADATA or not isinstance(data.get('icons'),dict):
         raise ValueError('invalid link index header')
     for key,value in data['icons'].items():
-        if value.get('platform') != wanted.get(key) or key not in wanted or not (ICON.fullmatch(value.get('url','')) or value==(art or {}).get(key)):
+        if value.get('platform') != wanted.get(key) or key not in wanted or not ((wanted[key] in CONSOLES and ICON.fullmatch(value.get('url',''))) or value==(art or {}).get(key)):
             raise ValueError('stale or unsafe game icon: '+key)
     return data
 
@@ -74,6 +109,8 @@ def main():
     p.add_argument('--refresh',action='store_true',help='fetch only small public metadata, never images')
     args = p.parse_args()
     wanted = keys([g for project in ('s2arm','nxnative','nx2apple') for g in json.loads((ROOT/'compat'/f'{project}.json').read_text())['games']])
+    wanted.update(ps4_keys(g for path in (ROOT/'compat').glob('*.json')
+                           for g in json.loads(path.read_text()).get('games', [])))
     art = check_storefront(wanted)
     if not args.refresh:
         data = check(json.loads(MANIFEST.read_text()),wanted,art)
@@ -97,7 +134,7 @@ def main():
         try: os.replace(tmp,MANIFEST)
         finally:
             if os.path.exists(tmp): os.unlink(tmp)
-    for platform in sorted(CONSOLES):
+    for platform in sorted(CONSOLES | {'PS4'}):
         total = list(wanted.values()).count(platform)
         matched = sum(v['platform']==platform for v in data['icons'].values())
         covers = sum(v['platform']==platform and v.get('kind')=='storefront-artwork' for v in data['icons'].values())

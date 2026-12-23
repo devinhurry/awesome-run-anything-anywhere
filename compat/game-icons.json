@@ -2608,6 +2608,102 @@
       "kind": "storefront-artwork",
       "url": "https://assets.nintendo.com/image/upload/ar_16%3A9%2Cb_auto%3Aborder%2Cc_lpad/b_white/f_auto/q_auto/dpr_2.0/store/software/switch2/70010000123167/53252d090153a002caa2cd44e8d16cd5d8e138a71fdee7c2b11533cc4eea0780",
       "source": "https://www.nintendo.com/us/store/products/star-fox-switch-2/"
+    },
+    "CUSA00004": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/vulcan/img/rnd/202011/0700/enLAr4eVGBxWjrHh5nLTUSnn.png",
+      "source": "https://store.playstation.com/en-gb/product/EP9000-CUSA00004_00-SECONDSONSHIP000"
+    },
+    "CUSA00093": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://farm8.staticflickr.com/7384/9555518614_f0cf8512b9_b.jpg",
+      "source": "https://blog.playstation.com/archive/2013/08/20/driveclub-pre-order-offers-and-cover-art-revealed"
+    },
+    "CUSA00190": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/cdn/UP9000/CUSA00190_00/8ykAfRLWqsrrvrdD7JgwUr8y5ERnRTzD.png",
+      "source": "https://store.playstation.com/en-us/product/UP9000-CUSA00190_00-KZ4RELEASE000041"
+    },
+    "CUSA00557": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/vulcan/img/rnd/202011/1020/FKgazVvG7BcWouCr39mIiXkW.png",
+      "source": "https://store.playstation.com/en-gb/product/EP9000-CUSA00557_00-THELASTOFUS00000"
+    },
+    "CUSA00575": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/cdn/UP9000/CUSA00575_00/ckxb96CizzzMlK4MQ9RCRSzinkHx3QfW.png",
+      "source": "https://store.playstation.com/en-us/product/UP9000-CUSA00575_00-FIRSTLIGHTSHIP00"
+    },
+    "CUSA00785": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/vulcan/img/rnd/202010/2621/LSToXWZ9UvC5NBaruzxKbp4W.png",
+      "source": "https://store.playstation.com/en-us/product/UP9000-CUSA00785_00-TO1886GAME000000"
+    },
+    "CUSA01113": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/vulcan/img/rnd/202010/2320/2lfQr4uLgI8usrz5anG6a9wC.png",
+      "source": "https://store.playstation.com/en-tr/product/EP9000-CUSA01113_00-GRAVITYRUSHHDEU1"
+    },
+    "CUSA02343": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/vulcan/img/rnd/202011/1101/zC3kulm2Ho3ZE38ZUYHW7WMK.png",
+      "source": "https://store.playstation.com/en-us/product/UP9000-CUSA02320_00-UNCHARTEDTRILOGY"
+    },
+    "CUSA03173": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/vulcan/img/rnd/202011/2320/E3hXKQ8iL9BJtAT8gR9nmIMF.png",
+      "source": "https://store.playstation.com/en-mt/product/EP9000-CUSA03173_00-BLOODBORNE0000EU"
+    },
+    "CUSA03627": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/vulcan/img/rnd/202010/2318/3jnbbEumNaIlpdlyrq7pQUXe.png",
+      "source": "https://store.playstation.com/en-us/product/UP9000-CUSA03627_00-LASTGUARDIANUS00"
+    },
+    "CUSA05070": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://games.sega.com/yakuza0/img/common/glamshot.jpg",
+      "source": "https://games.sega.com/yakuza0/purchase.html"
+    },
+    "CUSA07671": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/vulcan/img/rnd/202010/2320/mVdlpN89TmaYhDWUZ8azXrrO.png",
+      "source": "https://store.playstation.com/en-us/product/UP9000-CUSA07671_00-WIPEOUTOMEGA00US"
+    },
+    "CUSA12824": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/vulcan/ap/rnd/202208/0921/dR9KJAKDW2izPbptHQbh3rnj.png",
+      "source": "https://store.playstation.com/en-us/product/UP1018-CUSA12824_00-HOGWARTSLEGACY01"
+    },
+    "CUSA14836": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/cdn/UP2611/CUSA14836_00/Ibf5t8Fwi9IgemaZbVjD6z6724XuNHK8.png",
+      "source": "https://store.playstation.com/en-us/product/UP2611-CUSA14836_00-CATHERINEFBUS009"
+    },
+    "CUSA39420": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/vulcan/ap/rnd/202508/2503/a560ebf6368c109fb1d883bb2231f5ca2597e9aec435d742.png",
+      "source": "https://store.playstation.com/en-us/product/EP1805-PPSA12544_00-HKSILKSONGPS5000"
+    },
+    "ps4:god-of-war-iii-remastered": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/vulcan/img/rnd/202011/0711/p8JCvA8692BICXAPoyylh7ed.png",
+      "source": "https://store.playstation.com/en-us/product/UP9000-CUSA01623_00-0000GODOFWAR3PS4"
     }
   }
 }

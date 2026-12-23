@@ -11,15 +11,22 @@ const reviewedEvidence=[...issueEvidence,...primaryEvidence];
 let gameIcons;
 export function loadGameIcons(){
  if(!gameIcons)gameIcons=(async()=>{
-   try{const r=await fetch('./compat/game-icons.json?v=69ef96d7');if(!r.ok)return {};const d=await r.json();return d.version===1&&d.region==='US'&&d.icons&&typeof d.icons==='object'?d.icons:{}}catch{return {}}
+   try{const r=await fetch('./compat/game-icons.json?v=dda62c47');if(!r.ok)return {};const d=await r.json();return d.version===1&&d.region==='US'&&d.icons&&typeof d.icons==='object'?d.icons:{}}catch{return {}}
  })();
  return gameIcons
 }
 export function withGameIcon(element,row,icons){
- const id=row.titleId;if(!/^[0-9A-F]{16}$/.test(id||'')||!Object.hasOwn(icons,id))return element;
+ const ps4=row.sourcePlatform==='PS4';
+ const id=ps4?row.sourceId:row.titleId;
+ if(!(ps4?/^(?:CUSA[0-9]{5}|ps4:god-of-war-iii-remastered)$/:/^[0-9A-F]{16}$/).test(id||'')||!Object.hasOwn(icons,id))return element;
  const icon=icons[id];if(icon?.platform!==row.sourcePlatform)return element;
- const artwork=icon.kind==='storefront-artwork'&&icon.platform==='Nintendo Switch 2'&&/^https:\/\/assets\.nintendo\.com\/image\/upload\/ar_16%3A9%2C(?:b_auto%3Aborder%2Cc_lpad|c_lpad%2Cw_1240)\/b_white\/f_auto\/q_auto(?:\/dpr_2\.0)?\/store\/software\/switch2\/[0-9]{14}\/[0-9a-f]{64}$/.test(icon.url||'');
- if(!artwork&&!/^https:\/\/img-eshop\.cdn\.nintendo\.net\/i\/[0-9a-f]{64}\.jpg$/.test(icon.url||''))return element;
+ const ps4Publisher={
+   CUSA00093:'https://farm8.staticflickr.com/7384/9555518614_f0cf8512b9_b.jpg',
+   CUSA05070:'https://games.sega.com/yakuza0/img/common/glamshot.jpg'
+ };
+ const ps4Art=ps4&&icon.kind==='storefront-artwork'&&(ps4Publisher[id]===icon.url||/^https:\/\/image\.api\.playstation\.com\/(?:vulcan\/(?:img|ap)\/rnd\/[0-9]{6}\/[0-9]{4}\/[A-Za-z0-9_-]+|cdn\/[A-Z0-9]{6}\/CUSA[0-9]{5}_00\/[A-Za-z0-9_-]+)\.(?:png|jpe?g|webp)$/.test(icon.url||''));
+ const artwork=ps4Art||icon.kind==='storefront-artwork'&&icon.platform==='Nintendo Switch 2'&&/^https:\/\/assets\.nintendo\.com\/image\/upload\/ar_16%3A9%2C(?:b_auto%3Aborder%2Cc_lpad|c_lpad%2Cw_1240)\/b_white\/f_auto\/q_auto(?:\/dpr_2\.0)?\/store\/software\/switch2\/[0-9]{14}\/[0-9a-f]{64}$/.test(icon.url||'');
+ if(!artwork&&(ps4||!/^https:\/\/img-eshop\.cdn\.nintendo\.net\/i\/[0-9a-f]{64}\.jpg$/.test(icon.url||'')))return element;
  const img=node('img');img.className=artwork?'compat-game-icon compat-game-artwork':'compat-game-icon';img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.width=42;img.height=42;
  img.addEventListener('error',()=>img.remove(),{once:true});img.src=icon.url;element.prepend(img);return element
 }

@@ -14,4 +14,13 @@ class ExactIDs(unittest.TestCase):
         w={a:'Nintendo Switch'}
         self.assertEqual(m['collect']({'games':[[a,'X','0'*64],[a,'X','1'*64]]},w),{})
         self.assertEqual(m['collect']({'games':[[a,'X','https://img-eshop.cdn.nintendo.net.evil/i/'+'0'*64+'.jpg']]},w),{})
+    def test_playstation_cover_must_match_the_store_release(self):
+        key='CUSA03173'
+        item={'source':'https://store.playstation.com/en-mt/product/EP9000-CUSA03173_00-BLOODBORNE0000EU',
+              'url':'https://image.api.playstation.com/vulcan/img/rnd/202011/2320/E3hXKQ8iL9BJtAT8gR9nmIMF.png'}
+        self.assertTrue(m['valid_ps4_art'](key,item))
+        self.assertFalse(m['valid_ps4_art']('CUSA00900',item))
+        self.assertFalse(m['valid_ps4_art'](key,{**item,'url':item['url'].replace('.png','.svg')}))
+        self.assertFalse(m['valid_ps4_art'](key,{**item,'url':'https://image.api.playstation.com/cdn/UP9000/CUSA00900_00/base.png'}))
+        self.assertEqual(m['ps4_keys']([{'sourcePlatform':'PS3','sourceId':key}]),{})
 if __name__=='__main__': unittest.main()

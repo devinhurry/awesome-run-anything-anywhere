@@ -263,6 +263,21 @@ try{
   await page.goto(base+'/?'+new URLSearchParams({lang:'en',from:'PS4',to:'Linux',project:'spartanport',game:JSON.stringify(['ps4:god-of-war-iii-remastered',null,'PS4'])}));
   await dialog.locator('.detail-runtime').getByText(/Experimental x86-64 AppImage/).waitFor();
   assert.match(await dialog.locator('#project-title').innerText(),/God of War III Remastered/);
+  // Stub CDN transfer, not the gallery/card/drawer wiring. Live raster links are verified separately.
+  const ps4Cdn='https://image.api.playstation.com/**';
+  await page.route(ps4Cdn,route=>route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRz0AAAAASUVORK5CYII=','base64')}));
+  for(const lang of (width===1440?['en','zh']:['zh'])){
+    await page.goto(base+'/?lang='+lang+'&view=games&from=PS4&to=Android&q='+encodeURIComponent(lang==='zh'?'战神3':'God of War III'));
+    const remaster=page.locator('#cards .compat-game').filter({hasText:/God of War III Remastered|战神 III 重制版/});
+    const cardIcon=remaster.locator('img.compat-game-artwork');
+    await cardIcon.waitFor();
+    assert.match(await cardIcon.getAttribute('src'),/^https:\/\/image\.api\.playstation\.com\//);
+    await remaster.click();await dialog.waitFor({state:'visible'});
+    const drawerIcon=dialog.locator('#project-mark img.compat-game-artwork');
+    await drawerIcon.waitFor();
+    assert.equal(await drawerIcon.getAttribute('src'),await cardIcon.getAttribute('src'));
+  }
+  await page.unroute(ps4Cdn);
   await page.close();
   console.log(width+'px: catalog routes, title deep links and evidence');
  }

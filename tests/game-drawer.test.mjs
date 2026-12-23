@@ -183,6 +183,23 @@ test('reviewed Nintendo storefront artwork preserves source console and error fa
  assert.equal(spoof.children.length,0);
 });
 
+test('PS4 covers resolve exact release or shared Remastered key, and reject unsafe assets',()=>{
+ const data=JSON.parse(readFileSync(new URL('../compat/game-icons.json',import.meta.url),'utf8'));
+ const sources=JSON.parse(readFileSync(new URL('../compat/game-art-sources.json',import.meta.url),'utf8'));
+ const make=tag=>Object.assign(element(tag),{events:{},addEventListener(k,f){this.events[k]=f},remove(){this.removed=true}});
+ const install=vm.runInNewContext(src+';withGameIcon',{document:{getElementById:()=>null,createElement:make}});
+ for(const [id,cover] of Object.entries(sources).filter(([,c])=>c.platform==='PS4')){
+   const row={sourceId:id,sourcePlatform:'PS4'}, target=element('div');
+   assert.deepEqual(data.icons[id],cover);
+   install(target,row,data.icons);assert.equal(target.children[0].src,cover.url);
+   target.children[0].events.error();assert.equal(target.children[0].removed,true);
+   for(const url of [cover.url.replace(/^(https:\/\/[^\/]+)/,'$1.invalid'),cover.url.replace(/\.[a-z]+$/,'.svg')]){
+      const rejected=element('div');install(rejected,row,{[id]:{...cover,url}});assert.equal(rejected.children.length,0);
+   }
+   const ps3=element('div');install(ps3,{...row,sourcePlatform:'PS3'},data.icons);assert.equal(ps3.children.length,0);
+ }
+});
+
 test('approximation and iPad evidence remain distinct from project declarations',async()=>{
  const api=vm.runInNewContext(src+';({loadGames,gameKey,mountGames})',{
    document:{getElementById:()=>null,createElement:element},
