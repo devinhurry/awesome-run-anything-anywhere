@@ -1,6 +1,6 @@
 import {readFileSync as read, writeFileSync as write, readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {render,library,routeMatrix,visibleCatalog} from '../arcade/catalog.mjs';
+import {render,library,routeMatrix,visibleCatalog,projectName} from '../arcade/catalog.mjs';
 const root=new URL('../',import.meta.url), path=name=>new URL(name,root);
 const catalog=visibleCatalog(JSON.parse(read(path('catalog.json'),'utf8')));
 const ids=new Set(catalog.projects.map(p=>p.id));
@@ -41,7 +41,7 @@ function wire(file,replacements){
  if(check)assert.equal(result===old,true,file+' cache keys are stale');
  else if(result!==old)write(path(file),result);
 }
-const registry=Object.create(null), activeIds=new Map(catalog.projects.map(p=>[p.id,p.en.name]));
+const registry=Object.create(null), activeIds=new Map(catalog.projects.map(p=>[p.id,projectName(p,'en')]));
 for(const f of readdirSync(path('compat/')).sort()){
  const id=f.replace(/\.json$/,'');if(!f.endsWith('.json')||!activeIds.has(id))continue;
  const snap=JSON.parse(read(path('compat/'+f),'utf8'));

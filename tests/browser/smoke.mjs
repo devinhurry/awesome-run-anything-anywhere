@@ -37,8 +37,8 @@ try{
   await page.locator('#cards .art').first().waitFor();
   assert((await page.locator('#cards .art small').allTextContents()).every(label=>/^\d{3}$/.test(label)));
   assert.match(await page.locator('.brand').innerText(),/^RAA/);
-  await page.locator('#query').fill('RPCS3');
-  const rpcs=page.locator('#cards article').filter({has:page.getByText('RPCS3',{exact:true})}).first();
+  await page.locator('#query').fill('rpcs3');
+  const rpcs=page.locator('#cards article').filter({has:page.getByText('rpcs3',{exact:true})}).first();
   await rpcs.waitFor();
   const latest=JSON.parse(await readFile(new URL('../../catalog.json',import.meta.url))).activity.records.rpcs3;
   await rpcs.locator('.project-stars').waitFor();
@@ -143,7 +143,7 @@ try{
   assert.match(await page.locator('#project-title').innerText(),/Tears of the Kingdom/);
   await page.goto(base+'/?lang=en&project=wine');
   await dialog.waitFor({state:'visible'});
-  assert.equal(await page.locator('#project-title').innerText(),'Wine');
+  assert.equal(await page.locator('#project-title').innerText(),'wine');
   assert(await dialog.locator('.detail-summary').isVisible());
   assert(await dialog.locator('.detail-facts').isVisible());
   assert.equal(await dialog.locator('.compat-library').count(),0);
@@ -246,7 +246,7 @@ try{
   assert.equal(await dialog.locator('.test-reading strong').getByText('120 FPS',{exact:true}).count(),0);
   for(const language of ['zh','en']){
    await page.goto(base+'/?lang='+language+'&from=PlayStation%20Portable&to=iOS%20%2F%20iPadOS');
-   await page.locator('#cards .art').filter({hasText:'PPSSPP'}).waitFor();
+   await page.locator('#cards .art').filter({hasText:'ppsspp'}).waitFor();
    assert.equal(await page.locator('#platforms button[aria-pressed="true"]').count(),1);
    assert.match(await page.locator('#machines button[aria-pressed="true"]').innerText(),/iOS \/ iPadOS/);
    await page.goto(base+'/?lang='+language+'&from=Nintendo%203DS&to=iOS%20%2F%20iPadOS');
@@ -254,12 +254,12 @@ try{
    assert.equal(await page.locator('#cards .art').filter({hasText:'RetroArch'}).count(),0);
    await source(language==='zh'?'经典冒险游戏引擎':'Classic adventure-game engines').click();
    assert.equal(new URL(page.url()).searchParams.get('to'),'iOS / iPadOS');
-   await page.locator('#cards .art').filter({hasText:'ScummVM'}).waitFor();
+   await page.locator('#cards .art').filter({hasText:'scummvm'}).waitFor();
   }
 
   for(const language of ['zh','en']){
    await page.goto(base+'/?lang='+language+'&from=PlayStation%20Portable&to=iOS%20%2F%20iPadOS');
-   await page.locator('#cards .art').filter({hasText:'PPSSPP'}).waitFor();
+   await page.locator('#cards .art').filter({hasText:'ppsspp'}).waitFor();
    assert.equal(await page.locator('#platforms button[aria-pressed="true"]').count(),1);
    assert.match(await page.locator('#machines button[aria-pressed="true"]').innerText(),/iOS \/ iPadOS/);
    await page.goto(base+'/?lang='+language+'&from=Nintendo%203DS&to=iOS%20%2F%20iPadOS');
@@ -267,7 +267,7 @@ try{
    assert.equal(await page.locator('#cards .art').filter({hasText:'RetroArch'}).count(),0);
    await source(language==='zh'?'经典冒险游戏引擎':'Classic adventure-game engines').click();
    assert.equal(new URL(page.url()).searchParams.get('to'),'iOS / iPadOS');
-   await page.locator('#cards .art').filter({hasText:'ScummVM'}).waitFor();
+   await page.locator('#cards .art').filter({hasText:'scummvm'}).waitFor();
   }
   assert.deepEqual(errors,[]);
   await page.goto(base+'/?'+new URLSearchParams({lang:'zh',view:'games',from:'PS4',to:'Android',q:'战神3'}));
@@ -301,15 +301,15 @@ try{
    const cn=width===390;
    const route='/?lang='+(cn?'zh':'en')+'&from=PS4&to=macOS';
    await page.goto(base+route+'&q=PS4+Native');
-   await page.locator('#cards .art').filter({hasText:'PS4 Native'}).click();
-   await dialog.getByRole('heading',{name:'PS4 Native',exact:true}).waitFor();
+   await page.locator('#cards .art').filter({hasText:'ps4-native-mac'}).click();
+   await dialog.getByRole('heading',{name:'ps4-native-mac',exact:true}).waitFor();
    await dialog.locator('.compat-game').filter({hasText:/Sonic Origins Plus|索尼克 起源 Plus/}).waitFor();
    await page.goto(base+route+'&view=games&q=CUSA03173');
    const bloodborne=page.locator('#cards .compat-game').filter({hasText:/Bloodborne: Game of the Year Edition|血源诅咒 年度版/});
    await bloodborne.waitFor();
    assert.equal(await bloodborne.count(),1);
    await bloodborne.click();
-   await dialog.getByRole('tab',{name:'PS4 Native',exact:true}).waitFor();
+   await dialog.getByRole('tab',{name:'ps4-native-mac',exact:true}).waitFor();
    await dialog.getByRole('tab',{name:'PS4Recomp',exact:true}).waitFor();
    await page.goto(base+route+'&view=games&q=CUSA04529&game='+encodeURIComponent(JSON.stringify(['CUSA04529',null,'PS4']))+'&project=ps4-native');
    await dialog.locator('.compat-platform-row').getByText(cn?'适配中':'Work in progress',{exact:true}).waitFor();
@@ -319,13 +319,13 @@ try{
    await page.goto(base+'/?lang='+lang+'&from=PS3');
    await page.locator('#machines').getByRole('button',{name:/FreeBSD/}).click();
    assert.equal(new URL(page.url()).searchParams.get('to'),'FreeBSD');
-   const rpc=page.locator('#cards article').filter({has:page.locator('.art').filter({hasText:'RPCS3'})});
+   const rpc=page.locator('#cards article').filter({has:page.locator('.art').filter({hasText:'rpcs3'})});
    const stats=JSON.parse(await readFile(new URL('../../catalog.json',import.meta.url)));
    const stars=new Intl.NumberFormat(lang==='zh'?'zh-CN':'en').format(stats.activity.records.rpcs3.stars);
    assert.equal(await rpc.locator('.project-stars').innerText(),'★ '+stars);
    assert.equal(await rpc.locator('.project-updated').getAttribute('datetime'),stats.activity.records.rpcs3.lastCommit);
    await rpc.locator('.art').click();
-   await dialog.getByRole('heading',{name:'RPCS3',exact:true}).waitFor();
+   await dialog.getByRole('heading',{name:'rpcs3',exact:true}).waitFor();
    assert.match(await dialog.locator('.detail-scope').innerText(),/FreeBSD/);
   }
   // Discovery, exact device scope and share links in the real storefront.
@@ -407,7 +407,7 @@ try{
    const lang=width===390?'zh':'en';
    for(const [from,to,project,title,scope] of [
     ['iOS apps (modern)','Android','idroid','iDroid',/ARM64/],
-    ['iPadOS','Switch OLED','ipados-on-switch-oled','iPadOS on Switch OLED',/不支持其他 Switch 机型|no other Switch model/],
+    ['iPadOS','Switch OLED','ipados-on-switch-oled','ios-on-switch-lmao',/不支持其他 Switch 机型|no other Switch model/],
    ]){
     await page.goto(base+'/?'+new URLSearchParams({lang,from,to,project}));
     await dialog.getByRole('heading',{name:title,exact:true}).waitFor();
@@ -420,8 +420,8 @@ try{
    const lang=width===390?'zh':'en';
    const records=JSON.parse(await readFile(new URL('../../catalog.json',import.meta.url))).activity.records;
    for(const [id,name] of [
-    ['xnulinux','xnulinux'],['idroid','iDroid'],['ipados-switch-oled','iPadOS on Switch OLED'],
-    ['ps4-native-mac','PS4 Native'],['aurora-silicon','Aurora Silicon']
+    ['xnulinux','xnulinux'],['idroid','iDroid'],['ipados-switch-oled','ios-on-switch-lmao'],
+    ['ps4-native-mac','ps4-native-mac'],['aurora-silicon','Aurora Silicon']
    ]){
     await page.goto(base+'/?'+new URLSearchParams({lang,q:name}));
     const card=page.locator('#cards article').filter({has:page.getByText(name,{exact:true})}).first();

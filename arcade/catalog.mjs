@@ -30,12 +30,13 @@ function browseOrigins(c){
  }
  return rows;
 }
+export const projectName=(p,lang)=>p.githubRepo?.split('/')[1]||p[lang].name;
 export function library(c,lang){
  const hosts=hostIndex(c);
  const byId=new Map(c.projects.map(p=>[p.id,p])), localized=id=>slug(byId.get(id)[lang].name);
  const facets=(rows,id)=>rows.filter(row=>row.groups.some(g=>g.projects.includes(id))).map(row=>row.label[lang]);
  const data=c.projects.map(p=>{
-   const {name,route,status,type,paragraphs}=p[lang],body=[],links=[];
+   const {route,status,type,paragraphs}=p[lang],name=projectName(p,lang),body=[],links=[];
    for(const line of paragraphs.join('\n').split('\n').filter(Boolean)){
      for(const m of line.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g))if(!links.some(l=>l.url===m[2]))links.push({label:m[1],url:m[2]});
      if(!line.startsWith('[')&&line!=='---')body.push(line.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*|__|\x60/g,''));
@@ -52,8 +53,8 @@ export function library(c,lang){
  return {data,ways};
 }
 function description(c,g,l,prefix=''){
- const byId=new Map(c.projects.map(p=>[p.id,p[l]])),seen=new Set();
- function link(i,label){const id=g.projects[i],p=byId.get(id);if(!p)throw Error('Unknown project: '+id);seen.add(i);return '['+(label||p.name)+']('+prefix+'#'+slug(p.name)+')'}
+ const byId=new Map(c.projects.map(p=>[p.id,p])),seen=new Set();
+ function link(i,label){const id=g.projects[i],p=byId.get(id);if(!p)throw Error('Unknown project: '+id);seen.add(i);return '['+(label||projectName(p,l))+']('+prefix+'#'+slug(p[l].name)+')'}
  const prose=(g.description?.[l]||'').replace(/\{(\d+)(?:\|([^}]+))?\}/g,(_,i,label)=>link(Number(i)-1,label));
  const extra=g.projects.flatMap((_,i)=>seen.has(i)?[]:[link(i)]);
  return [prose,...extra].filter(Boolean).join(l==='zh'?'、':', ');
@@ -77,7 +78,7 @@ export function routeMatrix(c,l){
 }
 export function render(c,template,l){
  const labels=l==='zh'?['路线：','状态：','类型：']:['Route:','Status:','Type:'];
- const sections=c.categories.map((cat,i)=>['### '+cat[l],...c.projects.filter(p=>p.category===i).map(p=>{const {name,route,status,type,paragraphs}=p[l];return ['#### '+name,[route,status,type].map((v,k)=>'**'+(k===0&&p.historical?(l==='zh'?'历史路线：':'Historical route:'):labels[k])+'** '+v).join(' · '),...paragraphs].join('\n\n')})].join('\n\n')).join('\n\n');
+ const sections=c.categories.map((cat,i)=>['### '+cat[l],...c.projects.filter(p=>p.category===i).map(p=>{const {name,route,status,type,paragraphs}=p[l];return [...(slug(projectName(p,l))===slug(name)?[]:['<a name="'+slug(name)+'"></a>']),'#### '+projectName(p,l),[route,status,type].map((v,k)=>'**'+(k===0&&p.historical?(l==='zh'?'历史路线：':'Historical route:'):labels[k])+'** '+v).join(' · '),...paragraphs].join('\n\n')})].join('\n\n')).join('\n\n');
  return template.replace(/\{\{(projects|guests|hosts|matrix\d+)\}\}/g,(_,key)=>{
    if(key==='projects')return sections;
    if(key==='guests'||key==='hosts')return indexRows(c,key==='guests'?c.guests:hostIndex(c),l);

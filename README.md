@@ -137,35 +137,35 @@ Start from the software you want to run. Each host is followed by the projects t
 
 | Guest | Hosts and projects |
 | --- | --- |
-| Windows x86/x64 | **Windows:** native; Arm uses [Windows on Arm emulation](#windows-on-arm-x86x64-emulation), [Red Alert 2 Recomp](#red-alert-2-recomp), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux:** [Wine](#wine), [Proton](#proton), [CrossOver](#crossover), [Hangover](#hangover), [FEX](#fex), [Box64](#box64), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS:** [CrossOver](#crossover), [Wine](#wine), [Game Porting Toolkit](#game-porting-toolkit), [Rosetta 2](#rosetta-2), [Parallels Desktop](#parallels-desktop), [VMware Fusion](#vmware-fusion), [UTM](#utm), [steamac](#steamac) (Proton + FEX), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Android:** [Winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck); *[Rise of the Tomb Raider Android AOT](#rise-of-the-tomb-raider-android-aot) (one title)*; *[Shadow of the Tomb Raider Android AOT](#shadow-of-the-tomb-raider-android-aot) (one title)*, [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Browser:** [v86](#v86), [CheerpX](#cheerpx), [JSLinux](#jslinux)<br>**SteamOS:** [Proton](#proton), [Wine](#wine)<br>**iPhone:** [Madeira](#madeira), [iDeck](#ideck), [BCD Games](#bcd-games), [Playport](#playport), [Porthole](#porthole); *[WineGlass](#wineglass) (limited scope)*, [HaloPad](#halopad)<br>**iPad:** [Madeira](#madeira), [BCD Games](#bcd-games), [Porthole](#porthole); *[recomp-kit](#recomp-kit) (limited scope)*; *[Populous Recomp](#populous-recomp) (limited scope)*, [HaloPad](#halopad)<br>**macOS (Apple silicon):** [Whisky](#whisky), [krun-gaming](#krun-gaming), [Decanter (arnavbonigala)](#decanter-arnavbonigala), [Apple Silicon Port Factory (ASPF)](#apple-silicon-port-factory-aspf), [recomp-kit](#recomp-kit), [Populous Recomp](#populous-recomp), [HaloPad](#halopad) |
-| Linux x86/x64 | **Windows:** [WSL](#wsl), [VirtualBox](#virtualbox)<br>**macOS:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [QEMU](#qemu), [steamac](#steamac) (games via FEX)<br>**iOS:** [iSH](#ish), [UTM](#utm)<br>**Android:** [DroidDeck](#droiddeck)<br>**Browser:** [v86](#v86), [JSLinux](#jslinux), [CheerpX](#cheerpx)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux](#ps5-linux)<br>**SteamOS:** native<br>**macOS (Apple silicon):** [Apple Virtualization (Linux)](#apple-virtualization-linux): x86-64 user programs in Arm Linux; no 32-bit support claimed. |
-| Linux arm64 | **Windows:** [WSL](#wsl)<br>**macOS:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [steamac](#steamac) (SteamOS)<br>**iOS:** [UTM](#utm)<br>**Android:** [DroidDeck](#droiddeck)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux](#ps5-linux)<br>**SteamOS:** —<br>**iPad:** *[LinPad OS](#linpad-os) (iPadOS-only pre-release)*<br>**macOS (Apple silicon):** [Apple Virtualization (Linux)](#apple-virtualization-linux)<br>**Apple Silicon Macs:** [Aurora Silicon](#aurora-silicon) (native boot; beta) |
-| SteamOS | **Windows:** *[VirtualBox](#virtualbox), [QEMU](#qemu)*<br>**Linux:** *[QEMU](#qemu)*<br>**SteamOS:** native<br>**macOS:** [steamac](#steamac) (ARM64), *[UTM](#utm), [QEMU](#qemu)*<br>**Android (alioth):** *[SteamOSforAlioth](#steamosforalioth)* |
-| macOS | **macOS:** native; Intel apps via [Rosetta 2](#rosetta-2)<br>**Linux:** [Darling](#darling)<br>**iOS / iPadOS:** *[Henge](#henge) (full macOS guest)*; *[CyPort](#cyport) (limited scope)*<br>**SteamOS:** —<br>**PS Vita (homebrew, one title):** *[mina-recomp](#mina-recomp)*<br>**OPPO Pad Mini (OPD2515):** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos)*<br>**iPad:** [AgePad](#agepad)<br>**Linux on Arm64:** [xnulinux](#xnulinux) (ARM64 host; macOS userspace only) |
-| PC | **iPhone:** [Slay the Spire 2 iOS](#slay-the-spire-2-ios) |
+| Windows x86/x64 | **Windows:** native; Arm uses [Windows on Arm emulation](#windows-on-arm-x86x64-emulation), [redalert2-recomp](#red-alert-2-recomp), [nfsu2-recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux:** [wine](#wine), [Proton](#proton), [CrossOver](#crossover), [hangover](#hangover), [FEX](#fex), [box64](#box64), [redalert2-recomp](#red-alert-2-recomp)<br>**macOS:** [CrossOver](#crossover), [wine](#wine), [Game Porting Toolkit](#game-porting-toolkit), [Rosetta 2](#rosetta-2), [Parallels Desktop](#parallels-desktop), [VMware Fusion](#vmware-fusion), [UTM](#utm), [steamac](#steamac) (Proton + FEX), [redalert2-recomp](#red-alert-2-recomp)<br>**Android:** [winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck); *[rise-of-the-tomb-raider-android-aot](#rise-of-the-tomb-raider-android-aot) (one title)*; *[shadow-of-the-tomb-raider-android](#shadow-of-the-tomb-raider-android-aot) (one title)*, [nfsu2-recompiled](#need-for-speed-underground-2-recompiled), [BatmanArkhamCityRecomp](#batman-arkham-city-recomp)<br>**Browser:** [v86](#v86), [cheerpx-meta](#cheerpx), [JSLinux](#jslinux)<br>**SteamOS:** [Proton](#proton), [wine](#wine)<br>**iPhone:** [Madeira](#madeira), [iDeck](#ideck), [BCD Games](#bcd-games), [playport](#playport), [Porthole](#porthole); *[WineGlass](#wineglass) (limited scope)*, [projectreach](#halopad)<br>**iPad:** [Madeira](#madeira), [BCD Games](#bcd-games), [Porthole](#porthole); *[recomp-kit](#recomp-kit) (limited scope)*; *[populous-recomp](#populous-recomp) (limited scope)*, [projectreach](#halopad)<br>**macOS (Apple silicon):** [Whisky](#whisky), [krun-gaming](#krun-gaming), [decanter](#decanter-arnavbonigala), [apple-silicon-port-factory](#apple-silicon-port-factory-aspf), [recomp-kit](#recomp-kit), [populous-recomp](#populous-recomp), [projectreach](#halopad) |
+| Linux x86/x64 | **Windows:** [WSL](#wsl), [VirtualBox](#virtualbox)<br>**macOS:** [UTM](#utm), [lima](#lima), [VirtualBox](#virtualbox), [qemu](#qemu), [steamac](#steamac) (games via FEX)<br>**iOS:** [ish](#ish), [UTM](#utm)<br>**Android:** [DroidDeck](#droiddeck)<br>**Browser:** [v86](#v86), [JSLinux](#jslinux), [cheerpx-meta](#cheerpx)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux-loader](#ps5-linux)<br>**SteamOS:** native<br>**macOS (Apple silicon):** [Apple Virtualization (Linux)](#apple-virtualization-linux): x86-64 user programs in Arm Linux; no 32-bit support claimed. |
+| Linux arm64 | **Windows:** [WSL](#wsl)<br>**macOS:** [UTM](#utm), [lima](#lima), [VirtualBox](#virtualbox), [steamac](#steamac) (SteamOS)<br>**iOS:** [UTM](#utm)<br>**Android:** [DroidDeck](#droiddeck)<br>**Switch:** [Lakka](#lakka)<br>**PS5:** [ps5-linux-loader](#ps5-linux)<br>**SteamOS:** —<br>**iPad:** *[LinPad](#linpad-os) (iPadOS-only pre-release)*<br>**macOS (Apple silicon):** [Apple Virtualization (Linux)](#apple-virtualization-linux)<br>**Apple Silicon Macs:** [Aurora Silicon](#aurora-silicon) (native boot; beta) |
+| SteamOS | **Windows:** *[VirtualBox](#virtualbox), [qemu](#qemu)*<br>**Linux:** *[qemu](#qemu)*<br>**SteamOS:** native<br>**macOS:** [steamac](#steamac) (ARM64), *[UTM](#utm), [qemu](#qemu)*<br>**Android (alioth):** *[SteamOSforAlioth](#steamosforalioth)* |
+| macOS | **macOS:** native; Intel apps via [Rosetta 2](#rosetta-2)<br>**Linux:** [darling](#darling)<br>**iOS / iPadOS:** *[Henge](#henge) (full macOS guest)*; *[CyPort](#cyport) (limited scope)*<br>**SteamOS:** —<br>**PS Vita (homebrew, one title):** *[mina-recomp](#mina-recomp)*<br>**OPPO Pad Mini (OPD2515):** *[OPPO-Pad-Mini-macOS-Release](#oppo-pad-mini-macos)*<br>**iPad:** [agepad](#agepad)<br>**Linux on Arm64:** [xnulinux](#xnulinux) (ARM64 host; macOS userspace only) |
+| PC | **iPhone:** [sts2-ios](#slay-the-spire-2-ios) |
 | iOS apps (early) | **Windows / macOS / Android / Linux:** [touchHLE](#touchhle)<br>**iOS:** native (old apps only)<br>**SteamOS:** — |
 | iOS apps (modern) | **macOS (Apple silicon):** [PlayCover](#playcover)<br>**iOS / iPadOS:** native |
 | iOS system (virtual iPhone) | **macOS (Apple silicon):** *[vphone-aio](#vphone-aio)* |
-| Android | **Linux:** [Waydroid](#waydroid), [redroid](#redroid), [libhybris](#libhybris), *[apksim](#apksim) (headless Docker UI tests)*<br>**macOS:** [Mac.apk](#macapk), [UTM](#utm), *[apksim](#apksim) (Apple silicon)*<br>**iOS / iPadOS:** [Husk](#husk)<br>**Switch:** Switchroot Android (no separate entry)<br>**PS5:** *[Hydroid](#hydroid) (arm64 games)*<br>**SteamOS:** *[Waydroid](#waydroid) via Distrobox*<br>**Browser:** *[wasmdroid](#wasmdroid)* |
+| Android | **Linux:** [waydroid](#waydroid), [redroid-doc](#redroid), [libhybris](#libhybris), *[apksim](#apksim) (headless Docker UI tests)*<br>**macOS:** [Mac.apk](#macapk), [UTM](#utm), *[apksim](#apksim) (Apple silicon)*<br>**iOS / iPadOS:** [Husk](#husk)<br>**Switch:** Switchroot Android (no separate entry)<br>**PS5:** *[Hydroid](#hydroid) (arm64 games)*<br>**SteamOS:** *[waydroid](#waydroid) via Distrobox*<br>**Browser:** *[wasmdroid](#wasmdroid)* |
 | WeChat Mini Programs | No current route listed; [wxa-runner](#wxa-runner) was withdrawn. |
-| DOS / Windows 3.x–9x | **Windows / Linux / macOS:** [DOSBox-X](#dosbox-x)<br>**Browser:** [v86](#v86), [JSLinux](#jslinux)<br>**SteamOS:** [DOSBox-X](#dosbox-x)<br>**iOS / iPadOS:** *[UTM SE](#utm) (DOS system emulation)*; [RetroArch](#retroarch), [Provenance](#provenance) (DOS only) |
-| GB / GBC / GBA | **Windows / Linux / macOS:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**Android:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**iOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**Switch:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**PS5:** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS:** [mGBA](#mgba), [RetroArch](#retroarch) |
+| DOS / Windows 3.x–9x | **Windows / Linux / macOS:** [dosbox-x](#dosbox-x)<br>**Browser:** [v86](#v86), [JSLinux](#jslinux)<br>**SteamOS:** [dosbox-x](#dosbox-x)<br>**iOS / iPadOS:** *[UTM SE](#utm) (DOS system emulation)*; [RetroArch](#retroarch), [Provenance](#provenance) (DOS only) |
+| GB / GBC / GBA | **Windows / Linux / macOS:** [mgba](#mgba), [RetroArch](#retroarch)<br>**Android:** [mgba](#mgba), [RetroArch](#retroarch)<br>**iOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**Switch:** [mgba](#mgba), [RetroArch](#retroarch)<br>**PS5:** [PS5_RetroArch](#ps5-retroarch)<br>**SteamOS:** [mgba](#mgba), [RetroArch](#retroarch) |
 | Nintendo DS | **Windows / Linux / macOS:** [melonDS](#melonds), [RetroArch](#retroarch)<br>**Android:** [melonDS](#melonds), [RetroArch](#retroarch)<br>**iOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**Switch:** [RetroArch](#retroarch)<br>**SteamOS:** [melonDS](#melonds), [RetroArch](#retroarch) |
-| Nintendo 3DS | **Windows / Linux / macOS / Android:** [Azahar](#azahar)<br>**SteamOS:** [Azahar](#azahar)<br>**iOS / iPadOS:** [Folium](#folium); [Provenance](#provenance) (documented 3DS core, build and device restrictions apply) |
-| Nintendo 64 | **Windows / Linux / macOS:** [RetroArch](#retroarch)<br>**Android:** [RetroArch](#retroarch)<br>**iOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance)<br>**Switch:** [RetroArch](#retroarch)<br>**Windows / Linux / macOS (native ports):** [N64Recomp](#n64recomp), [Zelda64Recomp](#zelda64recomp)<br>**SteamOS:** [RetroArch](#retroarch), [Zelda64Recomp](#zelda64recomp)<br>**iPhone:** [GoldenPad](#goldenpad)<br>**iPad:** [GoldenPad](#goldenpad)<br>**macOS (Apple silicon):** [GoldenPad](#goldenpad) |
-| GameCube / Wii | **Windows / Linux / macOS:** [Dolphin](#dolphin)<br>**Android:** [Dolphin](#dolphin)<br>**SteamOS:** [Dolphin](#dolphin)<br>**iOS / iPadOS:** *[DolphiniOS](#dolphinios) (JIT-dependent beta)* |
+| Nintendo 3DS | **Windows / Linux / macOS / Android:** [azahar](#azahar)<br>**SteamOS:** [azahar](#azahar)<br>**iOS / iPadOS:** [Folium](#folium); [Provenance](#provenance) (documented 3DS core, build and device restrictions apply) |
+| Nintendo 64 | **Windows / Linux / macOS:** [RetroArch](#retroarch)<br>**Android:** [RetroArch](#retroarch)<br>**iOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance)<br>**Switch:** [RetroArch](#retroarch)<br>**Windows / Linux / macOS (native ports):** [N64Recomp](#n64recomp), [Zelda64Recomp](#zelda64recomp)<br>**SteamOS:** [RetroArch](#retroarch), [Zelda64Recomp](#zelda64recomp)<br>**iPhone:** [goldenpad](#goldenpad)<br>**iPad:** [goldenpad](#goldenpad)<br>**macOS (Apple silicon):** [goldenpad](#goldenpad) |
+| GameCube / Wii | **Windows / Linux / macOS:** [dolphin](#dolphin)<br>**Android:** [dolphin](#dolphin)<br>**SteamOS:** [dolphin](#dolphin)<br>**iOS / iPadOS:** *[dolphin-ios](#dolphinios) (JIT-dependent beta)* |
 | Wii U | **Windows / Linux:** [Cemu](#cemu)<br>**macOS:** [Cemu](#cemu) (experimental)<br>**SteamOS:** [Cemu](#cemu) |
-| Switch 1 | **Windows / Linux:** [Ryujinx](#ryujinx), [Eden](#eden), *[SavageWindRecomp](#savagewindrecomp) (BOTW)*<br>**macOS:** [Ryujinx](#ryujinx), [Eden](#eden), [nxnative](#nxnative), [NX2Apple](#nx2apple), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*, [Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**Android:** [Eden](#eden)<br>**iPhone / iPad:** [nxnative](#nxnative), [NX2Apple](#nx2apple), [Touchable](#touchable), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*<br>**PS5:** [ProsperoEden](#prosperoeden)<br>**SteamOS:** [Ryujinx](#ryujinx), [Eden](#eden), [Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**Windows:** [TotK PC Recomp](#totk-pc-recomp), [Super Odyssey PC Recomp](#super-odyssey-pc-recomp), [Xenoblade Chronicles 3 Recomp](#xenoblade-chronicles-3-recomp), [Pokémon Legends: Arceus Recomp](#pokémon-legends-arceus-recomp)<br>**Linux:** [TotK PC Recomp](#totk-pc-recomp), [Super Odyssey PC Recomp](#super-odyssey-pc-recomp) |
-| Switch 2 | **Windows / Linux / SteamOS:** *[Hookshot](#hookshot) (Ocarina of Time native port)*<br>**iPhone:** *[S2Arm](#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](#nx2apple) (selected titles)*<br>**macOS:** [nxnative](#nxnative), [NX2Apple](#nx2apple), *[MacNativeGames](#macnativegames) (selected experimental titles)*<br>**iPad:** *[NX2Apple](#nx2apple) (Donkey Kong Bananza)*<br>**Windows:** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**Linux:** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**SteamOS:** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp) |
-| PS1 / PS2 | **Windows / Linux / macOS:** [DuckStation](#duckstation), [PCSX2](#pcsx2), [RetroArch](#retroarch)<br>**iOS / Switch (PS1):** [RetroArch](#retroarch)<br>**Android:** [NetherSX2-classic](#nethersx2-classic), [RetroArch](#retroarch) (PS1)<br>**PS5:** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS:** [DuckStation](#duckstation), [PCSX2](#pcsx2), [RetroArch](#retroarch)<br>**iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium) (PS1 only); *[Play!](#play) (PS2, JIT, outside the App Store)* |
-| PS3 | **Windows / Linux / macOS:** [RPCS3](#rpcs3)<br>**iOS / iPadOS (one title):** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS:** [RPCS3](#rpcs3)<br>**FreeBSD:** [RPCS3](#rpcs3) |
-| PS4 | **Windows / Linux / macOS:** [shadPS4](#shadps4)<br>**iOS / iPadOS (experimental):** *[Husk](#husk)*<br>**SteamOS:** [shadPS4](#shadps4)<br>**macOS:** [Bloodborne Native for Mac](#bloodborne-native-for-mac), [PS4Recomp](#ps4recomp), [PS4 Native](#ps4-native), [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port), [God of War III Remastered for macOS](#god-of-war-iii-remastered-for-macos), [Bloodborne Mac Port (Rosetta 2)](#bloodborne-mac-port-rosetta-2)<br>**Windows:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port), [SpartanPort](#spartanport)<br>**Linux:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port), [SpartanPort](#spartanport)<br>**Android:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [God of War III — Daedalus Android Fork](#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](#bloodborne-android)<br>**iPhone:** [Olympus (God of War III)](#olympus-god-of-war-iii)<br>**Switch 1 (homebrew):** [OlympusPort](#olympusport) |
-| PS5 | **Windows / Linux / macOS:** [KytyPS5](#kytyps5) (experimental)<br>**SteamOS:** *[KytyPS5](#kytyps5), [SharpEmu](#sharpemu)*<br>**Windows / Linux:** *[SharpEmu](#sharpemu)*<br>**macOS:** *[SharpEmu Mac](#sharpemu-mac)* |
+| Switch 1 | **Windows / Linux:** [Ryujinx](#ryujinx), [Eden](#eden), *[SavageWindRecomp](#savagewindrecomp) (BOTW)*<br>**macOS:** [Ryujinx](#ryujinx), [Eden](#eden), [nxnative](#nxnative), [NX2Apple](#nx2apple), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*, [super-odyssey-pc-recomp](#super-odyssey-pc-recomp)<br>**Android:** [Eden](#eden)<br>**iPhone / iPad:** [nxnative](#nxnative), [NX2Apple](#nx2apple), [Touchable](#touchable), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*<br>**PS5:** [ProsperoEden](#prosperoeden)<br>**SteamOS:** [Ryujinx](#ryujinx), [Eden](#eden), [super-odyssey-pc-recomp](#super-odyssey-pc-recomp)<br>**Windows:** [totk-pc-recomp](#totk-pc-recomp), [super-odyssey-pc-recomp](#super-odyssey-pc-recomp), [xc3-recomp](#xenoblade-chronicles-3-recomp), [PLARecomp](#pokémon-legends-arceus-recomp)<br>**Linux:** [totk-pc-recomp](#totk-pc-recomp), [super-odyssey-pc-recomp](#super-odyssey-pc-recomp) |
+| Switch 2 | **Windows / Linux / SteamOS:** *[Hookshot](#hookshot) (Ocarina of Time native port)*<br>**iPhone:** *[S2Arm](#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](#nx2apple) (selected titles)*<br>**macOS:** [nxnative](#nxnative), [NX2Apple](#nx2apple), *[MacNativeGames](#macnativegames) (selected experimental titles)*<br>**iPad:** *[NX2Apple](#nx2apple) (Donkey Kong Bananza)*<br>**Windows:** [OrbitalsPCRecomp](#liftoff--orbitals-pc-recomp)<br>**Linux:** [OrbitalsPCRecomp](#liftoff--orbitals-pc-recomp)<br>**SteamOS:** [OrbitalsPCRecomp](#liftoff--orbitals-pc-recomp) |
+| PS1 / PS2 | **Windows / Linux / macOS:** [duckstation](#duckstation), [pcsx2](#pcsx2), [RetroArch](#retroarch)<br>**iOS / Switch (PS1):** [RetroArch](#retroarch)<br>**Android:** [NetherSX2-classic](#nethersx2-classic), [RetroArch](#retroarch) (PS1)<br>**PS5:** [PS5_RetroArch](#ps5-retroarch)<br>**SteamOS:** [duckstation](#duckstation), [pcsx2](#pcsx2), [RetroArch](#retroarch)<br>**iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium) (PS1 only); *[Play-](#play) (PS2, JIT, outside the App Store)* |
+| PS3 | **Windows / Linux / macOS:** [rpcs3](#rpcs3)<br>**iOS / iPadOS (one title):** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS:** [rpcs3](#rpcs3)<br>**FreeBSD:** [rpcs3](#rpcs3) |
+| PS4 | **Windows / Linux / macOS:** [shadPS4](#shadps4)<br>**iOS / iPadOS (experimental):** *[Husk](#husk)*<br>**SteamOS:** [shadPS4](#shadps4)<br>**macOS:** [bloodborne-mac](#bloodborne-native-for-mac), [PS4Recomp](#ps4recomp), [ps4-native-mac](#ps4-native), [GR2port](#gravity-rush-2-native-port), [driveclub-recomp](#driveclub-native-port), [gow3-macos-arm64](#god-of-war-iii-remastered-for-macos), [bloodborne_mac_port](#bloodborne-mac-port-rosetta-2)<br>**Windows:** [GR2port](#gravity-rush-2-native-port), [driveclub-recomp](#driveclub-native-port), [SpartanPort](#spartanport)<br>**Linux:** [GR2port](#gravity-rush-2-native-port), [driveclub-recomp](#driveclub-native-port), [SpartanPort](#spartanport)<br>**Android:** [GR2port](#gravity-rush-2-native-port), [gow3_android_daedalus_fork](#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](#bloodborne-android)<br>**iPhone:** [god-of-war-3-ios](#olympus-god-of-war-iii)<br>**Switch 1 (homebrew):** [OlympusPort](#olympusport) |
+| PS5 | **Windows / Linux / macOS:** [KytyPS5](#kytyps5) (experimental)<br>**SteamOS:** *[KytyPS5](#kytyps5), [sharpemu](#sharpemu)*<br>**Windows / Linux:** *[sharpemu](#sharpemu)*<br>**macOS:** *[sharpemu-mac](#sharpemu-mac)* |
 | PlayStation Vita | **Windows / Linux / macOS / Android:** [Vita3K](#vita3k)<br>**SteamOS:** [Vita3K](#vita3k) |
-| Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox:** [Flycast](#flycast)<br>**SteamOS:** [Flycast](#flycast)<br>**iOS / iPadOS:** [Provenance](#provenance); *[iFly](#ifly) (Flycast-based iOS beta)* |
-| Xbox / Xbox 360 | **Windows / Linux / macOS:** [xemu](#xemu)<br>**Windows / Linux:** [Xenia](#xenia)<br>**Windows / Linux (native ports):** [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**SteamOS:** [xemu](#xemu), [Xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp) |
-| Xbox 360 | **iPhone:** *[Native iOS Ports](#native-ios-ports) (selected titles)* |
-| WebAssembly | **Windows / Linux / macOS:** [Wasmtime](#wasmtime)<br>**Browser:** native<br>**SteamOS:** [Wasmtime](#wasmtime) |
+| Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox:** [flycast](#flycast)<br>**SteamOS:** [flycast](#flycast)<br>**iOS / iPadOS:** [Provenance](#provenance); *[iFly](#ifly) (Flycast-based iOS beta)* |
+| Xbox / Xbox 360 | **Windows / Linux / macOS:** [xemu](#xemu)<br>**Windows / Linux:** [xenia](#xenia)<br>**Windows / Linux (native ports):** [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**SteamOS:** [xemu](#xemu), [xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp) |
+| Xbox 360 | **iPhone:** *[NativeiOSPorts](#native-ios-ports) (selected titles)* |
+| WebAssembly | **Windows / Linux / macOS:** [wasmtime](#wasmtime)<br>**Browser:** native<br>**SteamOS:** [wasmtime](#wasmtime) |
 | NES / Famicom | **iOS / iPadOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**macOS:** [OpenEmu](#openemu) |
 | SNES / Super Famicom | **iOS / iPadOS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**macOS:** [OpenEmu](#openemu) |
 | Virtual Boy | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
@@ -175,7 +175,7 @@ Start from the software you want to run. Each host is followed by the projects t
 | Sega CD / 32X | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
 | Sega Saturn | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
 | Sega SG-1000 | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
-| PlayStation Portable | **iOS / iPadOS:** [PPSSPP](#ppsspp), [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
+| PlayStation Portable | **iOS / iPadOS:** [ppsspp](#ppsspp), [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
 | Arcade | **iOS / iPadOS:** [MAME4iOS](#mame4ios) (MAME); [RetroArch](#retroarch) (available arcade cores) |
 | Sega NAOMI / Atomiswave | **iOS / iPadOS:** *[iFly](#ifly) (beta)* |
 | Atari 2600 / 5200 / 7800 | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**macOS:** [OpenEmu](#openemu) |
@@ -205,13 +205,13 @@ Start from the software you want to run. Each host is followed by the projects t
 | Watara Supervision | **iOS / iPadOS:** [RetroArch](#retroarch), [Provenance](#provenance) |
 | Fairchild Channel F | **iOS / iPadOS:** [RetroArch](#retroarch) |
 | Palm OS | **iOS / iPadOS:** [RetroArch](#retroarch) |
-| Classic adventure-game engines | **iOS / iPadOS:** [ScummVM](#scummvm); [RetroArch](#retroarch) (ScummVM core; supported games only) |
+| Classic adventure-game engines | **iOS / iPadOS:** [scummvm](#scummvm); [RetroArch](#retroarch) (ScummVM core; supported games only) |
 | Famicom Disk System | **macOS:** [OpenEmu](#openemu) |
 | SG-1000 | **macOS:** [OpenEmu](#openemu) |
 | Odyssey² / Videopac+ | **macOS:** [OpenEmu](#openemu) |
-| Xbox | **iPhone:** [HaloPad](#halopad)<br>**iPad:** [HaloPad](#halopad)<br>**macOS (Apple silicon):** [HaloPad](#halopad) |
+| Xbox | **iPhone:** [projectreach](#halopad)<br>**iPad:** [projectreach](#halopad)<br>**macOS (Apple silicon):** [projectreach](#halopad) |
 | iOS | **Android:** [iDroid](#idroid) (ARM64 only) |
-| iPadOS | **Android:** [iDroid](#idroid) (ARM64 only)<br>**Switch OLED:** [iPadOS on Switch OLED](#ipados-on-switch-oled) (OLED model only) |
+| iPadOS | **Android:** [iDroid](#idroid) (ARM64 only)<br>**Switch OLED:** [ios-on-switch-lmao](#ipados-on-switch-oled) (OLED model only) |
 
 ## By host
 
@@ -221,30 +221,30 @@ Start from the machine you have. Each guest is followed by the projects that pro
 
 | Host | Guests and projects |
 | --- | --- |
-| Windows | **Windows:** native, [Red Alert 2 Recomp](#red-alert-2-recomp), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux:** [WSL](#wsl), [VirtualBox](#virtualbox)<br>**DOS:** [DOSBox-X](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [Dolphin](#dolphin), [DuckStation](#duckstation), [PCSX2](#pcsx2), [RPCS3](#rpcs3), [shadPS4](#shadps4), [mGBA](#mgba), [melonDS](#melonds), [Azahar](#azahar), [PPSSPP](#ppsspp), [Vita3K](#vita3k), [Flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden), *[SavageWindRecomp](#savagewindrecomp) (BOTW)*, [TotK PC Recomp](#totk-pc-recomp), [Super Odyssey PC Recomp](#super-odyssey-pc-recomp), [Xenoblade Chronicles 3 Recomp](#xenoblade-chronicles-3-recomp), [Pokémon Legends: Arceus Recomp](#pokémon-legends-arceus-recomp)<br>**Switch 2:** *[Hookshot](#hookshot) (Ocarina of Time)*, [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**PS5:** [KytyPS5](#kytyps5), [SharpEmu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [Xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [Wasmtime](#wasmtime)<br>**PS4:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port) |
+| Windows | **Windows:** native, [redalert2-recomp](#red-alert-2-recomp), [nfsu2-recompiled](#need-for-speed-underground-2-recompiled)<br>**Linux:** [WSL](#wsl), [VirtualBox](#virtualbox)<br>**DOS:** [dosbox-x](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [dolphin](#dolphin), [duckstation](#duckstation), [pcsx2](#pcsx2), [rpcs3](#rpcs3), [shadPS4](#shadps4), [mgba](#mgba), [melonDS](#melonds), [azahar](#azahar), [ppsspp](#ppsspp), [Vita3K](#vita3k), [flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden), *[SavageWindRecomp](#savagewindrecomp) (BOTW)*, [totk-pc-recomp](#totk-pc-recomp), [super-odyssey-pc-recomp](#super-odyssey-pc-recomp), [xc3-recomp](#xenoblade-chronicles-3-recomp), [PLARecomp](#pokémon-legends-arceus-recomp)<br>**Switch 2:** *[Hookshot](#hookshot) (Ocarina of Time)*, [OrbitalsPCRecomp](#liftoff--orbitals-pc-recomp)<br>**PS5:** [KytyPS5](#kytyps5), [sharpemu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [wasmtime](#wasmtime)<br>**PS4:** [GR2port](#gravity-rush-2-native-port), [driveclub-recomp](#driveclub-native-port) |
 | Windows on Arm | **Windows x86/x64:** [Windows on Arm emulation](#windows-on-arm-x86x64-emulation)<br>**Linux:** [WSL](#wsl)<br>**Arm guests:** [VirtualBox](#virtualbox) |
-| Linux | **Windows:** [Wine](#wine), [Proton](#proton), [FEX](#fex), [Box64](#box64), [Hangover](#hangover), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**Linux:** native<br>**Android:** [Waydroid](#waydroid), [redroid](#redroid)<br>**DOS:** [DOSBox-X](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [Dolphin](#dolphin), [DuckStation](#duckstation), [PCSX2](#pcsx2), [RPCS3](#rpcs3), [shadPS4](#shadps4), [mGBA](#mgba), [melonDS](#melonds), [Azahar](#azahar), [PPSSPP](#ppsspp), [Vita3K](#vita3k), [Flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden), *[SavageWindRecomp](#savagewindrecomp) (BOTW)*, [TotK PC Recomp](#totk-pc-recomp), [Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**Switch 2:** *[Hookshot](#hookshot) (Ocarina of Time)*, [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**PS5:** [KytyPS5](#kytyps5), [SharpEmu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [Xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [Wasmtime](#wasmtime)<br>**PS4:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port) |
-| Linux on Arm64 | **Windows:** [FEX](#fex), [Box64](#box64), [Box86](#box86), [Hangover](#hangover)<br>**Linux:** native<br>**Android:** [Waydroid](#waydroid), [redroid](#redroid)<br>**DOS:** [DOSBox-X](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [Dolphin](#dolphin), [DuckStation](#duckstation), [PCSX2](#pcsx2), [RPCS3](#rpcs3), [shadPS4](#shadps4), [mGBA](#mgba), [melonDS](#melonds), [PPSSPP](#ppsspp)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden)<br>**PS4:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)<br>**macOS:** [xnulinux](#xnulinux) (ARM64 host; macOS userspace only) |
-| SteamOS | **Linux:** native<br>**Windows:** [Proton](#proton), [Wine](#wine)<br>**Android:** *[Waydroid](#waydroid) via Distrobox*<br>**DOS:** [DOSBox-X](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [Dolphin](#dolphin), [DuckStation](#duckstation), [PCSX2](#pcsx2), [RPCS3](#rpcs3), [shadPS4](#shadps4), [mGBA](#mgba), [melonDS](#melonds), [Azahar](#azahar), [PPSSPP](#ppsspp), [Vita3K](#vita3k), [Flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden), [Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**Switch 2:** *[Hookshot](#hookshot) (Ocarina of Time)*, [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**PS5:** [KytyPS5](#kytyps5), [SharpEmu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [Xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [Wasmtime](#wasmtime) |
-| macOS | **Windows:** [CrossOver](#crossover), [Game Porting Toolkit](#game-porting-toolkit), [Wine](#wine), [Parallels Desktop](#parallels-desktop), [VMware Fusion](#vmware-fusion), [UTM](#utm), [steamac](#steamac) (Proton + FEX), [Red Alert 2 Recomp](#red-alert-2-recomp)<br>**macOS:** native; Intel apps via [Rosetta 2](#rosetta-2)<br>**Linux:** [UTM](#utm), [Lima](#lima), [VirtualBox](#virtualbox), [QEMU](#qemu), [steamac](#steamac) (x86 games via FEX)<br>**SteamOS:** [steamac](#steamac) (ARM64)<br>**iOS apps:** [touchHLE](#touchhle) (early apps), [PlayCover](#playcover) (Apple silicon)<br>**iOS system:** *[vphone-aio](#vphone-aio)* (Apple silicon)<br>**Android:** [Mac.apk](#macapk), [UTM](#utm)<br>**DOS:** [DOSBox-X](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [Dolphin](#dolphin), [DuckStation](#duckstation), [PCSX2](#pcsx2), [RPCS3](#rpcs3), [shadPS4](#shadps4), [mGBA](#mgba), [melonDS](#melonds), [Azahar](#azahar), [PPSSPP](#ppsspp), [Vita3K](#vita3k), [Flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden), [nxnative](#nxnative), [NX2Apple](#nx2apple), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*, [Super Odyssey PC Recomp](#super-odyssey-pc-recomp)<br>**PS5:** [KytyPS5](#kytyps5), [SharpEmu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [Xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [Wasmtime](#wasmtime)<br>**Switch 2:** [nxnative](#nxnative), [NX2Apple](#nx2apple), *[MacNativeGames](#macnativegames) (selected experimental titles)*<br>**PS4:** [Bloodborne Native for Mac](#bloodborne-native-for-mac), [PS4Recomp](#ps4recomp), [PS4 Native](#ps4-native), [Gravity Rush 2 Native Port](#gravity-rush-2-native-port), [DriveClub Native Port](#driveclub-native-port) |
-| iPhone | **Windows x86/x64:** [Madeira](#madeira), [iDeck](#ideck), [BCD Games](#bcd-games), [Playport](#playport), [Porthole](#porthole); *[WineGlass](#wineglass) (limited scope)*, [HaloPad](#halopad)<br>**PC:** [Slay the Spire 2 iOS](#slay-the-spire-2-ios)<br>**Nintendo 64:** [GoldenPad](#goldenpad)<br>**Switch 2:** *[S2Arm](#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](#nx2apple) (selected titles)*<br>**PS4:** [Olympus (God of War III)](#olympus-god-of-war-iii)<br>**Xbox 360:** *[Native iOS Ports](#native-ios-ports) (selected titles)*<br>**Xbox:** [HaloPad](#halopad) |
-| iPad | **Windows x86/x64:** [Madeira](#madeira), [BCD Games](#bcd-games), [Porthole](#porthole); *[recomp-kit](#recomp-kit) (limited scope)*; *[Populous Recomp](#populous-recomp) (limited scope)*, [HaloPad](#halopad)<br>**Linux arm64:** *[LinPad OS](#linpad-os) (iPadOS-only pre-release)*<br>**macOS:** [AgePad](#agepad)<br>**Nintendo 64:** [GoldenPad](#goldenpad)<br>**Switch 2:** *[NX2Apple](#nx2apple) (Donkey Kong Bananza)*<br>**Xbox:** [HaloPad](#halopad) |
-| iOS | **Linux x86/x64:** [iSH](#ish), [UTM](#utm)<br>**Linux arm64:** [UTM](#utm)<br>**GB / GBC / GBA:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**Nintendo DS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**Nintendo 64:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance) |
-| iOS / iPadOS | **macOS:** *[Henge](#henge) (full macOS guest)*; *[CyPort](#cyport) (limited scope)*<br>**Android:** [Husk](#husk)<br>**DOS / Windows 3.x–9x:** *[UTM SE](#utm) (DOS system emulation)*; [RetroArch](#retroarch), [Provenance](#provenance) (DOS only)<br>**Nintendo 3DS:** [Folium](#folium); [Provenance](#provenance) (documented 3DS core, build and device restrictions apply)<br>**GameCube / Wii:** *[DolphiniOS](#dolphinios) (JIT-dependent beta)*<br>**PS1 / PS2:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium) (PS1 only); *[Play!](#play) (PS2, JIT, outside the App Store)*<br>**Sega Dreamcast:** [Provenance](#provenance); *[iFly](#ifly) (Flycast-based iOS beta)*<br>**NES / Famicom:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**SNES / Super Famicom:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**Virtual Boy:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Pokémon mini:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Sega Master System / Game Gear:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Sega Genesis / Mega Drive:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**Sega CD / 32X:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Sega Saturn:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Sega SG-1000:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**PlayStation Portable:** [PPSSPP](#ppsspp), [RetroArch](#retroarch), [Provenance](#provenance)<br>**Arcade:** [MAME4iOS](#mame4ios) (MAME); [RetroArch](#retroarch) (available arcade cores)<br>**Sega NAOMI / Atomiswave:** *[iFly](#ifly) (beta)*<br>**Atari 2600 / 5200 / 7800:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Atari Jaguar:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Atari Lynx:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Atari 8-bit computers:** [Provenance](#provenance)<br>**Neo Geo / Neo Geo CD:** [RetroArch](#retroarch); [Provenance](#provenance) (Neo Geo only)<br>**Neo Geo Pocket / Color:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**WonderSwan / Color:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium)<br>**ColecoVision:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium)<br>**Intellivision:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Vectrex:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**PC Engine / TurboGrafx:** [RetroArch](#retroarch) and [Provenance](#provenance) (including documented CD / SuperGrafx cores)<br>**PC-FX:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**NEC PC-98:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**MSX:** [RetroArch](#retroarch)<br>**Amiga:** [RetroArch](#retroarch)<br>**Commodore 64 and 8-bit relatives:** [RetroArch](#retroarch)<br>**ZX Spectrum:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Sharp X68000:** [RetroArch](#retroarch)<br>**Panasonic 3DO:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Philips CD-i:** [Provenance](#provenance)<br>**Magnavox Odyssey²:** [Provenance](#provenance)<br>**BBC Micro:** [RetroArch](#retroarch)<br>**Amstrad CPC / GX4000:** [RetroArch](#retroarch)<br>**Enterprise 128:** [Provenance](#provenance)<br>**Watara Supervision:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Fairchild Channel F:** [RetroArch](#retroarch)<br>**Palm OS:** [RetroArch](#retroarch)<br>**Classic adventure-game engines:** [ScummVM](#scummvm); [RetroArch](#retroarch) (ScummVM core; supported games only) |
+| Linux | **Windows:** [wine](#wine), [Proton](#proton), [FEX](#fex), [box64](#box64), [hangover](#hangover), [redalert2-recomp](#red-alert-2-recomp)<br>**Linux:** native<br>**Android:** [waydroid](#waydroid), [redroid-doc](#redroid)<br>**DOS:** [dosbox-x](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [dolphin](#dolphin), [duckstation](#duckstation), [pcsx2](#pcsx2), [rpcs3](#rpcs3), [shadPS4](#shadps4), [mgba](#mgba), [melonDS](#melonds), [azahar](#azahar), [ppsspp](#ppsspp), [Vita3K](#vita3k), [flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden), *[SavageWindRecomp](#savagewindrecomp) (BOTW)*, [totk-pc-recomp](#totk-pc-recomp), [super-odyssey-pc-recomp](#super-odyssey-pc-recomp)<br>**Switch 2:** *[Hookshot](#hookshot) (Ocarina of Time)*, [OrbitalsPCRecomp](#liftoff--orbitals-pc-recomp)<br>**PS5:** [KytyPS5](#kytyps5), [sharpemu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [wasmtime](#wasmtime)<br>**PS4:** [GR2port](#gravity-rush-2-native-port), [driveclub-recomp](#driveclub-native-port) |
+| Linux on Arm64 | **Windows:** [FEX](#fex), [box64](#box64), [box86](#box86), [hangover](#hangover)<br>**Linux:** native<br>**Android:** [waydroid](#waydroid), [redroid-doc](#redroid)<br>**DOS:** [dosbox-x](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [dolphin](#dolphin), [duckstation](#duckstation), [pcsx2](#pcsx2), [rpcs3](#rpcs3), [shadPS4](#shadps4), [mgba](#mgba), [melonDS](#melonds), [ppsspp](#ppsspp)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden)<br>**PS4:** [GR2port](#gravity-rush-2-native-port)<br>**macOS:** [xnulinux](#xnulinux) (ARM64 host; macOS userspace only) |
+| SteamOS | **Linux:** native<br>**Windows:** [Proton](#proton), [wine](#wine)<br>**Android:** *[waydroid](#waydroid) via Distrobox*<br>**DOS:** [dosbox-x](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [dolphin](#dolphin), [duckstation](#duckstation), [pcsx2](#pcsx2), [rpcs3](#rpcs3), [shadPS4](#shadps4), [mgba](#mgba), [melonDS](#melonds), [azahar](#azahar), [ppsspp](#ppsspp), [Vita3K](#vita3k), [flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden), [super-odyssey-pc-recomp](#super-odyssey-pc-recomp)<br>**Switch 2:** *[Hookshot](#hookshot) (Ocarina of Time)*, [OrbitalsPCRecomp](#liftoff--orbitals-pc-recomp)<br>**PS5:** [KytyPS5](#kytyps5), [sharpemu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [wasmtime](#wasmtime) |
+| macOS | **Windows:** [CrossOver](#crossover), [Game Porting Toolkit](#game-porting-toolkit), [wine](#wine), [Parallels Desktop](#parallels-desktop), [VMware Fusion](#vmware-fusion), [UTM](#utm), [steamac](#steamac) (Proton + FEX), [redalert2-recomp](#red-alert-2-recomp)<br>**macOS:** native; Intel apps via [Rosetta 2](#rosetta-2)<br>**Linux:** [UTM](#utm), [lima](#lima), [VirtualBox](#virtualbox), [qemu](#qemu), [steamac](#steamac) (x86 games via FEX)<br>**SteamOS:** [steamac](#steamac) (ARM64)<br>**iOS apps:** [touchHLE](#touchhle) (early apps), [PlayCover](#playcover) (Apple silicon)<br>**iOS system:** *[vphone-aio](#vphone-aio)* (Apple silicon)<br>**Android:** [Mac.apk](#macapk), [UTM](#utm)<br>**DOS:** [dosbox-x](#dosbox-x)<br>**Classic consoles:** [RetroArch](#retroarch), [dolphin](#dolphin), [duckstation](#duckstation), [pcsx2](#pcsx2), [rpcs3](#rpcs3), [shadPS4](#shadps4), [mgba](#mgba), [melonDS](#melonds), [azahar](#azahar), [ppsspp](#ppsspp), [Vita3K](#vita3k), [flycast](#flycast), [Cemu](#cemu)<br>**Switch:** [Ryujinx](#ryujinx), [Eden](#eden), [nxnative](#nxnative), [NX2Apple](#nx2apple), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)*, [super-odyssey-pc-recomp](#super-odyssey-pc-recomp)<br>**PS5:** [KytyPS5](#kytyps5), [sharpemu](#sharpemu)<br>**Xbox / 360:** [xemu](#xemu), [xenia](#xenia), [XenonRecomp](#xenonrecomp), [UnleashedRecomp](#unleashedrecomp)<br>**WebAssembly:** [wasmtime](#wasmtime)<br>**Switch 2:** [nxnative](#nxnative), [NX2Apple](#nx2apple), *[MacNativeGames](#macnativegames) (selected experimental titles)*<br>**PS4:** [bloodborne-mac](#bloodborne-native-for-mac), [PS4Recomp](#ps4recomp), [ps4-native-mac](#ps4-native), [GR2port](#gravity-rush-2-native-port), [driveclub-recomp](#driveclub-native-port) |
+| iPhone | **Windows x86/x64:** [Madeira](#madeira), [iDeck](#ideck), [BCD Games](#bcd-games), [playport](#playport), [Porthole](#porthole); *[WineGlass](#wineglass) (limited scope)*, [projectreach](#halopad)<br>**PC:** [sts2-ios](#slay-the-spire-2-ios)<br>**Nintendo 64:** [goldenpad](#goldenpad)<br>**Switch 2:** *[S2Arm](#s2arm) (Ocarina of Time and Donkey Kong Bananza)*, *[NX2Apple](#nx2apple) (selected titles)*<br>**PS4:** [god-of-war-3-ios](#olympus-god-of-war-iii)<br>**Xbox 360:** *[NativeiOSPorts](#native-ios-ports) (selected titles)*<br>**Xbox:** [projectreach](#halopad) |
+| iPad | **Windows x86/x64:** [Madeira](#madeira), [BCD Games](#bcd-games), [Porthole](#porthole); *[recomp-kit](#recomp-kit) (limited scope)*; *[populous-recomp](#populous-recomp) (limited scope)*, [projectreach](#halopad)<br>**Linux arm64:** *[LinPad](#linpad-os) (iPadOS-only pre-release)*<br>**macOS:** [agepad](#agepad)<br>**Nintendo 64:** [goldenpad](#goldenpad)<br>**Switch 2:** *[NX2Apple](#nx2apple) (Donkey Kong Bananza)*<br>**Xbox:** [projectreach](#halopad) |
+| iOS | **Linux x86/x64:** [ish](#ish), [UTM](#utm)<br>**Linux arm64:** [UTM](#utm)<br>**GB / GBC / GBA:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**Nintendo DS:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**Nintendo 64:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance) |
+| iOS / iPadOS | **macOS:** *[Henge](#henge) (full macOS guest)*; *[CyPort](#cyport) (limited scope)*<br>**Android:** [Husk](#husk)<br>**DOS / Windows 3.x–9x:** *[UTM SE](#utm) (DOS system emulation)*; [RetroArch](#retroarch), [Provenance](#provenance) (DOS only)<br>**Nintendo 3DS:** [Folium](#folium); [Provenance](#provenance) (documented 3DS core, build and device restrictions apply)<br>**GameCube / Wii:** *[dolphin-ios](#dolphinios) (JIT-dependent beta)*<br>**PS1 / PS2:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium) (PS1 only); *[Play-](#play) (PS2, JIT, outside the App Store)*<br>**Sega Dreamcast:** [Provenance](#provenance); *[iFly](#ifly) (Flycast-based iOS beta)*<br>**NES / Famicom:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**SNES / Super Famicom:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**Virtual Boy:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Pokémon mini:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Sega Master System / Game Gear:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Sega Genesis / Mega Drive:** [RetroArch](#retroarch), [Delta](#delta), [Provenance](#provenance), [Folium](#folium)<br>**Sega CD / 32X:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Sega Saturn:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Sega SG-1000:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**PlayStation Portable:** [ppsspp](#ppsspp), [RetroArch](#retroarch), [Provenance](#provenance)<br>**Arcade:** [MAME4iOS](#mame4ios) (MAME); [RetroArch](#retroarch) (available arcade cores)<br>**Sega NAOMI / Atomiswave:** *[iFly](#ifly) (beta)*<br>**Atari 2600 / 5200 / 7800:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Atari Jaguar:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Atari Lynx:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Atari 8-bit computers:** [Provenance](#provenance)<br>**Neo Geo / Neo Geo CD:** [RetroArch](#retroarch); [Provenance](#provenance) (Neo Geo only)<br>**Neo Geo Pocket / Color:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**WonderSwan / Color:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium)<br>**ColecoVision:** [RetroArch](#retroarch), [Provenance](#provenance), [Folium](#folium)<br>**Intellivision:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Vectrex:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**PC Engine / TurboGrafx:** [RetroArch](#retroarch) and [Provenance](#provenance) (including documented CD / SuperGrafx cores)<br>**PC-FX:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**NEC PC-98:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**MSX:** [RetroArch](#retroarch)<br>**Amiga:** [RetroArch](#retroarch)<br>**Commodore 64 and 8-bit relatives:** [RetroArch](#retroarch)<br>**ZX Spectrum:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Sharp X68000:** [RetroArch](#retroarch)<br>**Panasonic 3DO:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Philips CD-i:** [Provenance](#provenance)<br>**Magnavox Odyssey²:** [Provenance](#provenance)<br>**BBC Micro:** [RetroArch](#retroarch)<br>**Amstrad CPC / GX4000:** [RetroArch](#retroarch)<br>**Enterprise 128:** [Provenance](#provenance)<br>**Watara Supervision:** [RetroArch](#retroarch), [Provenance](#provenance)<br>**Fairchild Channel F:** [RetroArch](#retroarch)<br>**Palm OS:** [RetroArch](#retroarch)<br>**Classic adventure-game engines:** [scummvm](#scummvm); [RetroArch](#retroarch) (ScummVM core; supported games only) |
 | iPhone / iPad | **Switch 1:** [nxnative](#nxnative), [NX2Apple](#nx2apple), [Touchable](#touchable), [MacNativeGames](#macnativegames), *[S2Arm](#s2arm)* |
 | iOS / Switch (PS1) | **PS1 / PS2:** [RetroArch](#retroarch) |
 | iOS / iPadOS (one title) | **PS3:** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)* |
 | iOS / iPadOS (experimental) | **PS4:** *[Husk](#husk)* |
-| FreeBSD | **PS3:** [RPCS3](#rpcs3) |
-| Android | **Windows:** [Winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck), [Need for Speed Underground 2 Recompiled](#need-for-speed-underground-2-recompiled), [Batman: Arkham City Recomp](#batman-arkham-city-recomp)<br>**Linux:** [DroidDeck](#droiddeck)<br>**Android:** native<br>**Classic consoles:** [mGBA](#mgba), [melonDS](#melonds), [Dolphin](#dolphin), [PPSSPP](#ppsspp), [Azahar](#azahar), [Vita3K](#vita3k), [Flycast](#flycast)<br>**PS1 / PS2:** [RetroArch](#retroarch), [NetherSX2-classic](#nethersx2-classic)<br>**Switch:** [Eden](#eden)<br>**PS4:** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)<br>**iOS:** [iDroid](#idroid) (ARM64 only)<br>**iPadOS:** [iDroid](#idroid) (ARM64 only) |
-| OPPO Pad Mini (OPD2515) | **macOS 27.3:** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos) (bare-metal dual boot)* |
+| FreeBSD | **PS3:** [rpcs3](#rpcs3) |
+| Android | **Windows:** [winlator](#winlator), [Boxedwine](#boxedwine), [DroidDeck](#droiddeck), [nfsu2-recompiled](#need-for-speed-underground-2-recompiled), [BatmanArkhamCityRecomp](#batman-arkham-city-recomp)<br>**Linux:** [DroidDeck](#droiddeck)<br>**Android:** native<br>**Classic consoles:** [mgba](#mgba), [melonDS](#melonds), [dolphin](#dolphin), [ppsspp](#ppsspp), [azahar](#azahar), [Vita3K](#vita3k), [flycast](#flycast)<br>**PS1 / PS2:** [RetroArch](#retroarch), [NetherSX2-classic](#nethersx2-classic)<br>**Switch:** [Eden](#eden)<br>**PS4:** [GR2port](#gravity-rush-2-native-port)<br>**iOS:** [iDroid](#idroid) (ARM64 only)<br>**iPadOS:** [iDroid](#idroid) (ARM64 only) |
+| OPPO Pad Mini (OPD2515) | **macOS 27.3:** *[OPPO-Pad-Mini-macOS-Release](#oppo-pad-mini-macos) (bare-metal dual boot)* |
 | Redmi K40 / POCO F3 (alioth) | **SteamOS:** *[SteamOSforAlioth](#steamosforalioth)* (replaces Android)<br>**Windows:** [Proton](#proton), [FEX](#fex)<br>**Linux:** native |
-| Browser | **DOS:** [v86](#v86), [JSLinux](#jslinux)<br>**Older Windows:** [v86](#v86), [JSLinux](#jslinux)<br>**Linux:** [v86](#v86), [JSLinux](#jslinux), [CheerpX](#cheerpx)<br>**Android:** *[wasmdroid](#wasmdroid)*<br>**WebAssembly:** native |
-| Switch 1 (homebrew) | **GBA / GBC / GB:** [mGBA](#mgba), [RetroArch](#retroarch)<br>**DS / N64 / PS1 / PSP:** [RetroArch](#retroarch) (core-dependent)<br>**Dreamcast:** [Flycast](#flycast)<br>**Linux:** [Lakka](#lakka)<br>**Windows via Linux:** [Box64](#box64), [Wine](#wine)<br>**PS4:** [OlympusPort](#olympusport) |
-| PS5 (jailbroken) | **GBA / GBC / GB / PS2:** [PS5 RetroArch](#ps5-retroarch)<br>**Switch:** [ProsperoEden](#prosperoeden)<br>**Android (arm64 games):** *[Hydroid](#hydroid)*<br>**Linux:** [ps5-linux](#ps5-linux)<br>**Windows via Linux:** [ps5-linux](#ps5-linux), [Proton](#proton) |
+| Browser | **DOS:** [v86](#v86), [JSLinux](#jslinux)<br>**Older Windows:** [v86](#v86), [JSLinux](#jslinux)<br>**Linux:** [v86](#v86), [JSLinux](#jslinux), [cheerpx-meta](#cheerpx)<br>**Android:** *[wasmdroid](#wasmdroid)*<br>**WebAssembly:** native |
+| Switch 1 (homebrew) | **GBA / GBC / GB:** [mgba](#mgba), [RetroArch](#retroarch)<br>**DS / N64 / PS1 / PSP:** [RetroArch](#retroarch) (core-dependent)<br>**Dreamcast:** [flycast](#flycast)<br>**Linux:** [Lakka](#lakka)<br>**Windows via Linux:** [box64](#box64), [wine](#wine)<br>**PS4:** [OlympusPort](#olympusport) |
+| PS5 (jailbroken) | **GBA / GBC / GB / PS2:** [PS5_RetroArch](#ps5-retroarch)<br>**Switch:** [ProsperoEden](#prosperoeden)<br>**Android (arm64 games):** *[Hydroid](#hydroid)*<br>**Linux:** [ps5-linux-loader](#ps5-linux)<br>**Windows via Linux:** [ps5-linux-loader](#ps5-linux), [Proton](#proton) |
 | PS Vita (homebrew) | **macOS (ARM64, one title):** *[mina-recomp](#mina-recomp)* |
 | Apple Silicon Macs | **Linux arm64:** [Aurora Silicon](#aurora-silicon) (native boot; beta) |
-| Switch OLED | **iPadOS:** [iPadOS on Switch OLED](#ipados-on-switch-oled) (OLED model only) |
+| Switch OLED | **iPadOS:** [ios-on-switch-lmao](#ipados-on-switch-oled) (OLED model only) |
 
 ## Technology routes
 
@@ -276,7 +276,7 @@ Runs iOS and iPadOS 27.2.1 inside an Android app using native ARM64 code executi
 
 [Official site](https://idroid.run/) · [Project source](https://github.com/tiann/iDroid)
 
-#### Darling
+#### darling
 
 **Route:** macOS applications → Linux · **Status:** Experimental · **Type:** Darwin/macOS compatibility layer
 
@@ -284,7 +284,7 @@ Darling implements macOS's Mach IPC, POSIX, and Darwin syscall interfaces on top
 
 [Source](https://github.com/darlinghq/darling)
 
-#### Waydroid
+#### waydroid
 
 **Route:** Android applications → Linux (Arm and x86) · **Status:** Active · **Type:** Container-based Android runtime
 
@@ -308,7 +308,7 @@ Mac.apk implements the Android application environment directly on macOS instead
 
 [Source](https://github.com/kksimp/Mac.apk) · [Compatibility](https://github.com/kksimp/Mac.apk/blob/main/COMPATIBILITY.md)
 
-#### Wine
+#### wine
 
 **Route:** Windows x86/x64 and Windows 3.x/9x software → Linux, macOS, and other Unix-like systems · **Status:** Mature · **Type:** API compatibility layer
 
@@ -316,7 +316,7 @@ Wine reimplements the Windows NT user and kernel interfaces as Unix libraries, s
 
 [Website](https://www.winehq.org/) · [Source](https://github.com/wine-mirror/wine)
 
-#### Winlator
+#### winlator
 
 **Route:** Windows x86/x64 applications → Android on Arm · **Status:** Active · **Type:** Android app bundling Wine and Box86/Box64
 
@@ -324,7 +324,7 @@ Winlator packages Wine, Box86/Box64, and graphics drivers into an Android app fo
 
 [Source](https://github.com/brunodev85/winlator)
 
-#### Hangover
+#### hangover
 
 **Route:** Windows x86/x64 applications → Arm64 Linux · **Status:** Active · **Type:** Wine WoW64 with ARM64EC and FEX
 
@@ -364,7 +364,9 @@ Proton bundles Wine with DXVK, VKD3D-Proton, FAudio, and game-specific patches, 
 
 [Source](https://github.com/ValveSoftware/Proton)
 
-#### LinPad OS
+<a name="linpad-os"></a>
+
+#### LinPad
 
 **Route:** Linux (Alpine) desktop applications → iPad with M1 or newer · **Status:** Active · **Type:** Local Linux environment
 
@@ -388,7 +390,7 @@ PlayCover wraps iOS apps in an environment that imitates an iPad, letting them r
 
 [Source](https://github.com/PlayCover/PlayCover) · [Documentation](https://docs.playcover.io/)
 
-#### Playport
+#### playport
 
 **Route:** Windows PC games → local iPhone · **Status:** Active · **Type:** Windows game launcher and runtime
 
@@ -428,7 +430,9 @@ Hydroid uses Dynarmic to translate a game's arm64 code to x86-64 and implements 
 
 [Source](https://github.com/ZiZc3/Hydroid)
 
-#### redroid
+<a name="redroid"></a>
+
+#### redroid-doc
 
 **Route:** Android → Linux hosts using Docker, Podman, or Kubernetes · **Status:** Active · **Type:** Multi-arch Android container
 
@@ -486,7 +490,7 @@ FEX runs 32-bit and 64-bit x86 Linux programs on Arm64 Linux and is commonly pai
 
 [Source](https://github.com/FEX-Emu/FEX)
 
-#### Box64
+#### box64
 
 **Route:** x86-64 Linux binaries → Arm64, RISC-V 64, and LoongArch Linux · **Status:** Mature · **Type:** Userspace emulator with dynamic recompiler
 
@@ -502,7 +506,7 @@ blink is a very small x86-64-linux userspace emulator with a JIT and an interpre
 
 [Source](https://github.com/jart/blink)
 
-#### iSH
+#### ish
 
 **Route:** x86 Linux userland → iOS and iPadOS · **Status:** Active · **Type:** Userspace x86 emulation with syscall translation
 
@@ -510,7 +514,7 @@ iSH runs an Alpine Linux shell on iOS by emulating x86 and translating Linux sys
 
 [Source](https://github.com/ish-app/ish) · [App Store](https://apps.apple.com/app/ish-shell/id1436902243)
 
-#### Box86
+#### box86
 
 **Route:** x86 Linux binaries → 32-bit Arm Linux (and 64-bit hosts with a 32-bit userland) · **Status:** Active · **Type:** Userspace emulator with dynamic recompiler
 
@@ -536,7 +540,7 @@ Windows 11 on Arm emulates x86 and x64 user-mode applications transparently; the
 
 ### Graphics API translation
 
-#### DXVK
+#### dxvk
 
 **Route:** Direct3D 8/9/10/11 → Vulkan · **Status:** Mature · **Type:** Graphics API translation layer
 
@@ -544,7 +548,7 @@ DXVK translates Direct3D 8, 9, 10, and 11 to Vulkan and is a core part of Proton
 
 [Source](https://github.com/doitsujin/dxvk) · [Driver support wiki](https://github.com/doitsujin/dxvk/wiki/Driver-support)
 
-#### ANGLE
+#### angle
 
 **Route:** OpenGL ES 2.0/3.0/3.1 → Vulkan, Direct3D 9/11, desktop OpenGL, OpenGL ES, Metal, or WebGPU · **Status:** Mature · **Type:** Graphics API translation layer
 
@@ -552,7 +556,7 @@ ANGLE translates OpenGL ES calls to a host graphics API. It is the default WebGL
 
 [Source](https://github.com/google/angle)
 
-#### VKD3D-Proton
+#### vkd3d-proton
 
 **Route:** Direct3D 12 → Vulkan · **Status:** Mature · **Type:** Graphics API translation layer
 
@@ -594,7 +598,7 @@ Apple's Game Porting Toolkit combines D3DMetal (Direct3D 9/10/11/12 to Metal), a
 
 ### Virtual machines and full-system emulation
 
-#### Lima
+#### lima
 
 **Route:** Linux virtual machines → macOS, Linux, and NetBSD hosts · **Status:** Active · **Type:** Linux VM manager
 
@@ -602,7 +606,7 @@ Lima launches Linux virtual machines with automatic file sharing and port forwar
 
 [Source](https://github.com/lima-vm/lima) · [Website](https://lima-vm.io/)
 
-#### QEMU
+#### qemu
 
 **Route:** Any supported guest architecture → many host operating systems; full-system and Linux user-mode · **Status:** Mature · **Type:** Emulator and virtual machine monitor
 
@@ -634,7 +638,9 @@ UTM wraps QEMU and Apple's Virtualization framework in a native app. It supports
 
 [Source](https://github.com/utmapp/UTM) · [Website](https://getutm.app/) · [UTM SE App Store](https://apps.apple.com/us/app/utm-se-retro-pc-emulator/id1564628856)
 
-#### ps5-linux
+<a name="ps5-linux"></a>
+
+#### ps5-linux-loader
 
 **Route:** Linux → PlayStation 5 Phat, Slim, and Pro on firmware 3.00–13.60 · **Status:** Active · **Type:** Hypervisor exploit and Linux bootloader
 
@@ -708,7 +714,7 @@ Boot an Arm Linux guest locally. Apple documents x86-64 user-program translation
 
 ### Browser and WebAssembly
 
-#### Wasmtime
+#### wasmtime
 
 **Route:** WebAssembly modules → Windows, Linux, and macOS; embeddable in applications · **Status:** Mature · **Type:** WebAssembly runtime
 
@@ -740,7 +746,9 @@ wxa-runner previously ran WeChat Mini Programs in Chrome. The maintainer withdre
 
 [Maintainer's withdrawal notice](https://github.com/open-wxa/wxa-runner/blob/main/README.md)
 
-#### CheerpX
+<a name="cheerpx"></a>
+
+#### cheerpx-meta
 
 **Route:** 32-bit x86 Linux binaries and distributions → web browsers · **Status:** Proprietary · **Type:** x86 virtualization in WebAssembly
 
@@ -758,7 +766,7 @@ JSLinux is Fabrice Bellard's collection of emulated systems that run entirely in
 
 ### Game console and computer emulators
 
-#### PCSX2
+#### pcsx2
 
 **Route:** PlayStation 2 → Windows, Linux, and macOS · **Status:** Mature · **Type:** Console emulator
 
@@ -774,7 +782,7 @@ RetroArch is the main frontend for the libretro API, with cores for NES, SNES, G
 
 [Source](https://github.com/libretro/RetroArch) · [Website](https://www.retroarch.com/) · [Cores](https://docs.libretro.com/) · [iPhone / iPad core list](https://apps.apple.com/us/app/retroarch/id6499539433)
 
-#### RPCS3
+#### rpcs3
 
 **Route:** PlayStation 3 → Windows, Linux, macOS, and FreeBSD · **Status:** Mature · **Type:** Console emulator and debugger
 
@@ -782,7 +790,7 @@ RPCS3 is the leading open-source PS3 emulator, with PPU and SPU recompilers and 
 
 [Source](https://github.com/RPCS3/rpcs3) · [Website](https://rpcs3.net/)
 
-#### PPSSPP
+#### ppsspp
 
 **Route:** PlayStation Portable → Windows, macOS, Linux, Android, and iOS · **Status:** Mature · **Type:** Console emulator
 
@@ -798,7 +806,7 @@ shadPS4 is an early PS4 emulator written in C++. It executes the PS4's x86-64 co
 
 [Source](https://github.com/shadps4-emu/shadPS4) · [Compatibility](https://github.com/shadps4-compatibility/shadps4-game-compatibility)
 
-#### Dolphin
+#### dolphin
 
 **Route:** GameCube and Wii → Windows, Linux, macOS, and recent Android · **Status:** Mature · **Type:** Console emulator
 
@@ -806,7 +814,7 @@ Dolphin emulates the GameCube and Wii with JIT recompilers for x86-64 and Arm64,
 
 [Source](https://github.com/dolphin-emu/dolphin) · [Website](https://dolphin-emu.org/)
 
-#### DuckStation
+#### duckstation
 
 **Route:** PlayStation 1 → Windows, Linux, and macOS · **Status:** Active · **Type:** Console emulator
 
@@ -822,7 +830,7 @@ Cemu emulates the Wii U and supports Vulkan and OpenGL rendering. The native mac
 
 [Source](https://github.com/cemu-project/Cemu) · [Website](https://cemu.info/)
 
-#### mGBA
+#### mgba
 
 **Route:** Game Boy, Game Boy Color, and Game Boy Advance → Windows, macOS, Linux, Android, Switch, 3DS, Vita, Wii, and PS5 through RetroArch · **Status:** Mature · **Type:** Console emulator
 
@@ -830,7 +838,7 @@ mGBA is an accurate GBA emulator that also supports GB and GBC games. It include
 
 [Source](https://github.com/mgba-emu/mgba) · [Website](https://mgba.io/) · [Downloads](https://mgba.io/downloads.html)
 
-#### Azahar
+#### azahar
 
 **Route:** Nintendo 3DS → Windows, Linux, macOS, and Android · **Status:** Active · **Type:** Console emulator
 
@@ -846,7 +854,7 @@ The iPhone and iPad App Store release enumerates supported systems. Emulation, f
 
 [Source](https://github.com/Provenance-Emu/Provenance) · [App Store systems](https://apps.apple.com/us/app/provenance-app/id1596862805) · [System notes](https://provenance-emu.com/systems/)
 
-#### SharpEmu
+#### sharpemu
 
 **Route:** PlayStation 5 → Windows and Linux · **Status:** Active · **Type:** PS5 emulator
 
@@ -870,7 +878,7 @@ xemu emulates the original Xbox, including its NVIDIA GPU and Pentium III CPU. I
 
 [Source](https://github.com/xemu-project/xemu) · [Website](https://xemu.app/)
 
-#### DOSBox-X
+#### dosbox-x
 
 **Route:** DOS, Windows 3.x/9x/ME, and NEC PC-98 software → Windows, Linux, and macOS · **Status:** Active · **Type:** PC emulator
 
@@ -878,7 +886,7 @@ DOSBox-X is a DOSBox fork focused on accurate emulation and configurability. It 
 
 [Source](https://github.com/joncampbell123/dosbox-x) · [Website](https://dosbox-x.com/)
 
-#### Flycast
+#### flycast
 
 **Route:** Sega Dreamcast, Naomi, Naomi 2, and Atomiswave → Windows, Linux, macOS, Android, Switch, and Xbox · **Status:** Active · **Type:** Console emulator
 
@@ -886,7 +894,9 @@ Flycast is a multi-platform Dreamcast and arcade emulator derived from reicast. 
 
 [Source](https://github.com/flyinghead/flycast) · [Builds](https://flyinghead.github.io/flycast-builds/)
 
-#### Play!
+<a name="play"></a>
+
+#### Play-
 
 **Route:** Selected PlayStation 2 titles → iOS/iPadOS and desktop builds · **Status:** Active · **Type:** PlayStation 2 emulator
 
@@ -918,7 +928,9 @@ Delta is a non-jailbroken iOS/iPadOS emulator with a native interface, controlle
 
 [Source](https://github.com/rileytestut/Delta) · [Website](https://deltaemulator.com/) · [App Store](https://apps.apple.com/us/app/delta-game-emulator/id1048524688)
 
-#### PS5 RetroArch
+<a name="ps5-retroarch"></a>
+
+#### PS5_RetroArch
 
 **Route:** GBA, DS, PS1, PS2, PSP, and other classic systems → jailbroken PlayStation 5 · **Status:** Active · **Type:** Native RetroArch homebrew
 
@@ -926,7 +938,7 @@ PS5 RetroArch is a native RetroArch homebrew title for jailbroken PS5 consoles, 
 
 [Source](https://github.com/mihawk-99/PS5_RetroArch) · [Mirror](https://github.com/SocialMDev/ps5_retroarch)
 
-#### SharpEmu Mac
+#### sharpemu-mac
 
 **Route:** PlayStation 5 → macOS · **Status:** Active · **Type:** PS5 emulator with direct Metal
 
@@ -950,7 +962,7 @@ NetherSX2-classic is a community continuation of AetherSX2, itself based on PCSX
 
 [Source](https://github.com/Trixarian/NetherSX2-classic)
 
-#### Xenia
+#### xenia
 
 **Route:** Xbox 360 → Windows and Linux · **Status:** Experimental · **Type:** Console emulator
 
@@ -958,7 +970,9 @@ Xenia is an experimental Xbox 360 emulator with Windows and Linux builds. It run
 
 [Source](https://github.com/xenia-project/xenia) · [Website](https://xenia.jp/)
 
-#### DolphiniOS
+<a name="dolphinios"></a>
+
+#### dolphin-ios
 
 **Route:** GameCube / Wii → compatible iPhone / iPad (JIT-dependent beta) · **Status:** Experimental · **Type:** Dolphin-based console emulator
 
@@ -1026,7 +1040,7 @@ Lakka is a lightweight LibreELEC-based distribution built around RetroArch. On S
 
 ### Game engine reimplementations
 
-#### OpenMW
+#### openmw
 
 **Route:** The Elder Scrolls III: Morrowind → Windows, macOS, and Linux · **Status:** Mature · **Type:** Game engine reimplementation
 
@@ -1034,7 +1048,7 @@ OpenMW is an open-source reimplementation of Morrowind's engine. It loads the or
 
 [Source](https://github.com/OpenMW/openmw) · [Website](https://openmw.org/)
 
-#### ScummVM
+#### scummvm
 
 **Route:** Classic adventure games and supported engines → Windows, macOS, Linux, Android, iOS, and consoles · **Status:** Mature · **Type:** Game engine reimplementation
 
@@ -1084,7 +1098,9 @@ Savage Wind Recomp is a work-in-progress static recompilation of Breath of the W
 
 [Source](https://github.com/Revivedx/SavageWindRecomp)
 
-#### OPPO Pad Mini macOS
+<a name="oppo-pad-mini-macos"></a>
+
+#### OPPO-Pad-Mini-macOS-Release
 
 **Route:** ARM64e macOS 27.3 → OPPO Pad Mini (OPD2515, Snapdragon 8 Gen 5) · **Status:** Active · **Type:** Bare-metal OS port
 
@@ -1100,7 +1116,7 @@ Single-title PC port of the PS4 God of War III Remastered for x86-64 Windows, wi
 
 [Source](https://github.com/FelipePrado0/SpartanPort)
 
-#### TotK PC Recomp
+#### totk-pc-recomp
 
 **Route:** Switch 1 → Windows, Linux · **Status:** Active · **Type:** Static recompilation
 
@@ -1108,7 +1124,9 @@ Native x86-64 Windows and Linux builds of Tears of the Kingdom, supporting game 
 
 [Source](https://github.com/valentderah/totk-pc-recomp)
 
-#### DriveClub Native Port
+<a name="driveclub-native-port"></a>
+
+#### driveclub-recomp
 
 **Route:** PlayStation 4 → Windows, Linux, Apple silicon macOS (experimental) · **Status:** Active · **Type:** Native port
 
@@ -1116,7 +1134,7 @@ The v0.5.0 release lists native Windows and Linux builds plus experimental Apple
 
 [Source](https://github.com/OverkillLabs3/driveclub-recomp) · [Release notes](https://github.com/OverkillLabs3/driveclub-recomp/releases/tag/v0.5.0)
 
-#### Super Odyssey PC Recomp
+#### super-odyssey-pc-recomp
 
 **Route:** Switch 1 → Windows, Linux, SteamOS, Apple silicon macOS (experimental) · **Status:** Active · **Type:** Static recompilation
 
@@ -1124,7 +1142,9 @@ Targets Super Mario Odyssey 1.0.0 and 1.4.1 on Windows and Linux including Steam
 
 [Source](https://github.com/Simon3Sarkis/super-odyssey-pc-recomp)
 
-#### Gravity Rush 2 Native Port
+<a name="gravity-rush-2-native-port"></a>
+
+#### GR2port
 
 **Route:** PlayStation 4 → Windows x86-64, Linux x86-64/ARM64, macOS ARM64, Android ARM64 · **Status:** Active · **Type:** Native port with ARM64 static recompilation
 
@@ -1148,7 +1168,9 @@ Unleashed Recompiled is an unofficial PC port of the Xbox 360 version of Sonic U
 
 [Source](https://github.com/hedge-dev/UnleashedRecomp)
 
-#### Xenoblade Chronicles 3 Recomp
+<a name="xenoblade-chronicles-3-recomp"></a>
+
+#### xc3-recomp
 
 **Route:** Switch 1 → Windows · **Status:** Active · **Type:** Static recompilation
 
@@ -1156,7 +1178,7 @@ Native Windows x86-64 gameplay is reported, including story scenes and battles. 
 
 [Source](https://github.com/jmars125/xc3-recomp)
 
-#### PCRecomp
+#### pcrecomp
 
 **Route:** Legacy DOS / Windows → C and per-port runtimes · **Status:** Active · **Type:** Static recompilation toolkit
 
@@ -1164,7 +1186,9 @@ A shared toolchain and runtime for statically translating legacy DOS and Windows
 
 [Source](https://github.com/sp00nznet/pcrecomp)
 
-#### Liftoff · Orbitals PC Recomp
+<a name="liftoff--orbitals-pc-recomp"></a>
+
+#### OrbitalsPCRecomp
 
 **Route:** Switch 2 → Windows, Linux, SteamOS · **Status:** Active · **Type:** Static recompilation
 
@@ -1188,7 +1212,9 @@ Runs selected GOG releases of the existing Arm64 Mac Cyberpunk 2077 build on iPh
 
 [Source](https://github.com/Thijs2004/CyPort)
 
-#### Batman: Arkham City Recomp
+<a name="batman-arkham-city-recomp"></a>
+
+#### BatmanArkhamCityRecomp
 
 **Route:** Windows x86/x64 → Android ARM64 · **Status:** Active · **Type:** Static recompilation
 
@@ -1196,7 +1222,7 @@ The Windows GOTY build is statically recompiled to Android ARM64. The developer 
 
 [Source](https://github.com/Plastiquewind/BatmanArkhamCityRecomp)
 
-#### GoldenPad
+#### goldenpad
 
 **Route:** Nintendo 64 → iPhone, iPad; separate Apple silicon Mac alpha · **Status:** Active · **Type:** Game-specific port
 
@@ -1204,7 +1230,9 @@ Native ARM64 port of the US GoldenEye 007 with Metal. Mobile needs iOS/iPadOS 17
 
 [Source](https://github.com/chrissotraidis/goldenpad) · [Source](https://github.com/chrissotraidis/goldenpad/releases/tag/v0.3.0)
 
-#### Bloodborne Native for Mac
+<a name="bloodborne-native-for-mac"></a>
+
+#### bloodborne-mac
 
 **Route:** PlayStation 4 → Apple silicon macOS · **Status:** Active · **Type:** Native gameplay port with optional static recompilation
 
@@ -1220,7 +1248,9 @@ Experimental Apple silicon toolkit with static PS4 x86-64 → ARM64 recompilatio
 
 [Source](https://github.com/wie-project/PS4Recomp)
 
-#### iPadOS on Switch OLED
+<a name="ipados-on-switch-oled"></a>
+
+#### ios-on-switch-lmao
 
 **Route:** iPadOS 26 / 27 → Nintendo Switch OLED only · **Status:** Active · **Type:** Bare-metal OS port
 
@@ -1228,7 +1258,9 @@ Runs iPadOS 26 and 27 directly on a Nintendo Switch OLED; no other Switch model 
 
 [Project source](https://github.com/brunostjohn/ios-on-switch-lmao) · [Hardware and feature support](https://github.com/brunostjohn/ios-on-switch-lmao/blob/main/docs/what-works.mdx)
 
-#### HaloPad
+<a name="halopad"></a>
+
+#### projectreach
 
 **Route:** Original Xbox Halo and Windows Custom Edition → iPhone, iPad, Apple silicon Macs · **Status:** Active · **Type:** Game-specific port
 
@@ -1236,7 +1268,9 @@ The original Xbox edition uses the OpenCE native source port; Windows Custom Edi
 
 [Source](https://github.com/chrissotraidis/projectreach) · [Source](https://github.com/chrissotraidis/projectreach/releases/tag/v0.3.18)
 
-#### Bloodborne Mac Port (Rosetta 2)
+<a name="bloodborne-mac-port-rosetta-2"></a>
+
+#### bloodborne_mac_port
 
 **Route:** PlayStation 4 → macOS · **Status:** Active · **Type:** Rosetta-based single-game port
 
@@ -1244,7 +1278,7 @@ The original PS4 x86-64 code runs under Rosetta 2 on Apple silicon, with direct 
 
 [Source](https://github.com/Wooloomooloo2/bloodborne_mac_port)
 
-#### Rise of the Tomb Raider Android AOT
+#### rise-of-the-tomb-raider-android-aot
 
 **Route:** Windows x86-64 → Android Arm64 · **Status:** Active · **Type:** Single-game AOT port
 
@@ -1252,7 +1286,9 @@ Compiles the PC game code to native Arm64 on the device before gameplay, with no
 
 [Source](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot) · [Release](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot/releases/tag/v0.2.0) · [Author evidence](https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot#gameplay-evidence)
 
-#### Red Alert 2 Recomp
+<a name="red-alert-2-recomp"></a>
+
+#### redalert2-recomp
 
 **Route:** Windows x86/x64 → Windows, Linux, macOS · **Status:** Active · **Type:** Static recompilation
 
@@ -1260,7 +1296,9 @@ PCRecomp-based native port of Red Alert 2 and Yuri’s Revenge. Version 0.1.0 re
 
 [Source](https://github.com/sp00nznet/redalert2-recomp)
 
-#### Shadow of the Tomb Raider Android AOT
+<a name="shadow-of-the-tomb-raider-android-aot"></a>
+
+#### shadow-of-the-tomb-raider-android
 
 **Route:** Windows x86-64 → Android Arm64 · **Status:** Active · **Type:** Single-game AOT port
 
@@ -1276,7 +1314,9 @@ Runs God of War III Remastered on a homebrew Switch using ARM static recompilati
 
 [Source](https://github.com/KaueSantosOFC/OlympusPort) · [Developer gameplay notes](https://github.com/KaueSantosOFC/OlympusPort/blob/1b86805dcfb0ff7d41eb990ec31681266a0678eb052818ceb31281e9601caec4/docs/switch/PENDENCIAS.md)
 
-#### God of War III — Daedalus Android Fork
+<a name="god-of-war-iii--daedalus-android-fork"></a>
+
+#### gow3_android_daedalus_fork
 
 **Route:** PS4 → Android · **Status:** Active · **Type:** Single-game AOT port
 
@@ -1284,7 +1324,9 @@ The Android/Bionic 3.0 fork for PS4 God of War III Remastered replaces the earli
 
 [Source](https://github.com/erickmendes22/gow3_android_daedalus_fork)
 
-#### Apple Silicon Port Factory (ASPF)
+<a name="apple-silicon-port-factory-aspf"></a>
+
+#### apple-silicon-port-factory
 
 **Route:** Windows x86-64 → macOS (Apple silicon) · **Status:** Active · **Type:** Experimental runtime and porting toolkit
 
@@ -1292,7 +1334,7 @@ Arm64 runtime with interpreter, block JIT and AOT paths. Alan Wake 2 has an opt-
 
 [Source](https://github.com/mweinbach/apple-silicon-port-factory)
 
-#### AgePad
+#### agepad
 
 **Route:** macOS (Steam, Apple silicon) → iPad · **Status:** Active · **Type:** Game-specific port
 
@@ -1324,7 +1366,9 @@ Toolkit for porting 32-bit x86 Windows games without runtime JIT. The title-spec
 
 [Source](https://github.com/veritr1x/recomp-kit)
 
-#### God of War III Remastered for macOS
+<a name="god-of-war-iii-remastered-for-macos"></a>
+
+#### gow3-macos-arm64
 
 **Route:** PS4 → macOS · **Status:** Active · **Type:** Single-game AOT port
 
@@ -1340,7 +1384,9 @@ Recompiles the ARM64 game executable to C and maps Metal calls to OpenGL ES via 
 
 [Source](https://github.com/HenryKun55/mina-recomp)
 
-#### Olympus (God of War III)
+<a name="olympus-god-of-war-iii"></a>
+
+#### god-of-war-3-ios
 
 **Route:** PS4 → iPhone · **Status:** Active · **Type:** Single-game JIT port
 
@@ -1348,7 +1394,7 @@ The PS4 Remastered edition runs via FEXCore x86-64 JIT and a shadPS4-derived Vul
 
 [Source](https://github.com/MohinShaikh5689/god-of-war-3-ios)
 
-#### Populous Recomp
+#### populous-recomp
 
 **Route:** Windows x86 (32-bit) → macOS (Apple silicon) / iPad · **Status:** Active · **Type:** Single-game static recompilation
 
@@ -1356,7 +1402,9 @@ A recomp-kit-based native build of Populous: The Beginning for macOS and iPad, w
 
 [Source](https://github.com/veritr1x/populous-recomp)
 
-#### PS4 Native
+<a name="ps4-native"></a>
+
+#### ps4-native-mac
 
 **Route:** PlayStation 4 → Apple silicon macOS · **Status:** Active · **Type:** ARM64 static recompilation with Metal
 
@@ -1364,7 +1412,9 @@ Early PS4Recomp-derived app for Apple silicon: native ARM64 static recompilation
 
 [Source](https://github.com/manjarqo/ps4-native-mac) · [Compatibility and test conditions](https://github.com/manjarqo/ps4-native-mac/blob/main/docs/performance-and-compatibility.md)
 
-#### Pokémon Legends: Arceus Recomp
+<a name="pokémon-legends-arceus-recomp"></a>
+
+#### PLARecomp
 
 **Route:** Switch 1 → Windows · **Status:** Active · **Type:** Static recompilation
 
@@ -1372,7 +1422,9 @@ A game-specific static recompilation of Pokémon Legends: Arceus to Windows x86-
 
 [Source](https://github.com/artesanalintelligence/PLARecomp)
 
-#### Slay the Spire 2 iOS
+<a name="slay-the-spire-2-ios"></a>
+
+#### sts2-ios
 
 **Route:** PC → iOS (iPhone) · **Status:** Experimental · **Type:** Single-game NativeAOT porting toolkit
 
@@ -1388,7 +1440,7 @@ XenonRecomp converts Xbox 360 PowerPC executables into C++ that can be compiled 
 
 [Source](https://github.com/hedge-dev/XenonRecomp)
 
-#### Bakugan: Battle Brawlers iOS Recomp
+#### Bakugan-Battle-Brawlers-iOS-recomp
 
 **Route:** Bakugan: Battle Brawlers (PS3) → iPhone and iPad · **Status:** Active · **Type:** static PPU/SPU recompilation and Metal renderer
 
@@ -1396,7 +1448,9 @@ Recompiles the game's PS3 PPU and SPU code for native ARM64 execution with a Met
 
 [Source](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp) · [Release v1.0.18](https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp/releases/tag/v1.0.18)
 
-#### Decanter (arnavbonigala)
+<a name="decanter-arnavbonigala"></a>
+
+#### decanter
 
 **Route:** Windows x86-64 → macOS (Apple silicon) · **Status:** Active · **Type:** Static recompilation
 
@@ -1404,7 +1458,9 @@ Experimental per-game Windows x86-64 recompilation to native Arm64. On Apple M3 
 
 [Source](https://github.com/arnavbonigala/decanter)
 
-#### Need for Speed Underground 2 Recompiled
+<a name="need-for-speed-underground-2-recompiled"></a>
+
+#### nfsu2-recompiled
 
 **Route:** Windows x86/x64 → Windows, Android ARM64 · **Status:** Active · **Type:** Static recompilation
 
@@ -1420,7 +1476,9 @@ Hookshot recompiles the game's ARM64 code to C on your PC, reimplements the cons
 
 [Source](https://github.com/NotRexed/Hookshot)
 
-#### Native iOS Ports
+<a name="native-ios-ports"></a>
+
+#### NativeiOSPorts
 
 **Route:** Xbox 360 → iPhone · **Status:** Experimental · **Type:** Index of per-game PowerPC static recompilations
 
