@@ -76,6 +76,29 @@ try{
    },{label,mark});
    assert(geometry.lines>2&&geometry.clear&&geometry.fits,JSON.stringify({width,container,...geometry}));
   }
+  for(const lang of ['zh','en']){
+   const query=new URLSearchParams({lang,from:'Windows x86/x64',to:'macOS (Apple silicon)'});
+   await page.goto(base+'/?'+query);
+   await page.locator('#machines button[data-host="macOS"][aria-pressed=true]').waitFor();
+   assert.equal(await page.locator('#machines button[data-host="macOS"]').count(),1);
+   assert.equal(await page.locator('#machines button[data-host*="Apple"]').count(),0);
+   for(const name of ['CrossOver','decanter']){
+    await page.locator('#query').fill(name);
+    await page.locator('#cards .art').filter({hasText:new RegExp(name,'i')}).first().waitFor();
+   }
+   await page.locator('#cards .art').filter({hasText:'decanter'}).click();
+   await page.locator('#project-dialog[open] .detail-facts').getByText(/Apple (silicon|芯片)/i).waitFor();
+   await page.goto(base+'/?'+new URLSearchParams({lang,host:'Apple Silicon Macs',q:'decanter'}));
+   await page.locator('#cards .art').filter({hasText:'decanter'}).waitFor();
+   assert.equal(await page.locator('#host').inputValue(),'macOS');
+   assert.equal(await page.locator('#host option').filter({hasText:/Apple Silicon Macs|Apple 芯片 Mac/}).count(),0);
+   const games=new URLSearchParams({lang,view:'games',from:'Windows x86/x64',to:'macOS (Apple silicon)',q:'Banished'});
+   await page.goto(base+'/?'+games);
+   await page.locator('#cards .compat-game').first().waitFor();
+   assert.match(await page.locator('#cards .compat-game').first().innerText(),/Banished|放逐之城/);
+   await page.locator('#machines button[data-host="macOS"][aria-pressed=true]').waitFor();
+  }
+  await page.goto(base+'/?lang=en');
   const source=name=>page.locator('#platforms').getByRole('button',{name,exact:true});
   const track=page.locator('#platform-scroll');
   if(width<=700){
@@ -399,7 +422,7 @@ try{
     const route=new URL(page.url()).searchParams;
     assert.equal(route.get('from'),from);
     assert.equal(route.get('to'),to);
-    const expectedHost=lang==='zh'&&project==='aurora-silicon'?'Apple 芯片 Mac':to;
+    const expectedHost=project==='aurora-silicon'?'macOS':to;
     assert.equal(await page.locator('#machines [data-host][aria-pressed=true]').getAttribute('data-host'),expectedHost);
    }
   }

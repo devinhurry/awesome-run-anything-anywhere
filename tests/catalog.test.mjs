@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {library,routeMatrix,indexRows,localizeRoute} from '../arcade/catalog.mjs';
+import {library,routeMatrix,indexRows,localizeRoute,browseHost} from '../arcade/catalog.mjs';
 const c=JSON.parse(readFileSync(new URL('../catalog.json',import.meta.url)));
 for(const lang of ['en','zh'])test(lang+' catalog preserves scoped routes',()=>{
  const {data,ways}=library(c,lang), rows=new Map(data.map(p=>[p.id,p]));
@@ -49,4 +49,32 @@ test('apksim records the Mac interactive and Linux CI routes only',()=>{
    assert.match(p.route,lang==='zh'?/Docker 无界面 UI 测试/:/headless Docker UI tests/);
    assert.match(p.route,lang==='zh'?/Apple 芯片 Mac/:/Apple silicon macOS/);
  }
+});
+
+for(const l of ['en','zh'])test('macOS host chips unite compatible projects without rewriting the detail evidence: '+l,()=>{
+ const {data,ways}=library(c,l), byId=new Map(data.map(p=>[p.sourceId,p]));
+ const from='Windows x86/x64', original=c.guests.find(g=>g.label.en===from);
+ const combined=new Set(original.groups.filter(g=>browseHost(g.label.en)==='macOS')
+   .flatMap(g=>g.projects).map(id=>byId.get(id).id));
+ assert.deepEqual(new Set(ways.get(from).get('macOS')),combined);
+ for(const alias of ['macOS','macOS (Apple silicon)','macOS（Apple silicon）','macOS (Apple 芯片)','Apple Silicon Macs','Apple 芯片 Mac'])
+   assert.deepEqual(localizeRoute(c,from,alias,l),[from,'macOS']);
+ assert(![...ways.get(from).keys()].some(k=>k!=='macOS'&&browseHost(k)==='macOS'));
+ for(const id of ['crossover','decanter','aurora-silicon','goldenpad'])assert(byId.get(id).host.includes('macOS'));
+ assert.equal(browseHost('Windows / Linux / macOS (native ports)'),'Windows / Linux / macOS (native ports)');
+ assert(routeMatrix(c,l).includes(l==='en'?'macOS (Apple silicon)':'macOS (Apple 芯片)'));
+});
+
+test('combined macOS game scope uses actual hosts without inventing Intel support',async()=>{
+ const {matchGameRoute}=await import('../arcade/games.mjs');
+ const arm={sourcePlatform:'Windows',hostPlatform:'macOS',hostArchitecture:'arm64',observations:[{device:'M2 Mac mini'}]};
+ const intel={...arm,hostArchitecture:'x64',observations:[{device:'Intel Mac'}]};
+ const phone={...arm,hostPlatform:'iPhone'};
+ const [,scope]=localizeRoute(c,'Windows x86/x64','macOS (Apple silicon)','en');
+ assert.equal(scope,'macOS');
+ assert(matchGameRoute(arm,'Windows x86/x64',scope));
+ assert(matchGameRoute(intel,'Windows x86/x64',scope));
+ assert(!matchGameRoute(phone,'Windows x86/x64',scope));
+ assert(!matchGameRoute(intel,'Windows x86/x64','macOS (Apple silicon)'));
+ assert.equal(arm.hostArchitecture,'arm64');
 });

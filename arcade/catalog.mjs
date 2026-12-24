@@ -30,9 +30,17 @@ function browseOrigins(c){
  }
  return rows;
 }
+// Host navigation only. Keep source labels, compound targets and hardware
+// restrictions in the catalog, project details and published route matrix.
+export function browseHost(label){
+ const name=label?.trim();
+ return /^(?:macOS(?:\s*[（(]Apple (?:silicon|芯片)[）)])?|Apple Silicon Macs|Apple 芯片 Mac)$/i.test(name)?'macOS':label;
+}
 export const projectName=(p,lang)=>p.githubRepo?.split('/')[1]||p[lang].name;
 export function library(c,lang){
  const hosts=hostIndex(c);
+ const macProjects=new Set(c.guests.flatMap(row=>row.groups.filter(
+   g=>browseHost(g.label.en)==='macOS').flatMap(g=>g.projects)));
  const byId=new Map(c.projects.map(p=>[p.id,p])), localized=id=>slug(byId.get(id)[lang].name);
  const facets=(rows,id)=>rows.filter(row=>row.groups.some(g=>g.projects.includes(id))).map(row=>row.label[lang]);
  const data=c.projects.map(p=>{
@@ -41,12 +49,14 @@ export function library(c,lang){
      for(const m of line.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g))if(!links.some(l=>l.url===m[2]))links.push({label:m[1],url:m[2]});
      if(!line.startsWith('[')&&line!=='---')body.push(line.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*|__|\x60/g,''));
    }
-   return {id:localized(p.id),sourceId:p.id,execution:p.execution,icon:p.icon?.url,name,route,status,type,body,links,category:c.categories[p.category][lang],guest:facets(c.guests,p.id),host:facets(hosts,p.id)};
+   return {id:localized(p.id),sourceId:p.id,execution:p.execution,icon:p.icon?.url,name,route,status,type,body,links,category:c.categories[p.category][lang],guest:facets(c.guests,p.id),host:[...new Set([
+     ...facets(hosts,p.id).map(browseHost),...(macProjects.has(p.id)?['macOS']:[])
+   ])]};
  });
  const ways=new Map();
  for(const row of browseOrigins(c)){
    const group=new Map();
-   for(const g of row.groups){const k=g.label[lang];if(!k||!g.projects.length)continue;
+   for(const g of row.groups){const k=browseHost(g.label[lang]);if(!k||!g.projects.length)continue;
      group.set(k,[...new Set([...(group.get(k)||[]),...g.projects.map(localized)])]);}
    if(group.size)ways.set(row.label[lang],group);
  }
@@ -95,8 +105,10 @@ export function localizeRoute(c,from,to,lang){
  if(legacyPS){from=oldPS[1];to=c.guests.find(r=>r.label.en===from)?.groups.find(g=>g.label.en.startsWith('iOS / iPadOS'))?.label[lang];}
  const row=from&&browseOrigins(c).find(r=>labels(r.label).includes(from)||r.aliases?.includes(from));
  if(!row)return ['', ''];
- const host=to&&row.groups.find(g=>g.projects.length&&labels(g.label).includes(to));
- return [row.label[lang],host?host.label[lang]:''];
+ const host=to&&row.groups.find(g=>g.projects.length&&labels(g.label).some(label=>{
+   return label&&(label===to||browseHost(label)===browseHost(to));
+ }));
+ return [row.label[lang],host?browseHost(host.label[lang]):''];
 }
 // Repository activity is sampled during refresh. Browsing never contacts GitHub.
 export function hiddenByActivity(project,activity){

@@ -82,12 +82,13 @@ for(const l of ['en','zh']) test('PS4 and PS5 graphics variants retain true host
 
 for(const lang of ['en','zh'])test('xnulinux and Aurora encode OS vs hardware explicitly in '+lang,()=>{
  const {ways,data}=library(c,lang), project=id=>data.find(p=>p.sourceId===id);
- const xn=project('xnulinux'), au=project('aurora-silicon'), mac=lang==='zh'?'Apple 芯片 Mac':'Apple Silicon Macs';
+ const xn=project('xnulinux'), au=project('aurora-silicon'), mac='macOS';
  assert.deepEqual([...ways.get('macOS')].filter(([,ids])=>ids.includes(xn.id)).map(([host])=>host),['Linux on Arm64']);
  assert.deepEqual([...ways.get('Linux')].filter(([,ids])=>ids.includes(au.id)).map(([host])=>host),[mac]);
  assert.deepEqual(localizeRoute(c,'Linux arm64','Apple Silicon Macs',lang),['Linux',mac]);
  assert.deepEqual(au.guest,['Linux arm64']);
- assert.ok(!ways.get('Linux').get('macOS').includes(au.id));
+ assert.ok(ways.get('Linux').get('macOS').includes(au.id));
+ assert.match(au.route,/Apple (silicon|芯片)/i);
  assert.ok(!ways.get('macOS').get('Linux').includes(xn.id));
  const coverage=JSON.parse(readFileSync(new URL('../compat/coverage.json',import.meta.url)));
  for(const id of ['xnulinux','aurora-silicon']){

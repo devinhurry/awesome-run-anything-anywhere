@@ -3,7 +3,7 @@ import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 import {restoreTrigger,activateTab,wireTablist} from './keyboard.mjs?v=40b6edf0';
 import {hasGameProject,mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=a0309756';
 import {projectMark} from './project-mark.mjs?v=da40f890';
-import {library,slug,localizeRoute,visibleCatalog} from './catalog.mjs?v=f7c2eb01';
+import {library,slug,localizeRoute,visibleCatalog,browseHost} from './catalog.mjs?v=66bab9fb';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
 const lang=loc.searchParams.get('lang')||(navigator.language.startsWith('zh')?'zh':'en'),zh=lang==='zh',t=(a,b)=>zh?b:a,file=zh?'README.zh-CN.md':'README.md',filters=['guest','host','cat','status'];document.documentElement.lang=zh?'zh-CN':'en';
 const words={title:t('Cross-platform arcade','跨平台游戏市集'),ey:t('RAA COLLECTION / FIELD GUIDE','RAA 收藏架 / 跨平台项目'),deck:t('Console games, PC classics and the projects that carry them across platforms.','从主机游戏到 PC 经典，收集让它们跨平台运行的项目。'),find:t('Search the shelves','搜索项目'),guestLabel:t('What to run','想运行什么'),hostLabel:t('Your device','你的设备'),categoryLabel:t('Collection','项目分类'),statusLabel:t('Status','项目状态'),clear:t('Reset','清除筛选'),lang:t('中文','English')};
@@ -380,7 +380,7 @@ async function restoreLocation(){
  setView(params.get('view')==='games'?'games':'projects');
  $('query').value=(params.get('q')||'').slice(0,250);
  $('game-sort').value=['recent','coverage'].includes(params.get('sort'))?params.get('sort'):'title';$('game-tested').checked=params.get('tested')==='1';
- for(const k of filters)$(k).value=params.get(k)||'';
+ for(const k of filters)$(k).value=(k==='host'?browseHost(params.get(k)):params.get(k))||'';
  if(first||before!==JSON.stringify(shelfValues()))journey(false,true);
  locationReady=true;
  const token=++relatedRequest,project=data.find(p=>p.id===params.get('project')),game=params.get('game'),report=params.get('report');
