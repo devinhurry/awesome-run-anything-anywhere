@@ -275,7 +275,8 @@ try{
   await gow.waitFor();assert.equal(await gow.count(),1);
   await gow.click();await dialog.waitFor({state:'visible'});
   const gowTabs=dialog.locator('.game-comparison').getByRole('tab');
-  assert.equal(await gowTabs.count(),4);
+  assert.equal(await gowTabs.count(),5);
+  assert.ok(await dialog.getByRole('tab',{name:'OlympusPort',exact:true}).isVisible());
   await dialog.locator('.detail-runtime').getByText(/不推定地区/).waitFor();
   assert(!/CUSA01623/.test(await dialog.locator('.detail-runtime').innerText()));
   await page.goto(base+'/?'+new URLSearchParams({lang:'en',from:'PS4',to:'Linux',project:'spartanport',game:JSON.stringify(['ps4:god-of-war-iii-remastered',null,'PS4'])}));

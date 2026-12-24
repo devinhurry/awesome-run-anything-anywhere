@@ -129,6 +129,7 @@
 | PS4 | Linux | [Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port)、[DriveClub Native Port](README.zh-CN.md#driveclub-native-port)、[SpartanPort](README.zh-CN.md#spartanport) |
 | PS4 | Android | [Gravity Rush 2 Native Port](README.zh-CN.md#gravity-rush-2-native-port)、[God of War III — Daedalus Android Fork](README.zh-CN.md#god-of-war-iii--daedalus-android-fork)、[Bloodborne-Android](README.zh-CN.md#bloodborne-android) |
 | PS4 | iPhone | [Olympus (God of War III)](README.zh-CN.md#olympus-god-of-war-iii) |
+| PS4 | Switch 1（自制系统） | [OlympusPort](README.zh-CN.md#olympusport) |
 | PS5 | Windows / Linux / macOS | [KytyPS5](README.zh-CN.md#kytyps5)（实验性） |
 | PS5 | SteamOS | *[KytyPS5](README.zh-CN.md#kytyps5)、[SharpEmu](README.zh-CN.md#sharpemu)* |
 | PS5 | Windows / Linux | *[SharpEmu](README.zh-CN.md#sharpemu)* |
@@ -417,6 +418,7 @@
 | iOS / iPadOS（仅单作） | PS3 | *[Bakugan Recomp](README.zh-CN.md#bakugan-battle-brawlers-ios-recomp)* |
 | FreeBSD | PS3 | [RPCS3](README.zh-CN.md#rpcs3) |
 | iOS / iPadOS（实验性） | PS4 | *[Husk](README.zh-CN.md#husk)* |
+| Switch 1（自制系统） | PS4 | [OlympusPort](README.zh-CN.md#olympusport) |
 | Windows / Linux / macOS / Android / Switch / Xbox | Sega Dreamcast | [Flycast](README.zh-CN.md#flycast) |
 | Windows / Linux（原生移植） | Xbox / Xbox 360 | [XenonRecomp](README.zh-CN.md#xenonrecomp)、[UnleashedRecomp](README.zh-CN.md#unleashedrecomp) |
 | Switch OLED | iPadOS | [iPadOS on Switch OLED](README.zh-CN.md#ipados-on-switch-oled)（仅 OLED 机型） |

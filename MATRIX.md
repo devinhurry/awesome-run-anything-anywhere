@@ -129,6 +129,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS4 | Linux | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [DriveClub Native Port](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
 | PS4 | Android | [Gravity Rush 2 Native Port](README.md#gravity-rush-2-native-port), [God of War III — Daedalus Android Fork](README.md#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](README.md#bloodborne-android) |
 | PS4 | iPhone | [Olympus (God of War III)](README.md#olympus-god-of-war-iii) |
+| PS4 | Switch 1 (homebrew) | [OlympusPort](README.md#olympusport) |
 | PS5 | Windows / Linux / macOS | [KytyPS5](README.md#kytyps5) (experimental) |
 | PS5 | SteamOS | *[KytyPS5](README.md#kytyps5), [SharpEmu](README.md#sharpemu)* |
 | PS5 | Windows / Linux | *[SharpEmu](README.md#sharpemu)* |
@@ -417,6 +418,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | iOS / iPadOS (one title) | PS3 | *[Bakugan Recomp](README.md#bakugan-battle-brawlers-ios-recomp)* |
 | FreeBSD | PS3 | [RPCS3](README.md#rpcs3) |
 | iOS / iPadOS (experimental) | PS4 | *[Husk](README.md#husk)* |
+| Switch 1 (homebrew) | PS4 | [OlympusPort](README.md#olympusport) |
 | Windows / Linux / macOS / Android / Switch / Xbox | Sega Dreamcast | [Flycast](README.md#flycast) |
 | Windows / Linux (native ports) | Xbox / Xbox 360 | [XenonRecomp](README.md#xenonrecomp), [UnleashedRecomp](README.md#unleashedrecomp) |
 | Switch OLED | iPadOS | [iPadOS on Switch OLED](README.md#ipados-on-switch-oled) (OLED model only) |

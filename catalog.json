@@ -3154,6 +3154,35 @@
       }
     },
     {
+      "id": "olympusport",
+      "category": 7,
+      "repository": "https://github.com/KaueSantosOFC/OlympusPort",
+      "execution": {
+        "kind": "local",
+        "source": "https://github.com/KaueSantosOFC/OlympusPort"
+      },
+      "en": {
+        "name": "OlympusPort",
+        "route": "PS4 → Nintendo Switch (homebrew)",
+        "status": "Playable, in development (upstream)",
+        "type": "Single-game static recompilation",
+        "paragraphs": [
+          "Runs God of War III Remastered on a homebrew Switch using ARM static recompilation and deko3d. The project targets the PS4 release CUSA01623 v1.02; it is separate from the Olympus iPhone project.",
+          "[Source](https://github.com/KaueSantosOFC/OlympusPort) · [Developer gameplay notes](https://github.com/KaueSantosOFC/OlympusPort/blob/1b86805dcfb0ff7d41eb990ec31681266a0678eb052818ceb31281e9601caec4/docs/switch/PENDENCIAS.md)"
+        ]
+      },
+      "zh": {
+        "name": "OlympusPort",
+        "route": "PS4 → Nintendo Switch（自制系统）",
+        "status": "作者报告可玩，开发中",
+        "type": "单作静态重编译",
+        "paragraphs": [
+          "将 PS4《战神 III 重制版》静态重编译为 Switch 的 ARM 程序，图形走 deko3d。作者验证的版本是 CUSA01623 v1.02。与 iPhone 上的 Olympus 是两个项目。",
+          "[源码](https://github.com/KaueSantosOFC/OlympusPort) · [作者实测记录](https://github.com/KaueSantosOFC/OlympusPort/blob/1b86805dcfb0ff7d41eb990ec31681266a0678eb052818ceb31281e9601caec4/docs/switch/PENDENCIAS.md)"
+        ]
+      }
+    },
+    {
       "id": "gow3-daedalus",
       "category": 7,
       "en": {
@@ -5470,6 +5499,19 @@
           },
           "projects": [
             "olympus-gow3"
+          ]
+        },
+        {
+          "label": {
+            "en": "Switch 1 (homebrew)",
+            "zh": "Switch 1（自制系统）"
+          },
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          },
+          "projects": [
+            "olympusport"
           ]
         }
       ]
@@ -8198,6 +8240,19 @@
             "box64",
             "wine"
           ]
+        },
+        {
+          "label": {
+            "en": "PS4",
+            "zh": "PS4"
+          },
+          "description": {
+            "en": "{1}",
+            "zh": "{1}"
+          },
+          "projects": [
+            "olympusport"
+          ]
         }
       ]
     },
@@ -10026,6 +10081,11 @@
         "repo": "jhaizhou-ops/sts2-ios",
         "stars": 130,
         "lastCommit": "2026-07-15T07:36:18Z"
+      },
+      "olympusport": {
+        "repo": "KaueSantosOFC/OlympusPort",
+        "stars": 29,
+        "lastCommit": "2026-12-23T21:29:20Z"
       }
     }
   }

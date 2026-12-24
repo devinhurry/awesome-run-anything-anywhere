@@ -30,6 +30,7 @@ export const sources={
   readme('ibuhs/RivalsiOS','main',/fps/i),
   readme('ibuhs/CryiOS','main',/fps/i),
   readme('ibuhs/MVC3','main',/fps/i)),
+ olympusport:refs(github('KaueSantosOFC/OlympusPort','main','docs/switch/PENDENCIAS.md',/Desempenho em cenas pesadas/i)),
  'olympus-gow3':refs(readme('MohinShaikh5689/god-of-war-3-ios','main',/Poseidon/i)),
  'ps4-native-mac':refs(github('manjarqo/ps4-native-mac','main','docs/performance-and-compatibility.md',/## Supported games on Mac/)),
  ps4recomp:refs(readme('wie-project/PS4Recomp','main',/## Compatibility Status/i)),

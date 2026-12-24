@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "project": "olympusport",
+  "games": [
+    {
+      "sourceId": "ps4:god-of-war-iii-remastered",
+      "title": "God of War III Remastered",
+      "titleZh": "战神 III 重制版",
+      "titleAliases": [
+        "God of War 3 Remastered",
+        "GOW3",
+        "战神3",
+        "战神3重制版",
+        "战神 III Remastered"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Switch 1",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "observed-gameplay",
+      "frameRatePatch": null,
+      "notes": "CUSA01623 v1.02 only. The developer reports about 30 FPS through most of the game and about 20 FPS in effect-heavy views of Hades. This is not a full-game benchmark or an independent test.",
+      "notesZh": "仅 CUSA01623 v1.02。作者称多数场景约 30 FPS，冥界特效密集处约 20 FPS；非全程跑分或独立复测。",
+      "source": {
+        "scope": "upstream",
+        "url": "https://github.com/KaueSantosOFC/OlympusPort/blob/1b86805dcfb0ff7d41eb990ec31681266a0678eb052818ceb31281e9601caec4/README.md#status"
+      },
+      "observations": [
+        {
+          "device": "Nintendo Switch (exact model unspecified)",
+          "os": null,
+          "build": null,
+          "fps": 30,
+          "metric": "upstream-reported-fps",
+          "method": "developer-benchmark",
+          "testDate": null,
+          "conditions": "Opening Olympia fight after A363–A365; developer measured 28.3 → 30.0 FPS in the public build. Resolution, hardware revision and clock profile unspecified.",
+          "conditionsZh": "奥林匹亚城开头战斗，作者记录 A363–A365 优化后公开构建从 28.3 到 30.0 FPS。未注明分辨率、机型细分或频率。",
+          "source": {
+            "scope": "upstream",
+            "url": "https://github.com/KaueSantosOFC/OlympusPort/blob/1b86805dcfb0ff7d41eb990ec31681266a0678eb052818ceb31281e9601caec4/docs/switch/PENDENCIAS.md"
+          }
+        },
+        {
+          "device": "Nintendo Switch (exact model unspecified)",
+          "os": null,
+          "build": null,
+          "fps": 20,
+          "metric": "approximate-session-reported",
+          "method": "developer-benchmark",
+          "testDate": null,
+          "conditions": "Effect-heavy view of Hades; approximate developer report. No resolution, hardware revision or clock profile supplied.",
+          "conditionsZh": "冥界特效密集视角，作者报告约 20 FPS。未注明分辨率、机型细分或频率。",
+          "source": {
+            "scope": "upstream",
+            "url": "https://github.com/KaueSantosOFC/OlympusPort/blob/1b86805dcfb0ff7d41eb990ec31681266a0678eb052818ceb31281e9601caec4/docs/switch/PENDENCIAS.md"
+          }
+        }
+      ]
+    }
+  ]
+}

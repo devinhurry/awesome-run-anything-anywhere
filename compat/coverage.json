@@ -2,11 +2,11 @@
   "version": 1,
   "generatedAt": "2026-12-23T06:14:07.347Z",
   "inventoryStartedAt": "2026-12-23T06:12:49.334Z",
-  "totalProjects": 145,
+  "totalProjects": 146,
   "totals": {
     "no-configured-source": 120,
     "structured": 4,
-    "reference-read": 9,
+    "reference-read": 10,
     "unchanged": 0,
     "partial": 1,
     "unavailable": 11,
@@ -1268,6 +1268,24 @@
       "changes": null,
       "sources": [
         "https://github.com/MohinShaikh5689/god-of-war-3-ios/blob/main/README.md"
+      ],
+      "issueReview": null
+    },
+    "olympusport": {
+      "kind": "reference",
+      "status": "reference-read",
+      "lastAttemptAt": "2026-12-24T06:29:03.859Z",
+      "lastSuccessAt": "2026-12-24T06:29:04.839Z",
+      "reviewed": {
+        "games": 1,
+        "rows": 1,
+        "observations": 2,
+        "withFPS": 2
+      },
+      "official": null,
+      "changes": null,
+      "sources": [
+        "https://github.com/KaueSantosOFC/OlympusPort/blob/main/docs/switch/PENDENCIAS.md"
       ],
       "issueReview": null
     },

@@ -10,7 +10,7 @@ for(const l of ['en','zh'])test('PlayStation 3 and 4 routes do not leak in '+l,(
  assert.ok(!ways.get('PS4').has('FreeBSD'));
  const targets=(n)=>[...new Set([...ways.get(n).values()].flat())].sort();
  assert.deepEqual(targets('PS3'),[originals.rpcs3,originals['bakugan-battle-brawlers-ios-recomp']].sort());
- assert.deepEqual(targets('PS4'),[originals.shadps4,originals.husk,...['bloodborne-mac','bloodborne-mac-rosetta','ps4recomp','ps4-native-mac','gr2port','driveclub-recomp','gow3-macos-arm64','gow3-daedalus','bloodborne-android','olympus-gow3','spartanport'].map(id=>originals[id])].sort());
+ assert.deepEqual(targets('PS4'),[originals.shadps4,originals.husk,...['bloodborne-mac','bloodborne-mac-rosetta','ps4recomp','ps4-native-mac','gr2port','driveclub-recomp','gow3-macos-arm64','gow3-daedalus','bloodborne-android','olympus-gow3','spartanport','olympusport'].map(id=>originals[id])].sort());
  assert.deepEqual(localizeRoute(c,'PS3 / PS4','Windows / Linux / macOS',l),['','']);
  assert.equal(localizeRoute(c,'PS3 / PS4','iOS / iPadOS（PS3，仅单作）',l)[0],'PS3');
  assert.equal(localizeRoute(c,'PS3 / PS4','iOS / iPadOS (PS4)',l)[0],'PS4');
@@ -109,4 +109,16 @@ for(const lang of ['en','zh'])test('mobile Apple and Linux sidebar families pres
  assert.ok(![...ways.get(mobile)].filter(([h])=>h!=='Switch OLED').some(([,ids])=>ids.includes(id('ipados-switch-oled').id)));
  assert.deepEqual(id('idroid').guest,['iOS','iPadOS']);
  assert.deepEqual(id('ipados-switch-oled').guest,['iPadOS']);
+});
+
+for(const l of ['en','zh']) test('OlympusPort is the PS4 to Switch homebrew route, distinct from Olympus for iPhone in '+l,async()=>{
+ const {ways,data}=library(c,l),id=data.find(p=>p.sourceId==='olympusport').id;
+ const dst=localizeRoute(c,'PS4','Switch 1 (homebrew)',l)[1];
+ assert.ok(ways.get('PS4').get(dst).includes(id));
+ assert.ok(!ways.get('PS4').get('iPhone').includes(id));
+ const {matchGameRoute}=await import('../arcade/games.mjs');
+ const row=JSON.parse(readFileSync(new URL('../compat/olympusport.json',import.meta.url))).games[0];
+ assert.ok(matchGameRoute(row,'PS4',dst)); assert.ok(!matchGameRoute(row,'PS4','iPhone'));
+ assert.deepEqual(row.observations.map(o=>o.fps),[30,20]);
+ assert.ok(row.observations.every(o=>o.source.scope==='upstream'&&o.testDate===null));
 });

@@ -3,7 +3,7 @@ import primaryEvidence from './primary-evidence.mjs?v=d601ba40';
 import issueEvidence from './issue-evidence.mjs?v=3f878724';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
-const snapshotProjects={"agepad":"AgePad","goldenpad":"GoldenPad","gow3-daedalus":"God of War III — Daedalus Android Fork","gow3-macos-arm64":"God of War III Remastered for macOS","halopad":"HaloPad","krun-gaming":"krun-gaming","nativeiosports":"Native iOS Ports","nx2apple":"NX2Apple","nxnative":"nxnative","olympus-gow3":"Olympus (God of War III)","ps4-native-mac":"PS4 Native","ps4recomp":"PS4Recomp","s2arm":"S2Arm","spartanport":"SpartanPort","sts2-ios":"Slay the Spire 2 iOS"}; // generated compatibility registry
+const snapshotProjects={"agepad":"AgePad","goldenpad":"GoldenPad","gow3-daedalus":"God of War III — Daedalus Android Fork","gow3-macos-arm64":"God of War III Remastered for macOS","halopad":"HaloPad","krun-gaming":"krun-gaming","nativeiosports":"Native iOS Ports","nx2apple":"NX2Apple","nxnative":"nxnative","olympus-gow3":"Olympus (God of War III)","olympusport":"OlympusPort","ps4-native-mac":"PS4 Native","ps4recomp":"PS4Recomp","s2arm":"S2Arm","spartanport":"SpartanPort","sts2-ios":"Slay the Spire 2 iOS"}; // generated compatibility registry
 const projects={...snapshotProjects,macnativegames:'MacNativeGames'};
 export const hasGameProject=id=>Object.hasOwn(projects,id);
 const snapshots=new Map(),activeViews=new WeakMap();

@@ -159,7 +159,7 @@
 | Switch 2 | **Windows / Linux / SteamOS：** *[Hookshot](#hookshot)（时之笛原生移植）*<br>**iPhone：** *[S2Arm](#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](#nx2apple)（部分作品）*<br>**macOS：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（部分作品，实验性）*<br>**iPad：** *[NX2Apple](#nx2apple)（咚奇刚 蕉力全开）*<br>**Windows：** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**Linux：** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp)<br>**SteamOS：** [Liftoff · Orbitals PC Recomp](#liftoff--orbitals-pc-recomp) |
 | PS1 / PS2 | **Windows / Linux / macOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / Switch（PS1）：** [RetroArch](#retroarch)<br>**Android：** [NetherSX2-classic](#nethersx2-classic)、[RetroArch](#retroarch)（PS1）<br>**PS5：** [PS5 RetroArch](#ps5-retroarch)<br>**SteamOS：** [DuckStation](#duckstation)、[PCSX2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium)（仅 PS1）；*[Play!](#play)（PS2，依赖 JIT，非 App Store 发行）* |
 | PS3 | **Windows / Linux / macOS：** [RPCS3](#rpcs3)<br>**iOS / iPadOS（仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS：** [RPCS3](#rpcs3)<br>**FreeBSD：** [RPCS3](#rpcs3) |
-| PS4 | **Windows / Linux / macOS：** [shadPS4](#shadps4)<br>**iOS / iPadOS（实验性）：** *[Husk](#husk)*<br>**SteamOS：** [shadPS4](#shadps4)<br>**macOS：** [Bloodborne Native for Mac](#bloodborne-native-for-mac)、[PS4Recomp](#ps4recomp)、[PS4 Native](#ps4-native)、[Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[God of War III Remastered for macOS](#god-of-war-iii-remastered-for-macos)、[Bloodborne Mac Port (Rosetta 2)](#bloodborne-mac-port-rosetta-2)<br>**Windows：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[SpartanPort](#spartanport)<br>**Linux：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[SpartanPort](#spartanport)<br>**Android：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[God of War III — Daedalus Android Fork](#god-of-war-iii--daedalus-android-fork)、[Bloodborne-Android](#bloodborne-android)<br>**iPhone：** [Olympus (God of War III)](#olympus-god-of-war-iii) |
+| PS4 | **Windows / Linux / macOS：** [shadPS4](#shadps4)<br>**iOS / iPadOS（实验性）：** *[Husk](#husk)*<br>**SteamOS：** [shadPS4](#shadps4)<br>**macOS：** [Bloodborne Native for Mac](#bloodborne-native-for-mac)、[PS4Recomp](#ps4recomp)、[PS4 Native](#ps4-native)、[Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[God of War III Remastered for macOS](#god-of-war-iii-remastered-for-macos)、[Bloodborne Mac Port (Rosetta 2)](#bloodborne-mac-port-rosetta-2)<br>**Windows：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[SpartanPort](#spartanport)<br>**Linux：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[DriveClub Native Port](#driveclub-native-port)、[SpartanPort](#spartanport)<br>**Android：** [Gravity Rush 2 Native Port](#gravity-rush-2-native-port)、[God of War III — Daedalus Android Fork](#god-of-war-iii--daedalus-android-fork)、[Bloodborne-Android](#bloodborne-android)<br>**iPhone：** [Olympus (God of War III)](#olympus-god-of-war-iii)<br>**Switch 1（自制系统）：** [OlympusPort](#olympusport) |
 | PS5 | **Windows / Linux / macOS：** [KytyPS5](#kytyps5)（实验性）<br>**SteamOS：** *[KytyPS5](#kytyps5)、[SharpEmu](#sharpemu)*<br>**Windows / Linux：** *[SharpEmu](#sharpemu)*<br>**macOS：** *[SharpEmu Mac](#sharpemu-mac)* |
 | PlayStation Vita | **Windows / Linux / macOS / Android：** [Vita3K](#vita3k)<br>**SteamOS：** [Vita3K](#vita3k) |
 | Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox：** [Flycast](#flycast)<br>**SteamOS：** [Flycast](#flycast)<br>**iOS / iPadOS：** [Provenance](#provenance)；*[iFly](#ifly)（基于 Flycast 的 iOS 测试版）* |
@@ -240,7 +240,7 @@
 | OPPO Pad Mini (OPD2515) | **macOS 27.3：** *[OPPO Pad Mini macOS](#oppo-pad-mini-macos)（裸机双启动）* |
 | Redmi K40 / POCO F3（alioth） | **SteamOS：** *[SteamOSforAlioth](#steamosforalioth)*（替换 Android）<br>**Windows：** [Proton](#proton)、[FEX](#fex)<br>**Linux：** 原生 |
 | 浏览器 | **DOS：** [v86](#v86)、[JSLinux](#jslinux)<br>**旧版 Windows：** [v86](#v86)、[JSLinux](#jslinux)<br>**Linux：** [v86](#v86)、[JSLinux](#jslinux)、[CheerpX](#cheerpx)<br>**Android：** *[wasmdroid](#wasmdroid)*<br>**WebAssembly：** 原生 |
-| Switch 1（自制系统） | **GBA / GBC / GB：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**DS / N64 / PS1 / PSP：** [RetroArch](#retroarch)（取决于核心）<br>**Dreamcast：** [Flycast](#flycast)<br>**Linux：** [Lakka](#lakka)<br>**通过 Linux 运行 Windows：** [Box64](#box64)、[Wine](#wine) |
+| Switch 1（自制系统） | **GBA / GBC / GB：** [mGBA](#mgba)、[RetroArch](#retroarch)<br>**DS / N64 / PS1 / PSP：** [RetroArch](#retroarch)（取决于核心）<br>**Dreamcast：** [Flycast](#flycast)<br>**Linux：** [Lakka](#lakka)<br>**通过 Linux 运行 Windows：** [Box64](#box64)、[Wine](#wine)<br>**PS4：** [OlympusPort](#olympusport) |
 | PS5（已破解） | **GBA / GBC / GB / PS2：** [PS5 RetroArch](#ps5-retroarch)<br>**Switch：** [ProsperoEden](#prosperoeden)<br>**Android（arm64 游戏）：** *[Hydroid](#hydroid)*<br>**Linux：** [ps5-linux](#ps5-linux)<br>**通过 Linux 运行 Windows：** [ps5-linux](#ps5-linux)、[Proton](#proton) |
 | PS Vita（自制软件） | **macOS（ARM64，仅单作）：** *[mina-recomp](#mina-recomp)* |
 | Apple 芯片 Mac | **Linux arm64：** [Aurora Silicon](#aurora-silicon)（原生启动；测试版） |
@@ -1267,6 +1267,14 @@ PS4 x86-64 游戏代码通过 Rosetta 2 运行，0.5.0 起图形直连 Metal。�
 在设备上预先将 PC 版游戏代码编译为 Arm64，游玩时无需 JIT。作者在 Redmi Turbo 4 Pro（Adreno 825）上用发布前 CI #127 测得约 12–25 渲染 FPS。采用 1560×720、Balanced／TAA、导入的 Turnip，开启 SGSR1 和补帧；数字不含生成帧，也不代表正式版。
 
 [源码](https://github.com/Rinto02/shadow-of-the-tomb-raider-android) · [发行版](https://github.com/Rinto02/shadow-of-the-tomb-raider-android/releases/tag/v1.2.0) · [作者实测](https://github.com/Rinto02/shadow-of-the-tomb-raider-android#readme)
+
+#### OlympusPort
+
+**路线：** PS4 → Nintendo Switch（自制系统） · **状态：** 作者报告可玩，开发中 · **类型：** 单作静态重编译
+
+将 PS4《战神 III 重制版》静态重编译为 Switch 的 ARM 程序，图形走 deko3d。作者验证的版本是 CUSA01623 v1.02。与 iPhone 上的 Olympus 是两个项目。
+
+[源码](https://github.com/KaueSantosOFC/OlympusPort) · [作者实测记录](https://github.com/KaueSantosOFC/OlympusPort/blob/1b86805dcfb0ff7d41eb990ec31681266a0678eb052818ceb31281e9601caec4/docs/switch/PENDENCIAS.md)
 
 #### God of War III — Daedalus Android Fork
 
