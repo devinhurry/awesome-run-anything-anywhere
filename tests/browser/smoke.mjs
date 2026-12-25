@@ -311,7 +311,7 @@ try{
    assert.match(await dialog.locator('#project-title').innerText(),/God of War III Remastered/);
    assert.equal(await dialog.getByRole('tab',{name:'GOW3rehooked',exact:true}).count(),1);
   }
-  await page.goto(base+'/?'+new URLSearchParams({lang:'en',from:'PS4',to:'Windows',project:'uncharted-pc',game:JSON.stringify(['CUSA02343',null,'PS4'])}));
+  await page.goto(base+'/?'+new URLSearchParams({lang:'en',from:'PS4',to:'Windows',project:'uncharted_pc',game:JSON.stringify(['CUSA02343',null,'PS4'])}));
   await dialog.locator('.detail-runtime').getByText(/The author lists Drake/).waitFor();
   assert.match(await dialog.locator('#project-title').innerText(),/Nathan Drake Collection/);
   assert.equal(await dialog.getByRole('tab',{name:'uncharted_pc',exact:true}).count(),1);
