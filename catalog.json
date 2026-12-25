@@ -3416,6 +3416,31 @@
       "githubRepo": "FelipePrado0/SpartanPort"
     },
     {
+      "id": "uncharted-pc",
+      "category": 7,
+      "en": {
+        "name": "uncharted_pc",
+        "route": "PS4 → Windows",
+        "status": "In development",
+        "type": "Same-architecture native port",
+        "paragraphs": [
+          "Unofficial x86-64 Windows 10/11 port of the PS4 Nathan Drake Collection. The author lists all three games as running. It executes the original PS4 game code and translates graphics to Vulkan 1.3; bring your own copy.",
+          "[Source](https://github.com/Supermedo/uncharted_pc) · [Release v0.3.17](https://github.com/Supermedo/uncharted_pc/releases/tag/v0.3.17)"
+        ]
+      },
+      "zh": {
+        "name": "uncharted_pc",
+        "route": "PS4 → Windows",
+        "status": "开发中",
+        "type": "同架构原生移植",
+        "paragraphs": [
+          "PS4《神秘海域：德雷克合集》的非官方 x86-64 Windows 10／11 移植。作者声明合集三部均可运行；直接执行原 PS4 游戏代码，图形转译至 Vulkan 1.3，需自备游戏。",
+          "[源码](https://github.com/Supermedo/uncharted_pc) · [v0.3.17 发布页](https://github.com/Supermedo/uncharted_pc/releases/tag/v0.3.17)"
+        ]
+      },
+      "githubRepo": "Supermedo/uncharted_pc"
+    },
+    {
       "id": "cyport",
       "category": 7,
       "en": {
@@ -5606,7 +5631,8 @@
             "gr2port",
             "driveclub-recomp",
             "spartanport",
-            "gow3rehooked"
+            "gow3rehooked",
+            "uncharted-pc"
           ]
         },
         {

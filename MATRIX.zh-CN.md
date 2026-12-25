@@ -125,7 +125,7 @@
 | PS4 | iOS / iPadOS（实验性） | *[Husk](README.zh-CN.md#husk)* |
 | PS4 | SteamOS | [shadPS4](README.zh-CN.md#shadps4) |
 | PS4 | macOS | [bloodborne-mac](README.zh-CN.md#bloodborne-native-for-mac)、[PS4Recomp](README.zh-CN.md#ps4recomp)、[ps4-native-mac](README.zh-CN.md#ps4-native)、[GR2port](README.zh-CN.md#gravity-rush-2-native-port)、[driveclub-recomp](README.zh-CN.md#driveclub-native-port)、[gow3-macos-arm64](README.zh-CN.md#god-of-war-iii-remastered-for-macos)、[bloodborne_mac_port](README.zh-CN.md#bloodborne-mac-port-rosetta-2) |
-| PS4 | Windows | [GR2port](README.zh-CN.md#gravity-rush-2-native-port)、[driveclub-recomp](README.zh-CN.md#driveclub-native-port)、[SpartanPort](README.zh-CN.md#spartanport)、[GOW3rehooked](README.zh-CN.md#gow3rehooked) |
+| PS4 | Windows | [GR2port](README.zh-CN.md#gravity-rush-2-native-port)、[driveclub-recomp](README.zh-CN.md#driveclub-native-port)、[SpartanPort](README.zh-CN.md#spartanport)、[GOW3rehooked](README.zh-CN.md#gow3rehooked)、[uncharted_pc](README.zh-CN.md#uncharted_pc) |
 | PS4 | Linux | [GR2port](README.zh-CN.md#gravity-rush-2-native-port)、[driveclub-recomp](README.zh-CN.md#driveclub-native-port)、[SpartanPort](README.zh-CN.md#spartanport)、[GOW3rehooked](README.zh-CN.md#gow3rehooked) |
 | PS4 | Android | [GR2port](README.zh-CN.md#gravity-rush-2-native-port)、[gow3_android_daedalus_fork](README.zh-CN.md#god-of-war-iii--daedalus-android-fork)、[Bloodborne-Android](README.zh-CN.md#bloodborne-android) |
 | PS4 | iPhone | [god-of-war-3-ios](README.zh-CN.md#olympus-god-of-war-iii) |
@@ -223,7 +223,7 @@
 | Windows | SteamOS | *[VirtualBox](README.zh-CN.md#virtualbox)、[qemu](README.zh-CN.md#qemu)* |
 | Windows | Switch 1 | [totk-pc-recomp](README.zh-CN.md#totk-pc-recomp)、[super-odyssey-pc-recomp](README.zh-CN.md#super-odyssey-pc-recomp)、[xc3-recomp](README.zh-CN.md#xenoblade-chronicles-3-recomp)、[PLARecomp](README.zh-CN.md#pokémon-legends-arceus-recomp) |
 | Windows | Switch 2 | [OrbitalsPCRecomp](README.zh-CN.md#liftoff--orbitals-pc-recomp) |
-| Windows | PS4 | [GR2port](README.zh-CN.md#gravity-rush-2-native-port)、[driveclub-recomp](README.zh-CN.md#driveclub-native-port)、[SpartanPort](README.zh-CN.md#spartanport)、[GOW3rehooked](README.zh-CN.md#gow3rehooked) |
+| Windows | PS4 | [GR2port](README.zh-CN.md#gravity-rush-2-native-port)、[driveclub-recomp](README.zh-CN.md#driveclub-native-port)、[SpartanPort](README.zh-CN.md#spartanport)、[GOW3rehooked](README.zh-CN.md#gow3rehooked)、[uncharted_pc](README.zh-CN.md#uncharted_pc) |
 | Linux | Windows x86/x64 | [wine](README.zh-CN.md#wine)、[Proton](README.zh-CN.md#proton)、[CrossOver](README.zh-CN.md#crossover)、[hangover](README.zh-CN.md#hangover)、[FEX](README.zh-CN.md#fex)、[box64](README.zh-CN.md#box64)、[redalert2-recomp](README.zh-CN.md#red-alert-2-recomp) |
 | Linux | SteamOS | *[qemu](README.zh-CN.md#qemu)* |
 | Linux | macOS | [darling](README.zh-CN.md#darling) |

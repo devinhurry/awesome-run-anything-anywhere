@@ -125,7 +125,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS4 | iOS / iPadOS (experimental) | *[Husk](README.md#husk)* |
 | PS4 | SteamOS | [shadPS4](README.md#shadps4) |
 | PS4 | macOS | [bloodborne-mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [ps4-native-mac](README.md#ps4-native), [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [gow3-macos-arm64](README.md#god-of-war-iii-remastered-for-macos), [bloodborne_mac_port](README.md#bloodborne-mac-port-rosetta-2) |
-| PS4 | Windows | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport), [GOW3rehooked](README.md#gow3rehooked) |
+| PS4 | Windows | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport), [GOW3rehooked](README.md#gow3rehooked), [uncharted_pc](README.md#uncharted_pc) |
 | PS4 | Linux | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport), [GOW3rehooked](README.md#gow3rehooked) |
 | PS4 | Android | [GR2port](README.md#gravity-rush-2-native-port), [gow3_android_daedalus_fork](README.md#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](README.md#bloodborne-android) |
 | PS4 | iPhone | [god-of-war-3-ios](README.md#olympus-god-of-war-iii) |
@@ -223,7 +223,7 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows | SteamOS | *[VirtualBox](README.md#virtualbox), [qemu](README.md#qemu)* |
 | Windows | Switch 1 | [totk-pc-recomp](README.md#totk-pc-recomp), [super-odyssey-pc-recomp](README.md#super-odyssey-pc-recomp), [xc3-recomp](README.md#xenoblade-chronicles-3-recomp), [PLARecomp](README.md#pokémon-legends-arceus-recomp) |
 | Windows | Switch 2 | [OrbitalsPCRecomp](README.md#liftoff--orbitals-pc-recomp) |
-| Windows | PS4 | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport), [GOW3rehooked](README.md#gow3rehooked) |
+| Windows | PS4 | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport), [GOW3rehooked](README.md#gow3rehooked), [uncharted_pc](README.md#uncharted_pc) |
 | Linux | Windows x86/x64 | [wine](README.md#wine), [Proton](README.md#proton), [CrossOver](README.md#crossover), [hangover](README.md#hangover), [FEX](README.md#fex), [box64](README.md#box64), [redalert2-recomp](README.md#red-alert-2-recomp) |
 | Linux | SteamOS | *[qemu](README.md#qemu)* |
 | Linux | macOS | [darling](README.md#darling) |

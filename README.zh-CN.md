@@ -159,7 +159,7 @@
 | Switch 2 | **Windows / Linux / SteamOS：** *[Hookshot](#hookshot)（时之笛原生移植）*<br>**iPhone：** *[S2Arm](#s2arm)（时之笛、咚奇刚 蕉力全开）*、*[NX2Apple](#nx2apple)（部分作品）*<br>**macOS：** [nxnative](#nxnative)、[NX2Apple](#nx2apple)、*[MacNativeGames](#macnativegames)（部分作品，实验性）*<br>**iPad：** *[NX2Apple](#nx2apple)（咚奇刚 蕉力全开）*<br>**Windows：** [OrbitalsPCRecomp](#liftoff--orbitals-pc-recomp)<br>**Linux：** [OrbitalsPCRecomp](#liftoff--orbitals-pc-recomp)<br>**SteamOS：** [OrbitalsPCRecomp](#liftoff--orbitals-pc-recomp) |
 | PS1 / PS2 | **Windows / Linux / macOS：** [duckstation](#duckstation)、[pcsx2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / Switch（PS1）：** [RetroArch](#retroarch)<br>**Android：** [NetherSX2-classic](#nethersx2-classic)、[RetroArch](#retroarch)（PS1）<br>**PS5：** [PS5_RetroArch](#ps5-retroarch)<br>**SteamOS：** [duckstation](#duckstation)、[pcsx2](#pcsx2)、[RetroArch](#retroarch)<br>**iOS / iPadOS：** [RetroArch](#retroarch)、[Provenance](#provenance)、[Folium](#folium)（仅 PS1）；*[Play-](#play)（PS2，依赖 JIT，非 App Store 发行）* |
 | PS3 | **Windows / Linux / macOS：** [rpcs3](#rpcs3)<br>**iOS / iPadOS（仅单作）：** *[Bakugan Recomp](#bakugan-battle-brawlers-ios-recomp)*<br>**SteamOS：** [rpcs3](#rpcs3)<br>**FreeBSD：** [rpcs3](#rpcs3) |
-| PS4 | **Windows / Linux / macOS：** [shadPS4](#shadps4)<br>**iOS / iPadOS（实验性）：** *[Husk](#husk)*<br>**SteamOS：** [shadPS4](#shadps4)<br>**macOS：** [bloodborne-mac](#bloodborne-native-for-mac)、[PS4Recomp](#ps4recomp)、[ps4-native-mac](#ps4-native)、[GR2port](#gravity-rush-2-native-port)、[driveclub-recomp](#driveclub-native-port)、[gow3-macos-arm64](#god-of-war-iii-remastered-for-macos)、[bloodborne_mac_port](#bloodborne-mac-port-rosetta-2)<br>**Windows：** [GR2port](#gravity-rush-2-native-port)、[driveclub-recomp](#driveclub-native-port)、[SpartanPort](#spartanport)、[GOW3rehooked](#gow3rehooked)<br>**Linux：** [GR2port](#gravity-rush-2-native-port)、[driveclub-recomp](#driveclub-native-port)、[SpartanPort](#spartanport)、[GOW3rehooked](#gow3rehooked)<br>**Android：** [GR2port](#gravity-rush-2-native-port)、[gow3_android_daedalus_fork](#god-of-war-iii--daedalus-android-fork)、[Bloodborne-Android](#bloodborne-android)<br>**iPhone：** [god-of-war-3-ios](#olympus-god-of-war-iii)<br>**Switch 1（自制系统）：** [OlympusPort](#olympusport) |
+| PS4 | **Windows / Linux / macOS：** [shadPS4](#shadps4)<br>**iOS / iPadOS（实验性）：** *[Husk](#husk)*<br>**SteamOS：** [shadPS4](#shadps4)<br>**macOS：** [bloodborne-mac](#bloodborne-native-for-mac)、[PS4Recomp](#ps4recomp)、[ps4-native-mac](#ps4-native)、[GR2port](#gravity-rush-2-native-port)、[driveclub-recomp](#driveclub-native-port)、[gow3-macos-arm64](#god-of-war-iii-remastered-for-macos)、[bloodborne_mac_port](#bloodborne-mac-port-rosetta-2)<br>**Windows：** [GR2port](#gravity-rush-2-native-port)、[driveclub-recomp](#driveclub-native-port)、[SpartanPort](#spartanport)、[GOW3rehooked](#gow3rehooked)、[uncharted_pc](#uncharted_pc)<br>**Linux：** [GR2port](#gravity-rush-2-native-port)、[driveclub-recomp](#driveclub-native-port)、[SpartanPort](#spartanport)、[GOW3rehooked](#gow3rehooked)<br>**Android：** [GR2port](#gravity-rush-2-native-port)、[gow3_android_daedalus_fork](#god-of-war-iii--daedalus-android-fork)、[Bloodborne-Android](#bloodborne-android)<br>**iPhone：** [god-of-war-3-ios](#olympus-god-of-war-iii)<br>**Switch 1（自制系统）：** [OlympusPort](#olympusport) |
 | PS5 | **Windows / Linux / macOS：** [KytyPS5](#kytyps5)（实验性）<br>**SteamOS：** *[KytyPS5](#kytyps5)、[sharpemu](#sharpemu)*<br>**Windows / Linux：** *[sharpemu](#sharpemu)*<br>**macOS：** *[sharpemu-mac](#sharpemu-mac)* |
 | PlayStation Vita | **Windows / Linux / macOS / Android：** [Vita3K](#vita3k)<br>**SteamOS：** [Vita3K](#vita3k) |
 | Sega Dreamcast | **Windows / Linux / macOS / Android / Switch / Xbox：** [flycast](#flycast)<br>**SteamOS：** [flycast](#flycast)<br>**iOS / iPadOS：** [Provenance](#provenance)；*[iFly](#ifly)（基于 Flycast 的 iOS 测试版）* |
@@ -1483,6 +1483,14 @@ XenonRecomp 将 Xbox 360 PowerPC 可执行文件转换为可编译到现代平�
 Hookshot 在你的 PC 上将游戏的 ARM64 代码重编译为 C，重新实现主机系统服务，并将 NVN2 图形翻译为 Vulkan。它是单款游戏的原生移植，不是通用 Switch 2 模拟器。上游报告已在一台 Ryzen 5 7600X / RTX 4060 Ti PC 上验证科奇里森林的游戏过程、音频、输入与存档；海拉鲁平原及游戏其余部分，以及 AMD、Intel GPU 均尚未测试。它需要你自己的 v131072 更新版游戏（构建 `e0f3ccfa`）、64 位 Windows 10/11 或 glibc 2.35+ 的 x86-64 Linux、支持网格着色器的 Vulkan 1.3 GPU、至少 16 GB 内存，以及构建时约 60 GB 可用空间。项目提供 Windows 构建器与 Linux AppImage 构建工作流，不包含游戏数据、密钥或现成游戏可执行文件。
 
 [源码](https://github.com/NotRexed/Hookshot)
+
+#### uncharted_pc
+
+**路线：** PS4 → Windows · **状态：** 开发中 · **类型：** 同架构原生移植
+
+PS4《神秘海域：德雷克合集》的非官方 x86-64 Windows 10／11 移植。作者声明合集三部均可运行；直接执行原 PS4 游戏代码，图形转译至 Vulkan 1.3，需自备游戏。
+
+[源码](https://github.com/Supermedo/uncharted_pc) · [v0.3.17 发布页](https://github.com/Supermedo/uncharted_pc/releases/tag/v0.3.17)
 
 <a name="native-ios-ports"></a>
 

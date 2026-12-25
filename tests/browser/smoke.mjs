@@ -311,6 +311,10 @@ try{
    assert.match(await dialog.locator('#project-title').innerText(),/God of War III Remastered/);
    assert.equal(await dialog.getByRole('tab',{name:'GOW3rehooked',exact:true}).count(),1);
   }
+  await page.goto(base+'/?'+new URLSearchParams({lang:'en',from:'PS4',to:'Windows',project:'uncharted-pc',game:JSON.stringify(['CUSA02343',null,'PS4'])}));
+  await dialog.locator('.detail-runtime').getByText(/The author lists Drake/).waitFor();
+  assert.match(await dialog.locator('#project-title').innerText(),/Nathan Drake Collection/);
+  assert.equal(await dialog.getByRole('tab',{name:'uncharted_pc',exact:true}).count(),1);
   // Stub CDN transfer, not the gallery/card/drawer wiring. Live raster links are verified separately.
   const ps4Cdn='https://image.api.playstation.com/**';
   await page.route(ps4Cdn,route=>route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRz0AAAAASUVORK5CYII=','base64')}));
