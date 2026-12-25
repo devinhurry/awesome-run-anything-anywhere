@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "project": "gow3rehooked",
+  "games": [
+    {
+      "sourceId": "ps4:god-of-war-iii-remastered",
+      "title": "God of War III Remastered",
+      "titleZh": "战神 III 重制版",
+      "titleAliases": [
+        "God of War 3 Remastered",
+        "GOW3",
+        "战神3",
+        "战神3重制版",
+        "战神 III Remastered"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Windows",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Project-declared x86-64 support for your own CUSA01623 (US) or CUSA01715 (EU) copy, v1.02.",
+      "notesZh": "作者声明支持 x86-64，需自备 v1.02 美版 CUSA01623 或欧版 CUSA01715。",
+      "source": {
+        "url": "https://github.com/cuesta4/GOW3rehooked#requirements",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "ps4:god-of-war-iii-remastered",
+      "title": "God of War III Remastered",
+      "titleZh": "战神 III 重制版",
+      "titleAliases": [
+        "God of War 3 Remastered",
+        "GOW3",
+        "战神3",
+        "战神3重制版",
+        "战神 III Remastered"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Linux",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Project-declared x86-64 support for your own CUSA01623 (US) or CUSA01715 (EU) copy, v1.02.",
+      "notesZh": "作者声明支持 x86-64，需自备 v1.02 美版 CUSA01623 或欧版 CUSA01715。",
+      "source": {
+        "url": "https://github.com/cuesta4/GOW3rehooked#requirements",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

@@ -125,8 +125,8 @@ Compound platform labels and title/device restrictions retain their documented m
 | PS4 | iOS / iPadOS (experimental) | *[Husk](README.md#husk)* |
 | PS4 | SteamOS | [shadPS4](README.md#shadps4) |
 | PS4 | macOS | [bloodborne-mac](README.md#bloodborne-native-for-mac), [PS4Recomp](README.md#ps4recomp), [ps4-native-mac](README.md#ps4-native), [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [gow3-macos-arm64](README.md#god-of-war-iii-remastered-for-macos), [bloodborne_mac_port](README.md#bloodborne-mac-port-rosetta-2) |
-| PS4 | Windows | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
-| PS4 | Linux | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
+| PS4 | Windows | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport), [GOW3rehooked](README.md#gow3rehooked) |
+| PS4 | Linux | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport), [GOW3rehooked](README.md#gow3rehooked) |
 | PS4 | Android | [GR2port](README.md#gravity-rush-2-native-port), [gow3_android_daedalus_fork](README.md#god-of-war-iii--daedalus-android-fork), [Bloodborne-Android](README.md#bloodborne-android) |
 | PS4 | iPhone | [god-of-war-3-ios](README.md#olympus-god-of-war-iii) |
 | PS4 | Switch 1 (homebrew) | [OlympusPort](README.md#olympusport) |
@@ -223,14 +223,14 @@ Compound platform labels and title/device restrictions retain their documented m
 | Windows | SteamOS | *[VirtualBox](README.md#virtualbox), [qemu](README.md#qemu)* |
 | Windows | Switch 1 | [totk-pc-recomp](README.md#totk-pc-recomp), [super-odyssey-pc-recomp](README.md#super-odyssey-pc-recomp), [xc3-recomp](README.md#xenoblade-chronicles-3-recomp), [PLARecomp](README.md#pokémon-legends-arceus-recomp) |
 | Windows | Switch 2 | [OrbitalsPCRecomp](README.md#liftoff--orbitals-pc-recomp) |
-| Windows | PS4 | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
+| Windows | PS4 | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport), [GOW3rehooked](README.md#gow3rehooked) |
 | Linux | Windows x86/x64 | [wine](README.md#wine), [Proton](README.md#proton), [CrossOver](README.md#crossover), [hangover](README.md#hangover), [FEX](README.md#fex), [box64](README.md#box64), [redalert2-recomp](README.md#red-alert-2-recomp) |
 | Linux | SteamOS | *[qemu](README.md#qemu)* |
 | Linux | macOS | [darling](README.md#darling) |
 | Linux | Android | [waydroid](README.md#waydroid), [redroid-doc](README.md#redroid), [libhybris](README.md#libhybris), *[apksim](README.md#apksim) (headless Docker UI tests)* |
 | Linux | Switch 1 | [totk-pc-recomp](README.md#totk-pc-recomp), [super-odyssey-pc-recomp](README.md#super-odyssey-pc-recomp) |
 | Linux | Switch 2 | [OrbitalsPCRecomp](README.md#liftoff--orbitals-pc-recomp) |
-| Linux | PS4 | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport) |
+| Linux | PS4 | [GR2port](README.md#gravity-rush-2-native-port), [driveclub-recomp](README.md#driveclub-native-port), [SpartanPort](README.md#spartanport), [GOW3rehooked](README.md#gow3rehooked) |
 | macOS | Windows x86/x64 | [CrossOver](README.md#crossover), [wine](README.md#wine), [Game Porting Toolkit](README.md#game-porting-toolkit), [Rosetta 2](README.md#rosetta-2), [Parallels Desktop](README.md#parallels-desktop), [VMware Fusion](README.md#vmware-fusion), [UTM](README.md#utm), [steamac](README.md#steamac) (Proton + FEX), [redalert2-recomp](README.md#red-alert-2-recomp) |
 | macOS | Linux x86/x64 | [UTM](README.md#utm), [lima](README.md#lima), [VirtualBox](README.md#virtualbox), [qemu](README.md#qemu), [steamac](README.md#steamac) (games via FEX) |
 | macOS | Linux arm64 | [UTM](README.md#utm), [lima](README.md#lima), [VirtualBox](README.md#virtualbox), [steamac](README.md#steamac) (SteamOS) |

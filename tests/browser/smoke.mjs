@@ -298,13 +298,19 @@ try{
   await gow.waitFor();assert.equal(await gow.count(),1);
   await gow.click();await dialog.waitFor({state:'visible'});
   const gowTabs=dialog.locator('.game-comparison').getByRole('tab');
-  assert.equal(await gowTabs.count(),5);
+  assert.equal(await gowTabs.count(),6);
   assert.ok(await dialog.getByRole('tab',{name:'OlympusPort',exact:true}).isVisible());
   await dialog.locator('.detail-runtime').getByText(/不推定地区/).waitFor();
   assert(!/CUSA01623/.test(await dialog.locator('.detail-runtime').innerText()));
   await page.goto(base+'/?'+new URLSearchParams({lang:'en',from:'PS4',to:'Linux',project:'spartanport',game:JSON.stringify(['ps4:god-of-war-iii-remastered',null,'PS4'])}));
   await dialog.locator('.detail-runtime').getByText(/Experimental x86-64 AppImage/).waitFor();
   assert.match(await dialog.locator('#project-title').innerText(),/God of War III Remastered/);
+  for(const to of ['Windows','Linux']){
+   await page.goto(base+'/?'+new URLSearchParams({lang:'en',from:'PS4',to,project:'gow3rehooked',game:JSON.stringify(['ps4:god-of-war-iii-remastered',null,'PS4'])}));
+   await dialog.locator('.detail-runtime').getByText(/Project-declared x86-64/).waitFor();
+   assert.match(await dialog.locator('#project-title').innerText(),/God of War III Remastered/);
+   assert.equal(await dialog.getByRole('tab',{name:'GOW3rehooked',exact:true}).count(),1);
+  }
   // Stub CDN transfer, not the gallery/card/drawer wiring. Live raster links are verified separately.
   const ps4Cdn='https://image.api.playstation.com/**';
   await page.route(ps4Cdn,route=>route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRz0AAAAASUVORK5CYII=','base64')}));

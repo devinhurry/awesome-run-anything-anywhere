@@ -518,6 +518,31 @@
       "githubRepo": "remote-android/redroid-doc"
     },
     {
+      "id": "gow3rehooked",
+      "category": 0,
+      "en": {
+        "name": "GOW3rehooked",
+        "route": "PS4 → Windows / Linux",
+        "status": "Beta",
+        "type": "Title-specific PS4 compatibility runtime",
+        "paragraphs": [
+          "Runs the PS4 release of God of War III Remastered on x86-64 Windows and Linux using its own PS4 HLE runtime and Vulkan. Independent of shadPS4. Requires your own copy: CUSA01623 (US) or CUSA01715 (EU), v1.02.",
+          "[Source](https://github.com/cuesta4/GOW3rehooked)"
+        ]
+      },
+      "zh": {
+        "name": "GOW3rehooked",
+        "route": "PS4 → Windows / Linux",
+        "status": "测试版",
+        "type": "单作 PS4 兼容运行层",
+        "paragraphs": [
+          "用独立的 PS4 HLE 运行层和 Vulkan，在 x86-64 Windows／Linux 上运行 PS4《战神 III 重制版》，无需 shadPS4。需自备 v1.02 美版 CUSA01623 或欧版 CUSA01715。",
+          "[源码](https://github.com/cuesta4/GOW3rehooked)"
+        ]
+      },
+      "githubRepo": "cuesta4/GOW3rehooked"
+    },
+    {
       "id": "fex",
       "category": 1,
       "en": {
@@ -5580,7 +5605,8 @@
           "projects": [
             "gr2port",
             "driveclub-recomp",
-            "spartanport"
+            "spartanport",
+            "gow3rehooked"
           ]
         },
         {
@@ -5595,7 +5621,8 @@
           "projects": [
             "gr2port",
             "driveclub-recomp",
-            "spartanport"
+            "spartanport",
+            "gow3rehooked"
           ]
         },
         {
