@@ -10,7 +10,7 @@ test('all project title controls open in-page detail, with compatibility include
  for(const zh of [true,false]){
    const mounted=[];const nodes=new Map(),$=key=>{if(!nodes.has(key))nodes.set(key,element(key));return nodes.get(key)};
    $('project-dialog').showModal=()=>$('project-dialog').open=true;
-   const card=vm.runInNewContext(rendered+'\n'+modal+'\ncard',{hasGameProject:id=>['s2arm','nxnative'].includes(id),rememberDialogTrigger:()=>{},mountCollectionStatus:()=>{},navigateDetail:(_,render)=>render(),el:element,$,zh,t:(a,b)=>zh?b:a,URLSearchParams,mountGames:(view,id)=>mounted.push([view,id]),palettes:Array(8).fill(['','']),slug:s=>s.toLowerCase(),projectMark:()=>element("img"),lang:zh?'zh':'en',catalog:{guests:[{label:{en:'Switch 1',zh:'Switch 1'},groups:[{label:{en:'Windows / Linux',zh:'Windows / Linux'},projects:['savagewindrecomp']},{label:{en:'macOS',zh:'macOS'},projects:['nxnative']}]}]},shapes:Array(8).fill('')});
+   const card=vm.runInNewContext(rendered+'\n'+modal+'\ncard',{hasGameProject:id=>['s2arm','nxnative'].includes(id),rememberDialogTrigger:()=>{},mountCollectionStatus:()=>{},navigateDetail:(_,render)=>render(),el:element,$,zh,t:(a,b)=>zh?b:a,URLSearchParams,mountGames:(view,id)=>mounted.push([view,id]),palettes:Array(8).fill(['','']),slug:s=>s.toLowerCase(),projectMark:()=>element("img"),platformMark:()=>element("i"),lang:zh?'zh':'en',catalog:{guests:[{label:{en:'Switch 1',zh:'Switch 1'},groups:[{label:{en:'Windows',zh:'Windows'},projects:['savagewindrecomp']},{label:{en:'Linux',zh:'Linux'},projects:['savagewindrecomp']},{label:{en:'macOS',zh:'macOS'},projects:['nxnative']}]}]},shapes:Array(8).fill('')});
    for(const id of ['s2arm','nxnative','wine','savagewindrecomp']){
      const tile=card({id,sourceId:id,name:id,index:0,category:'Tools',route:id==='savagewindrecomp'?'The Legend of Zelda: Breath of the Wild (Switch 1.8.2) → Windows and Linux':'A → B',status:'Active',type:'Native',body:['Description'],links:[{url:'https://example.org',label:'Source'}],stars:id==='wine'?0:id==='s2arm'?1234:undefined,lastCommit:id==='s2arm'?'2026-12-22T23:59:00Z':id==='wine'?'invalid':null});
      const primary=tile.children[0], stars=tile.children[1].children.find(n=>n.cls==='project-stars');
@@ -29,8 +29,8 @@ test('all project title controls open in-page detail, with compatibility include
      assert($('project-content').children.some(x=>x.children.some(y=>y.cls==='project-sources'&&y.children[0].href==='https://example.org')));
      if(id==='savagewindrecomp'){
       const [intro,route,scope]=$('project-content').children[0].children;
-      assert.equal(route.children[0].children[1].textContent,'Nintendo Switch');
-      assert.equal(route.children[1].children[1].textContent,'Windows / Linux');
+      assert.deepEqual(route.children[0].children[1].children.map(chip=>chip.children[1].textContent),['Nintendo Switch']);
+      assert.deepEqual(route.children[1].children[1].children.map(chip=>chip.children[1].textContent),['Windows','Linux']);
       assert.match(scope.children[1].textContent,/Switch 1\.8\.2/);
     }
     const game=$('project-content').children.flatMap(x=>x.children).find(x=>x.cls==='compat-library');

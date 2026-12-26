@@ -6,6 +6,14 @@ const catalog=visibleCatalog(JSON.parse(read(path('catalog.json'),'utf8')));
 const ids=new Set(catalog.projects.map(p=>p.id));
 assert.equal(ids.size,catalog.projects.length,'duplicate project ID');
 const check=process.argv.includes('--check');
+// Data model: one record per project x host platform. Compound host labels
+// (Windows / Linux / macOS) and split Apple-mobile labels (iOS, iPad,
+// iPhone) are not allowed; Apple mobile merges as iOS / iPadOS.
+for(const row of catalog.guests)for(const g of row.groups){
+ const label=g.label.en;
+ assert(!/^(?:Windows|Linux|macOS|Android|SteamOS|Switch|Xbox)(?: \/ (?:Windows|Linux|macOS|Android|SteamOS|Switch|Xbox))+(?: \([^)]*\))?$/.test(label),'compound host label, split per platform: '+row.label.en+' -> '+label);
+ assert(!/^(?:iOS|iPad|iPhone|iPhone \/ iPad)$/.test(label),'Apple mobile host must merge as iOS / iPadOS: '+row.label.en+' -> '+label);
+}
 for(const lang of ['en','zh']){
  const {data,ways}=library(catalog,lang);
  assert.equal(new Set(data.map(p=>p.id)).size,data.length,'duplicate heading anchor');

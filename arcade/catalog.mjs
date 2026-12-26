@@ -30,8 +30,10 @@ function browseOrigins(c){
  }
  return rows;
 }
-// Host navigation only. Keep source labels, compound targets and hardware
-// restrictions in the catalog, project details and published route matrix.
+// Host navigation only. Catalog host groups are single-platform records:
+// a project on three platforms has three group entries, never a compound
+// label. Apple mobile hosts merge as iOS / iPadOS (iPhone only for a system
+// running directly on iPhone hardware, not an iOS app).
 export function browseHost(label){
  const name=label?.trim();
  return /^(?:macOS(?:\s*[（(]Apple (?:silicon|芯片)[）)])?|Apple Silicon Macs|Apple 芯片 Mac)$/i.test(name)?'macOS':label;
@@ -72,7 +74,7 @@ function description(c,g,l,prefix=''){
 export function indexRows(c,rows,l){
  return rows.map(row=>'| '+row.label[l]+' | '+row.groups.map(g=>(g.label[l]?'**'+g.label[l]+(l==='zh'?'：':':')+'** ':'')+description(c,g,l)).join('<br>')+' |').join('\n');
 }
-// Preserve destination group wording: never expand a compound label or multiply facets.
+// Destination groups are single-platform records; the matrix lists each one.
 export function routeMatrix(c,l){
  const zh=l==='zh',readme=zh?'README.zh-CN.md':'README.md',byTarget=new Map(),forward=[];
  for(const source of c.guests)for(const g of source.groups){
@@ -105,8 +107,10 @@ export function localizeRoute(c,from,to,lang){
  if(legacyPS){from=oldPS[1];to=c.guests.find(r=>r.label.en===from)?.groups.find(g=>g.label.en.startsWith('iOS / iPadOS'))?.label[lang];}
  const row=from&&browseOrigins(c).find(r=>labels(r.label).includes(from)||r.aliases?.includes(from));
  if(!row)return ['', ''];
+ const legacyHost=to&&(/^(?:iOS|iPad|iPhone|iPhone \/ iPad|iOS \/ iPadOS \([^)]*\))$/.test(to)?'iOS / iPadOS':
+   to.replace(/\s*\([^)]*\)$/,'').split(' / ').find(part=>row.groups.some(g=>labels(g.label).includes(part))));
  const host=to&&row.groups.find(g=>g.projects.length&&labels(g.label).some(label=>{
-   return label&&(label===to||browseHost(label)===browseHost(to));
+   return label&&(label===to||label===legacyHost||browseHost(label)===browseHost(to));
  }));
  return [row.label[lang],host?browseHost(host.label[lang]):''];
 }

@@ -32,16 +32,14 @@ for(const l of ['en','zh'])test('curated single-title recompilation routes stay 
 for(const l of ['en','zh'])test('Windows games on Apple mobile are scoped local routes in '+l,()=>{
  const {ways,data}=library(c,l), id=Object.fromEntries(data.map(p=>[p.sourceId,p.id]));
  const targets=ways.get('Windows x86/x64');
- assert.deepEqual(targets.get('iPhone'),['madeira','ideck','bcd-games','playport','porthole','wineglass','halopad'].map(p=>id[p]));
- assert.deepEqual(targets.get('iPad'),['madeira','bcd-games','porthole','recomp-kit','populous-recomp','halopad'].map(p=>id[p]));
- assert.ok(!targets.get('iPad').includes(id.ideck));
+ assert.deepEqual(targets.get('iOS / iPadOS'),['madeira','ideck','bcd-games','playport','porthole','wineglass','halopad','recomp-kit','populous-recomp'].map(p=>id[p]));
 });
 
 for (const l of ['en','zh']) test('new PC and PlayStation ports keep exact source and host provenance in '+l,()=>{
  const {ways,data}=library(c,l), ids=Object.fromEntries(data.map(p=>[p.sourceId,p.id]));
  const has=(source,host,id)=>{ const [from,to]=localizeRoute(c,source,host,l); return ways.get(from)?.get(to)?.includes(ids[id]); };
  for (const [source,host,id] of [
- ['macOS','iOS / iPadOS','cyport'],['PS4','iPhone','olympus-gow3'],
+ ['macOS','iOS / iPadOS','cyport'],['PS4','iOS / iPadOS','olympus-gow3'],
  ['PS4','Android','bloodborne-android'],['PS4','Android','gow3-daedalus'],
  ['PS4','Linux','spartanport'],['PS4','Windows','gow3rehooked'],['PS4','Linux','gow3rehooked'],['PS4','Windows','uncharted-pc'],['PS4','macOS','gow3-macos-arm64'],
  ['Windows x86/x64','macOS (Apple silicon)','decanter'],['Windows x86/x64','macOS (Apple silicon)','apple-silicon-port-factory']
@@ -49,9 +47,9 @@ for (const l of ['en','zh']) test('new PC and PlayStation ports keep exact sourc
  assert.ok(!has('PS4','macOS','gow3rehooked'));
  assert.ok(!has('PS4','Linux','uncharted-pc'));
  assert.ok(!has('PS4','macOS','uncharted-pc'));
- assert.ok(!has('PS4','iPhone','gow3rehooked'));
+ assert.ok(!has('PS4','iOS / iPadOS','gow3rehooked'));
  assert.ok(!has('Windows x86/x64','iPad','cyport'));
- assert.ok(!has('PS4','iOS / iPadOS (experimental)','olympus-gow3'));
+ assert.ok(has('PS4','iOS / iPadOS (experimental)','olympus-gow3')); // legacy label maps to merged host
  assert.ok(!has('Windows x86/x64','iPhone','apple-silicon-port-factory'));
 });
 
@@ -61,10 +59,9 @@ test('Native iOS Ports shows iPhone-only Xbox 360 tested titles without inventin
  for(const l of ['en','zh']){
   const {ways,data}=library(c,l);
   const p=data.find(row=>row.sourceId==='nativeiosports');
-  assert.ok(ways.get('Xbox 360').get('iPhone').includes(p.id));
+  assert.ok(ways.get('Xbox 360').get('iOS / iPadOS').includes(p.id));
   for(const row of snapshot.games){
-   assert.ok(matchGameRoute(row,'Xbox 360','iPhone'));
-   assert.ok(!matchGameRoute(row,'Xbox 360','iPad'));
+   assert.ok(matchGameRoute(row,'Xbox 360','iOS / iPadOS'));
    assert.ok(!matchGameRoute(row,'Xbox 360','macOS'));
    assert.equal(row.observations[0].testDate,null);
    assert.match(row.observations[0].device,/exact model unspecified/);
@@ -77,7 +74,8 @@ for(const l of ['en','zh']) test('PS4 and PS5 graphics variants retain true host
  const {ways,data}=library(c,l), ids=Object.fromEntries(data.map(p=>[p.sourceId,p.id]));
  assert.ok(ways.get('PS4').get('macOS').includes(ids['bloodborne-mac-rosetta']));
  assert.ok(ways.get('PS5').get('macOS').includes(ids['sharpemu-mac']));
- assert.ok(ways.get('PS5').get('Windows / Linux').includes(ids.sharpemu));
+ assert.ok(ways.get('PS5').get('Windows').includes(ids.sharpemu));
+ assert.ok(ways.get('PS5').get('Linux').includes(ids.sharpemu));
  assert.ok(!ways.get('PS4').get('macOS').includes(ids['sharpemu-mac']));
  assert.ok(!ways.get('PS5').get('macOS').includes(ids.sharpemu));
  assert.ok(!c.projects.some(p=>p.id==='bloodborne-runtime'));
@@ -116,11 +114,11 @@ for(const lang of ['en','zh'])test('mobile Apple and Linux sidebar families pres
  assert.deepEqual(id('ipados-switch-oled').guest,['iPadOS']);
 });
 
-for(const l of ['en','zh']) test('OlympusPort is the PS4 to Switch homebrew route, distinct from Olympus for iPhone in '+l,async()=>{
+for(const l of ['en','zh']) test('OlympusPort is the PS4 to Switch homebrew route, distinct from Olympus for iOS / iPadOS in '+l,async()=>{
  const {ways,data}=library(c,l),id=data.find(p=>p.sourceId==='olympusport').id;
  const dst=localizeRoute(c,'PS4','Switch 1 (homebrew)',l)[1];
  assert.ok(ways.get('PS4').get(dst).includes(id));
- assert.ok(!ways.get('PS4').get('iPhone').includes(id));
+ assert.ok(!ways.get('PS4').get('iOS / iPadOS').includes(id));
  const {matchGameRoute}=await import('../arcade/games.mjs');
  const row=JSON.parse(readFileSync(new URL('../compat/olympusport.json',import.meta.url))).games[0];
  assert.ok(matchGameRoute(row,'PS4',dst)); assert.ok(!matchGameRoute(row,'PS4','iPhone'));

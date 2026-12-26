@@ -7,9 +7,9 @@ for(const lang of ['en','zh'])test(lang+' catalog preserves scoped routes',()=>{
  const {data,ways}=library(c,lang), rows=new Map(data.map(p=>[p.id,p]));
  assert(data.length>=91); assert(ways.size>=25);
  for(const hosts of ways.values())for(const ids of hosts.values())for(const id of ids)assert(rows.has(id),'broken '+id);
- assert.deepEqual(new Set(ways.get('Switch 1').get('iPhone / iPad')),new Set(['nxnative','nx2apple','touchable','macnativegames','s2arm']));
- assert.deepEqual(ways.get('Switch 2').get('iPhone'),['s2arm','nx2apple']); assert.deepEqual(ways.get('Switch 2').get('iPad'),['nx2apple']);
- assert.match(c.guests.find(g=>g.label.en==='Switch 2').groups.find(g=>g.label.en==='iPhone').description[lang],/Ocarina of Time|时之笛/);
+ assert.deepEqual(new Set(ways.get('Switch 1').get('iOS / iPadOS')),new Set(['nxnative','nx2apple','touchable','macnativegames','s2arm']));
+ assert.deepEqual(ways.get('Switch 2').get('iOS / iPadOS'),['s2arm','nx2apple']);
+ assert.match(c.guests.find(g=>g.label.en==='Switch 2').groups.find(g=>g.label.en==='iOS / iPadOS').description[lang],/Ocarina of Time|时之笛/);
  assert(!ways.has(lang==='zh'?'微信小程序':'WeChat Mini Programs'));
  assert(rows.has('wxa-runner'));
  assert.deepEqual(ways.get('macOS').get('OPPO Pad Mini (OPD2515)'),['oppo-pad-mini-macos']);
@@ -36,7 +36,7 @@ test('translated source and host retain the same project IDs and accept old labe
    const [enSource,enHost]=localizeRoute(c,from,to,'en');
    const en=library(c,'en').ways.get(enSource).get(enHost),zh=library(c,'zh').ways.get(source).get(host);
    assert.equal(en.length,count); assert.deepEqual(zh,en);
-   assert.deepEqual(localizeRoute(c,source,host,'en'),[enSource,to]);
+   assert.deepEqual(localizeRoute(c,source,host,'en'),[enSource,enHost]);
  }
 });
 
@@ -61,7 +61,8 @@ for(const l of ['en','zh'])test('macOS host chips unite compatible projects with
    assert.deepEqual(localizeRoute(c,from,alias,l),[from,'macOS']);
  assert(![...ways.get(from).keys()].some(k=>k!=='macOS'&&browseHost(k)==='macOS'));
  for(const id of ['crossover','decanter','aurora-silicon','goldenpad'])assert(byId.get(id).host.includes('macOS'));
- assert.equal(browseHost('Windows / Linux / macOS (native ports)'),'Windows / Linux / macOS (native ports)');
+ assert(![...ways.values()].some(hosts=>[...hosts.keys()].some(k=>/^(?:Windows|Linux|macOS|Android|SteamOS|Switch|Xbox)(?: \/ (?:Windows|Linux|macOS|Android|SteamOS|Switch|Xbox))+$/.test(k))),'no compound host chips');
+ assert(![...ways.values()].some(hosts=>[...hosts.keys()].some(k=>/^(?:iOS|iPad|iPhone)$/.test(k))),'Apple mobile merged');
  assert(routeMatrix(c,l).includes(l==='en'?'macOS (Apple silicon)':'macOS (Apple 芯片)'));
 });
 

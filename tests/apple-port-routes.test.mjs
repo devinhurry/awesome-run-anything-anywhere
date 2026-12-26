@@ -7,13 +7,13 @@ const doc=path=>JSON.parse(read(new URL('../'+path,import.meta.url),'utf8'));
 const c=doc('catalog.json');
 test('Apple projects are discoverable on exactly their sourced catalog routes',()=>{
  const {ways,data}=library(c,'en');
- for(const [id,n] of [['agepad',1],['halopad',6],['goldenpad',3]]){
+ for(const [id,n] of [['agepad',1],['halopad',4],['goldenpad',2]]){
   assert.equal(data.filter(p=>p.id===id).length,1);assert(hasGameProject(id));
   assert.equal([...ways.values()].flatMap(x=>[...x.values()]).filter(x=>x.includes(id)).length,n);
  }
- assert(ways.get('macOS').get('iPad').includes('agepad'));
- assert(!ways.get('Windows x86/x64').get('iPad').includes('agepad'));
- assert(!ways.get('Xbox 360').get('iPhone').includes('halopad'));
+ assert(ways.get('macOS').get('iOS / iPadOS').includes('agepad'));
+ assert(!ways.get('Windows x86/x64').get('iOS / iPadOS').includes('agepad'));
+ assert(!ways.get('Xbox 360').get('iOS / iPadOS')?.includes('halopad'));
 });
 test('actual snapshot loader keeps Windows and Xbox evidence apart',async()=>{
  const original=globalThis.fetch;

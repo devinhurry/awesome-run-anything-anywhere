@@ -28,28 +28,27 @@ test('released app coverage exposes exact iPhone/iPad routes in both locales',()
  assert.match(from('DOS / Windows 3.x–9x').description.en,/DOS system emulation.*DOS only/);
 });
 
-test('Apple reverse host index derives qualifiers and leaves iPad, iPhone, tvOS distinct',()=>{
+test('Apple reverse host index derives qualifiers and merges iOS / iPadOS, leaves tvOS distinct',()=>{
  const reverse=hostIndex(c);
  const actual=reverse.filter(r=>apple.test(r.label.en)).flatMap(r=>r.groups.map(g=>[g.label.en,r.label.en,g.description,g.projects]));
  const expected=c.guests.flatMap(s=>s.groups.filter(g=>g.projects.length&&apple.test(g.label.en)).map(g=>[s.label.en,g.label.en,g.description,g.projects]));
  const tuple=(a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b));
  assert.deepEqual(actual.sort(tuple),expected.sort(tuple));
- assert(reverse.find(x=>x.label.en==='iPhone').groups.some(x=>x.label.en==='Switch 2'));
- assert(reverse.find(x=>x.label.en==='iPad').groups.some(x=>x.projects.length===1&&x.projects.includes('nx2apple')));
- assert(reverse.find(x=>x.label.en==='iPad').groups.some(x=>x.label.en==='Linux arm64'&&x.projects.includes('linpad-os')));
- assert(!reverse.find(x=>x.label.en==='iOS').groups.some(x=>x.projects.includes('linpad-os')));
+ assert(reverse.find(x=>x.label.en==='iOS / iPadOS').groups.some(x=>x.label.en==='Switch 2'&&x.projects.includes('nx2apple')));
+ assert(reverse.find(x=>x.label.en==='iOS / iPadOS').groups.some(x=>x.label.en==='Linux arm64'&&x.projects.includes('linpad-os')));
+ assert(!reverse.some(x=>['iOS','iPad','iPhone'].includes(x.label.en)));
  const copy=structuredClone(c);copy.guests[0].groups.push({label:{en:'tvOS',zh:'tvOS'},projects:['mame4ios']});
  assert(!hostIndex(copy).some(r=>r.label.en==='tvOS'));
 });
 
-test('Slay the Spire 2 stays in PC → iPhone without inventing an iPad test',async()=>{
+test('Slay the Spire 2 stays in PC → iOS / iPadOS',async()=>{
  const id='sts2-ios';
  for(const lang of ['en','zh']){
    const {data,ways}=library(c,lang);
    const project=data.find(p=>p.sourceId===id);
    assert.deepEqual(project.guest,['PC']);
-   assert.deepEqual(project.host,['iPhone']);
-   const [from,to]=localizeRoute(c,'PC','iPhone',lang);
+   assert.deepEqual(project.host,['iOS / iPadOS']);
+   const [from,to]=localizeRoute(c,'PC','iPhone',lang); assert.equal(to,'iOS / iPadOS');
    assert.ok(ways.get(from).get(to).includes(project.id));
  }
  const {hasGameProject,matchGameRoute}=await import('../arcade/games.mjs');
@@ -58,8 +57,7 @@ test('Slay the Spire 2 stays in PC → iPhone without inventing an iPad test',as
  assert.equal(snapshot.project,id);
  assert.equal(snapshot.games.length,1);
  const [row]=snapshot.games;
- assert.ok(matchGameRoute(row,'PC','iPhone'));
- assert.ok(!matchGameRoute(row,'PC','iPad'));
+ assert.ok(matchGameRoute(row,'PC','iOS / iPadOS'));
  assert.equal(row.compatibility,'declared');
  assert.deepEqual(row.observations,[]);
 });

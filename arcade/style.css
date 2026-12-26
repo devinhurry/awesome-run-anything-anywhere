@@ -263,3 +263,5 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 .collection-status p{margin:.6rem 0}
 .collection-times{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .5rem;margin:.6rem 0}
 .collection-times dd{margin:0;text-align:end}
+
+.host-list{display:flex;flex-wrap:wrap;gap:4px 10px}.host-chip{display:inline-flex;align-items:center;gap:4px}.host-chip .logoUnit{min-height:0}.host-chip .logoUnit img{width:14px;height:14px}
