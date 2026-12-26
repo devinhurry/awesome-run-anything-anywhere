@@ -522,21 +522,21 @@
       "category": 0,
       "en": {
         "name": "GOW3rehooked",
-        "route": "PS4 → Windows · Linux · macOS (separate builds)",
+        "route": "PS4 → Windows · Linux (separate builds)",
         "status": "Beta",
         "type": "Title-specific PS4 compatibility runtime",
         "paragraphs": [
-          "Runs the PS4 release of God of War III Remastered using its own PS4 HLE runtime and Vulkan, independent of shadPS4. The hosts are separate builds: **Windows** 10/11 x86-64 (standard x86-64-v3/AVX2, experimental AVX1); **Linux** x86-64 AppImage (Mesa RADV 26.2+ on AMD GPUs); **macOS** as its own host build. Requires your own copy: CUSA01623 (US) or CUSA01715 (EU), v1.02; no game code or assets are included.",
+          "Runs the PS4 release of God of War III Remastered using its own PS4 HLE runtime and Vulkan, independent of shadPS4. The hosts are separate builds: **Windows** 10/11 x86-64 (standard x86-64-v3/AVX2, experimental AVX1); **Linux** x86-64 AppImage (Mesa RADV 26.2+ on AMD GPUs). Requires your own copy: CUSA01623 (US) or CUSA01715 (EU), v1.02; no game code or assets are included.",
           "[Source](https://github.com/cuesta4/GOW3rehooked)"
         ]
       },
       "zh": {
         "name": "GOW3rehooked",
-        "route": "PS4 → Windows · Linux · macOS（独立构建）",
+        "route": "PS4 → Windows · Linux（独立构建）",
         "status": "测试版",
         "type": "单作 PS4 兼容运行层",
         "paragraphs": [
-          "用独立的 PS4 HLE 运行层和 Vulkan 运行 PS4《战神 III 重制版》，无需 shadPS4。各宿主为独立构建：**Windows** 10/11 x86-64（标准版 x86-64-v3/AVX2，实验性 AVX1 版）；**Linux** x86-64 AppImage（AMD GPU 需 Mesa RADV 26.2+）；**macOS** 为独立的宿主构建。需自备 v1.02 美版 CUSA01623 或欧版 CUSA01715；不包含游戏代码或资源。",
+          "用独立的 PS4 HLE 运行层和 Vulkan 运行 PS4《战神 III 重制版》，无需 shadPS4。各宿主为独立构建：**Windows** 10/11 x86-64（标准版 x86-64-v3/AVX2，实验性 AVX1 版）；**Linux** x86-64 AppImage（AMD GPU 需 Mesa RADV 26.2+）。需自备 v1.02 美版 CUSA01623 或欧版 CUSA01715；不包含游戏代码或资源。",
           "[源码](https://github.com/cuesta4/GOW3rehooked)"
         ]
       },
@@ -5615,8 +5615,7 @@
             "gr2port",
             "driveclub-recomp",
             "gow3-macos-arm64",
-            "bloodborne-mac-rosetta",
-            "gow3rehooked"
+            "bloodborne-mac-rosetta"
           ]
         },
         {
