@@ -14,4 +14,6 @@ test('compound chips show each real platform mark and do not invent a DOS or OPP
  assert.deepEqual(logos('Xbox / Xbox 360'),['xbox.svg']);
  assert.equal(platformMark('OPPO Pad Mini (OPD2515)').textContent,'OPPO');
  assert.equal(logos('iPhone / iPad').length,0);
+ assert.equal(platformMark('所有可用平台').textContent,undefined);
+ assert.equal(platformMark('All listed hosts').textContent,undefined);
 });

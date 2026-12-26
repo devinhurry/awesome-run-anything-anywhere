@@ -111,6 +111,7 @@ function renderHostCounts(count){
 }
 
 function platformMark(s){
+ if(s==="All listed hosts"||s==="所有可用平台")return el("span","logoUnit");
  const marks = [
  [/Nintendo 64/i,['nintendo_64']], [/Nintendo DS/i,['nintendo_ds']], [/GBA|Game Boy/i,['nintendo_gameboy','nintendo_gameboy_color','nintendo_gameboy_advance']], [/Dreamcast/i,['sega_dreamcast']], [/virtual iPhone|虚拟 iPhone/i,['apple']],
  [/Switch\s*2/i,["nintendoswitch2"]],
