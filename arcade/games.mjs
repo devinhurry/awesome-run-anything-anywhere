@@ -139,7 +139,9 @@ export async function mountGames(root,project,zh,selected='',options={}){
      const runtime=options.host?games.filter(row=>matchGameRoute(row,'',options.host)):games;
      const heading=options.host?t(options.host+' compatibility',options.host+' 兼容情况'):t('Compatibility','兼容情况');
      const compat=node('section');compat.className='compat-reports compat-runtime detail-runtime';compat.append(node('h4',heading));
-     if(!runtime.length)compat.append(node('p',t('No records for this host.','该平台暂无记录。')));
+     const compatIntro=node('p',t('One row per platform this project runs the game on. “Supported (device test recorded)” means a real-device play test is listed under Device test reports below.','每行是一个运行平台的结论。「支持（有实测记录）」表示下方「设备实测记录」里有真机游玩实测。'));
+     compatIntro.className='detail-section-intro';compat.append(compatIntro);
+     if(!runtime.length)compat.append(node('p',options.host?t('No '+options.host+' record for this project — that does not prove it cannot run there, only that nothing is catalogued.','这个项目没有收录 '+options.host+' 的记录，不代表不能运行，只是暂无数据。'):t('No platform records for this project yet.','这个项目暂无平台记录。')));
      for(const item of runtime){
         const line=node('p');line.className='compat-platform-row';
         const profileOnly=!item.hostPlatform&&item.compatibility==='Profile listed; see source for test scope';
@@ -151,14 +153,15 @@ export async function mountGames(root,project,zh,selected='',options={}){
             :item.compatibility==='Mac gameplay tested'?t('Supported (play tested)','支持（已测试游玩）')
             :item.compatibility==='Profile listed; see source for test scope'&&item.observations.length?t('Device test recorded','有实测记录')
             :states[item.compatibility]||item.compatibility;
-          line.append(node('span',status));
+          const statusNode=node('span',status);statusNode.className='compat-status';line.append(statusNode);
         }
         if(item.build){const displayBuild=item.build.replace(/,?\s*(?:Mac opening verified|Mac boot only|provisional Mac profile)\s*(?=\))/gi,'').replace(/\s*\(\s*\)/g,'').trim();const version=node('small',t('Profile version: ','配置版本：')+displayBuild);version.className='compat-profile-version';line.append(version)}
         line.append(link(item.source));compat.append(line);
-        if(item.notesZh&&item.notes)compat.append(node('p',zh?item.notesZh:item.notes));
+        if(item.notesZh&&item.notes){const note=node('p');note.className='compat-note';const noteLabel=node('strong',t('Note: ','说明：'));note.append(noteLabel,document.createTextNode(zh?item.notesZh:item.notes));compat.append(note)}
 
      }
      const feed=node('section');feed.className='compat-reports detail-tests';feed.append(node('h4',t('Device test reports','设备实测记录')));
+     const feedIntro=node('p');feedIntro.className='detail-section-intro';feed.append(feedIntro);
      let runs=0;
      for(const item of runtime)for(const o of item.observations){
        runs++;
@@ -182,7 +185,9 @@ export async function mountGames(root,project,zh,selected='',options={}){
        origin.append(node('small',attribution[o.source.scope]||t('Source','来源')),link(o.source));article.append(origin);
        feed.append(article);
      }
-     if(!runs)feed.append(node('p',t('No device-specific test reports yet.','暂无可核实的设备实测记录。')));
+     feedIntro.textContent=runs
+       ?t(runs+' report(s), each from one real device. The verdict above is based on these reports and the project\'s own claims.','共 '+runs+' 条，每条是一台真机的一次实测。上面的兼容结论来自这些记录和项目自身的声明。')
+       :t('No device-specific test reports yet, so the verdict above rests on the project\'s own claims.','暂无可核实的设备实测记录，上面的兼容结论只来自项目自身的声明。');
      back.className='compat-back';
      if(options.reportOnly)root.replaceChildren(compat,feed);
      else {root.replaceChildren(back,hero,compat,feed);back.focus()}

@@ -10,7 +10,7 @@ const src='const issueEvidence=[],primaryEvidence=[];\n'+evidence+search+readFil
 test('published snapshots group alternate hosts but preserve editions, and open device reports locally',async()=>{
  for(const [project,id,fps] of [['nxnative','0100F2C0115B6000','59.9 FPS'],['s2arm','01007EF00011E000','29.8 FPS']]){
    const data=JSON.parse(readFileSync(new URL('../compat/'+project+'.json',import.meta.url),'utf8'));
-   const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:data})});
+   const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,createTextNode:text=>({textContent:text,children:[]}),getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:data})});
    const drawer=element('div');await mount(drawer,project,true);
    const [search,,list]=drawer.children;search.value=id;search.oninput();
    assert.equal(list.children.length,1);
@@ -55,7 +55,7 @@ test('exact shared Switch identity is independent of display titles and project,
 
 test('Games tab opens one exact real title tile with both project records still separated',async()=>{
  const api=vm.runInNewContext(src+';({hasGameProject,searchQuery,matchesSearch,hydrateGameIcon,matchGameRoute,gameKey,exactGameKey,loadGames,loadGameIcons,withGameIcon,gameLabels,gameDisplayName,deviceDisplayName})',{
-   document:{getElementById:()=>null,createElement:element},
+   document:{getElementById:()=>null,createElement:element,createTextNode:text=>({textContent:text,children:[]})},
    fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+url.slice(2).split('?')[0],import.meta.url),'utf8'))})
  });
  const app=readFileSync(new URL('../arcade/app.js',import.meta.url),'utf8');
@@ -90,7 +90,7 @@ test('Switch display aliases do not repeat platform; distinct editions survive',
 
 test('configuration status and version are separate for real unknown and known host rows',async()=>{
  const data=JSON.parse(readFileSync(new URL('../compat/nxnative.json',import.meta.url),'utf8'));
- const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:data})});
+ const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,createTextNode:text=>({textContent:text,children:[]}),getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:data})});
  for(const [id,required,version,unwanted] of [
    ['01007EF00011E000',['仅有配置，未注明运行设备'],'配置版本：1.9.0','宿主未注明'],
    ['01004890117B2000',['macOS','仅测试开场'],'配置版本：1.9.21.1','Mac opening verified']
@@ -107,7 +107,7 @@ test('configuration status and version are separate for real unknown and known h
 });
 
 test('host scope filters both runtime rows and device reports without unknown-host leakage',async()=>{
- const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:JSON.parse(readFileSync(new URL('../'+url.slice(2),import.meta.url),'utf8'))})});
+ const mount=vm.runInNewContext(src+';mountGames',{document:{createElement:element,createTextNode:text=>({textContent:text,children:[]}),getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:JSON.parse(readFileSync(new URL('../'+url.slice(2),import.meta.url),'utf8'))})});
  const title='0100F2C0115B6000',key=project=>JSON.stringify([title,project==='s2arm'?'Switch':null,'Nintendo Switch']);
  const root=element('section'),rows=()=>root.children[0].children.filter(n=>n.className==='compat-platform-row'),reports=()=>root.children[1].children.filter(n=>n.tag==='article');
  await mount(root,'s2arm',true,key('s2arm'),{reportOnly:true,host:'macOS'});
@@ -119,7 +119,7 @@ test('host scope filters both runtime rows and device reports without unknown-ho
  assert(rows().some(n=>n.children[0].textContent==='HarmonyOS'&&n.children[1].textContent==='支持（有实测记录）'));
  assert(rows().some(n=>n.children[0].textContent==='iPhone'&&n.children[1].textContent==='仅官方声明'));assert.equal(reports().length,1);
  await mount(root,'nxnative',true,key('nxnative'),{reportOnly:true,host:'iPhone'});
- assert.equal(rows().length,0);assert.equal(reports().length,0);assert(root.children[0].children.some(n=>n.textContent==='该平台暂无记录。'));
+ assert.equal(rows().length,0);assert.equal(reports().length,0);assert(root.children[0].children.some(n=>n.textContent?.includes('没有收录 iPhone 的记录')));
 });
 
 test('unnamed Switch ID has a localized label without removing its exact identity',()=>{
@@ -132,7 +132,7 @@ test('unnamed Switch ID has a localized label without removing its exact identit
 
 test('verified device name and measured record are retained without generic evidence boilerplate',async()=>{
  const data=JSON.parse(readFileSync(new URL('../compat/s2arm.json',import.meta.url),'utf8'));
- const api=vm.runInNewContext(src+';({mountGames,deviceDisplayName,reportScene})',{document:{createElement:element,getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:data})});
+ const api=vm.runInNewContext(src+';({mountGames,deviceDisplayName,reportScene})',{document:{createElement:element,createTextNode:text=>({textContent:text,children:[]}),getElementById:()=>null},fetch:async url=>({ok:true,json:async()=>url.includes('game-icons')?{version:1,region:'US',icons:{}}:data})});
  const root=element('section');await api.mountGames(root,'s2arm',true,JSON.stringify(['01007EF00011E000','Switch','Nintendo Switch']),{reportOnly:true,host:'iPhone'});
  const report=root.children[1].children.find(n=>n.tag==='article'),lines=textNodes(report);
  assert.equal(lines[0],'iPhone 17 Pro Max');
@@ -206,7 +206,7 @@ test('PS4 covers resolve exact release or shared Remastered key, and reject unsa
 
 test('approximation and iPad evidence remain distinct from project declarations',async()=>{
  const api=vm.runInNewContext(src+';({loadGames,gameKey,mountGames})',{
-   document:{getElementById:()=>null,createElement:element},
+   document:{getElementById:()=>null,createElement:element,createTextNode:text=>({textContent:text,children:[]})},
    fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL('../'+url.slice(2).split('?')[0],import.meta.url),'utf8'))})
  });
  const [age]=await api.loadGames('agepad'),halo=await api.loadGames('halopad');
@@ -223,4 +223,12 @@ test('approximation and iPad evidence remain distinct from project declarations'
   }
  }
  const [record]=age.observations;assert.equal(record.testDate,null);assert.equal(record.os,null);
+});
+
+test('game detail explains groups, scope toggle and selected project instead of bare labels',()=>{
+ const app=readFileSync(new URL('../arcade/app.js',import.meta.url),'utf8');
+ const games=readFileSync(new URL('../arcade/games.mjs',import.meta.url),'utf8');
+ for(const s of ['按「在 ','证据强弱」分组','有人在真机上实际游玩过这个游戏','不代表不能运行，只是暂无数据','切换到全部平台对比（另有 ','只看 ','所选项目：','查看记录 ›','实测设备'])assert(app.includes(s),s);
+ for(const s of ['每行是一个运行平台的结论','每条是一台真机的一次实测','说明：'])assert(games.includes(s),s);
+ assert(!app.includes('查看全部设备'));
 });

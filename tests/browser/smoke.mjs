@@ -401,10 +401,10 @@ try{
    await title.click();assert(!(await title.innerText()).includes('CUSA04529'));
    await dialog.locator('.game-comparison').getByRole('heading',{name:'Work in progress',exact:true}).waitFor();
    await dialog.locator('.detail-id code').getByText('CUSA04529',{exact:true}).waitFor();
-   await dialog.getByRole('button',{name:'Compare all devices',exact:true}).click();
+   await dialog.getByRole('button',{name:/^Compare all platforms/}).click();
    assert.equal(new URL(page.url()).searchParams.get('scope'),'all');
    await page.reload();
-   await dialog.getByRole('button',{name:'Only macOS',exact:true}).waitFor();
+   await dialog.getByRole('button',{name:'Only show macOS records',exact:true}).waitFor();
    await page.context().grantPermissions(['clipboard-read','clipboard-write']);
    await dialog.getByRole('button',{name:'Copy link',exact:true}).click();
    await dialog.locator('#copy-feedback').getByText('Link copied',{exact:true}).waitFor();
@@ -413,7 +413,7 @@ try{
    assert.equal(shared.searchParams.get('project'),'ps4-native');
    assert.equal(shared.searchParams.get('to'),'macOS');
    assert.equal(shared.searchParams.has('q'),false);
-   await dialog.getByRole('button',{name:'Only macOS',exact:true}).click();
+   await dialog.getByRole('button',{name:'Only show macOS records',exact:true}).click();
    assert.equal(new URL(page.url()).searchParams.has('scope'),false);
    await page.goto(english+'&from=PS4&to=macOS&project=ps4-native');
    await dialog.getByRole('searchbox',{name:'Search games or devices'}).fill('CUSA03173');

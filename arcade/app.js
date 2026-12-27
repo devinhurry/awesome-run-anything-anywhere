@@ -1,7 +1,7 @@
 import {normalizeFPS,evidenceHistory,normalizeHardware} from './evidence.mjs?v=d22fe58d';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 import {restoreTrigger,activateTab,wireTablist} from './keyboard.mjs?v=40b6edf0';
-import {hasGameProject,mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=0e3a095e';
+import {hasGameProject,mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=68b5d437';
 import {projectMark} from './project-mark.mjs?v=da40f890';
 import {library,slug,localizeRoute,visibleCatalog,browseHost} from './catalog.mjs?v=264c5d50';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -422,7 +422,14 @@ function openGameGroup(entries,goBack,shelfHost='',selectedReport='',all=false){
  if(detailIds.length){const ids=el('div','detail-id');ids.append(el('span','',detailIds.length>1?'Title IDs':'Title ID'),el('code','',detailIds.join(', ')));meta.append(ids)}
  content.replaceChildren(...(meta.children.length?[meta]:[]));
  const overview=el('section','game-comparison');overview.setAttribute('aria-label',t('Compare projects','项目对比'));
- const heading=el('h3','',host?t('Projects on '+host,host+' 上的项目'):t('Projects by evidence','各项目运行情况'));overview.append(heading);
+ const heading=el('h3',''),intro=el('p','game-comparison-intro');
+ const updateHeading=()=>{
+   heading.textContent=host?t('Projects on '+host,host+' 上的项目'):t('Projects on all platforms','全部平台上的项目');
+   intro.textContent=host
+     ?t(entries.length+' project(s) list this game. Grouped below by how strong their '+host+' evidence is — tap a project name to see its '+host+' verdict and device test reports.',entries.length+' 个项目收录了这个游戏。下面按「在 '+host+' 上的证据强弱」分组，点项目名查看它在 '+host+' 的兼容结论和设备实测记录。')
+     :t(entries.length+' project(s) list this game, across all platforms. Grouped below by how strong their evidence is — tap a project name to see its verdict and device test reports.',entries.length+' 个项目收录了这个游戏，这里是全部平台的记录。下面按证据强弱分组，点项目名查看它的兼容结论和设备实测记录。');
+ };
+ updateHeading();overview.append(heading,intro);
  const chooser=el('div','game-comparison-list detail-project-tabs'),buttons=new Map();let current=entries[0];
  overview.append(chooser);content.append(overview);views.id='game-detail-records';
  function renderComparison(scope){
@@ -439,47 +446,75 @@ function openGameGroup(entries,goBack,shelfHost='',selectedReport='',all=false){
        const run=current.find(o=>normalizeFPS(o))||current[0];
        const group=buckets.get(kind)||[];group.push({entry,filtered,run});buckets.set(kind,group);
      });
+     otherPlatforms=new Set(results.flatMap(r=>r.status==='fulfilled'?r.value.rows.filter(x=>x.hostPlatform&&!matchGameRoute(x,'',scope)).map(x=>x.hostPlatform):[])).size;
+     updateScopeLabel();
      const fragment=document.createDocumentFragment();
-     for(const [kind,label] of [[0,t('Gameplay tested','有游玩实测')],[1,t('Declared support only','仅项目声明支持')],[2,t('Work in progress','适配中')],[3,t('Other records','其他记录')],[4,t('No records on this device','该设备暂无记录')],[5,t('Records unavailable','记录加载失败')]]){
+     const kinds=[
+       [0,t('Gameplay tested','有游玩实测'),t('Someone has actually played this game on a real device.','有人在真机上实际游玩过这个游戏。')],
+       [1,t('Declared support only','仅项目声明支持'),t('The project claims support, but there is no gameplay test yet.','项目声明支持，但还没有游玩实测。')],
+       [2,t('Work in progress','适配中'),t('Still being ported; not yet playable.','正在适配，尚不能正常游玩。')],
+       [3,t('Other records','其他记录'),t('Records exist, but they do not fit the groups above.','有记录，但不属于以上情况。')],
+       [4,scope?t('No '+scope+' records','在 '+scope+' 暂无记录'):t('No platform records','暂无平台记录'),scope?t('No '+scope+' record is catalogued for these projects — that does not prove they cannot run it.','这些项目没有收录 '+scope+' 的记录，不代表不能运行，只是暂无数据。'):t('No usable platform record is catalogued for these projects.','这些项目没有可用的平台记录。')],
+       [5,t('Records unavailable','记录加载失败'),t('Their records failed to load, so this cannot be judged right now.','记录加载失败，暂时无法判断。')]];
+     for(const [kind,label,desc] of kinds){
        if(!buckets.has(kind))continue;
-       const group=el('div','evidence-group');group.append(el('h4','',label));
-       for(const {entry,filtered,run} of buckets.get(kind)){
+       const items=buckets.get(kind),group=el('div','evidence-group evidence-group-'+kind);
+       const head=el('div','evidence-group-head');
+       head.append(el('h4','',label),el('span','evidence-group-count',t(items.length+' project'+(items.length===1?'':'s'),items.length+' 个项目')));
+       group.append(head,el('p','evidence-group-desc',desc));
+       for(const {entry,filtered,run} of items){
          const line=el('div','comparison-row');
          line.append(buttons.get(entry.project.id)||el('strong','',entry.project.name));
          const fps=run&&normalizeFPS(run);
-         const fact=[run&&normalizeHardware(run.device,run.os).name,fps?(fps.kind==='range'?fps.min+'–'+fps.max:(fps.metric==='approximate-session-reported'?'≈':'')+fps.value)+' FPS':''].filter(Boolean).join(' · ')||[...new Set(filtered.map(r=>r.hostPlatform).filter(Boolean))].join(' / ')||(scope?t('No records on this device','该设备暂无记录'):t('Device unspecified','未注明设备'));
-         if(kind<4)line.append(el('span','',fact));group.append(line);
+         const device=[run&&normalizeHardware(run.device,run.os).name,fps?(fps.kind==='range'?fps.min+'–'+fps.max:(fps.metric==='approximate-session-reported'?'≈':'')+fps.value)+' FPS':''].filter(Boolean).join(' · ');
+         const platforms=[...new Set(filtered.map(r=>r.hostPlatform).filter(Boolean))].join(' / ');
+         if(kind<4){
+           const fact=el('span','comparison-fact');
+           fact.append(el('small','comparison-fact-label',device?t('Tested on','实测设备'):platforms?t('Recorded platform','记录平台'):t('Device','设备')));
+           fact.append(el('span','',device||platforms||t('Unspecified','未注明')));
+           line.append(fact);
+         }
+         group.append(line);
        }
        fragment.append(group);
      }
      chooser.replaceChildren(fragment);
    });
  }
+ let otherPlatforms=0,scopeButton=null;
+ const updateScopeLabel=()=>{
+   if(!scopeButton)return;
+   scopeButton.textContent=host
+     ?(otherPlatforms>0?t('Compare all platforms ('+otherPlatforms+' more platform'+(otherPlatforms===1?'':'s')+' on record)','切换到全部平台对比（另有 '+otherPlatforms+' 个平台的记录）'):t('Compare all platforms','切换到全部平台对比'))
+     :t('Only show '+shelfHost+' records','只看 '+shelfHost+' 的记录');
+ };
+ const selectedHead=el('div','detail-selected-head'),selectedTitle=el('h3',''),selectedIntro=el('p','game-comparison-intro',
+   t('Below is this project\'s verdict for the game and its device test reports. Tap another project name above to switch.','下面是所选项目对这个游戏的兼容结论和设备实测记录，点上方其他项目名可切换。'));
+ selectedHead.append(selectedTitle,selectedIntro);
  function select(entry,button){
    current=entry;if(button)activateTab(chooser,button,views);
+   selectedTitle.textContent=t('Selected project: '+entry.project.name,'所选项目：'+entry.project.name);
    mountGames(views,entry.project.sourceId||entry.project.id,zh,entry.id,{reportOnly:true,host});
  }
  if(entries.length>1){
    for(const entry of entries){
-      const b=el('button','',entry.project.name);b.type='button';b.id='game-detail-project-'+entry.project.id;b.setAttribute('role','tab');b.setAttribute('aria-controls',views.id);b.onclick=()=>{loc.searchParams.set('report',entry.project.id);history.replaceState(history.state,'',loc);select(entry,b)};buttons.set(entry.project.id,b);chooser.append(b)
+      const b=el('button','');b.type='button';b.id='game-detail-project-'+entry.project.id;b.setAttribute('role','tab');b.setAttribute('aria-controls',views.id);b.setAttribute('aria-label',entry.project.name);
+      b.append(el('span','comparison-project-name',entry.project.name),el('small','comparison-project-action',t('View records ›','查看记录 ›')));
+      b.onclick=()=>{loc.searchParams.set('report',entry.project.id);history.replaceState(history.state,'',loc);select(entry,b)};buttons.set(entry.project.id,b);chooser.append(b)
    }
    chooser.setAttribute('role','tablist');chooser.setAttribute('aria-label',t('Projects with records','支持项目'));views.setAttribute('role','tabpanel');wireTablist(chooser);
  }
  if(shelfHost){
-   const scopeButton=el('button','compat-back detail-scope-toggle');
-   scopeButton.type='button';
-   const updateScope=()=>{scopeButton.textContent=host?t('Compare all devices','查看全部设备'):t('Only '+shelfHost,'仅看 '+shelfHost)};
-   updateScope();
+   scopeButton=el('button','compat-back detail-scope-toggle');
+   scopeButton.type='button';updateScopeLabel();
    scopeButton.onclick=()=>{
-     host=host?'':shelfHost;updateScope();
+     host=host?'':shelfHost;updateScopeLabel();updateHeading();
      applyParams(loc.searchParams,{scope:host?'':'all'});history.replaceState(history.state,'',loc);
-     heading.textContent=host?t('Projects on '+host,host+' 上的项目'):t('Projects by evidence','各项目运行情况');
      renderComparison(host);select(current,buttons.get(current.project.id))
    };
    overview.append(scopeButton)
  }
- const jump=el('button','comparison-jump',t('Go to project records ↓','查看所选项目的记录 ↓'));jump.type='button';jump.onclick=()=>{views.tabIndex=-1;views.focus({preventScroll:true});views.scrollIntoView({block:'start',behavior:'instant'})};overview.append(jump);
- content.append(views);drawer.scrollTop=0;if(!drawer.open)drawer.showModal();else $('project-title').focus({preventScroll:true});
+ content.append(selectedHead,views);drawer.scrollTop=0;if(!drawer.open)drawer.showModal();else $('project-title').focus({preventScroll:true});
  renderComparison(host);
  const selected=Math.max(0,entries.findIndex(e=>e.project.id===selectedReport));select(entries[selected],buttons.get(entries[selected].project.id));
 }
