@@ -408,7 +408,7 @@ try{
    await dialog.getByRole('button',{name:'Only show macOS records',exact:true}).waitFor();
    await page.context().grantPermissions(['clipboard-read','clipboard-write']);
    await dialog.locator('#detail-menu-btn').click();
-   await dialog.getByRole('button',{name:'Copy link to this page',exact:true}).click();
+   await dialog.locator('#copy-page-link').click();
    await dialog.locator('#copy-feedback').getByText('Link copied',{exact:true}).waitFor();
    const shared=new URL(await page.evaluate(()=>navigator.clipboard.readText()));
    assert.equal(shared.searchParams.get('scope'),'all');
