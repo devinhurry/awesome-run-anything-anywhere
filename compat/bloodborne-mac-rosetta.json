@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "project": "bloodborne-mac-rosetta",
+  "games": [
+    {
+      "sourceId": "ps4:bloodborne",
+      "title": "Bloodborne",
+      "titleZh": "血源诅咒",
+      "titleAliases": [
+        "Bloodborne",
+        "血源"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Original PS4 x86-64 code runs under Rosetta 2 on Apple silicon, with direct Metal graphics since 0.5.0. Separate from the ARM64 AOT port.",
+      "notesZh": "PS4 x86-64 代码通过 Rosetta 2 运行，0.5.0 起图形直连 Metal。与 ARM64 AOT 项目分开。",
+      "source": {
+        "url": "https://github.com/Wooloomooloo2/bloodborne_mac_port",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

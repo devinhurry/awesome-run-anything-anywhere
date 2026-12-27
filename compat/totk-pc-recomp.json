@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "project": "totk-pc-recomp",
+  "games": [
+    {
+      "sourceId": "0100F2C0115B6000",
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "titleZh": "塞尔达传说 王国之泪",
+      "titleAliases": [
+        "Tears of the Kingdom",
+        "王国之泪",
+        "TOTK"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "Windows",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Native x86-64 build supporting game updates 1.1.0, 1.2.1 and 1.4.3. Maintainers describe it as playable, with graphics bugs and crashes still expected.",
+      "notesZh": "x86-64 原生版，支持 1.1.0、1.2.1 与 1.4.3。维护者报告可玩，但仍可能出现画面错误和崩溃。",
+      "source": {
+        "url": "https://github.com/valentderah/totk-pc-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "0100F2C0115B6000",
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "titleZh": "塞尔达传说 王国之泪",
+      "titleAliases": [
+        "Tears of the Kingdom",
+        "王国之泪",
+        "TOTK"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "Linux",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Native x86-64 build supporting game updates 1.1.0, 1.2.1 and 1.4.3. Maintainers describe it as playable, with graphics bugs and crashes still expected.",
+      "notesZh": "x86-64 原生版，支持 1.1.0、1.2.1 与 1.4.3。维护者报告可玩，但仍可能出现画面错误和崩溃。",
+      "source": {
+        "url": "https://github.com/valentderah/totk-pc-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

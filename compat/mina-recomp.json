@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "project": "mina-recomp",
+  "games": [
+    {
+      "sourceId": "macos:mina-the-hollower",
+      "title": "Mina the Hollower",
+      "titleZh": "Mina the Hollower",
+      "titleAliases": [],
+      "edition": null,
+      "sourcePlatform": "macOS",
+      "hostPlatform": "PS Vita",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Static recompilation of the October 2026 Steam macOS ARM64 build; the author shows it running on a real PS Vita. Bring your own copy and build it yourself.",
+      "notesZh": "静态重编译 2026 年 10 月 Steam macOS ARM64 构建；作者展示过 PS Vita 真机运行。需自备游戏并自行编译。",
+      "source": {
+        "url": "https://github.com/HenryKun55/mina-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

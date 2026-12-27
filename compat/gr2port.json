@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "project": "gr2port",
+  "games": [
+    {
+      "sourceId": "ps4:gravity-rush-2",
+      "title": "Gravity Rush 2",
+      "titleZh": "重力异想世界2",
+      "titleAliases": [
+        "Gravity Rush 2",
+        "重力异想世界 2"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Windows",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Windows/Linux x86-64 run the original code through a runtime; Linux, macOS and Android ARM64 builds use ahead-of-time translation with a small runtime fallback.",
+      "notesZh": "Windows/Linux x86-64 通过运行时直接执行原指令；Linux、macOS 与 Android ARM64 版提前翻译，仍有少量运行时回退。",
+      "source": {
+        "url": "https://github.com/junminlee2004/GR2port",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "ps4:gravity-rush-2",
+      "title": "Gravity Rush 2",
+      "titleZh": "重力异想世界2",
+      "titleAliases": [
+        "Gravity Rush 2",
+        "重力异想世界 2"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Linux",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Windows/Linux x86-64 run the original code through a runtime; Linux, macOS and Android ARM64 builds use ahead-of-time translation with a small runtime fallback.",
+      "notesZh": "Windows/Linux x86-64 通过运行时直接执行原指令；Linux、macOS 与 Android ARM64 版提前翻译，仍有少量运行时回退。",
+      "source": {
+        "url": "https://github.com/junminlee2004/GR2port",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "ps4:gravity-rush-2",
+      "title": "Gravity Rush 2",
+      "titleZh": "重力异想世界2",
+      "titleAliases": [
+        "Gravity Rush 2",
+        "重力异想世界 2"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Windows/Linux x86-64 run the original code through a runtime; Linux, macOS and Android ARM64 builds use ahead-of-time translation with a small runtime fallback.",
+      "notesZh": "Windows/Linux x86-64 通过运行时直接执行原指令；Linux、macOS 与 Android ARM64 版提前翻译，仍有少量运行时回退。",
+      "source": {
+        "url": "https://github.com/junminlee2004/GR2port",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "ps4:gravity-rush-2",
+      "title": "Gravity Rush 2",
+      "titleZh": "重力异想世界2",
+      "titleAliases": [
+        "Gravity Rush 2",
+        "重力异想世界 2"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Android",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Windows/Linux x86-64 run the original code through a runtime; Linux, macOS and Android ARM64 builds use ahead-of-time translation with a small runtime fallback.",
+      "notesZh": "Windows/Linux x86-64 通过运行时直接执行原指令；Linux、macOS 与 Android ARM64 版提前翻译，仍有少量运行时回退。",
+      "source": {
+        "url": "https://github.com/junminlee2004/GR2port",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

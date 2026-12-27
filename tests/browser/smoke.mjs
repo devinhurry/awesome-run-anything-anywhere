@@ -175,10 +175,11 @@ try{
   await page.goto(base+'/?lang=en&view=games&from=Switch+1&to=iPhone+%2F+iPad&q=01007EF00011E000');
   await page.locator('#cards .compat-game').first().click();await dialog.waitFor({state:'visible'});
   assert.match(await dialog.locator('.detail-id').innerText(),/01007EF00011E000/);
-  const reports=dialog.locator('.detail-project-tabs');
-  assert((await reports.getByRole('tab').count())>=2);
-  await reports.getByRole('tab',{name:'S2Arm',exact:true}).click();
-  assert.equal(await reports.getByRole('tab',{name:'S2Arm',exact:true}).getAttribute('aria-selected'),'true');
+  const reports=dialog.locator('.game-comparison');
+  assert((await reports.locator('.comparison-project').count())>=2);
+  await reports.locator('.platform-tag').filter({hasText:'iOS / iPadOS'}).click();
+  await reports.getByRole('button',{name:'S2Arm',exact:true}).click();
+  assert.equal(await reports.getByRole('button',{name:'S2Arm',exact:true}).getAttribute('aria-expanded'),'true');
   const report=dialog.locator('.compat-report').filter({hasText:'iPhone 17 Pro Max'}).first();
   await report.waitFor();assert.match(await report.innerText(),/29\.8 FPS/);
   assert.match(await report.innerText(),/2026-12-07/);
@@ -205,11 +206,11 @@ try{
   await gameRow.locator('.game-evidence-count').filter({hasText:/2 playtested/}).waitFor();
   await gameRow.click();
   const comparison=dialog.locator('.game-comparison');
-  const mngTab=comparison.getByRole('tab',{name:'MacNativeGames',exact:true});
+  const mngTab=comparison.getByRole('button',{name:'MacNativeGames',exact:true});
   await mngTab.click(); await dialog.locator('.compat-report').getByText('≈95 FPS',{exact:true}).waitFor();
   assert.match(await comparison.innerText(),/39 FPS/);
   assert.equal(new URL(page.url()).searchParams.get('report'),'macnativegames');
-  await comparison.getByRole('tab',{name:'nxnative',exact:true}).click();
+  await comparison.getByRole('button',{name:'nxnative',exact:true}).click();
   await dialog.locator('.compat-report').getByText('59.94 FPS',{exact:true}).waitFor();
   await page.goBack();await dialog.waitFor({state:'hidden'});
   assert.equal(await page.locator('#query').inputValue(),'01007EF00011E000');
@@ -297,9 +298,9 @@ try{
   const gow=page.locator('#cards .compat-game').filter({hasText:'战神 III 重制版'});
   await gow.waitFor();assert.equal(await gow.count(),1);
   await gow.click();await dialog.waitFor({state:'visible'});
-  const gowTabs=dialog.locator('.game-comparison').getByRole('tab');
+  const gowTabs=dialog.locator('.game-comparison .comparison-project');
   assert.equal(await gowTabs.count(),6);
-  assert.ok(await dialog.getByRole('tab',{name:'OlympusPort',exact:true}).isVisible());
+  assert.ok(await dialog.getByRole('button',{name:'OlympusPort',exact:true}).isVisible());
   await dialog.locator('.detail-runtime').getByText(/不推定地区/).waitFor();
   assert(!/CUSA01623/.test(await dialog.locator('.detail-runtime').innerText()));
   await page.goto(base+'/?'+new URLSearchParams({lang:'en',from:'PS4',to:'Linux',project:'spartanport',game:JSON.stringify(['ps4:god-of-war-iii-remastered',null,'PS4'])}));
@@ -309,12 +310,12 @@ try{
    await page.goto(base+'/?'+new URLSearchParams({lang:'en',from:'PS4',to,project:'gow3rehooked',game:JSON.stringify(['ps4:god-of-war-iii-remastered',null,'PS4'])}));
    await dialog.locator('.detail-runtime').getByText(/Project-declared x86-64/).waitFor();
    assert.match(await dialog.locator('#project-title').innerText(),/God of War III Remastered/);
-   assert.equal(await dialog.getByRole('tab',{name:'GOW3rehooked',exact:true}).count(),1);
+   assert.equal(await dialog.getByRole('button',{name:'GOW3rehooked',exact:true}).count(),1);
   }
   await page.goto(base+'/?'+new URLSearchParams({lang:'en',from:'PS4',to:'Windows',project:'uncharted_pc',game:JSON.stringify(['CUSA02343',null,'PS4'])}));
   await dialog.locator('.detail-runtime').getByText(/The author lists Drake/).waitFor();
   assert.match(await dialog.locator('#project-title').innerText(),/Nathan Drake Collection/);
-  assert.equal(await dialog.getByRole('tab',{name:'uncharted_pc',exact:true}).count(),1);
+  assert.equal(await dialog.getByRole('button',{name:'uncharted_pc',exact:true}).count(),1);
   // Stub CDN transfer, not the gallery/card/drawer wiring. Live raster links are verified separately.
   const ps4Cdn='https://image.api.playstation.com/**';
   await page.route(ps4Cdn,route=>route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRz0AAAAASUVORK5CYII=','base64')}));
@@ -342,8 +343,8 @@ try{
    await bloodborne.waitFor();
    assert.equal(await bloodborne.count(),1);
    await bloodborne.click();
-   await dialog.getByRole('tab',{name:'ps4-native-mac',exact:true}).waitFor();
-   await dialog.getByRole('tab',{name:'PS4Recomp',exact:true}).waitFor();
+   await dialog.getByRole('button',{name:'ps4-native-mac',exact:true}).waitFor();
+   await dialog.getByRole('button',{name:'PS4Recomp',exact:true}).waitFor();
    await page.goto(base+route+'&view=games&q=CUSA04529&game='+encodeURIComponent(JSON.stringify(['CUSA04529',null,'PS4']))+'&project=ps4-native');
    await dialog.locator('.compat-platform-row').getByText(cn?'适配中':'Work in progress',{exact:true}).waitFor();
   }

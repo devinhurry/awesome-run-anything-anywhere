@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "project": "pla-recomp",
+  "games": [
+    {
+      "sourceId": "01001F5010DFA000",
+      "title": "Pokémon Legends: Arceus",
+      "titleZh": "宝可梦传说 阿尔宙斯",
+      "titleAliases": [
+        "Pokemon Legends Arceus",
+        "阿尔宙斯"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "Windows",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Game-specific static recompilation to Windows x86-64; the project documents a playable Windows build and does not establish Linux support.",
+      "notesZh": "单作静态重编译，目标为 Windows x86-64；项目记录了可玩的 Windows 版，没有确立 Linux 支持。",
+      "source": {
+        "url": "https://github.com/artesanalintelligence/PLARecomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

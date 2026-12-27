@@ -291,3 +291,28 @@ article button.art:focus-visible,#project-close:focus-visible{outline:3px solid 
 .compat-status{font-weight:600}
 .compat-note{margin:.3rem 0 .55rem;padding:.45rem .6rem;background:#fff;border:1px solid var(--drawer-line,#e8dfcd);border-radius:8px;font-size:.8rem;line-height:1.55}
 @media(max-width:420px){.comparison-fact{text-align:start}}
+
+/* Game detail: platform tag filter, clickable project rows, inline records */
+.platform-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.35rem 0 .8rem}
+.platform-tags[hidden]{display:none}
+.platform-tag{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--drawer-line,#ddcfb5);border-radius:999px;background:#fff;color:inherit;padding:.32rem .7rem;font:inherit;font-size:.82rem;cursor:pointer}
+.platform-tag:hover{border-color:#c7a678;background:#faf3e7}
+.platform-tag[aria-pressed="true"]{background:#302516;border-color:#302516;color:#fff8ec;font-weight:650}
+.platform-tag-icon{display:inline-flex;align-items:center}
+.platform-tag-icon .logoUnit{min-height:0;font-size:.68rem;font-weight:700}
+.platform-tag-icon .logoUnit img{width:15px;height:15px}
+.platform-tag[aria-pressed="true"] .platform-tag-icon img{filter:invert(1)}
+.platform-tag-count{font-size:.72rem;opacity:.65;font-variant-numeric:tabular-nums}
+.comparison-row{align-items:center}
+.comparison-project{display:inline-flex;align-items:center;gap:.55rem;flex-wrap:wrap;border:0;background:transparent;color:inherit;padding:.25rem .1rem;font:inherit;text-align:start;cursor:pointer;border-radius:.35rem}
+.comparison-project-name{font-weight:700;color:#8a4b12;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.comparison-project:hover .comparison-project-name{color:#5f3208;text-decoration-thickness:2px}
+.comparison-project[aria-expanded="true"] .comparison-project-name{color:#5f3208}
+.comparison-platforms{display:inline-flex;align-items:center;gap:.3rem}
+.comparison-platform-icon{display:inline-flex;align-items:center}
+.comparison-platform-icon .logoUnit{min-height:0;font-size:.66rem;font-weight:700;color:var(--drawer-muted,#625b50)}
+.comparison-platform-icon .logoUnit img{width:16px;height:16px}
+.comparison-project-action{font-size:.74rem;color:#8a4b12;white-space:nowrap}
+.comparison-fact{font-size:.82rem;color:var(--drawer-muted,#625b50);text-align:end}
+.comparison-panel{margin:.2rem 0 .7rem;padding:.1rem .2rem .3rem;border-top:1px dashed var(--drawer-line,#e8dfcd)}
+.comparison-panel .compat-runtime{margin-top:.55rem}

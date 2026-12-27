@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "project": "touchable",
+  "games": [
+    {
+      "sourceId": "010013C00E930000",
+      "title": "Hollow Knight: Silksong",
+      "titleZh": "空洞骑士 丝之歌",
+      "titleAliases": [
+        "Silksong",
+        "丝之歌"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "iPhone",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Adapted native app: menus, gameplay, saves and touch controls, with cutscenes skipped. Requires iOS/iPadOS 26+, an Apple silicon Mac with Xcode, and your own NSP and keys.",
+      "notesZh": "已适配的原生应用：菜单、游戏、存档与触摸控件可用，过场动画跳过。需要 iOS/iPadOS 26+、装有 Xcode 的 Apple 芯片 Mac，以及自备 NSP 与密钥。",
+      "source": {
+        "url": "https://github.com/MZhao-ouo/Touchable",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "010013C00E930000",
+      "title": "Hollow Knight: Silksong",
+      "titleZh": "空洞骑士 丝之歌",
+      "titleAliases": [
+        "Silksong",
+        "丝之歌"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "iPad",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Adapted native app: menus, gameplay, saves and touch controls, with cutscenes skipped. Requires iOS/iPadOS 26+, an Apple silicon Mac with Xcode, and your own NSP and keys.",
+      "notesZh": "已适配的原生应用：菜单、游戏、存档与触摸控件可用，过场动画跳过。需要 iOS/iPadOS 26+、装有 Xcode 的 Apple 芯片 Mac，以及自备 NSP 与密钥。",
+      "source": {
+        "url": "https://github.com/MZhao-ouo/Touchable",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "0100D9F01D474000",
+      "title": "Rhythm Heaven Groove",
+      "titleZh": "Rhythm Heaven Groove",
+      "titleAliases": [
+        "Rhythm Heaven"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "iPhone",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "upstream-in-progress",
+      "frameRatePatch": null,
+      "notes": "Adaptation in progress. Requires iOS/iPadOS 26+, an Apple silicon Mac with Xcode, and your own NSP and keys.",
+      "notesZh": "适配进行中。需要 iOS/iPadOS 26+、装有 Xcode 的 Apple 芯片 Mac，以及自备 NSP 与密钥。",
+      "source": {
+        "url": "https://github.com/MZhao-ouo/Touchable",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "0100D9F01D474000",
+      "title": "Rhythm Heaven Groove",
+      "titleZh": "Rhythm Heaven Groove",
+      "titleAliases": [
+        "Rhythm Heaven"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "iPad",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "upstream-in-progress",
+      "frameRatePatch": null,
+      "notes": "Adaptation in progress. Requires iOS/iPadOS 26+, an Apple silicon Mac with Xcode, and your own NSP and keys.",
+      "notesZh": "适配进行中。需要 iOS/iPadOS 26+、装有 Xcode 的 Apple 芯片 Mac，以及自备 NSP 与密钥。",
+      "source": {
+        "url": "https://github.com/MZhao-ouo/Touchable",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

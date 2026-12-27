@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "project": "bloodborne-mac",
+  "games": [
+    {
+      "sourceId": "ps4:bloodborne",
+      "title": "Bloodborne",
+      "titleZh": "血源诅咒",
+      "titleAliases": [
+        "Bloodborne",
+        "血源"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Apple silicon port with CPU AOT and direct Metal by default. Upstream reports gameplay, including an M3 Pro test in Iosefka's Clinic.",
+      "notesZh": "Apple 芯片移植，可使用 CPU AOT，默认直连 Metal。上游报告过实战，包括 M3 Pro 在约瑟夫卡诊所的测试。",
+      "source": {
+        "url": "https://github.com/bloodborne-native/bloodborne-mac",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

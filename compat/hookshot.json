@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "project": "hookshot",
+  "games": [
+    {
+      "sourceId": "0400486024DEC000",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "titleZh": "塞尔达传说 时之笛",
+      "titleAliases": [
+        "Ocarina of Time",
+        "时之笛"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "Windows",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Single-game native port of the Switch 2 remake. Upstream reports gameplay in Kokiri Forest on one Ryzen 5 7600X / RTX 4060 Ti PC; the rest of the game and AMD/Intel GPUs are untested. Requires your own game at update v131072.",
+      "notesZh": "Switch 2 重制版的单作原生移植。上游报告在一台 Ryzen 5 7600X / RTX 4060 Ti PC 上验证科奇里森林游玩；游戏其余部分及 AMD/Intel GPU 尚未测试。需要自备 v131072 更新版游戏。",
+      "source": {
+        "url": "https://github.com/NotRexed/Hookshot",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "0400486024DEC000",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "titleZh": "塞尔达传说 时之笛",
+      "titleAliases": [
+        "Ocarina of Time",
+        "时之笛"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "Linux",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Single-game native port of the Switch 2 remake. Upstream reports gameplay in Kokiri Forest on one Ryzen 5 7600X / RTX 4060 Ti PC; the rest of the game and AMD/Intel GPUs are untested. Requires your own game at update v131072.",
+      "notesZh": "Switch 2 重制版的单作原生移植。上游报告在一台 Ryzen 5 7600X / RTX 4060 Ti PC 上验证科奇里森林游玩；游戏其余部分及 AMD/Intel GPU 尚未测试。需要自备 v131072 更新版游戏。",
+      "source": {
+        "url": "https://github.com/NotRexed/Hookshot",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "0400486024DEC000",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "titleZh": "塞尔达传说 时之笛",
+      "titleAliases": [
+        "Ocarina of Time",
+        "时之笛"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "SteamOS",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Single-game native port of the Switch 2 remake. Upstream reports gameplay in Kokiri Forest on one Ryzen 5 7600X / RTX 4060 Ti PC; the rest of the game and AMD/Intel GPUs are untested. Requires your own game at update v131072.",
+      "notesZh": "Switch 2 重制版的单作原生移植。上游报告在一台 Ryzen 5 7600X / RTX 4060 Ti PC 上验证科奇里森林游玩；游戏其余部分及 AMD/Intel GPU 尚未测试。需要自备 v131072 更新版游戏。",
+      "source": {
+        "url": "https://github.com/NotRexed/Hookshot",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

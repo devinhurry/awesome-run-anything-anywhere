@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "project": "driveclub-recomp",
+  "games": [
+    {
+      "sourceId": "CUSA00093",
+      "title": "Driveclub",
+      "titleZh": "驾驶俱乐部",
+      "titleAliases": [
+        "DriveClub",
+        "驾驶俱乐部"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Windows",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "v0.5.0 lists native Windows and Linux builds plus experimental Apple silicon macOS support; base M1 performance is lower and geometry-shader effects are omitted.",
+      "notesZh": "v0.5.0 提供 Windows、Linux 原生构建及实验性 Apple 芯片 macOS 构建；基础款 M1 表现较低，并省略依赖几何着色器的效果。",
+      "source": {
+        "url": "https://github.com/OverkillLabs3/driveclub-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA00093",
+      "title": "Driveclub",
+      "titleZh": "驾驶俱乐部",
+      "titleAliases": [
+        "DriveClub",
+        "驾驶俱乐部"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Linux",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "v0.5.0 lists native Windows and Linux builds plus experimental Apple silicon macOS support; base M1 performance is lower and geometry-shader effects are omitted.",
+      "notesZh": "v0.5.0 提供 Windows、Linux 原生构建及实验性 Apple 芯片 macOS 构建；基础款 M1 表现较低，并省略依赖几何着色器的效果。",
+      "source": {
+        "url": "https://github.com/OverkillLabs3/driveclub-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "CUSA00093",
+      "title": "Driveclub",
+      "titleZh": "驾驶俱乐部",
+      "titleAliases": [
+        "DriveClub",
+        "驾驶俱乐部"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "v0.5.0 lists native Windows and Linux builds plus experimental Apple silicon macOS support; base M1 performance is lower and geometry-shader effects are omitted.",
+      "notesZh": "v0.5.0 提供 Windows、Linux 原生构建及实验性 Apple 芯片 macOS 构建；基础款 M1 表现较低，并省略依赖几何着色器的效果。",
+      "source": {
+        "url": "https://github.com/OverkillLabs3/driveclub-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import {normalizeFPS,evidenceHistory,normalizeHardware} from './evidence.mjs?v=d22fe58d';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 import {restoreTrigger,activateTab,wireTablist} from './keyboard.mjs?v=40b6edf0';
-import {hasGameProject,mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=68b5d437';
+import {hasGameProject,mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=2726f4e9';
 import {projectMark} from './project-mark.mjs?v=da40f890';
 import {library,slug,localizeRoute,visibleCatalog,browseHost} from './catalog.mjs?v=264c5d50';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -408,8 +408,7 @@ let relatedRequest=0;
 function measuredGameplay(o){const fps=normalizeFPS(o),history=evidenceHistory(o.source,o);return Boolean(o.device&&fps&&history?.state!=='historical'&&['gameplay-median','submitted-game-fps','botw-178s-average'].includes(fps.metric))}
 function gameplayEvidence(row){return ['observed-gameplay','Mac gameplay tested','Mac playtest (provisional)','Gameplay tested','Launcher gameplay tested','Played through the ending on one fork build'].includes(row.compatibility)||row.observations.some(o=>measuredGameplay(o))}
 function openGameGroup(entries,goBack,shelfHost='',selectedReport='',all=false){
- let host=all?'':shelfHost,comparisonRevision=0;
- const drawer=$('project-dialog'),content=$('project-content'),{row}=entries[0],views=el('section','compat-library detail-game-records');rememberDialogTrigger(drawer);$('copy-feedback').replaceChildren();
+ const drawer=$('project-dialog'),content=$('project-content'),{row}=entries[0];rememberDialogTrigger(drawer);$('copy-feedback').replaceChildren();
  drawer.dataset.detail='game';$('detail-caption').textContent=gameLabels(row).join(' · ');
  $('project-title').textContent=gameDisplayName(row,zh);
  const mark=$('project-mark');mark.replaceChildren(el('span','game-hero-fallback',({'Nintendo Switch 2':'S2','Nintendo Switch':'NS','Windows':'PC'})[row.sourcePlatform]||'◆'));
@@ -421,100 +420,111 @@ function openGameGroup(entries,goBack,shelfHost='',selectedReport='',all=false){
  const detailIds=row.sourcePlatform==='PS4'&&/^CUSA[0-9]{5}$/.test(row.sourceId||'')?[row.sourceId]:row.titleIds;
  if(detailIds.length){const ids=el('div','detail-id');ids.append(el('span','',detailIds.length>1?'Title IDs':'Title ID'),el('code','',detailIds.join(', ')));meta.append(ids)}
  content.replaceChildren(...(meta.children.length?[meta]:[]));
- const overview=el('section','game-comparison');overview.setAttribute('aria-label',t('Compare projects','项目对比'));
- const heading=el('h3',''),intro=el('p','game-comparison-intro');
- const updateHeading=()=>{
-   heading.textContent=host?t('Projects on '+host,host+' 上的项目'):t('Projects on all platforms','全部平台上的项目');
-   intro.textContent=host
-     ?t(entries.length+' project(s) list this game. Grouped below by how strong their '+host+' evidence is — tap a project name to see its '+host+' verdict and device test reports.',entries.length+' 个项目收录了这个游戏。下面按「在 '+host+' 上的证据强弱」分组，点项目名查看它在 '+host+' 的兼容结论和设备实测记录。')
-     :t(entries.length+' project(s) list this game, across all platforms. Grouped below by how strong their evidence is — tap a project name to see its verdict and device test reports.',entries.length+' 个项目收录了这个游戏，这里是全部平台的记录。下面按证据强弱分组，点项目名查看它的兼容结论和设备实测记录。');
+ const overview=el('section','game-comparison');overview.setAttribute('aria-label',t('Projects that can run this game','可运行该游戏的项目'));
+ overview.append(el('h3','',t('Projects that can run this game (all platforms)','可运行该游戏的项目（全平台）')));
+ const tagBar=el('div','platform-tags');tagBar.setAttribute('role','group');tagBar.setAttribute('aria-label',t('Filter by platform','按平台筛选'));
+ const list=el('div','game-comparison-list');
+ overview.append(tagBar,list);content.append(overview);
+ // One tag per host platform; Apple mobile merges as iOS / iPadOS.
+ const tagOf=host=>{
+   if(!host)return null;
+   if(/^(iOS|iPadOS|iPhone|iPad)\b/.test(host))return 'iOS / iPadOS';
+   if(/^macOS\b/.test(host))return 'macOS';
+   if(/^Windows\b/.test(host))return 'Windows';
+   if(/^Linux\b/.test(host))return 'Linux';
+   if(/^Android\b/.test(host))return 'Android';
+   if(/^SteamOS\b/.test(host))return 'SteamOS';
+   return host;
  };
- updateHeading();overview.append(heading,intro);
- const chooser=el('div','game-comparison-list detail-project-tabs'),buttons=new Map();let current=entries[0];
- overview.append(chooser);content.append(overview);views.id='game-detail-records';
- function renderComparison(scope){
-   const revision=++comparisonRevision;
-   Promise.allSettled(entries.map(async entry=>({entry,rows:(await loadGames(entry.project.sourceId||entry.project.id)).filter(r=>gameKey(r)===entry.id)}))).then(results=>{
-     if(stamp!==relatedRequest||!drawer.open||revision!==comparisonRevision)return;
-     const buckets=new Map();
-     results.forEach((result,i)=>{
-       const entry=entries[i];
-       const filtered=result.status==='fulfilled'?result.value.rows.filter(r=>matchGameRoute(r,'',scope)):[];
-       const tested=filtered.filter(gameplayEvidence),kind=result.status==='rejected'?5:tested.length?0:filtered.some(r=>r.hostPlatform&&r.compatibility==='declared')?1:filtered.some(r=>r.compatibility==='upstream-in-progress')?2:filtered.length?3:4;
-       const actual=tested.flatMap(r=>r.compatibility==='Profile listed; see source for test scope'?r.observations.filter(measuredGameplay):r.observations).filter(o=>o.device);
-       const current=actual.filter(o=>evidenceHistory(o.source,o)?.state!=='historical');
-       const run=current.find(o=>normalizeFPS(o))||current[0];
-       const group=buckets.get(kind)||[];group.push({entry,filtered,run});buckets.set(kind,group);
-     });
-     otherPlatforms=new Set(results.flatMap(r=>r.status==='fulfilled'?r.value.rows.filter(x=>x.hostPlatform&&!matchGameRoute(x,'',scope)).map(x=>x.hostPlatform):[])).size;
-     updateScopeLabel();
-     const fragment=document.createDocumentFragment();
-     const kinds=[
-       [0,t('Gameplay tested','有游玩实测'),t('Someone has actually played this game on a real device.','有人在真机上实际游玩过这个游戏。')],
-       [1,t('Declared support only','仅项目声明支持'),t('The project claims support, but there is no gameplay test yet.','项目声明支持，但还没有游玩实测。')],
-       [2,t('Work in progress','适配中'),t('Still being ported; not yet playable.','正在适配，尚不能正常游玩。')],
-       [3,t('Other records','其他记录'),t('Records exist, but they do not fit the groups above.','有记录，但不属于以上情况。')],
-       [4,scope?t('No '+scope+' records','在 '+scope+' 暂无记录'):t('No platform records','暂无平台记录'),scope?t('No '+scope+' record is catalogued for these projects — that does not prove they cannot run it.','这些项目没有收录 '+scope+' 的记录，不代表不能运行，只是暂无数据。'):t('No usable platform record is catalogued for these projects.','这些项目没有可用的平台记录。')],
-       [5,t('Records unavailable','记录加载失败'),t('Their records failed to load, so this cannot be judged right now.','记录加载失败，暂时无法判断。')]];
-     for(const [kind,label,desc] of kinds){
-       if(!buckets.has(kind))continue;
-       const items=buckets.get(kind),group=el('div','evidence-group evidence-group-'+kind);
-       const head=el('div','evidence-group-head');
-       head.append(el('h4','',label),el('span','evidence-group-count',t(items.length+' project'+(items.length===1?'':'s'),items.length+' 个项目')));
-       group.append(head,el('p','evidence-group-desc',desc));
-       for(const {entry,filtered,run} of items){
-         const line=el('div','comparison-row');
-         line.append(buttons.get(entry.project.id)||el('strong','',entry.project.name));
-         const fps=run&&normalizeFPS(run);
-         const device=[run&&normalizeHardware(run.device,run.os).name,fps?(fps.kind==='range'?fps.min+'–'+fps.max:(fps.metric==='approximate-session-reported'?'≈':'')+fps.value)+' FPS':''].filter(Boolean).join(' · ');
-         const platforms=[...new Set(filtered.map(r=>r.hostPlatform).filter(Boolean))].join(' / ');
-         if(kind<4){
-           const fact=el('span','comparison-fact');
-           fact.append(el('small','comparison-fact-label',device?t('Tested on','实测设备'):platforms?t('Recorded platform','记录平台'):t('Device','设备')));
-           fact.append(el('span','',device||platforms||t('Unspecified','未注明')));
-           line.append(fact);
-         }
-         group.append(line);
-       }
-       fragment.append(group);
-     }
-     chooser.replaceChildren(fragment);
-   });
+ const selectedTags=new Set();
+ let expandedId=selectedReport||entries[0].project.id;
+ let loaded=null;
+ const rowMatchesTags=r=>!selectedTags.size||selectedTags.has(tagOf(r.hostPlatform));
+ function renderTags(){
+   const counts=new Map();
+   for(const {rows} of loaded||[])for(const tag of new Set(rows.map(r=>tagOf(r.hostPlatform)).filter(Boolean)))counts.set(tag,(counts.get(tag)||0)+1);
+   const order=['iOS / iPadOS','macOS','Windows','Linux','SteamOS','Android'];
+   const tags=[...counts.keys()].sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99)||counts.get(b)-counts.get(a)||a.localeCompare(b,lang));
+   tagBar.replaceChildren(...tags.map(tag=>{
+     const chip=el('button','platform-tag');chip.type='button';
+     chip.setAttribute('aria-pressed',String(selectedTags.has(tag)));
+     const icon=el('span','platform-tag-icon');icon.setAttribute('aria-hidden','true');icon.append(platformMark(tag));
+     chip.append(icon,el('span','',tag),el('span','platform-tag-count',String(counts.get(tag))));
+     chip.onclick=()=>{
+       if(selectedTags.has(tag))selectedTags.delete(tag);else selectedTags.add(tag);
+       applyParams(loc.searchParams,{scope:selectedTags.size?'':'all'});history.replaceState(history.state,'',loc);
+       renderTags();renderList();
+     };
+     return chip;
+   }));
+   tagBar.hidden=tags.length<2;
  }
- let otherPlatforms=0,scopeButton=null;
- const updateScopeLabel=()=>{
-   if(!scopeButton)return;
-   scopeButton.textContent=host
-     ?(otherPlatforms>0?t('Compare all platforms ('+otherPlatforms+' more platform'+(otherPlatforms===1?'':'s')+' on record)','切换到全部平台对比（另有 '+otherPlatforms+' 个平台的记录）'):t('Compare all platforms','切换到全部平台对比'))
-     :t('Only show '+shelfHost+' records','只看 '+shelfHost+' 的记录');
- };
- const selectedHead=el('div','detail-selected-head'),selectedTitle=el('h3',''),selectedIntro=el('p','game-comparison-intro',
-   t('Below is this project\'s verdict for the game and its device test reports. Tap another project name above to switch.','下面是所选项目对这个游戏的兼容结论和设备实测记录，点上方其他项目名可切换。'));
- selectedHead.append(selectedTitle,selectedIntro);
- function select(entry,button){
-   current=entry;if(button)activateTab(chooser,button,views);
-   selectedTitle.textContent=t('Selected project: '+entry.project.name,'所选项目：'+entry.project.name);
-   mountGames(views,entry.project.sourceId||entry.project.id,zh,entry.id,{reportOnly:true,host});
- }
- if(entries.length>1){
-   for(const entry of entries){
-      const b=el('button','');b.type='button';b.id='game-detail-project-'+entry.project.id;b.setAttribute('role','tab');b.setAttribute('aria-controls',views.id);b.setAttribute('aria-label',entry.project.name);
-      b.append(el('span','comparison-project-name',entry.project.name),el('small','comparison-project-action',t('View records ›','查看记录 ›')));
-      b.onclick=()=>{loc.searchParams.set('report',entry.project.id);history.replaceState(history.state,'',loc);select(entry,b)};buttons.set(entry.project.id,b);chooser.append(b)
+ function renderList(){
+   if(!loaded)return;
+   const buckets=new Map();
+   for(const item of loaded){
+     const filtered=item.rows.filter(rowMatchesTags);
+     if(selectedTags.size&&!filtered.length)continue;
+     const tested=filtered.filter(gameplayEvidence);
+     const kind=item.failed?5:tested.length?0:filtered.some(r=>r.hostPlatform&&r.compatibility==='declared')?1:filtered.some(r=>r.compatibility==='upstream-in-progress')?2:filtered.length?3:4;
+     const actual=tested.flatMap(r=>r.compatibility==='Profile listed; see source for test scope'?r.observations.filter(measuredGameplay):r.observations).filter(o=>o.device);
+     const current=actual.filter(o=>evidenceHistory(o.source,o)?.state!=='historical');
+     const run=current.find(o=>normalizeFPS(o))||current[0];
+     const group=buckets.get(kind)||[];group.push({...item,filtered,run});buckets.set(kind,group);
    }
-   chooser.setAttribute('role','tablist');chooser.setAttribute('aria-label',t('Projects with records','支持项目'));views.setAttribute('role','tabpanel');wireTablist(chooser);
+   const kinds=[
+     [0,t('Gameplay tested','有游玩实测')],[1,t('Declared support only','仅项目声明支持')],
+     [2,t('Work in progress','适配中')],[3,t('Other records','其他记录')],
+     [4,t('No platform records','暂无平台记录')],[5,t('Records unavailable','记录加载失败')]];
+   const fragment=document.createDocumentFragment();
+   for(const [kind,label] of kinds){
+     if(!buckets.has(kind))continue;
+     const items=buckets.get(kind),group=el('div','evidence-group evidence-group-'+kind);
+     const head=el('div','evidence-group-head');
+     head.append(el('h4','',label),el('span','evidence-group-count',t(items.length+' project'+(items.length===1?'':'s'),items.length+' 个项目')));
+     group.append(head);
+     for(const {entry,rows,run} of items){
+       const expanded=expandedId===entry.project.id;
+       const line=el('div','comparison-row');
+       const button=el('button','comparison-project');button.type='button';
+       button.id='game-detail-project-'+entry.project.id;
+       button.setAttribute('aria-expanded',String(expanded));
+       button.setAttribute('aria-controls','game-detail-panel-'+entry.project.id);
+       button.setAttribute('aria-label',entry.project.name);
+       const icons=el('span','comparison-platforms');
+       for(const tag of [...new Set(rows.map(r=>tagOf(r.hostPlatform)).filter(Boolean))]){
+         const icon=el('span','comparison-platform-icon');icon.title=tag;icon.setAttribute('role','img');icon.setAttribute('aria-label',tag);
+         icon.append(platformMark(tag));icons.append(icon);
+       }
+       button.append(el('span','comparison-project-name',entry.project.name),icons,
+         el('small','comparison-project-action',expanded?t('Hide records ⌃','收起记录 ⌃'):t('View records ›','查看记录 ›')));
+       button.onclick=()=>{
+         expandedId=expanded?'':entry.project.id;
+         if(expandedId){loc.searchParams.set('report',entry.project.id);history.replaceState(history.state,'',loc)}
+         renderList();
+         document.getElementById(button.id)?.focus({preventScroll:true});
+       };
+       line.append(button);
+       const fps=run&&normalizeFPS(run);
+       const device=[run&&normalizeHardware(run.device,run.os).name,fps?(fps.kind==='range'?fps.min+'–'+fps.max:(fps.metric==='approximate-session-reported'?'≈':'')+fps.value)+' FPS':''].filter(Boolean).join(' · ');
+       if(device)line.append(el('span','comparison-fact',device));
+       group.append(line);
+       if(expanded){
+         const panel=el('section','compat-library detail-game-records comparison-panel');
+         panel.id='game-detail-panel-'+entry.project.id;
+         panel.setAttribute('aria-label',entry.project.name);
+         group.append(panel);
+         mountGames(panel,entry.project.sourceId||entry.project.id,zh,entry.id,{reportOnly:true,rowFilter:rowMatchesTags});
+       }
+     }
+     fragment.append(group);
+   }
+   list.replaceChildren(fragment);
  }
- if(shelfHost){
-   scopeButton=el('button','compat-back detail-scope-toggle');
-   scopeButton.type='button';updateScopeLabel();
-   scopeButton.onclick=()=>{
-     host=host?'':shelfHost;updateScopeLabel();updateHeading();
-     applyParams(loc.searchParams,{scope:host?'':'all'});history.replaceState(history.state,'',loc);
-     renderComparison(host);select(current,buttons.get(current.project.id))
-   };
-   overview.append(scopeButton)
- }
- content.append(selectedHead,views);drawer.scrollTop=0;if(!drawer.open)drawer.showModal();else $('project-title').focus({preventScroll:true});
- renderComparison(host);
- const selected=Math.max(0,entries.findIndex(e=>e.project.id===selectedReport));select(entries[selected],buttons.get(entries[selected].project.id));
+ drawer.scrollTop=0;if(!drawer.open)drawer.showModal();else $('project-title').focus({preventScroll:true});
+ Promise.allSettled(entries.map(async entry=>({entry,rows:(await loadGames(entry.project.sourceId||entry.project.id)).filter(r=>gameKey(r)===entry.id)}))).then(results=>{
+   if(stamp!==relatedRequest||!drawer.open)return;
+   loaded=results.map((result,i)=>result.status==='fulfilled'?{entry:entries[i],rows:result.value.rows}:{entry:entries[i],rows:[],failed:true});
+   renderTags();renderList();
+ });
 }

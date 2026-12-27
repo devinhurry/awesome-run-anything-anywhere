@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "project": "orbitals-pc-recomp",
+  "games": [
+    {
+      "sourceId": "040032B023CA4000",
+      "title": "Orbitals",
+      "titleZh": "Orbitals",
+      "titleAliases": [],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "Windows",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Unofficial native port based on SwitchRecomp, including Steam Deck. Version 0.1.6 documents remaining renderer issues on some GPUs.",
+      "notesZh": "基于 SwitchRecomp 的非官方原生移植，含 Steam Deck。0.1.6 仍记录部分 GPU 的渲染问题。",
+      "source": {
+        "url": "https://github.com/Dimi-Sama/OrbitalsPCRecomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "040032B023CA4000",
+      "title": "Orbitals",
+      "titleZh": "Orbitals",
+      "titleAliases": [],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "Linux",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Unofficial native port based on SwitchRecomp, including Steam Deck. Version 0.1.6 documents remaining renderer issues on some GPUs.",
+      "notesZh": "基于 SwitchRecomp 的非官方原生移植，含 Steam Deck。0.1.6 仍记录部分 GPU 的渲染问题。",
+      "source": {
+        "url": "https://github.com/Dimi-Sama/OrbitalsPCRecomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "040032B023CA4000",
+      "title": "Orbitals",
+      "titleZh": "Orbitals",
+      "titleAliases": [],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch 2",
+      "hostPlatform": "SteamOS",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Unofficial native port based on SwitchRecomp, including Steam Deck. Version 0.1.6 documents remaining renderer issues on some GPUs.",
+      "notesZh": "基于 SwitchRecomp 的非官方原生移植，含 Steam Deck。0.1.6 仍记录部分 GPU 的渲染问题。",
+      "source": {
+        "url": "https://github.com/Dimi-Sama/OrbitalsPCRecomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

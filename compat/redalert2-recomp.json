@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "project": "redalert2-recomp",
+  "games": [
+    {
+      "sourceId": "windows:red-alert-2",
+      "title": "Command & Conquer: Red Alert 2",
+      "titleZh": "命令与征服 红色警戒2",
+      "titleAliases": [
+        "Red Alert 2",
+        "红色警戒2",
+        "红警2"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "Windows",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "PCRecomp-based native port. Version 0.1.0 reports menus, skirmishes and both campaigns working.",
+      "notesZh": "基于 PCRecomp 的原生移植。0.1.0 报告菜单、遭遇战与两套战役可运行。",
+      "source": {
+        "url": "https://github.com/sp00nznet/redalert2-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "windows:red-alert-2",
+      "title": "Command & Conquer: Red Alert 2",
+      "titleZh": "命令与征服 红色警戒2",
+      "titleAliases": [
+        "Red Alert 2",
+        "红色警戒2",
+        "红警2"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "Linux",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "PCRecomp-based native port. Version 0.1.0 reports menus, skirmishes and both campaigns working.",
+      "notesZh": "基于 PCRecomp 的原生移植。0.1.0 报告菜单、遭遇战与两套战役可运行。",
+      "source": {
+        "url": "https://github.com/sp00nznet/redalert2-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "windows:red-alert-2",
+      "title": "Command & Conquer: Red Alert 2",
+      "titleZh": "命令与征服 红色警戒2",
+      "titleAliases": [
+        "Red Alert 2",
+        "红色警戒2",
+        "红警2"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "PCRecomp-based native port. Version 0.1.0 reports menus, skirmishes and both campaigns working.",
+      "notesZh": "基于 PCRecomp 的原生移植。0.1.0 报告菜单、遭遇战与两套战役可运行。",
+      "source": {
+        "url": "https://github.com/sp00nznet/redalert2-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "windows:yuris-revenge",
+      "title": "Command & Conquer: Yuri's Revenge",
+      "titleZh": "命令与征服 尤里的复仇",
+      "titleAliases": [
+        "Yuri's Revenge",
+        "尤里的复仇"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "Windows",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "PCRecomp-based native port. Version 0.1.0 reports menus, skirmishes and both campaigns working.",
+      "notesZh": "基于 PCRecomp 的原生移植。0.1.0 报告菜单、遭遇战与两套战役可运行。",
+      "source": {
+        "url": "https://github.com/sp00nznet/redalert2-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "windows:yuris-revenge",
+      "title": "Command & Conquer: Yuri's Revenge",
+      "titleZh": "命令与征服 尤里的复仇",
+      "titleAliases": [
+        "Yuri's Revenge",
+        "尤里的复仇"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "Linux",
+      "hostArchitecture": "x86_64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "PCRecomp-based native port. Version 0.1.0 reports menus, skirmishes and both campaigns working.",
+      "notesZh": "基于 PCRecomp 的原生移植。0.1.0 报告菜单、遭遇战与两套战役可运行。",
+      "source": {
+        "url": "https://github.com/sp00nznet/redalert2-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "windows:yuris-revenge",
+      "title": "Command & Conquer: Yuri's Revenge",
+      "titleZh": "命令与征服 尤里的复仇",
+      "titleAliases": [
+        "Yuri's Revenge",
+        "尤里的复仇"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "PCRecomp-based native port. Version 0.1.0 reports menus, skirmishes and both campaigns working.",
+      "notesZh": "基于 PCRecomp 的原生移植。0.1.0 报告菜单、遭遇战与两套战役可运行。",
+      "source": {
+        "url": "https://github.com/sp00nznet/redalert2-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

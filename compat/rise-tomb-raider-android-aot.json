@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "project": "rise-tomb-raider-android-aot",
+  "games": [
+    {
+      "sourceId": "windows:rise-of-the-tomb-raider",
+      "title": "Rise of the Tomb Raider",
+      "titleZh": "古墓丽影 崛起",
+      "titleAliases": [
+        "Rise of the Tomb Raider",
+        "古墓丽影崛起"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "Android",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "PC code compiled to native Arm64 on-device before gameplay, with no gameplay JIT. Author screenshots are snapshots, not a benchmark.",
+      "notesZh": "在设备上预先将 PC 版代码编译为 Arm64，游玩时无需 JIT。作者截图仅为读数快照，不是基准测试。",
+      "source": {
+        "url": "https://github.com/Rinto02/rise-of-the-tomb-raider-android-aot",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

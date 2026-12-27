@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "project": "unleashedrecomp",
+  "games": [
+    {
+      "sourceId": "xbox360:sonic-unleashed",
+      "title": "Sonic Unleashed",
+      "titleZh": "索尼克 释放",
+      "titleAliases": [
+        "Sonic Unleashed"
+      ],
+      "edition": null,
+      "sourcePlatform": "Xbox 360",
+      "hostPlatform": "Windows",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Unofficial PC port of the Xbox 360 version via XenonRecomp/XenosRecomp, with high frame rates, ultrawide and mods. Requires US or EU game files (Japanese version unsupported) and an AVX CPU.",
+      "notesZh": "Xbox 360 版的非官方 PC 移植（XenonRecomp/XenosRecomp），支持高帧率、超宽屏与 Mod。需要美版或欧版游戏文件（日版不受支持）及支持 AVX 的 CPU。",
+      "source": {
+        "url": "https://github.com/hedge-dev/UnleashedRecomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "xbox360:sonic-unleashed",
+      "title": "Sonic Unleashed",
+      "titleZh": "索尼克 释放",
+      "titleAliases": [
+        "Sonic Unleashed"
+      ],
+      "edition": null,
+      "sourcePlatform": "Xbox 360",
+      "hostPlatform": "Linux",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Unofficial PC port of the Xbox 360 version via XenonRecomp/XenosRecomp, with high frame rates, ultrawide and mods. Requires US or EU game files (Japanese version unsupported) and an AVX CPU.",
+      "notesZh": "Xbox 360 版的非官方 PC 移植（XenonRecomp/XenosRecomp），支持高帧率、超宽屏与 Mod。需要美版或欧版游戏文件（日版不受支持）及支持 AVX 的 CPU。",
+      "source": {
+        "url": "https://github.com/hedge-dev/UnleashedRecomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "xbox360:sonic-unleashed",
+      "title": "Sonic Unleashed",
+      "titleZh": "索尼克 释放",
+      "titleAliases": [
+        "Sonic Unleashed"
+      ],
+      "edition": null,
+      "sourcePlatform": "Xbox 360",
+      "hostPlatform": "SteamOS",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Unofficial PC port of the Xbox 360 version via XenonRecomp/XenosRecomp, with high frame rates, ultrawide and mods. Requires US or EU game files (Japanese version unsupported) and an AVX CPU.",
+      "notesZh": "Xbox 360 版的非官方 PC 移植（XenonRecomp/XenosRecomp），支持高帧率、超宽屏与 Mod。需要美版或欧版游戏文件（日版不受支持）及支持 AVX 的 CPU。",
+      "source": {
+        "url": "https://github.com/hedge-dev/UnleashedRecomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

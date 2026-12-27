@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "project": "batman-arkham-city-recomp",
+  "games": [
+    {
+      "sourceId": "windows:batman-arkham-city",
+      "title": "Batman: Arkham City",
+      "titleZh": "蝙蝠侠 阿卡姆之城",
+      "titleAliases": [
+        "Arkham City",
+        "阿卡姆之城"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "Android",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "The Windows GOTY build statically recompiled to Android ARM64. The developer tested menus, new game, cutscenes, gameplay and saves on Retroid Pocket 5; performance is still an open issue.",
+      "notesZh": "将 Windows 年度版静态重编译为 Android ARM64。开发者在 Retroid Pocket 5 验证了菜单、新游戏、过场、游玩与存档，性能仍待优化。",
+      "source": {
+        "url": "https://github.com/Plastiquewind/BatmanArkhamCityRecomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

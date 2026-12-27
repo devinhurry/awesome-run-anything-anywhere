@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "project": "bakugan-battle-brawlers-ios-recomp",
+  "games": [
+    {
+      "sourceId": "ps3:bakugan-battle-brawlers",
+      "title": "Bakugan: Battle Brawlers",
+      "titleZh": "Bakugan: Battle Brawlers",
+      "titleAliases": [],
+      "edition": null,
+      "sourcePlatform": "PS3",
+      "hostPlatform": "iPhone",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Experimental static PPU/SPU recompilation with a Metal renderer. Requires iOS/iPadOS 17+, your own European PS3 dump (BLES00758) and signing with the required entitlements.",
+      "notesZh": "实验性 PPU/SPU 静态重编译，Metal 渲染。要求 iOS/iPadOS 17+、自备欧版 PS3 数据（BLES00758）及具备所需权限的签名。",
+      "source": {
+        "url": "https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "ps3:bakugan-battle-brawlers",
+      "title": "Bakugan: Battle Brawlers",
+      "titleZh": "Bakugan: Battle Brawlers",
+      "titleAliases": [],
+      "edition": null,
+      "sourcePlatform": "PS3",
+      "hostPlatform": "iPad",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Experimental static PPU/SPU recompilation with a Metal renderer. Requires iOS/iPadOS 17+, your own European PS3 dump (BLES00758) and signing with the required entitlements.",
+      "notesZh": "实验性 PPU/SPU 静态重编译，Metal 渲染。要求 iOS/iPadOS 17+、自备欧版 PS3 数据（BLES00758）及具备所需权限的签名。",
+      "source": {
+        "url": "https://github.com/Mauryln/Bakugan-Battle-Brawlers-iOS-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import primaryEvidence from './primary-evidence.mjs?v=d601ba40';
 import issueEvidence from './issue-evidence.mjs?v=3f878724';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 const node=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
-const snapshotProjects={"agepad":"agepad","goldenpad":"goldenpad","gow3-daedalus":"gow3_android_daedalus_fork","gow3-macos-arm64":"gow3-macos-arm64","gow3rehooked":"GOW3rehooked","halopad":"projectreach","krun-gaming":"krun-gaming","nativeiosports":"NativeiOSPorts","nx2apple":"NX2Apple","nxnative":"nxnative","olympus-gow3":"god-of-war-3-ios","olympusport":"OlympusPort","ps4-native-mac":"ps4-native-mac","ps4recomp":"PS4Recomp","s2arm":"S2Arm","spartanport":"SpartanPort","sts2-ios":"sts2-ios","uncharted-pc":"uncharted_pc"}; // generated compatibility registry
+const snapshotProjects={"agepad":"agepad","bakugan-battle-brawlers-ios-recomp":"Bakugan-Battle-Brawlers-iOS-recomp","batman-arkham-city-recomp":"BatmanArkhamCityRecomp","bloodborne-android":"Bloodborne-Android","bloodborne-mac-rosetta":"bloodborne_mac_port","bloodborne-mac":"bloodborne-mac","driveclub-recomp":"driveclub-recomp","goldenpad":"goldenpad","gow3-daedalus":"gow3_android_daedalus_fork","gow3-macos-arm64":"gow3-macos-arm64","gow3rehooked":"GOW3rehooked","gr2port":"GR2port","halopad":"projectreach","hookshot":"Hookshot","krun-gaming":"krun-gaming","mina-recomp":"mina-recomp","nativeiosports":"NativeiOSPorts","nfsu2-recompiled":"nfsu2-recompiled","nx2apple":"NX2Apple","nxnative":"nxnative","olympus-gow3":"god-of-war-3-ios","olympusport":"OlympusPort","openmw":"openmw","orbitals-pc-recomp":"OrbitalsPCRecomp","pla-recomp":"PLARecomp","populous-recomp":"populous-recomp","ps4-native-mac":"ps4-native-mac","ps4recomp":"PS4Recomp","redalert2-recomp":"redalert2-recomp","rise-tomb-raider-android-aot":"rise-of-the-tomb-raider-android-aot","s2arm":"S2Arm","savagewindrecomp":"SavageWindRecomp","shadow-tomb-raider-android-aot":"shadow-of-the-tomb-raider-android","spartanport":"SpartanPort","sts2-ios":"sts2-ios","super-odyssey-pc-recomp":"super-odyssey-pc-recomp","totk-pc-recomp":"totk-pc-recomp","touchable":"Touchable","uncharted-pc":"uncharted_pc","unleashedrecomp":"UnleashedRecomp","xc3-recomp":"xc3-recomp","zelda64recomp":"Zelda64Recomp"}; // generated compatibility registry
 const projects={...snapshotProjects,macnativegames:'MacNativeGames'};
 export const hasGameProject=id=>Object.hasOwn(projects,id);
 const snapshots=new Map(),activeViews=new WeakMap();
@@ -69,7 +69,7 @@ export function gameIdentity(row){
 export function exactGameKey(row){
  // Reviewed title-level identity across PS4 release IDs; each project's supported
  // regions and versions remain separate and are never inferred from this key.
- if(row.sourcePlatform==='PS4'&&/^(?:CUSA[0-9]{5}|ps4:god-of-war-iii-remastered)$/.test(row.sourceId||''))return JSON.stringify(['PS4',row.sourceId,null]);
+ if(row.sourcePlatform==='PS4'&&/^(?:CUSA[0-9]{5}|ps4:[a-z0-9][a-z0-9-]*)$/.test(row.sourceId||''))return JSON.stringify(['PS4',row.sourceId,null]);
  const r=gameIdentity(row);
  const normalized=normalizedGameEdition(r,r.titleId);
  const edition=['Switch','Switch 2',null,undefined].includes(normalized)?null:normalized;
@@ -136,11 +136,9 @@ export async function mountGames(root,project,zh,selected='',options={}){
      back.type='button';back.onclick=()=>{if(backButton){root.replaceChildren(find,count,list);backButton.focus()}else{showList();find.focus()}};
      hero.className='compat-game-hero';hero.append(gameTitle,node('p',[...gameLabels(g),(g.sourcePlatform==='PS4'&&/^CUSA[0-9]{5}$/.test(g.sourceId||'')?g.sourceId:g.titleIds.join(', '))].filter(Boolean).join(' · ')));
      if(!options.reportOnly)hydrateGameIcon(hero,g,iconTask);
-     const runtime=options.host?games.filter(row=>matchGameRoute(row,'',options.host)):games;
+     const runtime=options.rowFilter?games.filter(options.rowFilter):options.host?games.filter(row=>matchGameRoute(row,'',options.host)):games;
      const heading=options.host?t(options.host+' compatibility',options.host+' 兼容情况'):t('Compatibility','兼容情况');
      const compat=node('section');compat.className='compat-reports compat-runtime detail-runtime';compat.append(node('h4',heading));
-     const compatIntro=node('p',t('One row per platform this project runs the game on. “Supported (device test recorded)” means a real-device play test is listed under Device test reports below.','每行是一个运行平台的结论。「支持（有实测记录）」表示下方「设备实测记录」里有真机游玩实测。'));
-     compatIntro.className='detail-section-intro';compat.append(compatIntro);
      if(!runtime.length)compat.append(node('p',options.host?t('No '+options.host+' record for this project — that does not prove it cannot run there, only that nothing is catalogued.','这个项目没有收录 '+options.host+' 的记录，不代表不能运行，只是暂无数据。'):t('No platform records for this project yet.','这个项目暂无平台记录。')));
      for(const item of runtime){
         const line=node('p');line.className='compat-platform-row';
@@ -161,7 +159,6 @@ export async function mountGames(root,project,zh,selected='',options={}){
 
      }
      const feed=node('section');feed.className='compat-reports detail-tests';feed.append(node('h4',t('Device test reports','设备实测记录')));
-     const feedIntro=node('p');feedIntro.className='detail-section-intro';feed.append(feedIntro);
      let runs=0;
      for(const item of runtime)for(const o of item.observations){
        runs++;
@@ -185,9 +182,6 @@ export async function mountGames(root,project,zh,selected='',options={}){
        origin.append(node('small',attribution[o.source.scope]||t('Source','来源')),link(o.source));article.append(origin);
        feed.append(article);
      }
-     feedIntro.textContent=runs
-       ?t(runs+' report(s), each from one real device. The verdict above is based on these reports and the project\'s own claims.','共 '+runs+' 条，每条是一台真机的一次实测。上面的兼容结论来自这些记录和项目自身的声明。')
-       :t('No device-specific test reports yet, so the verdict above rests on the project\'s own claims.','暂无可核实的设备实测记录，上面的兼容结论只来自项目自身的声明。');
      back.className='compat-back';
      if(options.reportOnly)root.replaceChildren(compat,feed);
      else {root.replaceChildren(back,hero,compat,feed);back.focus()}

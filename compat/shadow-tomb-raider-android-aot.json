@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "project": "shadow-tomb-raider-android-aot",
+  "games": [
+    {
+      "sourceId": "windows:shadow-of-the-tomb-raider",
+      "title": "Shadow of the Tomb Raider",
+      "titleZh": "古墓丽影 暗影",
+      "titleAliases": [
+        "Shadow of the Tomb Raider",
+        "古墓丽影暗影"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "Android",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "PC code compiled to native Arm64 on-device before gameplay, with no gameplay JIT. Author figures come from a pre-release CI build and are not a final-release result.",
+      "notesZh": "在设备上预先将 PC 版代码编译为 Arm64，游玩时无需 JIT。作者数字来自发布前 CI 构建，不代表正式版。",
+      "source": {
+        "url": "https://github.com/Rinto02/shadow-of-the-tomb-raider-android",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

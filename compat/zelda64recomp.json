@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "project": "zelda64recomp",
+  "games": [
+    {
+      "sourceId": "n64:majoras-mask",
+      "title": "The Legend of Zelda: Majora's Mask",
+      "titleZh": "塞尔达传说 穆修拉的假面",
+      "titleAliases": [
+        "Majora's Mask",
+        "穆修拉的假面"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo 64",
+      "hostPlatform": "Windows",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Native port via N64Recomp and RT64, with high frame rates, widescreen and mods. Requires the North American ROM and a GPU with Direct3D 12, Vulkan 1.2 or Metal Argument Buffers Tier 2.",
+      "notesZh": "经 N64Recomp 与 RT64 的原生移植，支持高帧率、宽屏与 Mod。需要北美版 ROM，以及支持 Direct3D 12、Vulkan 1.2 或 Metal Argument Buffers Tier 2 的 GPU。",
+      "source": {
+        "url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "n64:majoras-mask",
+      "title": "The Legend of Zelda: Majora's Mask",
+      "titleZh": "塞尔达传说 穆修拉的假面",
+      "titleAliases": [
+        "Majora's Mask",
+        "穆修拉的假面"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo 64",
+      "hostPlatform": "Linux",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Native port via N64Recomp and RT64, with high frame rates, widescreen and mods. Requires the North American ROM and a GPU with Direct3D 12, Vulkan 1.2 or Metal Argument Buffers Tier 2.",
+      "notesZh": "经 N64Recomp 与 RT64 的原生移植，支持高帧率、宽屏与 Mod。需要北美版 ROM，以及支持 Direct3D 12、Vulkan 1.2 或 Metal Argument Buffers Tier 2 的 GPU。",
+      "source": {
+        "url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "n64:majoras-mask",
+      "title": "The Legend of Zelda: Majora's Mask",
+      "titleZh": "塞尔达传说 穆修拉的假面",
+      "titleAliases": [
+        "Majora's Mask",
+        "穆修拉的假面"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo 64",
+      "hostPlatform": "macOS",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Native port via N64Recomp and RT64, with high frame rates, widescreen and mods. Requires the North American ROM and a GPU with Direct3D 12, Vulkan 1.2 or Metal Argument Buffers Tier 2.",
+      "notesZh": "经 N64Recomp 与 RT64 的原生移植，支持高帧率、宽屏与 Mod。需要北美版 ROM，以及支持 Direct3D 12、Vulkan 1.2 或 Metal Argument Buffers Tier 2 的 GPU。",
+      "source": {
+        "url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "n64:majoras-mask",
+      "title": "The Legend of Zelda: Majora's Mask",
+      "titleZh": "塞尔达传说 穆修拉的假面",
+      "titleAliases": [
+        "Majora's Mask",
+        "穆修拉的假面"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo 64",
+      "hostPlatform": "SteamOS",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Native port via N64Recomp and RT64, with high frame rates, widescreen and mods. Requires the North American ROM and a GPU with Direct3D 12, Vulkan 1.2 or Metal Argument Buffers Tier 2.",
+      "notesZh": "经 N64Recomp 与 RT64 的原生移植，支持高帧率、宽屏与 Mod。需要北美版 ROM，以及支持 Direct3D 12、Vulkan 1.2 或 Metal Argument Buffers Tier 2 的 GPU。",
+      "source": {
+        "url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "n64:ocarina-of-time",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "titleZh": "塞尔达传说 时之笛",
+      "titleAliases": [
+        "Ocarina of Time",
+        "时之笛"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo 64",
+      "hostPlatform": "Windows",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "upstream-in-progress",
+      "frameRatePatch": null,
+      "notes": "Ocarina of Time support is in development; Majora's Mask is the released title.",
+      "notesZh": "时之笛支持仍在开发中；已发布的是穆修拉的假面。",
+      "source": {
+        "url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "n64:ocarina-of-time",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "titleZh": "塞尔达传说 时之笛",
+      "titleAliases": [
+        "Ocarina of Time",
+        "时之笛"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo 64",
+      "hostPlatform": "Linux",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "upstream-in-progress",
+      "frameRatePatch": null,
+      "notes": "Ocarina of Time support is in development; Majora's Mask is the released title.",
+      "notesZh": "时之笛支持仍在开发中；已发布的是穆修拉的假面。",
+      "source": {
+        "url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "n64:ocarina-of-time",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "titleZh": "塞尔达传说 时之笛",
+      "titleAliases": [
+        "Ocarina of Time",
+        "时之笛"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo 64",
+      "hostPlatform": "macOS",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "upstream-in-progress",
+      "frameRatePatch": null,
+      "notes": "Ocarina of Time support is in development; Majora's Mask is the released title.",
+      "notesZh": "时之笛支持仍在开发中；已发布的是穆修拉的假面。",
+      "source": {
+        "url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "n64:ocarina-of-time",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "titleZh": "塞尔达传说 时之笛",
+      "titleAliases": [
+        "Ocarina of Time",
+        "时之笛"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo 64",
+      "hostPlatform": "SteamOS",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "upstream-in-progress",
+      "frameRatePatch": null,
+      "notes": "Ocarina of Time support is in development; Majora's Mask is the released title.",
+      "notesZh": "时之笛支持仍在开发中；已发布的是穆修拉的假面。",
+      "source": {
+        "url": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

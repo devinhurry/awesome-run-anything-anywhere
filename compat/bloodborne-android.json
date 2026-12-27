@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "project": "bloodborne-android",
+  "games": [
+    {
+      "sourceId": "ps4:bloodborne",
+      "title": "Bloodborne",
+      "titleZh": "血源诅咒",
+      "titleAliases": [
+        "Bloodborne",
+        "血源"
+      ],
+      "edition": null,
+      "sourcePlatform": "PS4",
+      "hostPlatform": "Android",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Experimental AOT port of PS4 v1.09 for Snapdragon/Adreno Android devices; Mali is not supported.",
+      "notesZh": "PS4 1.09 的实验性 AOT 移植，面向骁龙/Adreno Android 设备；Mali 未获支持。",
+      "source": {
+        "url": "https://github.com/ducvd89/Bloodborne-Android",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

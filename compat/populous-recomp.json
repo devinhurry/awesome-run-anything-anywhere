@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "project": "populous-recomp",
+  "games": [
+    {
+      "sourceId": "windows:populous-the-beginning",
+      "title": "Populous: The Beginning",
+      "titleZh": "上帝也疯狂 开端",
+      "titleAliases": [
+        "Populous",
+        "上帝也疯狂"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "macOS",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "recomp-kit-based native build with Metal rendering and touch input.",
+      "notesZh": "基于 recomp-kit 的原生版，使用 Metal 渲染并支持触屏。",
+      "source": {
+        "url": "https://github.com/veritr1x/populous-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "windows:populous-the-beginning",
+      "title": "Populous: The Beginning",
+      "titleZh": "上帝也疯狂 开端",
+      "titleAliases": [
+        "Populous",
+        "上帝也疯狂"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "iPad",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "recomp-kit-based native build with Metal rendering and touch input.",
+      "notesZh": "基于 recomp-kit 的原生版，使用 Metal 渲染并支持触屏。",
+      "source": {
+        "url": "https://github.com/veritr1x/populous-recomp",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

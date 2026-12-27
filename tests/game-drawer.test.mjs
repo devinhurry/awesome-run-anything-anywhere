@@ -225,10 +225,18 @@ test('approximation and iPad evidence remain distinct from project declarations'
  const [record]=age.observations;assert.equal(record.testDate,null);assert.equal(record.os,null);
 });
 
-test('game detail explains groups, scope toggle and selected project instead of bare labels',()=>{
+test('game detail lists all-platform projects with tag filter and inline records, no explanatory small print',()=>{
  const app=readFileSync(new URL('../arcade/app.js',import.meta.url),'utf8');
  const games=readFileSync(new URL('../arcade/games.mjs',import.meta.url),'utf8');
- for(const s of ['按「在 ','证据强弱」分组','有人在真机上实际游玩过这个游戏','不代表不能运行，只是暂无数据','切换到全部平台对比（另有 ','只看 ','所选项目：','查看记录 ›','实测设备'])assert(app.includes(s),s);
- for(const s of ['每行是一个运行平台的结论','每条是一台真机的一次实测','说明：'])assert(games.includes(s),s);
- assert(!app.includes('查看全部设备'));
+ for(const s of ['可运行该游戏的项目（全平台）','platform-tags','platform-tag','aria-pressed','comparison-platform-icon','查看记录 ›','收起记录 ⌃','aria-expanded','comparison-panel','rowFilter'])assert(app.includes(s),s);
+ for(const s of ['全部平台上的项目','个项目收录了这个游戏','有人在真机上实际游玩过这个游戏','有记录，但不属于以上情况','记录平台','实测设备','所选项目：','查看全部设备','切换到全部平台对比'])assert(!app.includes(s),s);
+ for(const s of ['每行是一个运行平台的结论','每条是一台真机的一次实测'])assert(!games.includes(s),s);
+ assert(games.includes('说明：'));
+ // Single-game recomp/port projects are associated with their game.
+ for(const id of ['bloodborne-mac','bloodborne-android','bloodborne-mac-rosetta','gr2port','driveclub-recomp','totk-pc-recomp','savagewindrecomp','super-odyssey-pc-recomp','xc3-recomp','pla-recomp','hookshot','orbitals-pc-recomp','zelda64recomp','unleashedrecomp','touchable','openmw']){
+   const snap=JSON.parse(readFileSync(new URL('../compat/'+id+'.json',import.meta.url),'utf8'));
+   assert.equal(snap.project,id);assert(snap.games.length>0,id);
+   assert(snap.games.every(g=>g.title&&g.hostPlatform&&g.source.url),id);
+ }
+ assert(games.includes('ps4:[a-z0-9][a-z0-9-]*'),'generic PS4 title slug links single-game ports');
 });

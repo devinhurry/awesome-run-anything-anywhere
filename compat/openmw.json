@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "project": "openmw",
+  "games": [
+    {
+      "sourceId": "windows:morrowind",
+      "title": "The Elder Scrolls III: Morrowind",
+      "titleZh": "上古卷轴3 晨风",
+      "titleAliases": [
+        "Morrowind",
+        "晨风"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "Windows",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Open-source engine reimplementation loading the original game data, with improved graphics/UI and mod support. Requires a legitimate Morrowind installation; 32-bit platforms are not supported.",
+      "notesZh": "开源引擎重实现，加载原版游戏数据，改进图形与界面并支持 Mod。需要合法的 Morrowind 安装，不支持 32 位平台。",
+      "source": {
+        "url": "https://github.com/OpenMW/openmw",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "windows:morrowind",
+      "title": "The Elder Scrolls III: Morrowind",
+      "titleZh": "上古卷轴3 晨风",
+      "titleAliases": [
+        "Morrowind",
+        "晨风"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "macOS",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Open-source engine reimplementation loading the original game data, with improved graphics/UI and mod support. Requires a legitimate Morrowind installation; 32-bit platforms are not supported.",
+      "notesZh": "开源引擎重实现，加载原版游戏数据，改进图形与界面并支持 Mod。需要合法的 Morrowind 安装，不支持 32 位平台。",
+      "source": {
+        "url": "https://github.com/OpenMW/openmw",
+        "scope": "upstream"
+      },
+      "observations": []
+    },
+    {
+      "sourceId": "windows:morrowind",
+      "title": "The Elder Scrolls III: Morrowind",
+      "titleZh": "上古卷轴3 晨风",
+      "titleAliases": [
+        "Morrowind",
+        "晨风"
+      ],
+      "edition": null,
+      "sourcePlatform": "Windows",
+      "hostPlatform": "Linux",
+      "hostArchitecture": null,
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Open-source engine reimplementation loading the original game data, with improved graphics/UI and mod support. Requires a legitimate Morrowind installation; 32-bit platforms are not supported.",
+      "notesZh": "开源引擎重实现，加载原版游戏数据，改进图形与界面并支持 Mod。需要合法的 Morrowind 安装，不支持 32 位平台。",
+      "source": {
+        "url": "https://github.com/OpenMW/openmw",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}
