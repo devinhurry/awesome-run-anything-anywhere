@@ -11,14 +11,14 @@ const reviewedEvidence=[...issueEvidence,...primaryEvidence];
 let gameIcons;
 export function loadGameIcons(){
  if(!gameIcons)gameIcons=(async()=>{
-   try{const r=await fetch('./compat/game-icons.json?v=58c4fe9d');if(!r.ok)return {};const d=await r.json();return d.version===1&&d.region==='US'&&d.icons&&typeof d.icons==='object'?d.icons:{}}catch{return {}}
+   try{const r=await fetch('./compat/game-icons.json?v=d5f5cad3');if(!r.ok)return {};const d=await r.json();return d.version===1&&d.region==='US'&&d.icons&&typeof d.icons==='object'?d.icons:{}}catch{return {}}
  })();
  return gameIcons
 }
 export function withGameIcon(element,row,icons){
  const ps4=row.sourcePlatform==='PS4';
  const id=ps4?row.sourceId:row.titleId;
- if(!(ps4?/^(?:CUSA[0-9]{5}|ps4:god-of-war-iii-remastered)$/:/^[0-9A-F]{16}$/).test(id||'')||!Object.hasOwn(icons,id))return element;
+ if(!(ps4?/^(?:CUSA[0-9]{5}|ps4:[a-z0-9][a-z0-9-]*)$/:/^[0-9A-F]{16}$/).test(id||'')||!Object.hasOwn(icons,id))return element;
  const icon=icons[id];if(icon?.platform!==row.sourcePlatform)return element;
  const ps4Publisher={
    CUSA00093:'https://farm8.staticflickr.com/7384/9555518614_f0cf8512b9_b.jpg',

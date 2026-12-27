@@ -170,7 +170,7 @@ try{
   assert(await dialog.locator('.detail-summary').isVisible());
   assert(await dialog.locator('.detail-facts').isVisible());
   assert.equal(await dialog.locator('.compat-library').count(),0);
-  assert(await dialog.locator('.detail-sources a').first().isVisible());
+  assert.equal(await dialog.locator('#project-home').getAttribute('href'),'https://www.winehq.org/');
   await page.locator('#project-close').click();await dialog.waitFor({state:'hidden'});
   await page.goto(base+'/?lang=en&view=games&from=Switch+1&to=iPhone+%2F+iPad&q=01007EF00011E000');
   await page.locator('#cards .compat-game').first().click();await dialog.waitFor({state:'visible'});
@@ -228,7 +228,7 @@ try{
   assert.equal(await page.locator('#project-title').innerText(),'apksim');
   assert.match(await dialog.locator('.detail-facts').innerText(),/Android/);
   assert.match(await dialog.locator('.detail-scope').innerText(),/Apple 芯片 Mac/);
-  assert.equal(await dialog.locator('.detail-sources a').first().getAttribute('href'),'https://github.com/aglose/apksim');
+  assert.equal(await dialog.locator('#project-home').getAttribute('href'),'https://github.com/aglose/apksim');
   const logoRoutes='https://raw.githubusercontent.com/aglose/apksim/**/website/assets/logo.svg';
   await page.route(logoRoutes,r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><path d="M0 0h1v1H0z"/></svg>'}));
   for(const language of ['zh','en']){
@@ -407,7 +407,8 @@ try{
    await page.reload();
    await dialog.getByRole('button',{name:'Only show macOS records',exact:true}).waitFor();
    await page.context().grantPermissions(['clipboard-read','clipboard-write']);
-   await dialog.getByRole('button',{name:'Copy link',exact:true}).click();
+   await dialog.locator('#detail-menu-btn').click();
+   await dialog.getByRole('button',{name:'Copy link to this page',exact:true}).click();
    await dialog.locator('#copy-feedback').getByText('Link copied',{exact:true}).waitFor();
    const shared=new URL(await page.evaluate(()=>navigator.clipboard.readText()));
    assert.equal(shared.searchParams.get('scope'),'all');

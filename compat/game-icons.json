@@ -2651,6 +2651,12 @@
       "url": "https://image.api.playstation.com/vulcan/img/rnd/202010/2320/2lfQr4uLgI8usrz5anG6a9wC.png",
       "source": "https://store.playstation.com/en-tr/product/EP9000-CUSA01113_00-GRAVITYRUSHHDEU1"
     },
+    "CUSA02320": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/cdn/UP9000/CUSA02320_00/3cC5k9kiwbUUEKadTcHAUs8Cbp6PGJy4.png",
+      "source": "https://store.playstation.com/en-us/product/UP9000-CUSA02320_00-UNCHARTEDTRILOGY"
+    },
     "CUSA02343": {
       "platform": "PS4",
       "kind": "storefront-artwork",
@@ -2711,11 +2717,23 @@
       "url": "https://image.api.playstation.com/vulcan/ap/rnd/202508/2503/a560ebf6368c109fb1d883bb2231f5ca2597e9aec435d742.png",
       "source": "https://store.playstation.com/en-us/product/EP1805-PPSA12544_00-HKSILKSONGPS5000"
     },
+    "ps4:bloodborne": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/cdn/UP9000/CUSA00900_00/02npp19SsCthcw47dmPzUG42wB3q9bBv.png",
+      "source": "https://store.playstation.com/en-us/product/UP9000-CUSA00900_00-BLOODBORNE000000"
+    },
     "ps4:god-of-war-iii-remastered": {
       "platform": "PS4",
       "kind": "storefront-artwork",
       "url": "https://image.api.playstation.com/vulcan/img/rnd/202011/0711/p8JCvA8692BICXAPoyylh7ed.png",
       "source": "https://store.playstation.com/en-us/product/UP9000-CUSA01623_00-0000GODOFWAR3PS4"
+    },
+    "ps4:gravity-rush-2": {
+      "platform": "PS4",
+      "kind": "storefront-artwork",
+      "url": "https://image.api.playstation.com/cdn/EP9000/CUSA04943_00/4Ywn0XpNx0W90Ml53PSgFvS583K5Qdz5.png",
+      "source": "https://store.playstation.com/en-ie/product/EP9000-CUSA04943_00-GRAVITYRUSH20000"
     }
   }
 }

@@ -1,7 +1,7 @@
 import {normalizeFPS,evidenceHistory,normalizeHardware} from './evidence.mjs?v=d22fe58d';
 import {searchQuery,matchesSearch} from './search.mjs?v=f6d3cbd3';
 import {restoreTrigger,activateTab,wireTablist} from './keyboard.mjs?v=40b6edf0';
-import {hasGameProject,mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=2726f4e9';
+import {hasGameProject,mountGames,loadGames,gameKey,exactGameKey,matchGameRoute,gameLabels,gameDisplayName,deviceDisplayName,loadGameIcons,withGameIcon,hydrateGameIcon} from './games.mjs?v=c88116e3';
 import {projectMark} from './project-mark.mjs?v=da40f890';
 import {library,slug,localizeRoute,visibleCatalog,browseHost} from './catalog.mjs?v=264c5d50';
 const $=id=>document.getElementById(id),repo='https://github.com/devinhurry/awesome-run-anything-anywhere',loc=new URL(location.href);
@@ -136,50 +136,18 @@ function platformMark(s){
  span.textContent=code?code[1]:s.split(/\s+/)[0].slice(0,8);return span
 }
 
-let collectionStatus;
-function loadCollectionStatus(){
- if(!collectionStatus)collectionStatus=fetch('./compat/coverage.json?v=88f5b3bd').then(r=>{
-   if(!r.ok)throw Error('Collection status unavailable');return r.json();
- }).then(r=>{if(r.version!==1||!r.projects||typeof r.projects!=='object')throw Error('Invalid collection snapshot');return r})
- .catch(()=>{collectionStatus=null;return null});
- return collectionStatus;
-}
-function mountCollectionStatus(panel,project){
- panel.className='project-section collection-status';
- const summary=el('summary','',t('Compatibility collection','兼容数据采集'));
- panel.append(summary);
- panel.addEventListener('toggle',async()=>{
-   if(!panel.open||panel.dataset.loaded)return;
-   const details=await loadCollectionStatus(),row=details?.projects?.[project];
-   if(!panel.isConnected||panel.dataset.loaded)return;
-   panel.dataset.loaded='true';
-   if(!row){panel.append(el('p','',t('Collection status is unavailable.','暂无可读的采集记录。')));return}
-   const status={
-    'no-configured-source':t(row.issueReview?'Issue review only':'No compatibility source configured',row.issueReview?'仅人工复核 Issue':'尚未配置兼容来源'),
-    'structured':t('Official feed read; changes require review','已读取官方数据源；变更需复核'),
-    'reference-read':t('Source checked; review needed to update records','已检查来源；更新记录需复核'),
-    'unchanged':t('No upstream changes detected','未发现上游变化'),
-    'partial':t('Some sources could not be read','部分来源无法读取'),
-    'unavailable':t('Source could not be read','未能读取来源'),
-    'deferred':t('Collection deferred until the next run','本轮未请求，待下次采集'),
-    'needs-review':t('Source format changed or could not be validated','来源格式有变化或未通过校验')
-   }[row.status]||t('Status unknown','状态未知');
-   panel.append(el('p','',status));
-   if(row.reason==='official-data-drop')panel.append(el('p','',t('Upstream inventory shrank unexpectedly; previous records were kept.','上游条目数量异常下降，已保留此前记录。')));
-   if(row.reviewed?.rows)panel.append(el('p','',t(row.reviewed.rows+' published compatibility entries · '+row.reviewed.observations+' device observations','已收录 '+row.reviewed.rows+' 条兼容记录 · '+row.reviewed.observations+' 条设备实测')));
-   const times=el('dl','collection-times');
-   for(const [label,value] of [[t('Last attempt','最近尝试'),row.lastAttemptAt],[t('Last successful source read','最近成功读取'),row.lastSuccessAt],[t('Inventory snapshot','采集快照'),details.generatedAt]]){
-    if(!value||!Number.isFinite(Date.parse(value)))continue;
-    const time=el('time','',new Intl.DateTimeFormat(zh?'zh-CN':'en',{dateStyle:'medium',timeStyle:'short'}).format(Date.parse(value)));
-    time.dateTime=value;const term=el('dd','');term.append(time);times.append(el('dt','',label),term);
-   }
-   const record=el('a','',t('Open all projects’ collection status ↗','查看全部项目的采集记录 ↗'));
-   record.href='./compat/coverage.json';panel.append(times,record);
- });
+let currentProjectHome=null;
+function setProjectHome(project){
+ const link=$('project-home');
+ const home=project?.links?.find(l=>/^(Website|官网|Homepage|主页)$/.test(l.label))||project?.links?.[0];
+ currentProjectHome=home?.url||null;
+ if(home){link.href=home.url;link.hidden=false;link.title=t('Project homepage','项目主页');link.setAttribute('aria-label',t('Open project homepage','打开项目主页'))}
+ else{link.removeAttribute('href');link.hidden=true}
+ const copyProject=$('copy-project-link');if(copyProject)copyProject.hidden=!currentProjectHome;
 }
 function openProject(p,selected=''){
  const modal=$('project-dialog'),content=$('project-content');rememberDialogTrigger(modal);$('copy-feedback').replaceChildren();
- modal.dataset.detail='project';$('project-title').textContent=p.name;$('detail-caption').textContent=[...new Set([p.category,p.status])].join(' · ');
+ modal.dataset.detail='project';setProjectHome(p);$('project-title').textContent=p.name;$('detail-caption').textContent=[...new Set([p.category,p.status])].join(' · ');
  $('project-mark').replaceChildren(projectMark(p.sourceId||slug(p.name),p.name,p.icon));
  const intro=el('section','project-overview detail-project-intro');
  const route=el('dl','project-route detail-facts');
@@ -221,12 +189,12 @@ function openProject(p,selected=''){
  const firstSentence=[...new Intl.Segmenter(zh?'zh':'en',{granularity:'sentence'}).segment(p.body[0]||'')][0]?.segment.trim();
  if(guest.size||hosts.size)intro.prepend(route);
  if(shortCopy[p.id]||firstSentence)intro.prepend(el('p','detail-summary',shortCopy[p.id]||firstSentence));
- if(p.links.length){
+ const references=p.links.filter(item=>item.url!==currentProjectHome);
+ if(references.length){
    const sources=el('div','project-sources');
-   for(const item of p.links){const link=el('a','',item.label+' ↗');link.href=item.url;sources.append(link)}
+   for(const item of references){const link=el('a','',item.label+' ↗');link.href=item.url;sources.append(link)}
    summary.append(el('h3','',t('Sources','资料来源')),sources);content.append(summary)
  }
- const collection=el('details','');mountCollectionStatus(collection,p.sourceId||p.id);content.append(collection);
  $('project-close').textContent=t('Close','关闭');modal.scrollTop=0;if(!modal.open)modal.showModal();else $('project-title').focus({preventScroll:true});
 }
 let drawerTrigger;
@@ -234,6 +202,16 @@ function rememberDialogTrigger(dialog){if(!dialog.open)drawerTrigger=document.ac
 $('project-dialog').addEventListener('close',()=>{if(!$('project-dialog').open){$('project-content').replaceChildren();restoreTrigger(drawerTrigger,$('query'));drawerTrigger=null}});
 $('project-dialog').addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
 $('project-close').onclick=e=>{e.preventDefault();closeDetail()};
+let backdropDown=null;
+$('project-dialog').addEventListener('pointerdown',e=>{backdropDown=e.target===$('project-dialog')});
+$('project-dialog').addEventListener('click',e=>{
+ const dialog=$('project-dialog');
+ if(e.target!==dialog||!backdropDown)return;
+ const r=dialog.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){
+   if(loc.searchParams.has('project'))closeDetail();else dialog.close();
+ }
+});
 
 let view='projects',generation=0,gameLimit=20,lastGameFilter='';
 for(const [id,label] of [['view-projects',t('Projects','项目')],['view-games',t('Games','游戏')]]){
@@ -339,21 +317,32 @@ async function openRelatedGame(row,project){
  if(token!==relatedRequest||!$('project-dialog').open)return;
  showLinkedGame([own,...matches.flatMap(x=>x.status==='fulfilled'&&x.value?[x.value]:[])],project);
 }
-const copyDetail=$('copy-detail'),copyFeedback=$('copy-feedback');
-copyDetail.textContent=t('Copy link','复制链接');
-copyDetail.onclick=async()=>{
+const copyFeedback=$('copy-feedback');
+const detailMenuBtn=$('detail-menu-btn'),detailMenuItems=$('detail-menu-items');
+detailMenuBtn.setAttribute('aria-label',t('More actions','更多操作'));detailMenuBtn.title=t('More actions','更多操作');
+$('copy-page-link').textContent=t('Copy link to this page','复制到此页的链接');
+$('copy-project-link').textContent=t('Copy project link','复制项目链接');
+function closeDetailMenu(){detailMenuItems.hidden=true;detailMenuBtn.setAttribute('aria-expanded','false')}
+detailMenuBtn.onclick=e=>{e.preventDefault();const open=detailMenuItems.hidden;detailMenuItems.hidden=!open;detailMenuBtn.setAttribute('aria-expanded',String(open))};
+document.addEventListener('click',e=>{if(!detailMenuItems.hidden&&!e.target.closest('.detail-menu'))closeDetailMenu()});
+async function copyText(url){
+ try{await navigator.clipboard.writeText(url);copyFeedback.textContent=t('Link copied','链接已复制')}
+ catch{
+   const field=el('input','copy-field');field.type='url';field.readOnly=true;field.value=url;
+   field.setAttribute('aria-label',t('Shareable address','可分享链接'));copyFeedback.replaceChildren(field);
+   field.focus();field.select();
+ }
+}
+$('copy-page-link').onclick=async()=>{
+ closeDetailMenu();
  const url=new URL(location.href);
  for(const key of ['q','sort','tested','guest','cat','status'])url.searchParams.delete(key);
  if(url.searchParams.has('to'))url.searchParams.delete('host');
  url.searchParams.set('lang',zh?'zh':'en');
- try{await navigator.clipboard.writeText(url.href);copyFeedback.textContent=t('Link copied','链接已复制')}
- catch{
-   const field=el('input','copy-field');field.type='url';field.readOnly=true;field.value=url.href;
-   field.setAttribute('aria-label',t('Shareable address','可分享链接'));copyFeedback.replaceChildren(field);
-   field.focus();field.select();
- }
+ await copyText(url.href);
 };
-$('project-dialog').addEventListener('close',()=>{copyFeedback.replaceChildren()});
+$('copy-project-link').onclick=async()=>{closeDetailMenu();if(currentProjectHome)await copyText(currentProjectHome)};
+$('project-dialog').addEventListener('close',()=>{copyFeedback.replaceChildren();closeDetailMenu()});
 const detailKeys=['project','game','report','scope'];
 const applyParams=(params,values)=>{for(const [key,value] of Object.entries(values))if(value)params.set(key,value);else params.delete(key)};
 const shelfValues=()=>({from:src,to:dst,view:view==='games'?'games':'',q:$('query').value,sort:$('game-sort').value==='title'?'':$('game-sort').value,tested:$('game-tested').checked?'1':'',...Object.fromEntries(filters.map(k=>[k,$(k).value]))});
@@ -409,7 +398,7 @@ function measuredGameplay(o){const fps=normalizeFPS(o),history=evidenceHistory(o
 function gameplayEvidence(row){return ['observed-gameplay','Mac gameplay tested','Mac playtest (provisional)','Gameplay tested','Launcher gameplay tested','Played through the ending on one fork build'].includes(row.compatibility)||row.observations.some(o=>measuredGameplay(o))}
 function openGameGroup(entries,goBack,shelfHost='',selectedReport='',all=false){
  const drawer=$('project-dialog'),content=$('project-content'),{row}=entries[0];rememberDialogTrigger(drawer);$('copy-feedback').replaceChildren();
- drawer.dataset.detail='game';$('detail-caption').textContent=gameLabels(row).join(' · ');
+ drawer.dataset.detail='game';setProjectHome(null);$('detail-caption').textContent=gameLabels(row).join(' · ');
  $('project-title').textContent=gameDisplayName(row,zh);
  const mark=$('project-mark');mark.replaceChildren(el('span','game-hero-fallback',({'Nintendo Switch 2':'S2','Nintendo Switch':'NS','Windows':'PC'})[row.sourcePlatform]||'◆'));
  const stamp=++relatedRequest;

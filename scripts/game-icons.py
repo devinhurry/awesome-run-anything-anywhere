@@ -13,7 +13,8 @@ HASH = re.compile(r'[0-9a-f]{64}')
 ICON = re.compile(r'https://img-eshop\.cdn\.nintendo\.net/i/[0-9a-f]{64}\.jpg')
 ART = re.compile(r'https://assets[.]nintendo[.]com/image/upload/ar_16%3A9%2C(?:b_auto%3Aborder%2Cc_lpad|c_lpad%2Cw_1240)/b_white/f_auto/q_auto(?:/dpr_2[.]0)?/store/software/switch2/[0-9]{14}/[0-9a-f]{64}')
 STORE_PAGE = re.compile(r'https://www[.]nintendo[.]com/us/store/products/[a-z0-9-]+-switch-2/')
-PS4_KEY = re.compile(r'CUSA[0-9]{5}|ps4:god-of-war-iii-remastered')
+PS4_KEY = re.compile(r'CUSA[0-9]{5}|ps4:[a-z0-9][a-z0-9-]*')
+PS4_SLUG_SERIAL = {'ps4:god-of-war-iii-remastered':'CUSA01623','ps4:bloodborne':'CUSA00900','ps4:gravity-rush-2':'CUSA04943'}
 PS4_ART = re.compile(r'https://image[.]api[.]playstation[.]com/(?:vulcan/(?:img|ap)/rnd/[0-9]{6}/[0-9]{4}/[A-Za-z0-9_-]+|cdn/[A-Z0-9]{6}/CUSA[0-9]{5}_00/[A-Za-z0-9_-]+)[.](?:png|jpe?g|webp)')
 PS4_STORE = re.compile(r'https://store[.]playstation[.]com/[a-z]{2}-[a-z]{2}/product/[A-Z0-9]{6}-(CUSA[0-9]{5})_00-[A-Z0-9]{16}')
 # The cited sources below are the same game/edition, not evidence of additional
@@ -73,7 +74,7 @@ def ps4_keys(rows):
 
 def valid_ps4_art(key, item):
     source = PS4_STORE.fullmatch(item.get('source', ''))
-    serial = 'CUSA01623' if key == 'ps4:god-of-war-iii-remastered' else key
+    serial = PS4_SLUG_SERIAL.get(key, key)
     url = item.get('url', '')
     source_url = item.get('source', '')
     if PS4_PUBLISHER.get(key) == (source_url, url):
