@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "project": "botwrecompandroid",
+  "games": [
+    {
+      "sourceId": "01007EF00011E000",
+      "title": "The Legend of Zelda: Breath of the Wild",
+      "titleZh": "塞尔达传说 旷野之息",
+      "titleAliases": [
+        "Breath of the Wild",
+        "旷野之息",
+        "BOTW"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "Android",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Android port for Switch 1.0.0/1.6.0/1.8.2/1.9.0: recompiled-to-C or experimental native ARM64 execution, NVN translated to Vulkan. Upstream beta, tested mainly on POCO F7 Ultra; playable from title screen into the world there.",
+      "notesZh": "Android 移植，支持 Switch 1.0.0/1.6.0/1.8.2/1.9.0：重编译为 C 或实验性原生 ARM64 执行，NVN 翻译为 Vulkan。上游 Beta，主测 POCO F7 Ultra，可从标题画面进入世界。",
+      "source": {
+        "url": "https://github.com/mamcjr/BOTWRecompAndroid",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "project": "lasrecompandroid",
+  "games": [
+    {
+      "sourceId": "01006BB00C6F0000",
+      "title": "The Legend of Zelda: Link's Awakening",
+      "titleZh": "塞尔达传说 织梦岛",
+      "titleAliases": [
+        "Link's Awakening",
+        "织梦岛"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "Android",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Android port of LAS Recomp: static recompilation with NVN translated to Vulkan, experimental Native mode. Upstream experimental; stable 60 fps including overworld reported on POCO F7 Ultra.",
+      "notesZh": "LAS Recomp 的 Android 移植：静态重编译，NVN 翻译为 Vulkan，实验性 Native 模式。上游实验性；报告 POCO F7 Ultra 上含大地图稳定 60 fps。",
+      "source": {
+        "url": "https://github.com/mamcjr/LASRecompAndroid",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

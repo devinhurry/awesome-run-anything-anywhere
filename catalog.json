@@ -3812,6 +3812,81 @@
         ]
       },
       "githubRepo": "brunostjohn/ios-on-switch-lmao"
+    },
+    {
+      "id": "botwrecompandroid",
+      "category": 7,
+      "en": {
+        "name": "BOTWRecompAndroid",
+        "route": "The Legend of Zelda: Breath of the Wild (Switch 1.0.0/1.6.0/1.8.2/1.9.0) → Android ARM64",
+        "status": "Experimental",
+        "type": "Static recompilation / native ARM64 execution, NVN→Vulkan",
+        "paragraphs": [
+          "Android port of Breath of the Wild (Switch 1.0.0, 1.6.0, 1.8.2 and 1.9.0), built on the LAS Recomp engine. Not an emulator: in Recompiled Mode the game's code is recompiled to C on the phone, and the experimental Native Mode runs the original ARM64 code directly; NVN graphics are translated to Vulkan. Upstream calls it beta, tested mainly on a POCO F7 Ultra (Adreno 830, Mesa Turnip driver) where it is playable from the title screen into the world; expect bugs on untested GPUs such as Mali. Bring your own game files; none are included.",
+          "[Source](https://github.com/mamcjr/BOTWRecompAndroid)"
+        ]
+      },
+      "zh": {
+        "name": "BOTWRecompAndroid",
+        "route": "《塞尔达传说 旷野之息》（Switch 1.0.0/1.6.0/1.8.2/1.9.0）→ Android ARM64",
+        "status": "实验性",
+        "type": "静态重编译 / 原生 ARM64 执行，NVN→Vulkan",
+        "paragraphs": [
+          "《旷野之息》（Switch 1.0.0、1.6.0、1.8.2 与 1.9.0）的 Android 移植，基于 LAS Recomp 引擎。不是模拟器：Recompiled Mode 在手机上把游戏代码重编译为 C，实验性 Native Mode 直接运行原 ARM64 代码；NVN 图形翻译为 Vulkan。上游自称 Beta，主测机为 POCO F7 Ultra（Adreno 830 + Mesa Turnip 驱动），可从标题画面进入世界游玩；Mali 等未实测 GPU 预期有 bug。需自备游戏文件，项目不含游戏文件。",
+          "[源码](https://github.com/mamcjr/BOTWRecompAndroid)"
+        ]
+      },
+      "githubRepo": "mamcjr/BOTWRecompAndroid"
+    },
+    {
+      "id": "totkdroid",
+      "category": 7,
+      "en": {
+        "name": "TOTKDroid",
+        "route": "The Legend of Zelda: Tears of the Kingdom (Switch 1.4.3) → Android ARM64",
+        "status": "Experimental",
+        "type": "Native ARM64 execution, NVN→Vulkan",
+        "paragraphs": [
+          "Android port of Tears of the Kingdom (Switch 1.4.3), forked from BOTWRecompAndroid (formerly TOTKRecompAndroid). The game's ARM64 code runs directly on the phone CPU with the system layer replaced by a runtime, and NVN graphics are translated to Vulkan; the static-recompilation build is kept for development only and the app no longer ships a builder. Upstream calls it beta: the prologue, caves and Great Sky Island are playable, most of the map is untested. Bring your own game files; none are included.",
+          "[Source](https://github.com/mamcjr/TOTKDroid)"
+        ]
+      },
+      "zh": {
+        "name": "TOTKDroid",
+        "route": "《塞尔达传说 王国之泪》（Switch 1.4.3）→ Android ARM64",
+        "status": "实验性",
+        "type": "原生 ARM64 执行，NVN→Vulkan",
+        "paragraphs": [
+          "《王国之泪》（Switch 1.4.3）的 Android 移植，fork 自 BOTWRecompAndroid（原名 TOTKRecompAndroid）。游戏 ARM64 代码直接在手机 CPU 上运行，系统层由 runtime 替代，NVN 图形翻译为 Vulkan；静态重编译构建仅保留作开发，App 已不带 builder。上游自称 Beta：序章、洞窟与初始空岛可玩，大部分地图未测。需自备游戏文件，项目不含游戏文件。",
+          "[源码](https://github.com/mamcjr/TOTKDroid)"
+        ]
+      },
+      "githubRepo": "mamcjr/TOTKDroid"
+    },
+    {
+      "id": "lasrecompandroid",
+      "category": 7,
+      "en": {
+        "name": "LASRecompAndroid",
+        "route": "The Legend of Zelda: Link's Awakening (Switch, 2019) → Android ARM64",
+        "status": "Experimental",
+        "type": "Static recompilation, NVN→Vulkan",
+        "paragraphs": [
+          "Android port of peiikai's LAS Recomp for Link's Awakening (Switch, 2019): static recompilation with NVN graphics translated to Vulkan, plus an experimental Native mode that skips the on-device build. Upstream calls it experimental and reports a stable 60 fps including the overworld on a POCO F7 Ultra. The author is discussing merging the Android work back into peiikai/LASRecomp upstream. Bring your own game files; none are included.",
+          "[Source](https://github.com/mamcjr/LASRecompAndroid)"
+        ]
+      },
+      "zh": {
+        "name": "LASRecompAndroid",
+        "route": "《塞尔达传说 织梦岛》（Switch，2019）→ Android ARM64",
+        "status": "实验性",
+        "type": "静态重编译，NVN→Vulkan",
+        "paragraphs": [
+          "peiikai 的 LAS Recomp 的 Android 移植，运行《织梦岛》（Switch，2019）：静态重编译，NVN 图形翻译为 Vulkan，另有实验性 Native 模式可免去设备上构建。上游自称实验性，报告在 POCO F7 Ultra 上含大地图稳定 60 fps。作者正与上游商量把 Android 工作逐步并回 peiikai/LASRecomp。需自备游戏文件，项目不含游戏文件。",
+          "[源码](https://github.com/mamcjr/LASRecompAndroid)"
+        ]
+      },
+      "githubRepo": "mamcjr/LASRecompAndroid"
     }
   ],
   "guests": [
@@ -5403,11 +5478,14 @@
             "zh": "Android"
           },
           "description": {
-            "en": "{1}",
-            "zh": "{1}"
+            "en": "{1}, {2}, {3}, {4}",
+            "zh": "{1}、{2}、{3}、{4}"
           },
           "projects": [
-            "eden"
+            "eden",
+            "botwrecompandroid",
+            "totkdroid",
+            "lasrecompandroid"
           ]
         },
         {
@@ -8459,11 +8537,14 @@
             "zh": "Switch"
           },
           "description": {
-            "en": "{1}",
-            "zh": "{1}"
+            "en": "{1}, {2}, {3}, {4}",
+            "zh": "{1}、{2}、{3}、{4}"
           },
           "projects": [
-            "eden"
+            "eden",
+            "botwrecompandroid",
+            "totkdroid",
+            "lasrecompandroid"
           ]
         },
         {

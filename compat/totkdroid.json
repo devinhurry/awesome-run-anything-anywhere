@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "project": "totkdroid",
+  "games": [
+    {
+      "sourceId": "0100F2C0115B6000",
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "titleZh": "塞尔达传说 王国之泪",
+      "titleAliases": [
+        "Tears of the Kingdom",
+        "王国之泪",
+        "TOTK"
+      ],
+      "edition": null,
+      "sourcePlatform": "Nintendo Switch",
+      "hostPlatform": "Android",
+      "hostArchitecture": "arm64",
+      "build": null,
+      "compatibility": "declared",
+      "frameRatePatch": null,
+      "notes": "Android port for Switch 1.4.3: native ARM64 execution with NVN translated to Vulkan. Upstream beta; prologue, caves and Great Sky Island playable, most of the map untested.",
+      "notesZh": "Android 移植，支持 Switch 1.4.3：原生 ARM64 执行，NVN 翻译为 Vulkan。上游 Beta；序章、洞窟与初始空岛可玩，大部分地图未测。",
+      "source": {
+        "url": "https://github.com/mamcjr/TOTKDroid",
+        "scope": "upstream"
+      },
+      "observations": []
+    }
+  ]
+}

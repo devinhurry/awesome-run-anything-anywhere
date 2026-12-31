@@ -110,7 +110,7 @@
 | Switch 1 | Windows | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[SavageWindRecomp](README.zh-CN.md#savagewindrecomp)、[totk-pc-recomp](README.zh-CN.md#totk-pc-recomp)、[super-odyssey-pc-recomp](README.zh-CN.md#super-odyssey-pc-recomp)、[xc3-recomp](README.zh-CN.md#xenoblade-chronicles-3-recomp)、[PLARecomp](README.zh-CN.md#pokémon-legends-arceus-recomp) |
 | Switch 1 | Linux | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[SavageWindRecomp](README.zh-CN.md#savagewindrecomp)、[totk-pc-recomp](README.zh-CN.md#totk-pc-recomp)、[super-odyssey-pc-recomp](README.zh-CN.md#super-odyssey-pc-recomp) |
 | Switch 1 | macOS | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)*、[super-odyssey-pc-recomp](README.zh-CN.md#super-odyssey-pc-recomp) |
-| Switch 1 | Android | [Eden](README.zh-CN.md#eden) |
+| Switch 1 | Android | [Eden](README.zh-CN.md#eden)、[BOTWRecompAndroid](README.zh-CN.md#botwrecompandroid)、[TOTKDroid](README.zh-CN.md#totkdroid)、[LASRecompAndroid](README.zh-CN.md#lasrecompandroid) |
 | Switch 1 | iOS / iPadOS | [nxnative](README.zh-CN.md#nxnative)、[NX2Apple](README.zh-CN.md#nx2apple)、[Touchable](README.zh-CN.md#touchable)、[MacNativeGames](README.zh-CN.md#macnativegames)、*[S2Arm](README.zh-CN.md#s2arm)* |
 | Switch 1 | PS5 | [ProsperoEden](README.zh-CN.md#prosperoeden) |
 | Switch 1 | SteamOS | [Ryujinx](README.zh-CN.md#ryujinx)、[Eden](README.zh-CN.md#eden)、[super-odyssey-pc-recomp](README.zh-CN.md#super-odyssey-pc-recomp) |
@@ -332,7 +332,7 @@
 | Android | Nintendo 3DS | [azahar](README.zh-CN.md#azahar) |
 | Android | Nintendo 64 | [RetroArch](README.zh-CN.md#retroarch) |
 | Android | GameCube / Wii | [dolphin](README.zh-CN.md#dolphin) |
-| Android | Switch 1 | [Eden](README.zh-CN.md#eden) |
+| Android | Switch 1 | [Eden](README.zh-CN.md#eden)、[BOTWRecompAndroid](README.zh-CN.md#botwrecompandroid)、[TOTKDroid](README.zh-CN.md#totkdroid)、[LASRecompAndroid](README.zh-CN.md#lasrecompandroid) |
 | Android | PS1 / PS2 | [NetherSX2-classic](README.zh-CN.md#nethersx2-classic)、[RetroArch](README.zh-CN.md#retroarch)（PS1） |
 | Android | PS4 | [GR2port](README.zh-CN.md#gravity-rush-2-native-port)、[gow3_android_daedalus_fork](README.zh-CN.md#god-of-war-iii--daedalus-android-fork)、[Bloodborne-Android](README.zh-CN.md#bloodborne-android) |
 | Android | PlayStation Vita | [Vita3K](README.zh-CN.md#vita3k) |
